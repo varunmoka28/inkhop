@@ -1,0 +1,43 @@
+{
+ "name": "pencil",
+ "gesture": "the pencil jumps back and draws its curl",
+ "warnings": [],
+ "marks": {
+  "A1": {
+   "status": "PASS",
+   "detail": "WEBP 192x192, 34 stored pictures"
+  },
+  "A2": {
+   "status": "PASS",
+   "detail": "82688 bytes"
+  },
+  "A3": {
+   "status": "PASS",
+   "detail": "loop count 0, first and last identical"
+  },
+  "A4": {
+   "status": "PASS",
+   "detail": "file matches the recipe at every moment, all parts present"
+  },
+  "A5": {
+   "status": "PASS",
+   "detail": "farthest ink at 48.1% of the side"
+  },
+  "A6": {
+   "status": "PASS",
+   "detail": "peak 46.1% of circle pixels differ from rest; moving part travels 16.76 px at 46 px"
+  },
+  "A7": {
+   "status": "PASS",
+   "detail": "gesture 1.28 s, rest 10.06 s"
+  },
+  "A8": {
+   "status": "PASS",
+   "detail": "thinnest main line 4.20 units (1.93 px at 46 px)"
+  },
+  "A9": {
+   "status": "PASS",
+   "detail": "no unasked pause"
+  }
+ }
+}

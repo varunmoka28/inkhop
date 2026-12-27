@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inkhop"
+version = "0.1.0"
+description = "Turn one hand-drawn SVG and a small recipe into a looping, checked motion icon."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["resvg-py==0.6.0", "Pillow>=11", "numpy>=1.26"]
+
+[project.scripts]
+inkhop = "inkhop.cli:main"
+
+[tool.setuptools]
+packages = ["inkhop"]

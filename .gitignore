@@ -1,0 +1,8 @@
+.tmp/
+.venv/
+__pycache__/
+*.pyc
+motion-out/
+*.egg-info/
+dist/
+build/

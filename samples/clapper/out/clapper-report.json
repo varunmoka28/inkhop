@@ -1,0 +1,43 @@
+{
+ "name": "clapper",
+ "gesture": "the lid claps once",
+ "warnings": [],
+ "marks": {
+  "A1": {
+   "status": "PASS",
+   "detail": "WEBP 192x192, 26 stored pictures"
+  },
+  "A2": {
+   "status": "PASS",
+   "detail": "52366 bytes"
+  },
+  "A3": {
+   "status": "PASS",
+   "detail": "loop count 0, first and last identical"
+  },
+  "A4": {
+   "status": "PASS",
+   "detail": "file matches the recipe at every moment, all parts present"
+  },
+  "A5": {
+   "status": "PASS",
+   "detail": "farthest ink at 44.3% of the side"
+  },
+  "A6": {
+   "status": "PASS",
+   "detail": "peak 35.1% of circle pixels differ from rest; moving part travels 7.25 px at 46 px"
+  },
+  "A7": {
+   "status": "PASS",
+   "detail": "gesture 0.96 s, rest 9.94 s"
+  },
+  "A8": {
+   "status": "PASS",
+   "detail": "thinnest main line 3.84 units (1.77 px at 46 px)"
+  },
+  "A9": {
+   "status": "PASS",
+   "detail": "no unasked pause"
+  }
+ }
+}

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "name": "clapper",
+  "gesture": "the lid claps once",
+  "drawing": "clapper.svg",
+  "size": 192,
+  "loop": "rest",
+  "frame_ms": 40,
+  "frames": 25,
+  "rest_ms": 9900,
+  "tracks": [
+    {"parts": ["board", "lid"], "pivot": [50, 50], "scale": [[0, 0.96], [25, 0.96]],
+     "y": [[0, 0], [6, 4], [9, 0], [11, 4], [16, 0], [25, 0]]},
+    {"parts": ["lid"], "pivot": [23, 37],
+     "rotate": [[0, -12], [6, -20], [9, 0], [12, 0], [16, -4], [18, 0], [25, -12]]},
+    {"parts": ["spark"], "accent": true, "show": [9, 14], "opacity": [[0, 1], [12, 1], [14, 0.33], [15, 1], [25, 1]]}
+  ]
+}

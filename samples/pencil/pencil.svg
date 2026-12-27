@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round"><rect width="100" height="100" fill="#ffe59a"/>
+<path id="curl" class="ink-main" d="M17.5 66C20.5 75 33 79.5 39 71.5C45 63 40 54 32.5 56.5C24.5 59.5 26.5 72 35.5 77C41 80 47 77.5 52 72" fill="none" stroke="#28222b" stroke-width="5.4"/>
+<g id="pencil"><g transform="translate(52 72) rotate(33)">
+<path d="M0 0L-13.2 -16.6L-13.4 -42.6Q-14.3 -52.8 -6.5 -54.2Q-2 -55 4.5 -54.4Q14.6 -53.5 13.7 -43L13.5 -17Z" fill="#ff6b52"/>
+<path d="M0 0L-13.2 -16.6Q-9 -13.8 -4.5 -17.2Q0 -13.6 4.6 -17.3Q9 -14.2 13.5 -17Z" fill="#fff3dc"/>
+<path d="M-13.6 -35.4Q0 -37.2 14 -35.8L13.7 -43Q0 -44.1 -13.4 -42.4Z" fill="#fffaf0"/>
+<path d="M-13.4 -42.6Q0 -44.1 13.7 -43Q14.6 -53.5 4.5 -54.4Q-2 -55 -6.5 -54.2Q-14.3 -52.8 -13.4 -42.6Z" fill="#ff9db4"/>
+<path d="M0 0L-5.2 -6.5Q0 -8.2 5.3 -6.7Z" fill="#28222b" stroke="#28222b" stroke-width="2.6"/>
+<path d="M-7.4 -21.5l.3 -9.5" fill="none" stroke="#fffaf0" stroke-width="3"/>
+<path d="M-13.2 -16.6Q-9 -13.8 -4.5 -17.2Q0 -13.6 4.6 -17.3Q9 -14.2 13.5 -17M-13.6 -35.4Q0 -37.2 14 -35.8M-13.4 -42.6Q0 -44.1 13.7 -43" fill="none" stroke="#28222b" stroke-width="4.2" class="ink-main"/>
+<path d="M0 0L-13.2 -16.6L-13.4 -42.6Q-14.3 -52.8 -6.5 -54.2Q-2 -55 4.5 -54.4Q14.6 -53.5 13.7 -43L13.5 -17Z" fill="none" stroke="#28222b" stroke-width="4.2" class="ink-main"/>
+</g></g>
+<g id="spark"><path d="M39.5 41.5L32 36M48 31.5L45.5 22.5M33 50.5L24 49.5" fill="none" stroke="#c2412c" stroke-width="4"/></g>
+</svg>
