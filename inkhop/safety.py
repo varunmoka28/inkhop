@@ -15,6 +15,11 @@ ALLOWED = {"svg", "g", "defs", "title", "desc", "clipPath", "path", "rect", "cir
            "polygon", "use", "linearGradient", "radialGradient", "stop", "filter", "feGaussianBlur"}
 
 
+# The only url() a drawing may use. Anything fancier could be followed by the renderer and missed by
+# the copy count in size().
+PLAIN_URL = r"""url\s*\(\s*(['"]?)\s*#[\w.:-]+\s*\1\s*\)"""
+
+
 class Refused(ValueError):
     pass
 
@@ -99,4 +104,6 @@ def safe_drawing(data: bytes) -> str:
                 raise Refused("drawing has an outside link")
             if re.search(r"url\s*\(\s*['\"]?(?!['\"]?#)", value, re.I) or "@" in value or "\\" in value:
                 raise Refused("drawing has an outside link")
+            if len(re.findall(r"url\s*\(", value, re.I)) != len(re.findall(PLAIN_URL, value, re.I)):
+                raise Refused("drawing has a link that is not a plain #id")
     return text

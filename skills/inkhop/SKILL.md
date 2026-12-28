@@ -36,7 +36,7 @@ Write `name.json` next to it. Start from this:
 A small move the other way before the main one, and a small overshoot after it, make it feel alive. Every track ends where it starts.
 
 ## 4. Make and look
-Run `inkhop make name.json --out out`. Exit code 0 means all nine automatic marks pass, 1 means a mark failed or the input was refused, 3 means not fully checked. Then open `out/name-46.png` and look at it yourself.
+Run `inkhop make name.json --out out`. Exit code 0 means all nine automatic marks pass, 1 means a mark or the GIF check failed, or the input was refused, 3 means not fully checked. Then open `out/name-46.png` and look at it yourself.
 
 ## 5. Have it judged
 The maker is not the judge. Give `out/name-46.png` and `out/name.webp` to another agent or a person, without the gesture line at first:

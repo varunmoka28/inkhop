@@ -8,14 +8,13 @@ It runs on your own computer, needs no AI model, and gives the same picture for 
 
 ## Install
 
-You need Python 3.10 or newer.
+You need Python 3.10 or newer. Download this repository, open a terminal in its folder, and run:
 
 ```
-git clone <this repository>
-cd inkhop
-python -m venv .venv
-.venv/bin/pip install .
-.venv/bin/inkhop make samples/pencil/pencil.json --out motion-out/pencil
+python3 -m venv .venv
+. .venv/bin/activate
+pip install .
+inkhop make samples/pencil/pencil.json --out motion-out/pencil
 ```
 
 ## What you get
@@ -52,7 +51,10 @@ A recipe has tracks. A track names `parts` and the values that change, each as `
 
 ## The checks
 
-`make` and `check` measure nine marks on the finished file, not on the plan:
+`make` checks nine marks. A1, A2, A3, A5 and A7 are read from the finished file. A4 compares the file with the drawing and recipe. A6, A8 and A9 also use the drawing and recipe.
+
+To check a finished file again, run `inkhop check my-icon.webp --recipe my-icon.json`. Without the recipe, A4, A6, A8 and A9 are not fully checked.
+
 
 | Mark | Question |
 |---|---|
@@ -66,7 +68,7 @@ A recipe has tracks. A track names `parts` and the values that change, each as `
 | A8 | main lines are thick enough at 46 px |
 | A9 | no pause that nobody asked for |
 
-The GIF gets a smaller check: size, picture count, loop and ending. Its colours are reduced.
+The GIF gets a smaller check: 128 by 128 px, at most 128,000 bytes, 2 to 50 pictures, an endless loop, and an end that matches the start. Its pictures and timing are not compared with the recipe. Its colours are reduced.
 
 Passing does not make an icon good. Four questions need a person, or an agent that did not make the icon:
 
@@ -79,17 +81,18 @@ Passing does not make an icon good. Four questions need a person, or an agent th
 
 - Flat backgrounds only. No see-through icons.
 - Rest loops only: one gesture, then a long rest.
-- Gradients and blur are accepted, but a check may answer "not checked" for them. Flat ink works best.
-- Tested on Linux with Python only. macOS and Windows are not tested.
+- No gradients and no blur. A drawing that uses them fails mark A8.
+- A drawing with very many heavy effects can take minutes. There is no time limit, so do not run drawings from strangers on a server without one.
+- Tested on Linux with Python 3.12 only. macOS and Windows are not tested.
 - Drawings with scripts, outside links or very large contents are refused. This is a safety measure, not a guarantee.
 - Do not use characters or logos you have no right to.
 
 ## Test
 
 ```
-.venv/bin/python tests/test_extras.py
-.venv/bin/python tests/test_make_check.py
-for t in tests/fix/test_*.py; do .venv/bin/python "$t" || break; done
+python tests/test_extras.py
+python tests/test_make_check.py
+for t in tests/fix/test_*.py; do python "$t" || break; done
 ```
 
 ## Licence

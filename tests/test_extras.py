@@ -59,8 +59,9 @@ with tempfile.TemporaryDirectory(dir=ROOT / ".tmp") as folder:
         "too many pictures": gif(t / "b3.gif", ["red", "blue"] * 30 + ["red"], loop=0),
         "one picture": gif(t / "b4.gif", ["red"], loop=0),
     }
-    noise = [Image.effect_noise((400, 400), 90).convert("RGB") for _ in range(2)]
-    noise[0].save(t / "b5.gif", save_all=True, append_images=[noise[1], noise[0]], duration=40, loop=0)
+    bad["wrong size"] = gif(t / "b6.gif", ["red", "blue", "red"], side=16, loop=0)
+    noise = [Image.effect_noise((128, 128), 90).convert("RGB") for _ in range(20)]
+    noise[0].save(t / "b5.gif", save_all=True, append_images=noise[1:] + noise[:1], duration=40, loop=0)
     bad["too many bytes"] = t / "b5.gif"
     for name, path in bad.items():
         expect(f"refused: {name}", check_gif(path) != [] and run("check", path) == 1)

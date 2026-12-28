@@ -82,8 +82,10 @@ def main(argv=None):
         gif = out / f"{recipe['name']}.gif"
         write_gif(recipe, drawing, gif)
         write_still(recipe, drawing, out / f"{recipe['name']}.png")
-        bad = show_gif(gif)
-        return show(results, warnings) or bad
+        code, bad = show(results, warnings), show_gif(gif)
+        if bad:
+            print("RESULT: FAILED (GIF)")
+        return code or bad
     except Refused as error:
         print(f"REFUSED: {error}", file=sys.stderr)
         return 1

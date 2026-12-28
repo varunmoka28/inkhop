@@ -39,8 +39,8 @@ def check_gif(path):
     """Return a list of faults; empty means the GIF is fine."""
     f = marks.read(path)
     faults = []
-    if f["format"] != "GIF" or f["size"][0] != f["size"][1]:
-        faults.append("not a square GIF")
+    if f["format"] != "GIF" or f["size"] != (GIF_SIDE, GIF_SIDE):
+        faults.append(f"not a GIF of {GIF_SIDE} by {GIF_SIDE} px")
     if not 2 <= len(f["frames"]) <= GIF_PICTURES:
         faults.append(f"{len(f['frames'])} pictures, allowed 2 to {GIF_PICTURES}")
     if f["loop"] != 0:

@@ -75,7 +75,7 @@ def place_at(el, m):
 def seen_apart(svg, key, rest, centre=None):
     """(apart, turned): how far apart, in pixels at 46, the moved shapes are seen now and seen at
     their rest places. For a turn (centre is given), turned is how far the picture now is from one
-    where the shapes are only shifted to where their centre went; else 0."""
+    where the shapes are shifted and resized the same way but not turned; else 0."""
     root = ET.fromstring(svg)
     group = together(rest, leaves(root), key)
 
@@ -87,8 +87,10 @@ def seen_apart(svg, key, rest, centre=None):
     if centre:
         c = centre(group)
         move = leaves(root)[key][1] @ np.linalg.pinv(rest[key][1])
+        _, stretch, axes = np.linalg.svd(move[:2, :2])
         shift = np.eye(3)
-        shift[:2, 2] = move[:2, :2] @ c + move[:2, 2] - c
+        shift[:2, :2] = axes.T @ np.diag(stretch) @ axes     # the move without its rotation
+        shift[:2, 2] = move[:2, :2] @ c + move[:2, 2] - shift[:2, :2] @ c
         only = copy.deepcopy(root)
         for k in group:
             el, _, m = at(only, k)

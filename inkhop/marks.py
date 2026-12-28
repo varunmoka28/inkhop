@@ -28,6 +28,8 @@ LIMITS = {
     "a8_painted": 0.97,          # of a 3.3 unit line must be painted by the shape as the renderer draws it
     "a9_hold": 80,               # ms
     "a9_main": 0.50,             # a part below this share of the most changed pixels is main only if it travels
+    "a9_seen": 20,               # of 255: how much a part must change the picture to count as seen
+    "a9_reversals": 4,           # a part that turns back this often is shaking
 }
 
 
