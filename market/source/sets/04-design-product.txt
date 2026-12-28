@@ -1,0 +1,63 @@
+@Designers|design designer creative
+pen-tool|wig|s b 4 M14 80Q30 20 86 26;*p w M50 36L66 60L58 80L42 80L34 60Z;*l M50 36L50 58;*c 50 62 4 k;c 14 80 5 w
+color-palette|nod|p w M50 14Q88 16 86 46Q84 60 70 58Q58 58 60 70Q62 86 46 86Q16 82 14 52Q14 16 50 14Z;c 32 34 7 co;c 52 28 7 y;c 70 36 7 g;*c 30 56 7 b;c 42 72 7 v
+paint-brush|sway|*s br 9 M76 14L48 48;*p gr M42 40L56 54L48 62L34 48Z;*p co M34 48L48 62Q42 80 16 84Q28 70 24 62Q26 50 34 48Z
+paint-bucket|wig|*p w M18 44L48 18L78 48L46 76Z;*p b M18 44L78 48L46 76Z;*l M36 38Q34 12 52 14;p b M82 62Q92 76 82 80Q72 76 82 62Z
+eyedropper|sink|*p w M56 32L68 44L36 76L22 80L26 66Z;*p k M54 22L60 28L68 16Q76 10 84 18Q88 26 80 32L72 38L78 44L70 48L48 28Z;p co M20 84Q26 92 20 92Q14 92 20 84Z
+vector-shapes|orbit|r 14 48 34 34 b;*c 66 34 18 y;p co M62 56L84 88L40 88Z
+bezier-curve|slide|s v 5 M14 74C30 14 70 14 86 74;r 8 68 12 12 w 2;r 80 68 12 12 w 2;*l M24 29L76 29;*c 24 29 6 co;*c 76 29 6 co;c 50 29 5 w
+artboard|pop|l M24 8L24 92M76 8L76 92M8 24L92 24M8 76L92 76;*r 32 32 36 36 pk 4;*heart 50 50 .5 w
+layers-panel|lift|p co M14 64L50 48L86 64L50 80Z;p y M14 50L50 34L86 50L50 66Z;*p w M14 34L50 18L86 34L50 50Z
+typography|hop|*t 36 46 46 k A;*t 68 56 30 v A;s co 5 M14 80L86 80
+font-size|grow|*t 40 50 48 k T;t 72 60 24 b T;s g 4 M12 82L88 82
+grid-layout|flip|r 12 12 34 46 co;r 54 12 34 24 y;r 12 66 34 22 g;*r 54 44 34 44 b
+wireframe|pop|r 18 12 64 76 w 8;s gr 5 M28 24L72 24;r 28 32 44 24 gr 3;l M28 32L72 56M72 32L28 56;s gr 5 M28 68L60 68;*r 44 74 28 10 v 3
+prototype-flow|slide|r 6 26 24 44 w;r 70 26 24 44 w;s gr 3 M12 38L24 38M76 38L88 38;*s v 6 M34 48L64 48M55 39L65 48L55 57
+design-system|spin|*r 18 18 28 28 co 6;*c 68 32 15 y;*p g M32 54L48 84L16 84Z;*r 54 54 28 28 v 14
+component-diamond|pulse|*p v M50 10L66 28L50 46L34 28Z;*p v M50 54L66 72L50 90L34 72Z;*p v M28 34L44 50L28 66L12 50Z;*p v M72 34L88 50L72 66L56 50Z
+ruler-measure|slide|p y M12 66L66 12L88 34L34 88Z;*l M24 56L32 64M34 46L40 52M44 36L52 44M54 26L60 32
+scissors-cut|wig|*s k 6 M28 28L76 70M28 72L76 30;*c 22 24 11 co;*c 22 76 11 co;c 50 50 3 w
+magic-wand|wig|*s k 9 M22 80L60 40;*s w 4 M54 46L62 38;*spark 70 28 18 y;+spark 40 22 8 v;+spark 80 60 8 v
+sticker-peel|nod|p y M16 16L84 16L84 60L60 84L16 84Z;face 46 40;*p w M84 60L60 84L60 66Q60 60 66 60Z
+camera-lens|spin|c 50 50 38 dk;c 50 50 28 gr;*p b M50 30L68 42L62 64L38 64L32 42Z;c 50 50 7 k;c 40 38 4 w
+photo-gallery|pop|r 24 14 62 52 w;*r 14 30 62 52 lb;*p g M14 74L32 52L46 66L56 58L76 76L76 82L14 82Z;*c 62 44 6 y
+motion-curve|slide|s gr 4 M14 86L14 14M14 86L86 86;s v 6 M14 86C50 86 50 14 86 14;*c 50 50 11 co
+easel-canvas|sway|s k 5 M30 70L18 92M70 70L82 92M50 8L50 18;*r 18 18 64 52 w;*c 36 36 8 y;*p g M20 68L42 46L56 60L68 50L80 68Z
+illustration-tablet|tap|r 10 24 80 56 dk 8;r 24 32 56 40 w 4;s co 4 M32 60Q42 38 52 54Q60 66 70 46;*s k 7 M82 12L62 46;*c 60 50 2 k
+3d-cube|wig|*p v M50 14L84 32L50 50L16 32Z;*p b M16 32L50 50L50 88L16 70Z;*p t M84 32L50 50L50 88L84 70Z
+icon-set|pop|r 12 12 34 34 w 9;r 54 12 34 34 w 9;r 12 54 34 34 w 9;*r 54 54 34 34 y 9;star 29 29 11 co;heart 71 29 .4 pk;c 29 71 10 g;*spark 71 71 12 w
+brand-megastar|pulse|c 50 50 36 co;*star 50 52 24 y;+rays 50 14 6
+mood-board|sway|r 10 12 80 76 br 8;r 18 20 26 30 lb 2;r 52 22 30 20 pk 2;*r 20 56 30 24 y 2;r 58 50 22 30 g 2;c 31 22 3 co;*c 35 58 3 v
+user-persona|nod|r 14 12 72 76 w 8;*man 34 34 pk;s gr 5 M60 30L76 30M60 44L76 44M24 78L70 78
+usability-test|tap|r 28 12 44 68 w 9;s gr 4 M36 26L64 26M36 38L56 38;r 36 48 28 14 g 5;*p sk M46 56Q52 52 54 58L56 68L68 72Q72 76 70 82L66 92L46 92L36 76Q38 70 46 76Z
+accessibility|pulse|c 50 50 38 b;*c 50 26 7 w;*s w 6 M28 40L50 44L72 40M50 44L50 58L38 76M50 58L62 76
+dark-mode|flip|*c 50 50 34 w;*p dk M50 16Q84 18 84 50Q84 82 50 84Z
+crop-tool|grow|s k 6 M28 10L28 72L90 72M10 28L72 28L72 90;*r 38 38 24 24 y 3
+layout-mirror|slide|l M50 12L50 88;p v M42 26L42 74L14 74Z;*p w M58 26L58 74L86 74Z
+@Product and project managers|product manager project planning
+product-roadmap|slide|s gr 9 M12 78Q34 78 38 58Q42 40 62 42Q82 44 86 20;c 12 78 7 g;c 50 46 7 y;*p co M86 4Q98 6 96 16Q94 22 86 30Q78 22 76 16Q74 6 86 4Z
+milestone-flag|wig|p g M8 86L40 40L58 66L68 54L92 86Z;*s k 5 M40 40L40 12;*p co M42 12L64 20L42 28Z
+gantt-chart|slide|l M14 12L14 88;r 20 18 34 12 co 4;r 34 36 36 12 y 4;*r 48 54 34 12 g 4;r 30 72 24 12 b 4
+sticky-notes|wig|r 12 18 36 36 y 3;r 52 14 36 36 pk 3;r 20 56 36 36 lb 3;*r 56 52 32 32 lg 3;*s k 3 M62 62L80 62M62 72L74 72
+brainstorm-bulb|pulse|*p y M50 12Q76 14 76 40Q76 52 66 60L64 70L36 70L34 60Q24 52 24 40Q24 14 50 12Z;r 38 70 24 16 gr 5;*face 50 36;+rays 50 16 30
+user-story|hop|doc 16 14 68 72 w;*man 36 34 co;s gr 4 M58 34L72 34M58 46L72 46M26 78L70 78
+backlog-list|lift|r 18 58 64 12 gr 4;r 18 74 64 12 gr 4;r 18 42 64 12 gr 4;*r 18 18 64 16 y 5;*c 28 26 3 k
+priority-matrix|pop|r 14 14 72 72 w 8;l M50 14L50 86M14 50L86 50;c 32 68 6 gr;c 68 68 6 y;c 32 32 6 b;*star 68 32 12 co
+okr-goal|pulse|c 46 56 32 w;c 46 56 18 g;c 46 56 6 w;*s k 4 M46 56L74 22;*p y M74 22L76 8L84 16L92 18L84 26Z
+feedback-loop|spin|*s t 6 M26 40Q34 18 60 22Q76 28 78 46M74 60Q64 82 38 76Q24 70 22 56;*p t M70 40L86 40L78 54Z;*p t M14 62L30 62L22 48Z;c 50 50 9 y
+survey-form|tap|doc 20 12 60 76 w;c 34 34 5 n;c 34 52 5 n;c 34 70 5 n;s gr 4 M46 34L68 34M46 52L68 52M46 70L62 70;*c 34 52 5 v
+meeting-calendar|flip|r 14 20 72 66 w 8;r 14 20 72 18 co 8;l M30 12L30 26M70 12L70 26;*r 56 56 18 18 y 3;c 32 52 3 k;c 46 52 3 k;c 60 46 3 k;c 32 68 3 k
+deadline-clock|shake|*c 50 54 30 w;*s k 4 M50 36L50 54L62 60;*c 28 24 10 co;*c 72 24 10 co;*s k 5 M32 80L24 90M68 80L76 90
+checklist|tap|r 18 14 64 76 w 8;r 36 8 28 14 y 4;*s g 5 M28 38L34 44L42 32;s g 5 M28 58L34 64L42 52;s gr 5 M50 40L72 40M50 60L72 60M28 76L72 76
+project-timeline|slide|l M8 50L92 50;c 20 50 8 g;c 42 50 8 g;c 64 50 8 y;*c 86 50 8 co;s k 3 M20 42L20 28M64 42L64 28M42 58L42 72
+team-sync|orbit|man 50 34 y;*spark 18 26 10 v;*spark 82 26 10 g;*spark 50 84 9 co
+decision-fork|wig|s k 7 M50 90L50 20;*p g M50 20L78 20L88 30L78 40L50 40Z;*p co M50 46L22 46L12 56L22 66L50 66Z
+launch-countdown|pop|c 50 50 38 dk;*t 50 50 44 y 3;s co 5 M50 12Q88 14 88 50
+mvp-blocks|sink|r 14 64 72 22 b;r 26 40 48 22 y;*r 38 14 24 24 co;*face 50 22
+stakeholders|sway|man 24 42 b;man 76 42 g;*man 50 26 v
+pricing-plan|lift|r 8 34 26 52 w;r 66 34 26 52 w;*r 37 16 26 70 y;*t 50 34 18 k $;s gr 4 M14 46L28 46M72 46L86 46
+growth-arrow|rise|r 14 68 14 18 lg;r 34 58 14 28 lg;r 54 46 14 40 lg;*s co 8 M14 52L40 32L54 40L82 14M66 12L84 12L84 30
+planning-poker|flip|r 12 24 30 46 w;t 27 47 18 k 3;r 58 24 30 46 w;t 73 47 18 k 8;*r 35 34 30 46 v;*t 50 57 20 w 5
+retro-board|wig|r 8 16 84 68 w 8;face 26 38;s k 3 M44 40L56 40M44 48L52 48;c 74 40 9 y;*r 18 62 16 14 lg 2;*r 42 62 16 14 y 2;*r 66 62 16 14 pk 2
+scope-creep|grow|r 30 30 40 40 w 6;s gr 4 M20 20L80 20L80 80L20 80Z;*p v M50 36Q66 36 66 50Q70 68 50 64Q30 68 34 50Q34 36 50 36Z;*face 50 46
+shipping-it|fly|*p br M24 40L66 40L66 76L24 76Z;*s y 7 M45 40L45 56;*s k 4 M74 48L90 48M74 62L86 62;s gr 4 M8 88L92 88

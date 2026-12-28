@@ -5,6 +5,10 @@ A free, open collection of moving icons for OpenBot and any app that shows an an
 - **Browse:** <https://icons-that-hop.vercel.app>, search a word, download. In your own copy, open `index.html`.
 - **Use from an app or bot:** read [catalogue.json](catalogue.json). Each icon has `name`, `title`, `about`, `words`, `author`, `license` and `path` (from the top of this repository).
 
+## Search and source
+
+The page searches by keyword and by meaning. The meaning search is a ready table of word to icons, [semantic.json](semantic.json), made by `semantic.py` with the free model all-MiniLM-L6-v2 (Apache-2.0). No model runs in the browser. How the icons are drawn and moved: [source/](source/README.md).
+
 ## Add your icon
 
 1. Fork this repository (your own copy).

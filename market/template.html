@@ -14,9 +14,9 @@ body{margin:0 auto;max-width:1208px;padding:0 16px 32px}
 html:not(.js) .needs-js{display:none!important}
 a{color:var(--ink);text-underline-offset:3px}
 :focus-visible{outline:3px solid #1d4ed8;outline-offset:3px}
-h1{font-size:clamp(40px,9vw,76px);line-height:1;letter-spacing:-.03em;margin:0 0 12px;font-weight:850}
-h2{font-size:clamp(24px,4vw,32px);line-height:1.15;margin:0 0 16px}
-header{padding:32px 0 24px}
+h1{font-size:clamp(34px,6vw,54px);line-height:1;letter-spacing:-.03em;margin:0 0 12px;font-weight:850}
+h2{font-size:clamp(20px,3vw,24px);line-height:1.2;margin:0 0 6px}
+header{padding:24px 0 16px}
 header p{font-size:clamp(17px,2.4vw,21px);margin:0 0 4px;max-width:40em}
 .links{display:flex;flex-wrap:wrap;column-gap:22px}
 .link{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
@@ -39,32 +39,44 @@ article:hover,article:focus-within{box-shadow:0 6px 0 var(--ink)}
 .art{display:grid;place-items:center;padding:8px;border-bottom:2.5px solid var(--ink)}
 .art>*{grid-area:1/1;width:100%;max-width:176px;height:auto;aspect-ratio:1}
 .paused .art img{visibility:hidden}
-h3{font-size:17px;line-height:1.2;margin:10px 8px 2px;overflow-wrap:anywhere}
-.words{display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;column-gap:4px;margin:0 6px 8px;flex:1;color:var(--quiet);font-size:13px}
-.w{overflow-wrap:anywhere;padding:1px 4px}
-button.w{font-weight:400;font-size:13px;color:var(--quiet);background:none;border:0;border-radius:6px;min-height:24px;text-decoration:underline;text-decoration-color:#bdb6a6;text-underline-offset:3px}
-button.w:hover{color:var(--ink);text-decoration-color:var(--ink);background:none}
+h3{flex:1;font-size:17px;line-height:1.2;margin:10px 8px;overflow-wrap:anywhere}
 article .button{margin:0 10px 12px;background:var(--paper)}
 article .button:hover{background:#fff0b8}
 .panel{background:var(--card);border:2.5px solid var(--ink);border-radius:24px;padding:24px 20px}
 pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);border-radius:12px;padding:14px;margin:0 0 14px;user-select:all}
-#add{margin-top:40px;scroll-margin-top:12px}
-ol{padding-left:1.3em;margin:0 0 18px;max-width:38em}
-li{margin-bottom:8px}
+#more{margin:0 0 16px;padding:0 20px;scroll-margin-top:12px}
+#more summary{min-height:52px;display:list-item;padding:14px 0;font-weight:750;cursor:pointer}
+#more[open]{padding-bottom:18px}
+#more p{margin:0 0 10px}
+#more pre{padding:10px 14px;font-family:ui-monospace,monospace;font-size:14px}
+.actions{display:flex;flex-wrap:wrap;align-items:center;column-gap:22px;row-gap:8px}
 footer{margin-top:28px;color:var(--quiet)}
 footer p{margin:0 0 4px}
-@media(min-width:640px){body{padding:0 24px 48px}header{padding:56px 0 32px}.panel{padding:32px}}
+@media(min-width:640px){body{padding:0 24px 48px}header{padding:36px 0 20px}.panel{padding:32px}#more{padding:0 32px}#more[open]{padding-bottom:24px}}
 </style>
 <script>document.documentElement.classList.add('js');</script>
 <header>
 <h1>InkHop icon market</h1>
-<p>Hand-drawn icons that move. Free for your bots, channels and apps.</p>
+<p>Little icons that move. Free for your bots, channels and apps.</p>
 <div class="links">
-<a class="link" href="https://github.com/varunmoka28/inkhop">InkHop on GitHub</a>
-<a class="link" href="#add">Add your icon</a>
+<a class="link" href="#icons">Browse icons</a>
+<a class="link" href="#more">Make more</a>
+<a class="link" href="https://github.com/varunmoka28/inkhop">GitHub</a>
 </div>
 </header>
-<div class="needs-js">
+<details id="more" class="panel">
+<summary>Want more? Your agent makes them</summary>
+<p>Give it this. It gets the code and the script for new moving icons.</p>
+<pre id="prompt">Make me new moving icons with the InkHop scripts.
+Code and instructions: https://github.com/varunmoka28/inkhop/tree/main/market/source
+Skill: npx skills add varunmoka28/inkhop --skill inkhop
+Show me the preview. My icons: </pre>
+<div class="actions">
+<button class="needs-js" type="button" data-copy="prompt">Copy</button>
+<a class="link" href="https://github.com/varunmoka28/inkhop/tree/main/market/source">See the code and scripts</a>
+</div>
+</details>
+<div id="icons" class="needs-js">
 <input id="q" type="search" enterkeyhint="search" placeholder="Search: video, chat, team..." aria-label="Search icons" autocomplete="off">
 <div id="topics" role="group" aria-label="Topics">
 <button type="button" data-w="" aria-pressed="true">All</button>
@@ -79,24 +91,14 @@ footer p{margin:0 0 4px}
 <h2>No icon for this word yet</h2>
 <p>Ask your agent to make one. Copy this:</p>
 <pre id="ask"></pre>
-<button id="copy" type="button">Copy</button>
+<button type="button" data-copy="ask">Copy</button>
 </div>
 <main>
 <!--CARDS-->
 </main>
-<section id="add" class="panel">
-<h2>Add yours</h2>
-<ol>
-<li>Fork InkHop on GitHub (that makes your own copy).</li>
-<li>Put your moving icon and a few words about it in the market folder.</li>
-<li>Send it back as a pull request (a request to add it).</li>
-</ol>
-<a class="button" href="https://github.com/varunmoka28/inkhop/blob/main/market/README.md#add-your-icon">How to add your icon</a>
-</section>
 <footer>
 <p>Every icon here is free to reuse for anything, no credit needed (CC0).</p>
 <nav class="links">
-<a class="link" href="https://github.com/varunmoka28/inkhop#set-an-icon-with-your-main-agent">How to set an icon</a>
 <a class="link" href="catalogue.json">Catalogue for apps</a>
 <a class="link" href="https://github.com/varunmoka28/inkhop">GitHub</a>
 </nav>
@@ -105,45 +107,84 @@ footer p{margin:0 0 4px}
 const $ = id => document.getElementById(id);
 const q = $('q'), cards = [...document.querySelectorAll('article')];
 let word = '';                                   // set by a topic or a word: that exact word only
+// Words of an everyday sentence that name no icon; ignored when another word is left.
+const FILLER = new Set('a an the i im to for of on my me it is am are go going want need love like feel feeling get some something icon icons please show find'.split(' '));
 
-for (const span of document.querySelectorAll('span.w')) {
-  const b = document.createElement('button');
-  b.type = 'button'; b.className = 'w'; b.textContent = span.textContent; b.dataset.w = span.textContent;
-  span.replaceWith(b);
+// Search by meaning: a table of word -> icons made ahead of time by semantic.py. Fetched on first use;
+// without it (opened as a file, or offline) the keyword search works as before.
+let meaning = null, asked = false;
+function wantMeaning() {
+  if (asked) return;
+  asked = true;
+  fetch('semantic.json').then(r => r.ok ? r.json() : Promise.reject(r.status)).then(data => {
+    meaning = {words: new Map(Object.entries(data.words)), icons: data.icons, stop: new Set(data.stop)};
+    show();
+  }).catch(() => { asked = false; });
+}
+
+// Icons that suit the typed words: name -> score. A word the table does not know adds nothing, and
+// if no more than half of the words are known, nothing is returned, so nonsense finds nothing.
+function near(parts) {
+  const found = new Map();
+  if (!meaning) return found;
+  const real = parts.filter(p => !meaning.stop.has(p));
+  const known = real.map(p => meaning.words.get(p)).filter(Boolean);
+  if (known.length * 2 <= real.length) return found;
+  for (const list of known)
+    for (let i = 0; i < list.length; i += 2) {
+      const name = meaning.icons[list[i]];
+      found.set(name, (found.get(name) || 0) + list[i + 1]);
+    }
+  return found;
 }
 
 function show() {
-  const parts = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
-  let n = 0;
+  const typed = q.value.toLowerCase().replace(/['’]/g, '').split(/[^\p{L}\p{N}-]+/u).filter(Boolean);
+  const named = typed.filter(p => !FILLER.has(p)), parts = named.length ? named : typed;
+  const close = word ? new Map() : near(parts);
+  const hits = [];
   for (const c of cards) {
-    c.hidden = !(word ? c.dataset.w.split(' ').includes(word) : parts.every(p => c.dataset.t.includes(p)));
-    n += !c.hidden;
+    const exact = word ? c.dataset.w.split(' ').includes(word) : parts.every(p => c.dataset.t.includes(p));
+    const score = close.get(c.dataset.n) || 0;
+    c.hidden = !(exact || score);
+    c.style.order = '';
+    if (c.hidden) continue;
+    // Whole-word matches first, then other keyword matches, then icons found by meaning only.
+    const words = c.dataset.t.split(/[\s-]+/), whole = parts.filter(p => words.includes(p)).length;
+    hits.push({c, exact, rank: (exact ? 1e6 + whole * 1e4 : 0) + score});
   }
-  $('count').textContent = n + (n === 1 ? ' icon' : ' icons');
+  if (parts.length && !word) hits.sort((a, b) => b.rank - a.rank).forEach((h, i) => { h.c.style.order = i; });
+  const n = hits.length, extra = hits.filter(h => !h.exact).length;
+  $('count').textContent = n + (n === 1 ? ' icon' : ' icons') + (extra && parts.length ? ', ' + extra + ' by meaning' : '');
   $('none').hidden = n > 0;
   $('ask').textContent = 'Use the InkHop skill to make a moving icon for "' + q.value.trim() + '". Show me the preview before using it.';
-  $('copy').textContent = 'Copy';
+  document.querySelector('[data-copy=ask]').textContent = 'Copy';
   for (const b of $('topics').children) b.setAttribute('aria-pressed', b.dataset.w === word && (word !== '' || !parts.length));
 }
 // The focus goes to the count, not into the field: a phone would cover the icons with its keyboard.
 function toIcons() { $('count').focus({preventScroll: true}); q.scrollIntoView({block: 'start'}); }
-q.addEventListener('input', () => { word = ''; show(); });
+q.addEventListener('focus', wantMeaning);
+q.addEventListener('input', () => { word = ''; wantMeaning(); show(); });
 q.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) toIcons(); });
 document.addEventListener('click', e => {
   const b = e.target.closest('button[data-w]');
   if (!b) return;
   q.value = word = b.dataset.w;
   show();
-  if (b.classList.contains('w')) toIcons();
 });
-$('copy').addEventListener('click', () => {
-  const done = () => { $('copy').textContent = 'Copied'; };
-  const byHand = () => {
-    getSelection().selectAllChildren($('ask'));
-    if (document.execCommand('copy')) done(); else $('copy').textContent = 'Selected: copy it now';
-  };
-  if (navigator.clipboard) navigator.clipboard.writeText($('ask').textContent).then(done, byHand); else byHand();
-});
+const openMore = () => { if (location.hash === '#more') $('more').open = true; };
+document.querySelector('a[href="#more"]').addEventListener('click', () => { $('more').open = true; });
+addEventListener('hashchange', openMore);
+openMore();
+for (const button of document.querySelectorAll('[data-copy]'))
+  button.addEventListener('click', () => {
+    const text = $(button.dataset.copy), done = () => { button.textContent = 'Copied'; };
+    const byHand = () => {
+      getSelection().selectAllChildren(text);
+      if (document.execCommand('copy')) done(); else button.textContent = 'Selected: copy it now';
+    };
+    if (navigator.clipboard) navigator.clipboard.writeText(text.textContent).then(done, byHand); else byHand();
+  });
 
 // Pause: hide each moving picture and show its first frame on a canvas instead.
 let paused = false;

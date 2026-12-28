@@ -1,0 +1,75 @@
+@Marketers|marketing marketer growth
+megaphone|wig|*p co M20 40L40 40L72 20L72 70L40 56L20 56Z;*p w M28 56L40 56L44 78L32 78Z;+s y 5 M80 30L90 24M82 45L92 45M80 60L90 66
+email-campaign|fly|*r 18 32 56 40 w;*l M18 32L46 55L74 32;s b 5 M8 82L30 82M40 82L48 82
+newsletter|lift|r 16 40 68 46 y;*r 26 14 48 50 w;*s k 4 M36 28L64 28M36 40L64 40;p y M16 46L50 68L84 46L84 86L16 86Z
+seo-ranking|rise|r 14 16 72 18 w 9;c 26 25 3 b;s gr 4 M36 25L70 25;r 22 68 14 18 gr 2;r 43 58 14 28 y 2;*r 64 44 14 42 g 2
+social-post|pop|r 16 14 68 72 w 8;c 28 26 6 v;s gr 4 M40 26L64 26;r 24 38 52 30 lb 4;*heart 34 78 .3 co;s k 3 M48 78L72 78
+like-reaction|hop|*p g M20 46L32 46L44 20Q56 18 54 32L52 42L74 42Q84 46 78 56Q82 64 74 68Q76 78 66 80L40 80L32 76L20 76Z;+spark 76 24 10 y
+hashtag-trend|sway|c 50 50 38 b;*s w 7 M42 28L36 72M64 28L58 72M28 42L74 42M26 60L72 60
+influencer|pulse|man 50 40 pk;*c 78 24 13 co;*heart 78 24 .35 w
+content-calendar|tap|r 14 18 72 68 w 8;l M14 34L86 34;r 22 42 14 12 co 2;r 43 42 14 12 y 2;r 64 42 14 12 g 2;*r 43 62 14 12 v 2;s k 4 M30 12L30 24M70 12L70 24
+ad-banner|slide|s k 4 M30 72L30 88M70 72L70 88;r 8 28 84 44 y 8;t 32 50 22 k AD;*c 72 50 12 co;*p w M69 43L79 50L69 57Z
+magnet-leads|wig|*p co M24 14L40 14L40 46Q40 58 50 58Q60 58 60 46L60 14L76 14L76 48Q76 74 50 74Q24 74 24 48Z;*l M24 28L40 28M60 28L76 28;+spark 30 86 7 y;+spark 50 88 7 g;+spark 70 86 7 b
+conversion-funnel|pulse|p co M14 14L86 14L76 32L24 32Z;p y M26 36L74 36L66 54L34 54Z;p g M36 58L64 58L58 74L42 74Z;*c 50 85 9 v
+brand-voice|pulse|p w M14 18L72 18L72 56L40 56L26 70L28 56L14 56Z;*heart 43 36 .55 co;+s v 4 M80 30Q88 40 80 50
+market-research|slide|c 32 34 14 co;c 62 28 10 y;c 70 58 16 g;c 34 66 10 b;*mag 50 48 18 w
+viral-rocket|fly|c 22 78 8 pk;*p w M76 14Q80 44 54 62L38 46Q52 20 76 14Z;*c 60 36 7 b;*p co M38 46L24 50L40 58Z;*p co M54 62L50 76L42 60Z
+qr-code|blink|r 14 14 72 72 w 6;r 22 22 20 20 k 2;r 58 22 20 20 k 2;r 22 58 20 20 k 2;c 32 32 4 w;c 68 32 4 w;c 32 68 4 w;*r 56 56 10 10 v 1;*r 70 70 10 10 co 1;r 56 70 8 8 k 1;r 70 56 8 8 k 1
+press-release|nod|r 14 16 72 68 w 4;r 22 24 56 12 dk 2;r 22 44 24 20 lb 2;s gr 4 M52 46L78 46M52 58L78 58M22 74L78 74;*star 80 18 12 y
+coupon-discount|sway|p lg M12 30L88 30L88 42Q78 50 88 58L88 70L12 70L12 58Q22 50 12 42Z;*t 52 50 26 k %;s k 3 M28 36L28 64
+loyalty-gift|shake|r 20 46 60 40 co;*r 14 30 72 18 co;r 44 46 12 40 y 1;*r 44 30 12 18 y 1;*p y M50 30Q30 8 24 22Q24 30 50 30Q76 30 76 22Q70 8 50 30Z
+a-b-ad-test|flip|*r 10 22 36 56 pk;*t 28 50 18 k A;r 54 22 36 56 lb;t 72 50 18 k B
+audience-target|pop|c 50 50 38 w;c 50 50 24 lb;*man 50 38 co
+podcast-ad|pulse|r 36 14 28 46 gr 14;s k 5 M24 44Q24 70 50 70Q76 70 76 44M50 70L50 86M36 86L64 86;*s co 5 M10 32L10 52M90 32L90 52
+analytics-eye|slide|r 10 14 80 56 w 8;s v 5 M18 58L34 40L50 50L66 28L82 36;*p w M20 82Q50 62 80 82Q50 100 20 82Z;*c 50 82 6 k
+@Sales teams|sales seller crm
+handshake-deal|shake|r 6 40 18 26 b 3;r 76 40 18 26 co 3;*p sk M24 44L44 34L76 46L76 60L58 74Q52 78 46 72L24 60Z;*l M44 48L58 46L68 60
+sales-pipeline|slide|r 6 36 28 28 lb;r 36 36 28 28 y;r 66 36 28 28 g;*c 20 50 8 co;s k 4 M12 78L88 78M80 72L88 78L80 84
+deal-closed|hop|*p y M30 18L70 18L68 44Q66 58 50 60Q34 58 32 44Z;*l M30 26Q14 26 20 40Q24 46 33 44M70 26Q86 26 80 40Q76 46 67 44;*r 44 60 12 14 y 1;*r 32 74 36 12 br 3
+cold-call|ring|*p g M28 14L40 16L44 34L36 40Q44 58 60 66L68 56L86 62L86 76Q82 88 68 86Q22 76 14 30Q16 16 28 14Z;+s co 5 M58 16Q80 20 84 42
+contact-card|flip|*r 10 24 80 52 w 8;*man 30 40 t;*s gr 5 M56 40L78 40M56 54L78 54M56 66L70 66
+crm-contacts|wig|r 22 12 62 76 b 8;s k 5 M12 26L24 26M12 50L24 50M12 74L24 74;*man 54 36 y
+shopping-cart|slide|*s k 5 M10 18L22 18L34 62L76 62;*p y M26 30L86 30L76 54L32 54Z;*c 38 76 8 dk;*c 72 76 8 dk
+online-store|sway|r 16 40 68 48 w;r 26 56 22 32 b 3;r 58 56 18 18 lb 3;*p co M12 40L20 16L80 16L88 40Q80 50 69 40Q60 50 50 40Q40 50 31 40Q20 50 12 40Z
+receipt|sink|r 14 14 72 14 dk 6;*p w M26 22L74 22L74 86L66 80L58 86L50 80L42 86L34 80L26 86Z;*s gr 4 M36 38L64 38M36 50L64 50;*t 50 64 16 k $
+quota-meter|rise|r 36 10 28 80 w 14;*r 36 42 28 48 g 14;s k 3 M70 24L82 24M70 42L82 42M70 60L82 60;star 18 24 10 y
+price-tag|sway|c 50 12 4 k;s k 3 M50 12L50 28;*p co M50 24L74 40L74 86L26 86L26 40Z;*c 50 40 5 w;*t 50 64 26 w $
+proposal-signature|slide|doc 18 12 64 76 w;s gr 4 M28 30L68 30M28 42L68 42;l M28 74L72 74;*s b 4 M30 68Q38 50 42 64Q46 74 52 60Q56 56 58 68L68 62
+territory-map|hop|p lg M10 24L36 14L64 26L90 16L90 76L64 86L36 74L10 84Z;l M36 14L36 74M64 26L64 86;*p co M50 56Q34 40 40 30Q44 22 50 22Q56 22 60 30Q66 40 50 56Z;*c 50 34 4 w
+business-card-exchange|slide|r 10 20 50 34 y;s k 3 M20 32L44 32M20 42L36 42;*r 40 48 50 34 lb;*s k 3 M50 60L74 60M50 70L66 70
+@Customer support|support helpdesk service
+support-headset|nod|*s k 7 M22 52Q22 16 50 16Q78 16 78 52;*r 14 48 18 26 v 8;*r 68 48 18 26 v 8;*s k 4 M76 74Q76 86 56 86;*c 52 86 6 co
+help-ticket|wig|*p y M14 28L86 28L86 42Q76 50 86 58L86 72L14 72L14 58Q24 50 14 42Z;*t 50 50 28 k ?
+live-chat|pop|p lb M10 16L62 16L62 50L30 50L18 62L20 50L10 50Z;*p y M40 40L90 40L90 72L80 72L82 86L68 72L40 72Z;*c 54 56 3 k;*c 65 56 3 k;*c 76 56 3 k
+satisfaction-stars|hop|c 50 68 18 y;face 50 64;*star 50 26 20 y;star 16 44 12 y;star 84 44 12 y
+faq-help|pulse|c 50 50 38 t;*t 50 50 40 w ?
+ticket-resolved|pop|p w M14 18L82 18L82 64L46 64L28 82L30 64L14 64Z;*tick 48 41 18
+angry-to-happy|pop|c 26 50 20 co;l M14 37L22 42M38 37L30 42;c 19 47 2.6 k;c 33 47 2.6 k;l M17 62Q26 54 35 62;s k 4 M48 50L54 50M51 46L55 50L51 54;*c 77 50 20 g;*c 70 45 2.6 k;*c 84 45 2.6 k;*s k 4 M67 56Q77 68 87 56
+response-time|wig|p w M10 20L70 20L70 62L40 62L24 76L26 62L10 62Z;s gr 4 M20 34L58 34M20 46L48 46;c 72 68 20 co;*s w 4 M72 68L72 56M72 68L80 68
+knowledge-article|slide|doc 16 12 56 72 w;s gr 4 M26 30L56 30M26 42L60 42M26 54L44 54;*mag 64 62 17 y
+escalation|lift|r 14 66 20 20 lg;r 40 48 20 38 y;r 66 30 20 56 co;*p co M76 6L90 22L62 22Z
+call-queue|slide|man 22 38 gr;*man 50 38 b;man 78 38 gr;l M8 84L92 84
+feedback-smiley|sway|*c 50 50 34 y;*c 38 42 4 k;*c 62 42 4 k;*s k 5 M34 60Q50 76 66 60
+@Finance and accounting|finance accounting money
+piggy-bank|hop|*e 50 54 32 26 pk;*p pk M68 30L78 20L80 38Z;*c 68 48 3 k;*e 82 58 8 9 pk;*r 30 76 10 12 pk 3;*r 58 76 10 12 pk 3;*l M38 30L54 30;+c 46 12 8 y
+coin-stack|sink|e 34 76 20 8 y;e 34 66 20 8 y;e 34 56 20 8 y;e 70 76 18 8 y;*e 70 30 18 8 y;*t 70 30 9 k $
+wallet|pop|r 14 26 68 54 br 9;*r 24 14 46 24 lg 3;r 14 34 68 46 br 9;r 58 46 30 22 y 6;*c 68 57 4 k
+credit-card|flip|*r 10 24 80 52 v 8;*l M10 38L90 38;*r 20 50 16 12 y 2;*s w 4 M20 68L52 68M62 68L76 68
+bank-building|rise|p w M10 36L50 12L90 36Z;r 12 78 76 10 gr 2;*r 20 40 10 36 w 2;*r 45 40 10 36 w 2;*r 70 40 10 36 w 2;c 50 27 5 y
+invoice|nod|doc 20 12 60 76 w;t 42 28 12 b INV;s gr 4 M30 44L70 44M30 56L70 56;*c 62 72 12 g;*t 62 72 13 w $
+calculator|tap|r 22 10 56 80 dk 8;r 30 18 40 18 lg 3;r 30 44 10 10 w 2;r 45 44 10 10 w 2;r 60 44 10 10 co 2;r 30 59 10 10 w 2;r 45 59 10 10 w 2;*r 60 59 10 23 y 2;r 30 74 25 8 w 2
+budget-pie|wig|c 46 54 34 y;l M46 54L46 20M46 54L18 72;*p g M54 46L54 12Q86 18 88 46Z
+stock-up|rise|r 10 16 80 68 dk 10;s gr 2 M18 38L82 38M18 62L82 62;*s g 6 M18 70L36 54L48 62L76 28M62 28L77 28L77 43
+stock-down|sink|r 10 16 80 68 dk 10;s gr 2 M18 38L82 38M18 62L82 62;*s co 6 M18 30L36 46L48 38L76 72M62 72L77 72L77 57
+currency-exchange|spin|*c 32 32 18 y;*t 32 32 18 k $;*c 68 68 18 lg;*s k 4 M76 61Q64 56 62 68Q64 80 76 75M57 65L70 65M57 71L69 71;s k 4 M58 22Q76 22 76 40M42 78Q24 78 24 60
+safe-deposit|wig|r 14 14 72 72 dk 8;r 24 24 52 52 gr 5;*c 50 50 16 w;*s k 5 M50 36L50 64M36 50L64 50;s k 6 M24 86L24 92M76 86L76 92
+audit-magnifier|slide|r 14 14 62 72 w;s gr 4 M24 30L66 30M24 44L66 44M24 58L66 58M24 72L66 72M48 22L48 80;*mag 60 56 18 lb
+tax-form|tap|doc 20 12 60 76 w;t 46 30 16 k TAX;s gr 4 M30 48L70 48M30 60L70 60;*r 46 68 30 14 co 3;*t 61 75 9 w %
+money-bag|shake|*p br M40 28Q14 56 20 74Q26 86 50 86Q74 86 80 74Q86 56 60 28Z;*p br M36 14L64 14L58 28L42 28Z;*t 50 60 26 y $
+balance-sheet|sway|s k 5 M50 20L50 80M32 86L68 86;*l M18 32L82 32;*r 8 40 26 18 g 3;*r 66 40 26 18 co 3;*l M18 32L14 40M18 32L28 40M82 32L72 40M82 32L86 40
+payroll|fly|man 28 40 b;*r 52 34 40 24 lg;*c 72 46 7 w;*t 72 46 9 k $
+expense-report|sink|r 14 48 60 38 y;s gr 4 M24 62L58 62M24 74L48 74;*p w M46 8L82 8L82 50L76 46L70 50L64 46L58 50L52 46L46 50Z;*s gr 3 M54 20L74 20M54 32L68 32
+crypto-coin|flip|*c 50 50 36 o;*c 50 50 25 y;*p w M50 32L64 50L50 68L36 50Z
+savings-jar|wig|*r 26 28 48 60 lb 14;*r 30 16 40 14 co 4;*c 40 74 8 y;*c 58 70 8 y;*c 50 58 8 y;+spark 78 26 8 y
+investment-sprout|grow|c 50 80 0.1 n;e 50 80 26 9 y;t 50 80 9 k $;*s g 6 M50 72L50 36;*p g M50 46Q28 50 24 28Q48 24 50 46Z;*p g M50 36Q70 38 76 16Q52 14 50 36Z
+loan-percent|pop|p w M10 40L50 14L90 40L80 40L80 86L20 86L20 40Z;*c 50 58 18 v;*t 50 58 20 w %

@@ -117,14 +117,19 @@ def load(folder=HERE / 'entries'):
     return out
 
 
+TOPICS = ('developer', 'ai', 'design', 'cloud', 'data', 'security', 'marketing', 'sales', 'finance', 'healthcare')
+
+
 def topics(entries):
-    """Words that at least two icons share, most used first; words picking the same icons give one button."""
+    """The chosen TOPICS first, then words that at least two icons share, most used first; words picking the
+    same icons give one button. At most ten."""
     found = {}
     for x in entries:
         for w in x['words']:
             found.setdefault(w, set()).add(x['name'])
     out, seen = [], []
-    for word, names in sorted(found.items(), key=lambda item: (-len(item[1]), item[0])):
+    for word, names in sorted(found.items(), key=lambda item: (item[0] not in TOPICS, TOPICS.index(item[0])
+                                                               if item[0] in TOPICS else -len(item[1]), item[0])):
         if len(names) > 1 and names not in seen:
             out.append(word)
             seen.append(names)
@@ -146,14 +151,13 @@ def page(entries):
     cards = []
     for x in entries:
         src = e('../' + x['path'])
-        words = ''.join(f'<span class="w">{e(w)}</span>' for w in x['words'])
         text = e(' '.join([x['name'], x['title'], x['author'], *x['words']]).lower())
-        cards.append(f'<article data-t="{text}" data-w="{e(" ".join(x["words"]))}">'
+        cards.append(f'<article data-n="{e(x["name"])}" data-t="{text}" data-w="{e(" ".join(x["words"]))}">'
                      f'<div class="art" style="background:{paper(x["path"])}">'
                      f'<img src="{src}" alt="{e(x["about"])}" width="192" height="192" loading="lazy"></div>'
-                     f'<h3>{e(x["title"])}</h3><p class="words">{words}</p>'
+                     f'<h3>{e(x["title"])}</h3>'
                      f'<a class="button" href="{src}" download aria-label="Download {e(x["title"])}">Download</a></article>')
-    buttons = ''.join(f'<button type="button" data-w="{e(w)}" aria-pressed="false">{e(w.capitalize())}</button>'
+    buttons = ''.join(f'<button type="button" data-w="{e(w)}" aria-pressed="false">{e('AI' if w == 'ai' else w.capitalize())}</button>'
                       for w in topics(entries))
     count = f'{len(entries)} icon' + ('' if len(entries) == 1 else 's')
     return ((HERE / 'template.html').read_text().replace('<!--TOPICS-->', buttons)

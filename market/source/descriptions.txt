@@ -1,0 +1,576 @@
+terminal|A command window with its prompt pulses.
+git-branch|A side branch with a new commit pops as one.
+git-merge|A green dot hops where two branches join.
+git-commit|A yellow commit dot pulses on the history line.
+pull-request|A side branch with an arrow lifts toward the main line.
+merge-conflict|Two clashing puzzle halves shake and spark.
+fork-repo|Two forked branch tips wiggle above one root.
+code-brackets|Angle brackets and a slash pulse on a blue tile.
+curly-braces|A pair of curly braces sways inside a yellow coin.
+bug|A red beetle shakes its legs.
+bug-fixed|A green bug pops and gets a tick.
+debugger|A magnifying glass slides across lines of code.
+breakpoint|A page with a red breakpoint pulses.
+stack-trace|The bottom frame of a stack trace taps for attention.
+compile|A purple gear spins inside a code window.
+build-passing|A build badge pops up with a tick.
+build-failing|A build badge shakes with a cross.
+unit-test|A test tube hops beside a green tick.
+test-coverage|A middle coverage bar grows taller.
+code-review|A magnifying glass slides over changed code.
+diff-view|A two-page code comparison slides side to side.
+refactor|Two curved arrows spin to rebuild the code.
+api-endpoint|The plug dot of an API tag pops.
+webhook|Three linked nodes sway around a hook point.
+rest-request|A paper plane flies off with a request and returns.
+query-graph|A linked query graph sways.
+json-file|The braces on a JSON file tap twice.
+yaml-file|The indented lines of a YAML file nod.
+config-sliders|Three setting knobs slide on their tracks.
+env-variables|A hidden $ENV value and its tick wiggle together.
+package-box|A cardboard package hops with its tape.
+dependency-tree|The child boxes of a dependency tree sway.
+install-package|An arrow dips into a tray to install.
+version-tag|A yellow version tag sways on its string.
+release-rocket|A rocket lifts off the launch pad.
+changelog|A list of changes nods.
+readme|An open guide book flips over.
+documentation|A bookmarked manual hops.
+keyboard|A keyboard with one red key taps twice.
+enter-key|A big enter key is pressed twice.
+shortcut-keys|A second shortcut key taps down beside K.
+mouse-click|A mouse with a pressed left button taps twice.
+dual-monitor|The second of two screens nods.
+laptop-code|A laptop showing a code tag pops.
+localhost|A little home server pulses with its port number.
+pair-programming|A partner leans in at a shared keyboard.
+standup-meeting|The speaker hops in a three-person standup.
+coffee-and-code|A smiling mug of steaming coffee lifts.
+rubber-duck|A rubber duck nods while you explain the bug.
+night-coding|A crescent moon and star sway over late-night code.
+deploy-button|A big red deploy button is tapped.
+hotfix|A flame wearing a patch shakes.
+legacy-code|An old code tombstone shakes and cracks.
+tech-debt|A worried block sinks under its growing pile.
+sprint-timer|A sprint stopwatch swings.
+kanban-board|A task board with coloured cards hops.
+todo-comment|A sticky TODO note wiggles.
+regex|A pattern tile with a yellow star pulses.
+boolean-toggle|A switch knob slides from off to on.
+loop-arrow|A looping arrow goes round and round.
+recursion|Boxes inside boxes grow from the middle.
+data-structure-stack|A block drops onto the top of a stack.
+queue|Three waiting dots slide along a queue.
+linked-list|A chain of three linked blocks wiggles.
+binary-tree|The leaves of a binary tree sway.
+hash-map|A looked-up value box pops out for its key.
+binary-code|A screen of ones and zeros pulses.
+floppy-save|A smiling save disk pops its label.
+mobile-app|A phone full of app tiles taps twice.
+responsive-design|A phone screen grows beside the desktop layout.
+web-frontend|A browser window with its page blocks wiggles.
+backend-server|A stack of servers pulses.
+full-stack|The top layer of a three-layer stack lifts.
+open-source|A heart pulses inside a green code badge.
+contributor|A new contributor badge with a plus hops in.
+star-repo|A gold star spins above a repository card.
+issue-open|An open-issue ring pulses.
+neural-network|A small neural network pulses.
+language-model|A purple robot head hops.
+prompt-box|A prompt field with its spark pulses.
+system-prompt|A gear nods on a page of standing instructions.
+prompt-template|A fill-in-the-blank slot pops on a template.
+chain-of-thought|A chain of thought steps ending in an idea wiggles.
+reasoning-model|A robot thinks while its thought cloud pulses.
+tokens|Coloured word pieces slide apart in a row.
+token-counter|Bars on a token meter grow as usage climbs.
+context-window|Purple brackets slide over lines of text.
+embeddings|A new point circles its neighbours on a graph.
+vector-database|A dot with an arrow pulses beside a database.
+semantic-search|A magnifier slides through scattered meaning dots.
+rag-pipeline|A document feeding a robot pops as one scene.
+document-chunking|Cut chunks shake loose from a long page.
+knowledge-base|A leaning book sways on a shelf.
+ai-agent|A green robot hops on its two legs.
+multi-agent|A lead robot sways with two helpers.
+agent-handoff|Two robots and the spark between them slide together.
+tool-calling|A robot swings a wrench.
+function-call|Curly braces pop after an F in a call box.
+mcp-server|Connector pins pulse on an MCP chip.
+agent-loop|A circling arrow spins around a smiling core.
+agent-memory|A saved bookmark pops out of a brain.
+long-term-memory|A heart sinks deep into a memory store.
+guardrails|A safety rail shakes in front of a robot.
+ai-safety|A small robot pulses inside a protective shield.
+alignment|A target with an arrow in its centre slides.
+hallucination|A confused cloud wiggles above a dreaming robot.
+evals|A scored checklist of passes and fails is tapped.
+benchmark|The winning bar grows under a star.
+leaderboard|A robot champion hops on the winners' podium.
+accuracy-target|A target with a dart flag pops.
+a-b-model-test|Model cards A and B nod together.
+training-run|A circular progress arc spins around a model.
+loss-curve|A falling loss chart slides side to side.
+overfitting|A wild line wiggles through every data point.
+gradient-descent|A ball circles its way down toward the low point.
+fine-tuning|Tuning knobs slide on three tracks.
+training-data|Data blocks drop into a funnel tray.
+data-labeling|A label tag is tapped onto a picture.
+synthetic-data|A freshly generated yellow tile pops with a spark.
+human-feedback|A thumbs-up hops for a robot.
+reward-model|A star medal spins on its ribbon.
+model-weights|The pans of a weighing scale sway.
+quantization|A smaller 8 grows beside a bulky 32 block.
+model-distillation|A big flask dripping into a small cup dips.
+checkpoint|A checked flag pops on its pole.
+model-registry|A new version lifts onto the model shelf.
+model-card|A card describing a small robot flips over.
+model-router|A switch with three model routes wiggles.
+inference-speed|A speed dial with a lightning bolt shakes.
+streaming-response|A typing cursor slides as the answer arrives.
+latency|A millisecond clock wiggles.
+api-key|A golden key wiggles.
+rate-limit|A barrier between two posts shakes.
+cost-per-call|A coin hops beside a robot.
+gpu-card|A graphics card wiggles.
+ai-chip|A processor marked AI pulses.
+compute-cluster|Three server towers pulse together.
+transformer-layers|The top model layer lifts off the stack.
+attention|An eye pulses with links to the words it watches.
+diffusion-model|A smiling shape grows out of random specks.
+image-generation|A new picture with a sparkle pops.
+speech-to-text|Lines of text pulse beside a microphone.
+text-to-speech|A speaker with sound waves pulses.
+computer-vision|A scanning frame slides around a watching eye.
+object-detection|A detection box and tag pop around a dog.
+multimodal|Text, picture and sound shapes circle one core.
+chatbot|A robot hops inside a speech bubble.
+voice-assistant|A smart speaker with voice bars pulses.
+ai-pair-helper|A helper robot lifts above your keyboard.
+vibe-coding|Music notes and a code tag sway together.
+ai-code-review|A robot slides in to check a code window.
+model-playground|A test swing in a sandbox sways.
+experiment-tracking|A flask wiggles beside a results notebook.
+open-weights|An open padlock swings above an AI box.
+red-teaming|An attack arrow shakes toward a robot.
+jailbreak-alert|A warning triangle shakes and flashes.
+model-monitoring|A live signal line slides across a dark screen.
+data-pipeline-for-ai|A database and the robot it feeds slide together.
+cloud-server|A smiling cloud lifts above its network cable.
+cloud-upload|An arrow climbs up into a cloud.
+cloud-download|An arrow dips down out of a cloud.
+cloud-sync|Two green arrows spin inside a cloud.
+serverless|A lightning bolt flies from a cloud and returns.
+containers|A red container drops onto two others.
+container-ship|A loaded cargo ship sways on the waves.
+orchestration|A wheel gear spins among four services.
+load-balancer|A splitter wiggles traffic to three servers.
+auto-scaling|A green bar grows as capacity is added.
+cdn-globe|Edge dots circle a blue globe.
+dns-lookup|A magnifier slides to find an address.
+ssl-certificate|A lock certificate sways with its red seal.
+firewall|A brick wall with a flame shakes.
+ci-pipeline|A running stage slides along the build line.
+rollback|A red arrow spins back to undo a release.
+blue-green-deploy|A traffic switch slides from blue to green.
+feature-flag|A purple flag sways on its pole.
+server-rack|A server cabinet with status lights pulses.
+server-on-fire|Flames wiggle on top of a server.
+on-call-pager|A pager showing SOS shakes.
+incident-alarm|A red alarm lamp shakes and flashes.
+uptime-monitor|A heartbeat line slides across a monitor.
+log-stream|A dark page of log lines dips.
+metrics-gauge|A three-colour gauge swings.
+backup-drive|A disk platter hops while it backs up.
+cron-schedule|A scheduled-job clock wiggles.
+infrastructure-as-code|The code tag hops inside a house.
+secrets-manager|A small safe for secrets taps twice.
+port-plug|A yellow plug slides into its socket.
+network-switch|A network switch with port lights pulses.
+wifi-signal|Wifi arcs pulse above a dot.
+status-all-green|A big green tick pops with rays.
+database|A smiling database stack hops.
+sql-query|A database and its SQL card slide together.
+bar-chart|The middle bar of a chart grows.
+line-chart|A rising line chart lifts.
+pie-chart|A red slice wiggles out of a pie.
+scatter-plot|A scatter chart with its outlier pulses.
+heatmap|The hottest cell of a heat grid blinks.
+data-dashboard|A tile pops on a dashboard screen.
+funnel-analysis|Dots sink into a narrowing funnel.
+data-cleaning|A broom sways crumbs off the data.
+etl-job|A gear spins between two databases.
+data-warehouse|A database sinks into a storage house.
+data-lake|A small boat sways on a data lake.
+spreadsheet|A spreadsheet with a marked cell taps twice.
+data-filter|A filter funnel with its dot shakes.
+data-sorting|Sorted bars and their arrow lift together.
+anomaly-detection|A chart with a red alert dot shakes.
+forecast|A forecast chart flies off and returns.
+statistics-bell-curve|A bell curve rises around its average.
+data-export|An arrow flies out of a report page.
+csv-file|The comma grid on a CSV file nods.
+data-governance|A shield pops in front of a database.
+kpi-tracker|An arrow hops upward on a KPI card.
+padlock|A golden padlock shakes.
+unlock|An open shackle lifts off a green lock.
+security-shield|A blue shield with a tick pulses.
+password-field|A field of hidden password dots pulses.
+two-factor|A shield pops beside a phone code.
+fingerprint|Fingerprint ridges pulse on a scanner.
+face-scan|A face inside a scan frame slides side to side.
+passkey|A golden key wiggles beside a person.
+phishing-hook|A fishing hook sways over an email.
+malware-virus|A grinning virus spins its spikes.
+antivirus|A red bug taps twice on a green shield.
+hacker-hoodie|A hooded figure with glowing eyes nods.
+encryption|A scrambled message card flips.
+vault|A vault wheel spins on a heavy door.
+security-camera|A security camera swings on its arm.
+access-badge|An ID badge sways on its lanyard.
+audit-trail|A magnifier slides along a trail of events.
+vulnerability-scan|A magnifier slides over a cracked shield.
+patch-bandage|A plaster pops across a shield.
+privacy-mask|A purple eye mask wiggles over a face.
+zero-trust|A red cross shakes beside an unverified visitor.
+token-expired|The sand in an expired token timer sinks.
+sql-injection|A needle is tapped into a database.
+spam-blocker|A block sign shakes over an envelope.
+security-key|A hardware key's button is touched.
+pen-tool|A pen nib wiggles along a curve.
+color-palette|A painter's palette nods.
+paint-brush|A paint brush sways with a red tip.
+paint-bucket|A tipping paint bucket wiggles out a blue drop.
+eyedropper|A dropper sinks to pick up a red drop.
+vector-shapes|A yellow circle orbits a square and a triangle.
+bezier-curve|Curve handles slide above a smooth arc.
+artboard|A heart tile pops between layout guides.
+layers-panel|The top design layer lifts from the pile.
+typography|A large and a small letter A hop.
+font-size|A big T grows beside a small one.
+grid-layout|A large layout block flips within a grid.
+wireframe|A sketched page layout pops.
+prototype-flow|Two linked screens slide together.
+design-system|Matching parts spin together as a kit.
+component-diamond|Four purple diamonds pulse as one component.
+ruler-measure|A diagonal ruler slides.
+scissors-cut|Red-handled scissors wiggle as they cut.
+magic-wand|A wand wiggles and throws sparkles.
+sticker-peel|A smiling sticker with a peeling corner nods.
+camera-lens|The aperture blades of a lens spin.
+photo-gallery|A front photo pops from a stack of pictures.
+motion-curve|A dot slides along an easing curve.
+easel-canvas|A painted canvas sways on its easel.
+illustration-tablet|A drawing tablet with its stylus taps twice.
+3d-cube|A three-sided cube wiggles.
+icon-set|The fourth icon tile pops into a set.
+brand-megastar|A brand star pulses inside a red seal.
+mood-board|A cork board of swatches sways.
+user-persona|A persona card with a face and notes nods.
+usability-test|A finger taps a button on a test screen.
+accessibility|A figure with open arms pulses in a blue circle.
+dark-mode|A half-dark disc flips between day and night.
+crop-tool|A selection grows inside crop marks.
+layout-mirror|A shape slides to mirror its twin.
+product-roadmap|A winding road to a pin slides side to side.
+milestone-flag|A mountain with a red summit flag wiggles.
+gantt-chart|A project schedule chart slides.
+sticky-notes|One of four sticky notes wiggles.
+brainstorm-bulb|A smiling idea bulb pulses with rays.
+user-story|A person hops on a story card.
+backlog-list|The top item lifts off a backlog.
+priority-matrix|A four-square priority grid pops.
+okr-goal|A goal target with its arrow flag pulses.
+feedback-loop|Two teal arrows spin in a loop.
+survey-form|A survey with a chosen answer taps twice.
+meeting-calendar|A calendar with a booked date flips over.
+deadline-clock|An alarm clock shakes as time runs out.
+checklist|A ticked clipboard taps twice.
+project-timeline|A line of milestones slides.
+team-sync|Three sparks circle a teammate.
+decision-fork|Two signposts wiggle, pointing different ways.
+launch-countdown|A big 3 pops inside a countdown ring.
+mvp-blocks|A small smiling block drops onto the foundation.
+stakeholders|The lead sways between two stakeholders.
+pricing-plan|The featured price column lifts above the others.
+growth-arrow|A green arrow rises over climbing bars.
+planning-poker|An estimate card flips to show 5.
+retro-board|Notes wiggle under a happy and unhappy face.
+scope-creep|A smiling blob grows past its box.
+shipping-it|A parcel flies off with speed lines.
+megaphone|A megaphone wiggles and shouts.
+email-campaign|A sealed envelope flies out and returns.
+newsletter|A letter lifts out of its envelope.
+seo-ranking|The top search result bar rises.
+social-post|A post with a like heart pops.
+like-reaction|A thumbs-up hops with a sparkle.
+hashtag-trend|A white hashtag sways in a blue circle.
+influencer|A creator pulses with a floating heart.
+content-calendar|A content planning calendar taps twice.
+ad-banner|The play button slides across an AD billboard.
+magnet-leads|A horseshoe magnet wiggles to attract dots.
+conversion-funnel|A sales funnel with a customer dot pulses.
+brand-voice|A talking bubble with a heart pulses.
+market-research|A magnifier slides over customer groups.
+viral-rocket|A rocket flies out from a share dot.
+qr-code|A QR code pulses.
+press-release|A starred news page nods.
+coupon-discount|A percent coupon sways.
+loyalty-gift|A ribboned gift box shakes.
+a-b-ad-test|Ad version A flips beside version B.
+audience-target|A person pops at the centre of a target.
+podcast-ad|A studio microphone pulses on air.
+analytics-eye|An eye below a chart slides across it.
+handshake-deal|Two hands shake between two sleeves.
+sales-pipeline|A three-stage deal pipeline slides.
+deal-closed|A winner's trophy hops.
+cold-call|A green phone handset rings.
+contact-card|A person's contact card flips.
+crm-contacts|A person wiggles on an address book cover.
+shopping-cart|A loaded shopping cart rolls side to side.
+online-store|A shop awning sways above the door.
+receipt|A printed receipt feeds down from its slot.
+quota-meter|A sales thermometer rises toward the star.
+price-tag|A red price tag sways on its string.
+proposal-signature|A signed proposal slides side to side.
+territory-map|A location pin hops on a folded map.
+business-card-exchange|A second card slides over to swap.
+support-headset|A support headset nods with its microphone.
+help-ticket|A question ticket wiggles.
+live-chat|A typing reply pops up in a chat.
+satisfaction-stars|A big rating star hops over a happy face.
+faq-help|A white question mark pulses in a teal circle.
+ticket-resolved|A tick pops inside a speech bubble.
+angry-to-happy|An angry face turns to a popping happy one.
+response-time|A message with a clock wiggles.
+knowledge-article|A magnifier slides over a help article.
+escalation|Rising priority bars and their arrow lift.
+call-queue|A highlighted caller slides along a waiting line.
+feedback-smiley|A yellow smiley sways.
+piggy-bank|A pink piggy bank hops as a coin drops in.
+coin-stack|A coin sinks onto a growing stack.
+wallet|A banknote pops out of a wallet.
+credit-card|A payment card flips over.
+bank-building|The columns of a bank rise.
+invoice|An invoice with a money stamp nods.
+calculator|A calculator taps twice.
+budget-pie|A green share wiggles out of a budget pie.
+stock-up|A green stock line rises on a dark chart.
+stock-down|A red stock line sinks on a dark chart.
+currency-exchange|Dollar and euro coins swap in a spin.
+safe-deposit|A locked safe wiggles.
+audit-magnifier|A magnifier slides down a ledger.
+tax-form|A percent box is tapped on a tax form.
+money-bag|A money bag with a dollar shakes.
+balance-sheet|Two balance pans sway level.
+payroll|Pay flies over to an employee.
+expense-report|A receipt sinks into an expense folder.
+crypto-coin|A golden crypto coin flips.
+savings-jar|A jar of coins wiggles.
+investment-sprout|Leaves grow out of a coin.
+loan-percent|A percent badge pops on a house.
+resume-cv|A face on a resume nods.
+candidate-search|A magnifier slides over to the right person.
+interview|The candidate sways across the table.
+new-hire-welcome|A newcomer waves hello with a wiggle.
+org-chart|The top manager pops above the team chart.
+time-off-beach|A beach umbrella sways under the sun.
+timesheet-punch|A time card is stamped twice.
+birthday-cake|A birthday cake with its candle hops.
+employee-badge|A staff badge sways on a red lanyard.
+training-certificate|A seal pops onto a certificate.
+mentorship|A learner hops beside a mentor under a spark.
+diversity-hands|Raised hands of two skin tones sway under a heart.
+salary-review|A raise arrow and pay box rise beside a person.
+work-anniversary|A five-year rosette spins.
+remote-worker|A person lifts at a desk inside their home.
+wellbeing-balance|Stacked balancing stones wiggle.
+justice-scales|The scales of justice sway.
+judge-gavel|A gavel strikes twice.
+contract-signing|A pen slides along a contract's signature line.
+law-book|A red law book hops.
+compliance-check|A green shield with a tick pops on a policy.
+courthouse|The pillars of a courthouse rise.
+trademark-seal|A registered-mark seal spins.
+patent-idea|A patented light bulb pulses with rays.
+privacy-policy|A lock nods on a policy page.
+witness-testimony|A witness's speech bubble wiggles at the stand.
+case-files|A case page lifts out of its folder.
+legal-deadline|An hourglass swings as the deadline nears.
+stethoscope|A stethoscope sways with its chest piece.
+heartbeat|A red heart pulses with a heartbeat line.
+pill-capsule|A two-colour capsule wiggles.
+medicine-bottle|A medicine bottle with a green cross shakes.
+syringe|A syringe slides forward.
+thermometer|A thermometer wiggles.
+bandage|A sticking plaster wiggles.
+hospital|A hospital's green cross sign pops.
+ambulance|An ambulance drives side to side with flashing light.
+first-aid-kit|A green first aid case hops.
+tooth-care|A smiling tooth pulses and sparkles.
+brain-health|A pink brain pulses.
+eye-exam|An eye chart pulses.
+x-ray|Ribs pulse on an X-ray film.
+dna-helix|A twisted DNA ladder turns over.
+blood-drop|A smiling blood drop hops.
+vaccine-vial|A checked vaccine vial sways.
+patient-chart|A clipboard with a heartbeat line taps twice.
+wheelchair|A wheelchair rider rolls side to side.
+sleep-rest|A sleeper with floating Zs sways.
+apple-nutrition|A smiling red apple wiggles.
+microscope|A microscope tube nods to its slide.
+dumbbell-fitness|A dumbbell is lifted.
+mask-and-care|A face in a care mask nods.
+mental-health-chat|A caring heart pops in a chat bubble.
+pharmacy-mortar|A pestle grinds in a pharmacy bowl.
+steps-tracker|A fitness watch hops.
+graduation-cap|A graduation cap hops with its golden tassel.
+chalkboard|A chalkboard with a sum slides.
+school-bus|A yellow school bus drives side to side.
+backpack|A smiling school backpack hops.
+pencil-case|Pencils and a ruler shake in a case.
+abacus|Abacus beads slide along their rods.
+globe-desk|A desk globe spins.
+quiz-question|A quiz card with a question mark flips.
+exam-a-plus|A top grade pops on an exam paper.
+library-books|A smiling stack of books hops.
+lecture-hall|A lecturer nods beside the screen.
+homework-desk|A pencil taps at a homework desk.
+math-formula|An equation wiggles on a dark board.
+geometry-compass|A drawing compass spins a circle.
+language-learning|Two speech bubbles with A and Z flip.
+online-class|A teacher pulses on a lesson screen.
+certificate-ribbon|A star award ribbon sways.
+study-lamp|A desk lamp nods and shines.
+alphabet-blocks|A top letter block hops onto two others.
+paper-airplane-note|A paper plane flies off a written note.
+school-bell|A golden school bell rings.
+flashcards|A question flashcard flips over.
+crayon-art|A crayon wiggles beside its scribble.
+classroom-globe-idea|A globe with a bright idea dot pulses.
+thesis-draft|A new page sinks onto a thick draft.
+reading-glasses|A pair of reading glasses nods.
+flask-bubbles|A bubbling lab flask shakes.
+test-tubes|A rack of coloured test tubes sways.
+petri-dish|Colonies spin in a petri dish.
+atom|Electron paths spin around a nucleus.
+molecule|Bonded atoms wiggle together.
+telescope|A telescope nods at the stars.
+planet-rings|A smiling ringed planet sways.
+satellite|A satellite circles through space.
+space-rocket-moon|A rocket lifts off past the moon.
+magnet-physics|A red horseshoe magnet shakes.
+pendulum|A golden pendulum swings.
+prism-light|A rainbow pulses out of a prism.
+lab-goggles|Safety goggles nod.
+research-paper|A magnifier slides over a journal article.
+hypothesis|A researcher pulses with a question in a cloud.
+fossil-dig|A dig brush sinks over a buried fossil.
+leaf-biology|A veined green leaf sways.
+volcano-geology|A volcano shakes and puffs ash.
+weather-station|Wind cups spin on a weather mast.
+ocean-study|A research submarine sways above the waves.
+microchip-lab|A test chip pulses.
+data-observation|A trend line slides through measured points.
+lab-mouse|A white lab mouse hops.
+quantum-orbit|Two particles circle a centre point.
+two-gears|A big gear spins against a small one.
+wrench|A spanner wiggles.
+hammer-nail|A hammer taps a nail twice.
+screwdriver|A screwdriver spins.
+robot-arm|A factory robot arm wiggles its gripper.
+conveyor-belt|Boxes slide along a conveyor belt.
+factory|A factory with its puff of smoke pops.
+circuit-board|A circuit board pulses.
+battery-charge|A green charge level rises in a battery.
+solder-iron|A soldering iron taps and sparks.
+blueprint|A house blueprint slides side to side.
+3d-printer|A 3D printer with its fresh part slides.
+drone|A four-rotor drone lifts off.
+caliper|A caliper jaw slides to measure.
+safety-helmet|A smiling hard hat nods.
+measuring-tape|A yellow tape measure slides.
+crane|A crane with its load sways.
+house-build|A roof settles down onto a new house.
+brick-wall|The last brick drops into a wall.
+excavator|A digger arm and bucket wiggle.
+floor-plan|A piece of furniture pops into a floor plan.
+skyscraper|A tall tower rises between two buildings.
+traffic-cone|A smiling traffic cone hops.
+paint-roller|A paint roller slides across the wall.
+spirit-level|A level's bubble wiggles to centre.
+door-and-key|A door with its key flips round.
+delivery-truck|A delivery truck drives side to side.
+parcel-drop|A parcel drops into place.
+forklift|A forklift raises a crate.
+cargo-plane|A cargo plane flies off and comes back.
+freight-train|A freight train slides along the track.
+route-pin|A red map pin hops along a dotted route.
+warehouse-shelves|Stocked warehouse shelves shake.
+barcode-scan|A barcode with a red scan line slides.
+bicycle-courier|A bike courier rattles along with a parcel.
+taxi-ride|A yellow taxi shakes as it drives.
+compass|A compass needle wiggles to find north.
+fuel-pump|A fuel pump taps twice.
+chef-hat|A smiling chef's hat hops.
+frying-pan|A pan with a fried egg wiggles.
+cooking-pot|A lidded pot shakes and steams.
+steaming-bowl|A smiling bowl sways with its steam.
+pizza-slice|A pepperoni slice wiggles.
+burger|A smiling burger hops.
+coffee-cup-togo|A takeaway coffee cup lifts and steams.
+cupcake|A cherry cupcake pulses.
+serving-cloche|A silver dish cover lifts.
+menu-book|A menu card flips over.
+reservation-bell|A counter bell is tapped.
+hotel-key|A golden room key tag sways.
+ice-cream|A smiling ice cream cone wiggles.
+bread-loaf|A smiling loaf of bread hops.
+salad-bowl|Fresh greens shake in a salad bowl.
+cocktail|A drink glass with a straw sways.
+kitchen-timer|A round kitchen timer rings.
+knife-chop|A kitchen knife chops twice.
+seedling|A two-leaf seedling grows from the soil.
+tractor|A green tractor shakes on its big wheels.
+watering-can|A watering can nods and pours drops.
+sunflower|A sunflower head spins.
+wheat|A stalk of wheat sways.
+recycle|Three recycling arrows spin.
+wind-turbine|The three blades of a wind turbine spin.
+solar-panel|A solar panel under the sun pulses.
+water-drop-save|A smiling water drop pulses in caring hands.
+barn|A red barn pops.
+bee-pollinator|A striped bee circles.
+earth-care|The Earth pulses in a pair of hands.
+video-play|A play button pulses on a video screen.
+microphone-podcast|A big microphone sways on its stand.
+movie-camera|A film camera's reels wiggle.
+film-reel|A film reel spins.
+ring-light|A round studio light pulses.
+live-stream|A broadcast screen with a red live dot pulses.
+studio-headphones|Studio headphones shake to the beat.
+music-note|A pair of music notes hops.
+vinyl-record|A vinyl record spins.
+equalizer|Sound bars rise and fall in turn.
+writer-typewriter|A page is typed on a typewriter.
+blog-post|A pencil slides across a blog window.
+thumbnail-design|A WOW thumbnail pops with a play arrow.
+subscribe-bell|A notification bell rings for subscribers.
+clapping-audience|A clapping crowd shakes with applause.
+script-pages|A scene page wiggles on top of a script.
+photo-camera|A camera pops as it flashes.
+dj-turntable|A record hops on a DJ deck.
+speaker-sound|A loudspeaker cone pulses.
+comic-bubble|A POW burst shakes.
+office-chair|The wheeled base of an office chair hops.
+paperclip|A paperclip wiggles.
+stapler|A red stapler taps down twice.
+wall-clock|A wooden wall clock hops on the hour.
+water-cooler|The water jug sinks as the cooler pours.
+desk-plant|A potted desk plant sways.
+inbox-zero|A spark and smile pop over an empty inbox.
+to-do-done|A big tick hops with confetti stars.
+video-call|A four-way video call pulses.
+focus-timer|A 25-minute focus timer spins.
+filing-cabinet|A file drawer slides out.
+whiteboard|A sketched whiteboard slides.

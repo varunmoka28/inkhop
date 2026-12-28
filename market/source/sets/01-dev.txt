@@ -1,0 +1,78 @@
+@Developers|developer code software
+terminal|blink|win 12 18 76 64 dk;s g 5 M24 46L34 54L24 62;*s w 5 M42 64L60 64
+git-branch|pop|s k 5 M32 26L32 76;s k 5 M32 58Q68 58 68 40;c 32 24 9 b;c 32 76 9 b;*c 68 33 10 co
+git-merge|hop|s k 5 M30 26L30 76;s k 5 M30 34Q34 62 62 64;c 30 24 9 v;c 30 76 9 v;*c 70 64 11 g
+git-commit|pulse|s k 6 M10 50L90 50;*c 50 50 19 y;*c 50 50 7 w
+pull-request|lift|s k 5 M28 30L28 72;c 28 26 9 g;c 28 76 9 g;*s k 5 M72 68L72 42Q72 28 52 28M60 19L50 28L60 37;*c 72 75 9 co
+merge-conflict|shake|*p co M14 24L44 24L54 50L44 76L14 76Z;p b M86 24L62 24L52 50L62 76L86 76Z;+bolt 53 50 .9 y
+fork-repo|wig|c 50 76 9 g;*s k 5 M50 66L50 52M28 32Q28 52 50 52Q72 52 72 32;*c 28 27 9 y;*c 72 27 9 co
+code-brackets|pulse|r 12 22 76 56 b 10;*s w 7 M34 38L22 50L34 62M66 38L78 50L66 62;s y 6 M56 34L44 66
+curly-braces|sway|c 50 50 38 y;*t 50 50 40 k {};c 50 50 4 co
+bug|shake|*s k 4 M24 38L34 44M20 56L32 56M24 76L34 68M76 38L66 44M80 56L68 56M76 76L66 68;*e 50 58 22 26 co;*c 50 30 12 dk;*l M50 42L50 84;*c 45 28 2.5 w;*c 55 28 2.5 w
+bug-fixed|pop|e 46 56 20 24 g;face 46 46;l M26 40L16 32M24 58L12 58M28 74L18 82;*tick 72 72 17
+debugger|slide|win 10 14 70 56 w;s gr 5 M20 38L62 38M20 50L52 50;*mag 62 62 17 lb
+breakpoint|pulse|doc 20 12 60 76 w;s gr 5 M42 32L68 32M42 66L68 66M50 49L68 49;*c 33 49 11 rd
+stack-trace|tap|r 18 20 64 16 co;r 18 42 64 16 y;*r 18 64 64 16 lb;s k 3 M26 28L52 28M26 50L62 50;*s k 3 M26 72L46 72
+compile|spin|r 14 14 72 72 w 14;*gear 50 50 28 v
+build-passing|pop|r 10 30 80 40 dk 20;*tick 32 50 14;s w 5 M54 50L78 50
+build-failing|shake|r 10 30 80 40 dk 20;*cross 32 50 14;s w 5 M54 50L78 50
+unit-test|hop|p w M38 16L62 16L62 62Q62 82 50 82Q38 82 38 62Z;p g M38 48L62 48L62 62Q62 82 50 82Q38 82 38 62Z;l M32 16L68 16;*tick 72 66 15
+test-coverage|grow|r 14 58 18 26 co;*r 41 40 18 44 y;r 68 22 18 62 g;l M10 86L90 86;+spark 77 14 9 y
+code-review|slide|win 12 16 66 58 w;s g 5 M22 40L48 40;s co 5 M22 52L40 52;s g 5 M22 64L54 64;*mag 62 56 18 lb
+diff-view|slide|r 10 20 38 60 w;r 52 20 38 60 w;s co 6 M18 38L38 38;s gr 5 M18 52L40 52M60 38L80 38;*s g 6 M60 52L82 52;*s g 6 M60 66L74 66
+refactor|spin|*s g 7 M24 44Q30 22 54 24Q70 26 76 40M78 24L77 42L59 41;*s v 7 M76 56Q70 78 46 76Q30 74 24 60M22 76L23 58L41 59
+api-endpoint|pop|r 10 30 62 40 v 12;t 41 50 18 w API;*c 80 50 11 y;s k 4 M72 50L70 50
+webhook|sway|c 26 68 11 co;c 74 68 11 g;*c 50 26 11 v;*s k 5 M50 26L30 62M50 26L70 62
+rest-request|fly|r 12 66 76 18 gr;s k 3 M22 75L60 75;*p b M26 46L78 22L60 62L52 46Z
+query-graph|sway|s v 4 M24 30L54 20L78 44L60 76L26 66L24 30L60 76M54 20L26 66;c 24 30 8 b;c 54 20 7 y;*c 78 44 10 co;c 60 76 8 g;c 26 66 7 v
+json-file|tap|doc 22 12 56 76 w;*t 50 52 22 v {};t 50 76 9 k JSON
+yaml-file|nod|doc 22 12 56 76 y;*s k 4 M34 36L50 36M42 48L62 48M42 60L58 60M34 72L48 72;*c 34 48 2.5 k;*c 34 60 2.5 k
+config-sliders|slide|r 14 16 72 68 w 10;s gr 5 M26 34L74 34M26 50L74 50M26 66L74 66;*c 40 34 7 co;*c 62 50 7 g;*c 46 66 7 b
+env-variables|wig|r 10 28 80 44 dk 8;t 37 50 13 y $ENV;*c 76 50 9 g;*s w 3 M72 50L75 53L81 47
+package-box|hop|*p br M18 36L50 22L82 36L82 70L50 84L18 70Z;*l M18 36L50 50L82 36M50 50L50 84;*s y 7 M34 29L66 43L66 56
+dependency-tree|sway|r 36 12 28 20 co;l M50 32L50 46M24 60L24 46L76 46L76 60;*r 10 60 28 22 y;*r 62 60 28 22 g
+install-package|sink|r 18 62 64 22 gr 8;s g 6 M28 73L58 73;c 72 73 4 co;*s b 10 M50 14L50 46M36 34L50 48L64 34
+version-tag|sway|c 26 22 5 k;s k 4 M26 22L40 34;*p y M34 34L58 30L86 62L62 86L32 56Z;*c 44 42 4 w;*s k 4 M54 56L68 70
+release-rocket|lift|*p w M50 10Q68 26 66 56L34 56Q32 26 50 10Z;*c 50 34 8 b;*p co M34 44L20 66L34 62Z;*p co M66 44L80 66L66 62Z;*p o M40 58L50 82L60 58Z;s k 4 M18 88L82 88
+changelog|nod|doc 20 12 60 76 w;c 33 34 5 g;c 33 52 5 y;c 33 70 5 co;*s k 4 M46 34L68 34M46 52L62 52M46 70L66 70
+readme|flip|*p b M50 28Q34 16 14 22L14 74Q34 68 50 80Q66 68 86 74L86 22Q66 16 50 28Z;*l M50 28L50 80;*s w 3 M24 38L40 40M24 50L40 52M60 40L76 38M60 52L76 50
+documentation|hop|r 24 14 52 68 g 6;l M34 14L34 82;*p co M56 14L68 14L68 42L62 36L56 42Z;s w 4 M44 56L66 56M44 66L60 66
+keyboard|tap|r 8 34 84 42 gr 9;r 16 42 10 10 w 2;r 32 42 10 10 w 2;r 64 42 10 10 w 2;r 80 42 6 10 w 2;*r 48 42 10 10 co 2;r 26 60 48 9 w 3
+enter-key|tap|r 16 26 68 52 dk 10;*r 16 18 68 52 w 10;*s k 6 M66 32L66 46L34 46M44 36L32 46L44 56
+shortcut-keys|tap|r 10 40 36 36 w 8;t 28 58 16 k K;*r 54 30 36 36 y 8;*t 72 48 14 k +
+mouse-click|tap|r 30 30 40 56 w 20;l M50 30L50 52M30 52L70 52;*p co M32 48Q32 32 48 31L48 50Z;+rays 40 30 12
+dual-monitor|nod|r 6 26 42 34 dk;*r 52 26 42 34 dk;l M27 60L27 74M73 60L73 74M16 76L38 76M62 76L84 76;s g 4 M14 38L32 38M14 48L40 48;*s y 4 M60 38L82 38M60 48L74 48
+laptop-code|pop|r 20 22 60 44 dk 6;p gr M8 74L20 66L80 66L92 74L90 80L10 80Z;*t 50 44 18 g </>
+localhost|pulse|p co M14 46L50 16L86 46L76 46L76 82L24 82L24 46Z;*r 28 50 44 22 w 4;*t 50 61 10 k 8000
+pair-programming|sway|man 30 40 g;*man 70 40 v;r 16 72 68 14 gr 4
+standup-meeting|hop|man 20 48 co;*man 50 36 y;man 80 48 b
+coffee-and-code|lift|p w M22 46L66 46L62 80Q60 86 52 86L36 86Q28 86 26 80Z;s k 5 M65 52Q82 52 78 64Q76 72 63 72;*s br 4 M34 36Q28 28 34 18M46 36Q40 28 46 18M58 36Q52 28 58 18;face 44 60
+rubber-duck|nod|e 52 66 30 18 y;*c 40 40 18 y;*p o M24 40L10 44L24 50Z;*c 38 36 3 k;e 62 64 13 8 y;s b 4 M12 86Q24 80 36 86Q48 92 60 86Q72 80 88 86
+night-coding|sway|c 50 50 40 dk;*p y M62 20Q44 24 46 42Q50 58 70 54Q62 68 46 64Q26 56 34 36Q42 20 62 20Z;*spark 72 34 8 w;t 50 78 14 g </>
+deploy-button|tap|e 50 70 34 14 dk;*p co M24 62L24 50Q24 36 50 36Q76 36 76 50L76 62Q76 72 50 72Q24 72 24 62Z;+rays 50 36 22
+hotfix|shake|p co M50 12Q62 32 70 40Q82 58 70 74Q62 86 50 86Q30 86 24 70Q18 52 36 36Q36 48 44 50Q40 30 50 12Z;*r 36 56 28 14 w 7;*c 45 63 2.5 k;*c 55 63 2.5 k
+legacy-code|shake|p gr M24 86L24 36Q24 14 50 14Q76 14 76 36L76 86Z;*t 50 44 13 k </>;*s k 3 M50 58L44 68L54 74L48 86
+tech-debt|sink|l M14 84L86 84;r 24 64 52 18 co;r 30 46 40 18 y;*r 22 28 46 18 v;*face 45 33
+sprint-timer|ring|r 44 8 12 10 dk;c 50 56 32 w;*s co 5 M50 56L50 34M50 56L66 62;c 50 56 4 k
+kanban-board|hop|r 10 16 80 68 w 8;l M37 16L37 84M63 16L63 84;r 15 24 17 13 co 3;r 15 42 17 13 co 3;r 42 24 17 13 y 3;*r 68 24 17 13 g 3
+todo-comment|wig|r 14 24 72 52 y 8;t 50 42 14 k TODO;*s k 4 M26 62L32 62M40 62L68 62
+regex|pulse|r 10 24 80 52 dk 10;t 34 50 26 g .;*t 58 46 28 y *;s w 5 M76 34L68 66
+boolean-toggle|slide|r 16 34 68 32 g 16;*c 66 50 13 w;s k 3 M30 50L38 50
+loop-arrow|spin|*s b 8 M50 20Q80 20 80 50Q80 80 50 80Q20 80 20 50Q20 38 28 30;*p b M20 20L42 22L32 42Z
+recursion|grow|r 10 10 80 80 b 10;r 22 22 56 56 lb 8;*r 34 34 32 32 y 6;*r 43 43 14 14 co 3
+data-structure-stack|sink|l M24 34L24 86L76 86L76 34;r 30 68 40 12 v 3;r 30 52 40 12 g 3;*r 30 24 40 12 co 3
+queue|slide|l M8 32L92 32M8 68L92 68;*c 28 50 12 co;*c 52 50 12 y;*c 76 50 12 g
+linked-list|wig|r 8 40 22 20 co;*r 39 40 22 20 y;r 70 40 22 20 g;l M30 50L39 50M61 50L70 50
+binary-tree|sway|l M50 22L28 50L18 76M28 50L40 76M50 22L72 50L82 76;c 50 22 11 co;c 28 50 9 y;c 72 50 9 y;*c 18 76 8 g;*c 40 76 8 g;*c 82 76 8 g
+hash-map|pop|r 12 18 22 64 gr;l M12 34L34 34M12 50L34 50M12 66L34 66;t 23 26 9 k 0;t 23 42 9 k 1;*r 50 36 38 28 y;*t 69 50 14 k #;s k 4 M34 50L50 50
+binary-code|blink|r 10 16 80 68 dk 10;t 50 34 14 g 10110;t 50 66 14 g 01101;*t 50 50 14 y 11001
+floppy-save|pop|p b M16 16L72 16L84 28L84 84L16 84Z;r 30 16 36 22 w 2;r 50 20 9 14 dk 1;*r 28 52 44 32 w 3;*face 50 62
+mobile-app|tap|r 28 10 44 80 dk 10;r 33 18 34 60 w 4;r 39 26 9 9 co 3;r 52 26 9 9 y 3;r 39 42 9 9 g 3;*r 52 42 9 9 b 3;l M44 84L56 84
+responsive-design|grow|r 8 20 66 46 w;l M28 66L26 76L56 76L54 66;*r 62 40 28 46 lb 5;*l M72 80L80 80
+web-frontend|wig|win 12 16 76 68 w;r 20 36 26 20 co 4;*r 54 36 26 20 y 4;s gr 6 M22 68L76 68
+backend-server|blink|r 20 14 60 22 dk;r 20 40 60 22 dk;r 20 66 60 22 dk;s w 4 M30 25L48 25M30 51L48 51M30 77L48 77;*c 68 25 4 g;*c 68 51 4 g;*c 68 77 4 y
+full-stack|lift|p co M12 66L50 52L88 66L50 80Z;p y M12 50L50 36L88 50L50 64Z;*p g M12 32L50 18L88 32L50 46Z
+open-source|pulse|c 50 50 38 g;*heart 50 48 .9 w;t 50 78 10 w </>
+contributor|hop|man 40 38 b;*c 72 30 16 g;*s w 4.5 M72 22L72 38M64 30L80 30
+star-repo|spin|r 14 62 72 24 w 8;s gr 5 M24 74L60 74;*star 50 34 26 y
+issue-open|pulse|c 50 50 34 w;s g 8 M50 22Q78 22 78 50Q78 78 50 78Q22 78 22 50Q22 22 50 22;*c 50 50 11 g

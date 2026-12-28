@@ -1,0 +1,639 @@
+// name|extra search words. "@Group name" lines add words to every icon of that group.
+@Developers|dev programmer coder programming engineering
+@AI developers|artificial-intelligence llm ml machine-learning genai
+@DevOps and cloud engineers|sre ops platform deployment hosting
+@Data professionals|data-science statistics insights numbers reporting
+@Security specialists|infosec protection safe secure defense
+@Designers|art ui ux visual graphics
+@Product and project managers|pm team delivery agile strategy
+@Marketers|promotion campaign advertising audience brand
+@Sales teams|selling deal client business revenue
+@Customer support|customer care agent assistance customer-success
+@Finance and accounting|cash budget banking bookkeeping
+@HR and recruiters|human-resources talent staff employee workplace
+@Legal professionals|attorney regulation policy rules court
+@Healthcare workers|healthcare clinic patient wellness medicine
+@Students and teachers|learning study classroom lesson
+@Scientists and researchers|scientist experiment discovery academic
+@Engineers and makers|hardware build tools workshop industry
+@Architects and builders|building site contractor property
+@Logistics and transport|supply-chain freight courier travel
+@Chefs and hospitality|kitchen restaurant meal dining
+@Farmers and environment|agriculture green eco climate garden
+@Content creators and media|content-creator influencer entertainment show production
+@Everyday office|desk job admin routine
+terminal|console command-line cli shell bash prompt
+git-branch|version-control fork feature-branch parallel
+git-merge|version-control combine join integrate
+git-commit|version-control save snapshot history push
+pull-request|pr review contribution merge-request proposal
+merge-conflict|clash git resolve collision disagreement
+fork-repo|copy clone repository duplicate open-source
+code-brackets|html markup tags source-code snippet
+curly-braces|syntax object block javascript snippet
+bug|error defect issue crash insect glitch broken problem
+bug-fixed|fix resolved patch solved debug done
+debugger|debug inspect troubleshoot investigate find-error
+breakpoint|pause debug stop inspect halt
+stack-trace|error crash exception log traceback failure
+compile|build compiler binary make bundle
+build-passing|success green ci ok passed ship
+build-failing|fail broken red ci error
+unit-test|testing qa assert verify check quality
+test-coverage|testing qa quality percent report
+code-review|feedback inspect pr approve reviewer lgtm
+diff-view|changes compare patch before-after
+refactor|cleanup rewrite restructure improve tidy
+api-endpoint|rest http backend route service integration
+webhook|callback event trigger integration notification
+rest-request|http api get post fetch call
+query-graph|graphql api schema nodes query
+json-file|data format config payload document
+yaml-file|config configuration format kubernetes settings
+config-sliders|settings preferences options tune controls adjust
+env-variables|environment secrets config dotenv settings
+package-box|library module dependency npm bundle
+dependency-tree|packages libraries modules requirements
+install-package|download add setup npm pip
+version-tag|release semver label changelog milestone
+release-rocket|ship ship-it launch deploy publish go-live
+changelog|release-notes history updates whats-new
+readme|docs documentation guide instructions manual
+documentation|docs manual guide reference wiki help
+keyboard|typing type input keys
+enter-key|return submit confirm send run
+shortcut-keys|hotkeys keybinding productivity command
+mouse-click|cursor pointer tap select button
+dual-monitor|screens workstation setup desk display
+laptop-code|computer coding work-from-home hacking
+localhost|local server port dev-environment machine
+pair-programming|collaboration teamwork mob together buddy
+standup-meeting|daily scrum sync team update
+coffee-and-code|coffee coffee-break morning caffeine espresso mug break
+rubber-duck|debugging duck thinking explain help
+night-coding|late-night overtime dark midnight moon owl
+deploy-button|ship ship-it release launch publish go-live production
+hotfix|urgent patch emergency production fix fire
+legacy-code|old maintenance ancient technical-debt inherited
+tech-debt|shortcuts maintenance cleanup cost backlog
+sprint-timer|agile scrum deadline timebox clock iteration
+kanban-board|tasks columns workflow todo tickets
+todo-comment|note reminder fixme later task
+regex|pattern match search string expression
+boolean-toggle|switch true false on off feature
+loop-arrow|repeat iterate cycle for while refresh again
+recursion|repeat nested self-reference infinite loop
+data-structure-stack|push pop lifo algorithm
+queue|fifo jobs line waiting messages
+linked-list|algorithm nodes pointer chain
+binary-tree|algorithm nodes hierarchy search
+hash-map|dictionary key value lookup table
+binary-code|bits zeros ones machine compile
+floppy-save|save disk storage write retro
+mobile-app|phone ios android smartphone
+responsive-design|screens mobile desktop layout adaptive
+web-frontend|website browser ui html css client
+backend-server|server api database service host
+full-stack|frontend backend layers app
+open-source|oss community free public license
+contributor|maintainer community developer volunteer pr
+star-repo|favorite favourite like bookmark popular love
+issue-open|ticket problem report bug task
+neural-network|deep-learning nodes brain nn
+language-model|llm chat text nlp
+prompt-box|input ask query chat instruction
+system-prompt|instructions rules persona setup configure
+prompt-template|reusable prompt-engineering variables form
+chain-of-thought|reasoning steps thinking cot logic
+reasoning-model|thinking logic brain solve deliberate
+tokens|words pieces tokenizer usage billing
+token-counter|usage cost count limit billing meter
+context-window|memory length limit input capacity
+embeddings|vectors similarity representation meaning encoding
+vector-database|embeddings similarity store index retrieval
+semantic-search|meaning find retrieval similarity lookup query
+rag-pipeline|retrieval-augmented generation retrieval context grounding
+document-chunking|split chunks indexing preprocessing rag
+knowledge-base|wiki docs library articles rag memory
+ai-agent|assistant bot autonomous agentic helper
+multi-agent|swarm team orchestration bots collaboration
+agent-handoff|delegate transfer pass relay orchestration
+tool-calling|function plugin action use-tools agentic
+function-call|invoke api tool action
+mcp-server|model-context-protocol connector plugin integration tools
+agent-loop|autonomous cycle iterate run repeat agentic
+agent-memory|remember recall state context
+long-term-memory|remember persist archive recall storage
+guardrails|safety limits policy filter rails bounds
+ai-safety|shield responsible protect trust
+alignment|values goals safety steering intent
+hallucination|mistake wrong made-up error confusion dream
+evals|evaluation test score measure quality
+benchmark|score compare performance speed test
+leaderboard|ranking winner top trophy competition score
+accuracy-target|precision goal bullseye aim metric
+a-b-model-test|experiment compare versus split variant
+training-run|train job epoch gpu progress
+loss-curve|training error metric chart convergence
+overfitting|generalization error model fit problem
+gradient-descent|optimization training math learning-rate
+fine-tuning|finetune tune adapt customize lora training
+training-data|dataset corpus examples samples
+data-labeling|annotation tagging ground-truth classify
+synthetic-data|generated fake artificial dataset
+human-feedback|rlhf rating thumbs preference review
+reward-model|rlhf reinforcement score prize preference
+model-weights|parameters checkpoint size balance
+quantization|compress shrink smaller efficiency optimize
+model-distillation|compress teacher student smaller knowledge
+checkpoint|save snapshot progress resume milestone
+model-registry|catalog versions store models
+model-card|documentation info facts transparency
+model-router|routing switch choose gateway select
+inference-speed|fast latency performance throughput quick
+streaming-response|stream typing live output chunks
+latency|slow delay wait speed performance
+api-key|secret token credential auth password
+rate-limit|throttle quota slow-down too-many limit
+cost-per-call|price money spend billing expensive budget
+gpu-card|graphics hardware compute accelerator
+ai-chip|processor hardware accelerator silicon
+compute-cluster|servers gpus nodes distributed supercomputer
+transformer-layers|architecture stack neural deep-learning
+attention|focus transformer weights spotlight
+diffusion-model|image-generation noise denoise art
+image-generation|picture art create draw text-to-image
+speech-to-text|transcribe transcription dictation voice stt
+text-to-speech|voice speak tts narration audio
+computer-vision|see image recognition camera detect
+object-detection|bounding-box recognition vision locate
+multimodal|image audio text video mixed
+chatbot|bot assistant conversation chat talk
+voice-assistant|speaker talk listen audio command
+ai-pair-helper|assistant coding autocomplete suggestion buddy
+vibe-coding|prompting fun flow generate chill
+ai-code-review|automated review bot lint pr
+model-playground|sandbox try experiment demo test
+experiment-tracking|runs metrics log compare research
+open-weights|open-source public download free model
+red-teaming|attack adversarial test security probe
+jailbreak-alert|attack prompt-injection warning unsafe breach
+model-monitoring|observability drift production health
+data-pipeline-for-ai|etl ingestion flow preprocessing
+cloud-server|hosting vm instance compute
+cloud-upload|send push transfer storage backup
+cloud-download|get pull fetch transfer storage
+cloud-sync|synchronize refresh backup update
+serverless|lambda functions event no-server
+containers|images pods boxes package
+container-ship|deploy shipping ship-it release
+orchestration|cluster manage pods coordinate
+load-balancer|traffic distribute proxy scale
+auto-scaling|scale grow capacity elastic
+cdn-globe|content-delivery edge global network internet
+dns-lookup|domain address resolve internet name
+ssl-certificate|https tls encryption secure certificate
+firewall|network block filter security wall
+ci-pipeline|continuous-integration build test automation workflow cd
+rollback|undo revert restore previous back
+blue-green-deploy|release switch zero-downtime rollout
+feature-flag|toggle rollout experiment switch
+server-rack|datacenter hardware machines hosting
+server-on-fire|outage crash incident down emergency panic disaster
+on-call-pager|alert incident wake-up duty emergency
+incident-alarm|alert siren outage emergency warning
+uptime-monitor|availability health ping status heartbeat
+log-stream|logs logging events output tail
+metrics-gauge|monitoring performance speedometer observability
+cron-schedule|job timer recurring automation task
+infrastructure-as-code|iac provision config
+secrets-manager|vault keys credentials passwords
+port-plug|connect connection socket network adapter
+network-switch|router ethernet lan cables networking
+wifi-signal|wireless internet network connection online
+status-all-green|healthy ok operational success passing
+database|db storage records tables sql
+sql-query|select database search table
+bar-chart|graph comparison columns report
+line-chart|graph trend time-series growth
+pie-chart|graph share percentage proportion
+scatter-plot|graph correlation points distribution
+heatmap|intensity grid density activity
+data-dashboard|overview metrics charts kpi report
+funnel-analysis|conversion drop-off stages steps
+data-cleaning|wrangling tidy sweep quality preprocessing
+etl-job|extract transform load pipeline integration
+data-warehouse|storage bigdata analytics repository
+data-lake|storage raw bigdata water
+spreadsheet|table cells rows sheet
+data-filter|sieve narrow select refine
+data-sorting|order rank arrange organize
+anomaly-detection|outlier unusual alert spike fraud
+forecast|prediction future trend projection
+statistics-bell-curve|normal distribution math probability average
+data-export|download share send report
+csv-file|table comma spreadsheet import
+data-governance|quality policy stewardship compliance
+kpi-tracker|metrics goals performance target scorecard
+padlock|lock locked private closed
+unlock|open access granted decrypt
+security-shield|guard protect defend safety
+password-field|login signin credentials secret asterisks
+two-factor|2fa mfa otp code verification login
+fingerprint|biometric identity touch auth
+face-scan|biometric recognition identity login
+passkey|passwordless login key auth webauthn
+phishing-hook|scam fraud email attack social-engineering
+malware-virus|infection ransomware trojan attack germ
+antivirus|scanner protection clean defend
+hacker-hoodie|attacker cybercrime intruder anonymous
+encryption|cipher crypto scramble private secret
+vault|safe secrets storage protect
+security-camera|cctv surveillance watch monitor
+access-badge|id entry permission card pass
+audit-trail|log history trace record compliance footprints
+vulnerability-scan|cve weakness pentest search exploit
+patch-bandage|fix update security-update hotfix repair
+privacy-mask|anonymous incognito hide identity gdpr
+zero-trust|verify never-trust access policy
+token-expired|session timeout auth expired login
+sql-injection|attack exploit database vulnerability
+spam-blocker|junk filter block email unwanted
+security-key|hardware usb auth login
+pen-tool|bezier vector draw path anchor
+color-palette|colour swatches theme paint scheme
+paint-brush|painting draw creative stroke
+paint-bucket|fill colour paint pour
+eyedropper|color-picker colour sample pick
+vector-shapes|svg geometry circle square
+bezier-curve|path vector handle smooth
+artboard|canvas frame screen page
+layers-panel|stack order overlay
+typography|font text letters type
+font-size|text type scale bigger
+grid-layout|columns alignment structure design
+wireframe|mockup sketch draft layout lofi
+prototype-flow|clickthrough screens journey demo interaction
+design-system|library tokens components style-guide
+component-diamond|reusable symbol ui-kit
+ruler-measure|size spacing dimensions guide
+scissors-cut|trim crop cut snip clip
+magic-wand|effects auto enhance magic ai
+sticker-peel|label decal fun badge
+camera-lens|photo photography focus aperture
+photo-gallery|images pictures album portfolio
+motion-curve|animation easing timing
+easel-canvas|painting artist art gallery
+illustration-tablet|drawing stylus sketch digital-art
+3d-cube|model render modeling isometric
+icon-set|icons symbols library collection
+brand-megastar|logo identity star branding
+mood-board|inspiration collage references ideas
+user-persona|customer profile audience research
+usability-test|user-research testing feedback observe
+accessibility|a11y inclusive wheelchair screen-reader
+dark-mode|night theme moon appearance
+crop-tool|trim resize frame
+layout-mirror|flip reflect symmetry arrange
+product-roadmap|plan timeline strategy direction future
+milestone-flag|goal achievement checkpoint finish
+gantt-chart|timeline schedule planning tasks
+sticky-notes|ideas post-it notes brainstorm workshop
+brainstorm-bulb|idea innovation inspiration lightbulb thinking
+user-story|requirement ticket card feature
+backlog-list|tasks queue priorities todo
+priority-matrix|prioritize important urgent quadrant
+okr-goal|objective target key-results ambition
+feedback-loop|iterate improve cycle learn
+survey-form|questionnaire poll research answers
+meeting-calendar|schedule appointment date event invite
+deadline-clock|due time hurry urgent timer
+checklist|todo tasks done list verify
+project-timeline|schedule plan history phases
+team-sync|meeting alignment standup collaboration
+decision-fork|choice options choose crossroads path
+launch-countdown|release ship ship-it go-live timer
+mvp-blocks|minimum-viable prototype first-version building
+stakeholders|people group audience approval
+pricing-plan|price tiers subscription packages money
+growth-arrow|increase up trend scale profit success
+planning-poker|estimate story-points agile cards
+retro-board|retrospective lessons reflect improve
+scope-creep|growing requirements expanding delay risk
+shipping-it|ship ship-it release launch deliver done publish
+megaphone|announce announcement shout broadcast news
+email-campaign|mail newsletter outreach send
+newsletter|email subscribe news digest
+seo-ranking|search keywords position traffic
+social-post|social-media share update publish
+like-reaction|thumbs-up approve love favorite favourite
+hashtag-trend|trending viral topic social
+influencer|creator followers social star
+content-calendar|schedule plan posts editorial
+ad-banner|advert promotion display marketing
+magnet-leads|lead-generation attract prospects
+conversion-funnel|leads sales stages drop-off
+brand-voice|tone speak identity messaging
+market-research|analysis study competitors survey
+viral-rocket|growth trending popular boost launch
+qr-code|scan link barcode mobile
+press-release|news pr announcement media
+coupon-discount|sale offer deal promo voucher save
+loyalty-gift|reward present bonus retention birthday
+a-b-ad-test|experiment split variant optimize
+audience-target|segment niche bullseye customers
+podcast-ad|sponsor audio promotion
+analytics-eye|insights views tracking watch impressions
+handshake-deal|agreement partnership contract win
+sales-pipeline|crm stages leads opportunities
+deal-closed|win success sold signed celebrate money
+cold-call|phone outreach prospecting dial
+contact-card|address profile person phone
+crm-contacts|customers database people leads
+shopping-cart|buy purchase checkout ecommerce basket
+online-store|shop ecommerce website retail
+receipt|invoice bill purchase proof
+quota-meter|target goal progress performance
+price-tag|cost discount sale value money
+proposal-signature|quote contract sign agreement
+territory-map|region area route location
+business-card-exchange|networking introduce contact meet
+support-headset|helpdesk call agent listen
+help-ticket|issue request case problem
+live-chat|message conversation talk realtime
+satisfaction-stars|rating review feedback csat favorite
+faq-help|question answers help info
+ticket-resolved|solved closed done fixed success
+angry-to-happy|frustrated upset recovery mood complaint
+response-time|speed sla fast clock wait
+knowledge-article|help docs guide solution
+escalation|urgent manager priority raise
+call-queue|waiting line hold phone
+feedback-smiley|mood rating happy sad emotion
+piggy-bank|savings save money deposit
+coin-stack|money coins capital funds wealth
+wallet|money cash payment pocket
+credit-card|payment pay purchase debit
+bank-building|finance institution loan money
+invoice|bill payment charge billing
+calculator|math sum compute numbers
+budget-pie|spending allocation plan money
+stock-up|increase profit gain bull market money
+stock-down|loss decrease bear market crash money
+currency-exchange|forex euro dollar convert money
+safe-deposit|vault security savings lock
+audit-magnifier|inspect review check investigate
+tax-form|taxes return filing government
+money-bag|profit revenue funding cash rich payday salary
+balance-sheet|accounting assets ledger report
+payroll|salary wages payday pay money
+expense-report|costs spending reimbursement claim
+crypto-coin|blockchain digital-currency
+savings-jar|save fund tips money
+investment-sprout|growth invest returns money seed
+loan-percent|interest rate mortgage debt
+resume-cv|application job candidate profile
+candidate-search|recruiting sourcing hire find
+interview|hiring questions job meeting
+new-hire-welcome|onboarding join newcomer greeting
+org-chart|hierarchy structure team reporting
+time-off-beach|vacation holiday leave pto rest sun summer travel
+timesheet-punch|hours attendance clock-in work
+birthday-cake|party celebration anniversary cake
+employee-badge|id staff identity pass
+training-certificate|course achievement award diploma
+mentorship|coaching guidance support growth
+diversity-hands|inclusion equality together team
+salary-review|raise pay compensation money
+work-anniversary|celebration years milestone party
+remote-worker|work-from-home wfh distributed laptop
+wellbeing-balance|work-life stress calm mindfulness health
+justice-scales|fairness balance law judgment
+judge-gavel|verdict ruling court decision
+contract-signing|agreement signature deal document
+law-book|legislation statute reference
+compliance-check|audit approved policy verify
+courthouse|court trial justice government
+trademark-seal|brand registered protection
+patent-idea|invention intellectual-property ip
+privacy-policy|gdpr data protection terms
+witness-testimony|statement evidence trial speak
+case-files|documents folder records evidence
+legal-deadline|due date filing urgent
+stethoscope|doctor checkup exam diagnosis
+heartbeat|pulse ecg cardio vital love alive
+pill-capsule|medication drug pharmacy tablet
+medicine-bottle|prescription drug syrup pharmacy
+syringe|injection shot vaccine needle
+thermometer|temperature fever sick flu
+bandage|wound plaster injury first-aid
+hospital|emergency building ward
+ambulance|emergency rescue paramedic urgent
+first-aid-kit|emergency safety medical box
+tooth-care|dentist dental teeth smile
+brain-health|mind mental neurology thinking
+eye-exam|vision optician sight
+x-ray|scan radiology bone skeleton
+dna-helix|genetics gene biology science
+blood-drop|donation lab test
+vaccine-vial|immunization shot dose
+patient-chart|medical-record notes report
+wheelchair|disability accessibility mobility
+sleep-rest|bed night nap tired recovery
+apple-nutrition|diet food healthy fruit
+microscope|lab analysis cells zoom
+dumbbell-fitness|gym workout exercise training strength sport
+mask-and-care|protection hygiene flu covid
+mental-health-chat|therapy counseling talk support
+pharmacy-mortar|pharmacist compound drug
+steps-tracker|walking running fitness activity
+graduation-cap|degree university diploma achievement
+chalkboard|blackboard teach lecture lesson
+school-bus|transport children ride
+backpack|bag school travel hiking
+pencil-case|stationery pens supplies
+abacus|math counting arithmetic
+globe-desk|geography world earth travel
+quiz-question|test exam trivia ask
+exam-a-plus|grade score excellent success test
+library-books|reading literature knowledge
+lecture-hall|university presentation audience talk
+homework-desk|assignment studying desk
+math-formula|equation algebra calculus
+geometry-compass|drawing circle math angles
+language-learning|translate vocabulary speak foreign
+online-class|e-learning remote video course webinar
+certificate-ribbon|award prize achievement winner
+study-lamp|light night focus desk
+alphabet-blocks|abc kids letters preschool
+paper-airplane-note|send message fun travel
+school-bell|ring alarm class break
+flashcards|memorize revision quiz
+crayon-art|kids drawing colour creative
+classroom-globe-idea|teaching idea geography inspiration
+thesis-draft|dissertation writing paper research
+reading-glasses|read eyesight review focus
+flask-bubbles|chemistry lab reaction potion
+test-tubes|chemistry lab samples
+petri-dish|biology culture bacteria
+atom|physics particle nuclear science
+molecule|chemistry compound structure
+telescope|astronomy stars observe search vision
+planet-rings|space saturn astronomy universe
+satellite|space orbit signal gps communication
+space-rocket-moon|launch mission exploration moonshot
+magnet-physics|magnetism force attract
+pendulum|physics swing time motion
+prism-light|optics rainbow spectrum
+lab-goggles|safety eyewear protection
+research-paper|publication study journal article
+hypothesis|theory question idea guess
+fossil-dig|archaeology dinosaur history excavation
+leaf-biology|botany plant nature photosynthesis
+volcano-geology|eruption rocks earth lava
+weather-station|forecast meteorology climate wind rain
+ocean-study|marine sea water waves holiday
+microchip-lab|semiconductor electronics processor
+data-observation|measure notes analysis watch
+lab-mouse|experiment biology animal
+quantum-orbit|qubit physics computing particle
+two-gears|settings process mechanism automation
+wrench|spanner repair fix maintenance settings
+hammer-nail|build carpentry construct
+screwdriver|repair assemble fix diy
+robot-arm|automation robotics manufacturing
+conveyor-belt|production assembly line automation
+factory|manufacturing plant industry
+circuit-board|electronics pcb chip
+battery-charge|power energy charging low
+solder-iron|electronics soldering repair maker
+blueprint|plan schematic design drawing
+3d-printer|printing prototype maker fabrication
+drone|uav flying aerial quadcopter
+caliper|measure precision dimensions
+safety-helmet|hard-hat protection construction ppe
+measuring-tape|size length dimensions diy
+crane|lifting heavy construction
+house-build|home construction housing real-estate
+brick-wall|masonry construct barrier
+excavator|digger dig earthworks
+floor-plan|layout rooms blueprint interior
+skyscraper|tower city office high-rise
+traffic-cone|warning roadwork under-construction caution
+paint-roller|decorating renovation wall
+spirit-level|balance straight measure
+door-and-key|access entry home unlock move-in
+delivery-truck|shipping van lorry order dispatch
+parcel-drop|package box delivery order arrive
+forklift|warehouse pallet loading
+cargo-plane|air shipping flight airplane holiday
+freight-train|rail railway cargo
+route-pin|location map gps navigation destination
+warehouse-shelves|inventory stock storage
+barcode-scan|inventory product checkout tracking
+bicycle-courier|bike cycling delivery rider
+taxi-ride|cab car ride trip
+compass|direction navigate explore north adventure
+fuel-pump|gas petrol station energy
+chef-hat|cook chef cuisine
+frying-pan|cook breakfast fry egg
+cooking-pot|soup stew boil dinner
+steaming-bowl|noodles ramen soup lunch hot
+pizza-slice|italian food dinner party
+burger|fast-food lunch hungry
+coffee-cup-togo|coffee coffee-break cafe latte espresso caffeine morning
+cupcake|sweet dessert bakery party birthday
+serving-cloche|service fine-dining waiter dish
+menu-book|food order list recipes
+reservation-bell|booking reception service front-desk
+hotel-key|room stay holiday vacation travel booking
+ice-cream|dessert sweet summer holiday treat
+bread-loaf|bakery baking wheat
+salad-bowl|healthy vegetarian vegan lunch greens
+cocktail|drink bar party celebrate holiday
+kitchen-timer|countdown clock minutes pomodoro
+knife-chop|cutting prep vegetables slice
+seedling|sprout plant growth new start
+tractor|farm field harvest machine
+watering-can|water gardening grow plants
+sunflower|flower summer bloom sun
+wheat|grain crop harvest bread
+recycle|reuse waste sustainability loop
+wind-turbine|renewable energy power
+solar-panel|sun renewable energy power
+water-drop-save|conservation drought saving
+barn|farmhouse rural animals
+bee-pollinator|insect honey nature
+earth-care|planet world environment protect
+video-play|watch clip player
+microphone-podcast|recording audio interview voice
+movie-camera|film cinema video shoot
+film-reel|cinema movie editing
+ring-light|selfie lighting streaming video
+live-stream|broadcasting on-air
+studio-headphones|audio listen music headset
+music-note|song melody sound
+vinyl-record|music album retro dj
+equalizer|sound audio levels mixing
+writer-typewriter|writing author story copywriting
+blog-post|article write publish content
+thumbnail-design|cover preview video image
+subscribe-bell|notification follow alert
+clapping-audience|applause bravo celebrate well-done crowd
+script-pages|screenplay writing story
+photo-camera|picture snapshot photography holiday
+dj-turntable|music mix party club
+speaker-sound|volume audio loud announce
+comic-bubble|speech cartoon wow talk
+office-chair|seat sit furniture work
+paperclip|attachment attach file clip
+stapler|staple documents stationery
+wall-clock|time hours schedule
+water-cooler|break chat hydration gossip
+desk-plant|plant greenery calm
+inbox-zero|email clean empty done
+to-do-done|complete finished task success tick
+video-call|meeting conference online remote
+focus-timer|pomodoro concentrate deep-work
+filing-cabinet|archive documents storage folders
+whiteboard|brainstorm presentation diagram meeting
+bell-hop|ring ping reminder inbox
+branching-flask|chemistry discovery test
+card-fan|playing-cards pick options game
+clapper|cinema director take scene shoot
+film-friends|cinema watch together community
+folder-star|bookmark important saved
+friendly-handshake|high-five celebrate congrats teamwork success
+globe-tap|browse online global network
+headset-cube|listen sound call
+learning-book|education graduation student lesson knowledge
+letter-c|monogram alphabet initial avatar creator ideas
+letter-hop|message send envelope newsletter
+letter-i|monogram alphabet initial avatar indie startup
+letter-j|monogram alphabet initial avatar pm target
+letter-n|monogram alphabet initial avatar finance runway
+letter-p|monogram alphabet initial avatar docs writing
+letter-w|monogram alphabet initial avatar systems design
+letters-am|monogram alphabet avatar developer programmer
+letters-an|monogram alphabet avatar animator video
+letters-bd|monogram alphabet avatar modeling render
+letters-bm|monogram alphabet avatar leader boss master
+letters-cd|monogram alphabet avatar infrastructure systems
+letters-lf|monogram alphabet avatar gaming gamedev
+letters-ma|monogram alphabet avatar investigate analysis
+letters-mi|monogram alphabet avatar mentor support talk
+letters-mn|monogram alphabet avatar movie director
+letters-mu|monogram alphabet avatar qa testing
+letters-sa|monogram alphabet avatar ux designer
+letters-sm|monogram alphabet avatar fix toolsmith maker
+letters-so|monogram alphabet avatar product-owner backlog agile
+marker-pencil|sketch highlight annotate note
+paper-plane|send share fly
+pencil|edit sketch compose author
+puzzle-friends|teamwork collaboration addon extension
+puzzle-hands|solve integration together
+round-face|assistant avatar mascot smile
+server-care|maintenance support hosting nurse fix ops
+stamp-press|approved official document seal
+two-bubbles|vote agree disagree discussion compare
+window-panels|interface browser screen widgets

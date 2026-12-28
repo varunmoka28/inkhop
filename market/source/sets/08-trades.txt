@@ -1,0 +1,41 @@
+@Engineers and makers|engineering engineer manufacturing maker
+two-gears|spin|*gear 40 40 27 o;gear 68 68 20 gr
+wrench|wig|*p gr M62 12Q44 14 46 34L16 66Q10 76 20 82Q28 88 34 80L66 48Q86 50 88 30L74 40L62 36L60 24Z
+hammer-nail|tap|s k 5 M62 66L62 84M52 66L72 66;r 14 84 72 10 br 3;*s br 9 M20 74L52 34;*p gr M38 20L70 44L62 56L52 48L30 32Z
+screwdriver|spin|*p co M44 10L56 10L60 44L40 44Z;*r 46 44 8 36 gr 1;*p gr M46 80L54 80L50 92Z;*l M50 16L50 38
+robot-arm|wig|r 14 78 36 12 dk 3;*s o 10 M32 78L32 46L62 26L76 44;*c 32 46 7 w;*c 62 26 7 w;*s k 5 M76 44L66 58M76 44L88 56
+conveyor-belt|slide|r 8 64 84 18 dk 9;c 20 73 5 gr;c 50 73 5 gr;c 80 73 5 gr;*r 20 38 24 24 br 3;*r 56 38 24 24 br 3
+factory|pop|p co M10 88L10 46L34 60L34 46L58 60L58 46L68 46L70 18L84 18L90 88Z;r 20 68 12 12 y 1;r 44 68 12 12 y 1;*c 70 9 7 gr
+circuit-board|blink|r 10 10 80 80 g 8;s y 3 M24 24L24 50L44 50M76 24L60 24L60 40M76 76L76 56L58 56M24 76L40 76L40 64;r 42 40 18 22 dk 3;*c 24 24 5 w;*c 76 24 5 co;*c 76 76 5 w;*c 24 76 5 y
+battery-charge|rise|r 26 18 48 70 w 8;r 40 10 20 8 k 2;*r 32 40 36 42 g 3;+bolt 82 40 .8 y
+solder-iron|tap|r 10 78 60 10 g 3;*p b M66 12L84 28L60 52L46 40Z;*s gr 7 M52 46L32 70;+spark 26 72 10 y
+blueprint|slide|r 10 16 80 68 b 6;s w 3 M22 70L22 40L40 26L58 40L58 70Z;s w 3 M34 70L34 54L46 54L46 70;*s y 4 M68 28L68 70M62 28L74 28M62 70L74 70
+3d-printer|slide|r 14 12 72 76 gr 6;r 22 20 56 58 w 3;l M22 34L78 34;*p dk M42 28L60 28L56 44L51 50L46 44Z;p o M36 76L40 60L62 60L66 76Z
+drone|lift|*l M26 34L74 66M74 34L26 66;*e 26 32 16 5 lb;*e 74 32 16 5 lb;*e 26 68 16 5 lb;*e 74 68 16 5 lb;*r 34 40 32 22 v 9;*c 50 51 6 w
+caliper|slide|r 8 30 84 12 gr 2;p gr M16 42L30 42L30 78L16 66Z;s k 2.5 M36 36L36 42M46 36L46 42M56 36L56 42M66 36L66 42;*p y M46 26L68 26L68 46L60 46L60 78L46 66Z
+safety-helmet|nod|*p y M16 66Q16 26 50 24Q84 26 84 66Z;*r 10 66 80 12 y 5;*r 42 16 16 30 y 5;*face 50 46
+measuring-tape|slide|c 38 52 28 y;c 38 52 10 w;*p w M38 68L92 68L92 80L38 80Z;*l M54 68L54 73M66 68L66 75M78 68L78 73
+@Architects and builders|architecture construction builder
+crane|sway|s y 8 M28 90L28 14M18 90L44 90;s y 6 M10 18L84 18;*s k 3 M70 18L70 52;*r 58 52 24 18 co 2
+house-build|sink|r 24 50 52 38 w;r 42 64 16 24 br 2;*p co M14 52L50 18L86 52Z;*r 64 22 9 18 br 1
+brick-wall|sink|r 12 66 24 16 co 2;r 38 66 24 16 co 2;r 64 66 24 16 co 2;r 24 48 24 16 co 2;r 50 48 24 16 co 2;*r 37 24 24 16 o 2
+excavator|wig|r 8 72 52 16 dk 8;r 16 46 34 26 y 4;r 22 50 14 12 lb 2;*s y 8 M48 56L68 34L82 56;*p gr M72 56L94 56Q92 74 78 72Z
+floor-plan|pop|r 12 14 76 72 w 3;l M12 48L46 48M46 14L46 34M58 86L58 56L88 56;s br 3 M46 48Q46 62 32 62;*c 70 34 9 g;*r 22 68 24 10 b 2
+skyscraper|rise|r 12 50 20 40 gr 2;r 68 40 20 50 gr 2;*r 34 14 32 76 b 3;*s w 4 M42 26L58 26M42 40L58 40M42 54L58 54M42 68L58 68;l M8 90L92 90
+traffic-cone|hop|*r 18 76 64 12 o 3;*p o M38 76L46 16Q50 12 54 16L62 76Z;*s w 7 M42 50L58 50;*face 50 62
+paint-roller|slide|*r 16 14 56 24 co 7;*s k 4 M72 26L84 26L84 50L48 52L48 62;*r 41 62 14 28 br 4
+spirit-level|wig|*r 8 36 84 28 y 6;*r 36 42 28 16 w 8;*c 50 50 6 lg;*s k 3 M18 50L24 50M76 50L82 50
+door-and-key|flip|r 20 10 52 80 br 4;r 28 18 36 30 y 2;c 60 56 4 k;*c 76 70 9 y;*s k 4 M76 79L76 92M76 86L84 86
+@Logistics and transport|logistics transport delivery shipping
+delivery-truck|slide|*r 8 28 54 44 y;*p co M62 42L80 42L92 56L92 72L62 72Z;*r 68 48 14 10 lb 1;*c 26 74 10 dk;*c 76 74 10 dk
+parcel-drop|sink|*r 30 18 40 34 br;*s y 6 M50 18L50 52;*l M20 26L14 20M80 26L86 20;e 50 80 30 8 gr
+forklift|lift|r 24 40 36 32 y 4;l M28 40L28 16L50 16L50 40;s k 6 M68 14L68 76;*p br M70 40L92 40L92 62L70 62Z;*s k 5 M68 64L92 64;c 32 76 10 dk;c 56 76 10 dk
+cargo-plane|fly|*p w M84 14Q92 22 70 40L76 78L68 84L54 56L36 70L36 84L30 88L24 76L12 70L16 64L30 64L44 46L16 32L22 24L60 30Q76 14 84 14Z;*c 72 28 3 b
+freight-train|slide|r 6 88 88 4 gr 2;*r 10 40 34 34 g;*r 52 26 38 48 co;*r 60 34 22 16 lb 2;*s k 4 M44 66L52 66;*c 20 78 8 dk;*c 36 78 8 dk;*c 62 78 8 dk;*c 80 78 8 dk
+route-pin|hop|s gr 6 M14 86Q34 70 50 78Q70 86 86 70;*p co M50 68Q24 42 28 28Q34 12 50 12Q66 12 72 28Q76 42 50 68Z;*c 50 32 9 w
+warehouse-shelves|shake|s k 5 M14 10L14 90M86 10L86 90M14 46L86 46M14 82L86 82;r 22 24 20 20 br 2;r 50 18 26 26 br 2;r 22 60 26 20 br 2;*r 56 62 20 18 y 2
+barcode-scan|slide|r 10 24 80 52 w 6;s k 4 M20 34L20 66M34 34L34 66M56 34L56 66M78 34L78 66;s k 8 M27 34L27 66M46 34L46 66M68 34L68 66;*s rd 4 M8 50L92 50
+bicycle-courier|shake|c 24 68 18 n;c 76 68 18 n;*s co 5 M24 68L42 42L64 42L76 68M42 42L52 68L64 42M24 68L52 68;*r 26 24 18 18 y 3;*c 62 24 8 sk
+taxi-ride|shake|*p y M10 52L24 50L34 32L66 32L78 50L90 54L90 70L10 70Z;*p lb M36 38L48 38L48 50L29 50Z;*p lb M54 38L63 38L72 50L54 50Z;*r 40 22 20 10 w 2;*c 28 72 9 dk;*c 72 72 9 dk
+compass|wig|c 50 50 38 w;c 50 50 30 lb;*p rd M50 24L59 50L41 50Z;*p w M50 76L59 50L41 50Z;c 50 50 4 k
+fuel-pump|tap|r 18 14 40 74 co 6;r 26 24 24 20 lb 2;*s k 5 M58 44L70 44L70 70Q70 80 80 78L80 34L68 22;s k 5 M12 88L64 88

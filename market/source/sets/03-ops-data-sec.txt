@@ -1,0 +1,84 @@
+@DevOps and cloud engineers|devops cloud infrastructure
+cloud-server|lift|*cloud 50 40 1 w;*face 50 30;l M50 58L50 72M24 82L76 82M50 72L50 82
+cloud-upload|lift|cloud 50 46 1.1 lb;*s k 7 M50 84L50 50M38 62L50 48L62 62
+cloud-download|sink|cloud 50 40 1.1 lb;*s k 7 M50 42L50 80M38 68L50 82L62 68
+cloud-sync|spin|cloud 50 50 1.15 w;*s g 5 M38 50Q42 36 56 38L62 42M63 32L63 43L52 43M62 50Q58 64 44 62L38 58M37 68L37 57L48 57
+serverless|fly|cloud 50 34 .9 w;*bolt 50 66 1 y
+containers|sink|r 12 62 36 24 b;r 52 62 36 24 g;*r 32 30 36 24 co;*s w 3 M42 36L42 48M50 36L50 48M58 36L58 48
+container-ship|sway|*p co M10 62L90 62L76 82L22 82Z;*r 28 46 20 16 y 2;*r 50 46 20 16 g 2;*r 38 28 20 16 b 2;s b 5 M8 90Q20 84 32 90Q44 96 56 90Q68 84 92 90
+orchestration|spin|*gear 50 50 20 b;c 50 14 9 co;c 86 50 9 y;c 50 86 9 g;c 14 50 9 v
+load-balancer|wig|c 50 20 11 v;*s k 4 M50 31L50 46M20 64L20 46L80 46L80 64M50 46L50 64;r 10 64 20 20 co;r 40 64 20 20 y;r 70 64 20 20 g
+auto-scaling|grow|r 14 56 22 28 lb;r 40 42 22 42 lb;*r 66 20 22 64 g;*s w 5 M77 58L77 34M70 40L77 32L84 40
+cdn-globe|orbit|c 50 50 30 b;s w 3 M22 50L78 50M50 22Q34 50 50 78Q66 50 50 22;*c 82 26 8 y;*c 18 72 8 co
+dns-lookup|slide|r 10 20 80 24 w 8;t 36 32 12 k DNS;r 10 58 80 24 dk 8;s g 4 M20 70L56 70;*mag 70 46 14 y
+ssl-certificate|sway|r 14 14 72 54 w 6;lock 50 34 .7 y;*c 68 68 13 co;*p co M60 78L56 92L68 86L80 92L76 78Z
+firewall|shake|r 12 34 76 52 co 3;l M12 51L88 51M12 68L88 68M36 34L36 51M64 34L64 51M50 51L50 68M30 68L30 86M70 68L70 86;*p o M50 8Q62 20 60 30Q56 38 48 36Q38 32 42 22Q48 24 48 20Q46 14 50 8Z
+ci-pipeline|slide|s k 5 M10 50L90 50;c 18 50 11 g;c 50 50 11 g;*c 82 50 12 y;t 18 50 10 w !;*s k 4 M82 43L82 50L87 53
+rollback|spin|*s co 8 M30 34Q44 18 64 26Q84 38 76 62Q66 84 42 76;*p co M18 22L44 24L30 46Z
+blue-green-deploy|slide|r 10 24 36 52 b;r 54 24 36 52 g;*c 72 50 12 w;*p k M68 43L80 50L68 57Z
+feature-flag|sway|s k 6 M26 10L26 90;*p v M28 16Q46 10 58 18Q70 26 84 18L84 52Q70 60 58 52Q46 44 28 50Z
+server-rack|blink|r 24 10 52 80 gr 6;r 32 18 36 14 dk 2;r 32 38 36 14 dk 2;r 32 58 36 14 dk 2;*c 40 25 3 g;*c 40 45 3 g;*c 40 65 3 co;s k 3 M32 82L68 82
+server-on-fire|wig|r 24 50 52 36 dk;s w 4 M34 62L52 62M34 74L52 74;c 66 68 4 co;*p o M34 48Q26 34 38 24Q38 34 46 34Q42 20 56 10Q56 24 66 30Q78 40 64 48Z
+on-call-pager|shake|r 20 26 60 50 dk 12;r 28 34 44 22 lg 3;t 50 45 12 k SOS;c 34 66 4 co;*spark 80 20 12 y
+incident-alarm|shake|r 26 72 48 14 dk;*p co M32 72L32 50Q32 30 50 30Q68 30 68 50L68 72Z;s y 5 M14 36L26 42M50 12L50 24M86 36L74 42
+uptime-monitor|slide|r 10 24 80 52 dk 10;*s g 5 M18 50L32 50L38 34L48 68L56 42L62 50L82 50
+log-stream|sink|doc 18 12 64 76 dk;s g 4 M28 30L60 30M28 42L70 42M28 54L52 54;*s y 4 M28 66L66 66M28 76L46 76
+metrics-gauge|ring|p w M12 68Q12 28 50 28Q88 28 88 68Z;s g 7 M22 64Q22 48 34 42;s y 7 M42 38Q50 36 58 38;s co 7 M66 42Q78 48 78 64;*s k 5 M50 68L64 46;c 50 68 7 k
+backup-drive|hop|r 16 22 68 56 gr 10;*c 50 50 20 w;*c 50 50 6 dk;*s k 3 M50 34L50 40;c 74 70 3 g
+cron-schedule|spin|c 50 50 38 w;s k 4 M50 16L50 22M50 78L50 84M16 50L22 50M78 50L84 50;*s co 5 M50 50L50 28M50 50L64 60
+infrastructure-as-code|hop|p w M16 84L16 46L50 20L84 46L84 84Z;l M10 50L50 18L90 50;*t 50 62 20 v </>
+secrets-manager|tap|r 14 20 72 64 dk 8;c 50 52 20 gr;*c 50 52 7 y;*s k 4 M50 36L50 68M34 52L66 52;s k 6 M26 84L26 90M74 84L74 90
+port-plug|slide|r 58 26 30 48 gr 6;c 70 42 4 k;c 70 58 4 k;*r 18 36 24 28 y 6;*s k 5 M42 42L54 42M42 58L54 58M18 50L6 50
+network-switch|blink|r 8 36 84 28 b 6;r 16 44 10 12 dk 1;r 32 44 10 12 dk 1;r 48 44 10 12 dk 1;r 64 44 10 12 dk 1;*c 82 46 3 g;*c 82 55 3 y;l M21 64L21 82M53 64L53 82
+wifi-signal|pulse|c 50 76 9 b;*s b 7 M32 60Q50 44 68 60M20 46Q50 20 80 46
+status-all-green|pop|c 50 50 36 g;*s w 9 M32 52L45 64L70 38;+rays 50 16 8
+@Data professionals|data analyst analytics
+database|hop|*db 24 16 52 68 b;*face 50 38
+sql-query|slide|db 10 22 44 58 v;r 60 36 32 28 w;*t 76 50 9 k SQL
+bar-chart|grow|l M12 86L88 86;r 18 52 16 34 co;*r 42 28 16 58 g;r 66 42 16 44 b
+line-chart|lift|l M14 14L14 86L88 86;s b 6 M22 70L40 50L54 60L76 30;*c 76 30 8 co
+pie-chart|wig|c 46 54 32 lb;l M46 54L46 22M46 54L72 72;*p co M54 46L54 14Q84 18 86 46Z
+scatter-plot|pulse|l M14 14L14 86L88 86;c 26 72 5 b;c 36 60 5 b;c 44 66 5 b;c 52 48 5 b;c 64 46 5 b;c 70 30 5 b;*c 80 20 8 co
+heatmap|blink|r 14 14 22 22 lg 3;r 39 14 22 22 g 3;r 64 14 22 22 y 3;r 14 39 22 22 g 3;*r 39 39 22 22 co 3;r 64 39 22 22 o 3;r 14 64 22 22 lg 3;r 39 64 22 22 y 3;r 64 64 22 22 lg 3
+data-dashboard|pop|win 8 14 84 72 w;r 16 34 30 22 co 3;r 54 34 30 44 lg 3;*r 16 62 30 16 y 3;*s k 3 M22 70L40 70
+funnel-analysis|sink|p v M12 22L88 22L60 56L60 82L40 88L40 56Z;*c 36 12 6 y;*c 54 8 6 co;*c 68 14 6 g
+data-cleaning|sway|c 22 78 4 co;c 34 84 3 y;c 16 86 3 g;*s br 7 M76 14L48 56;*p y M38 50L60 64L46 84L22 66Z;*s k 2.5 M34 62L28 70M44 68L38 78
+etl-job|slide|db 6 34 24 34 co;db 70 34 24 34 g;*gear 50 50 16 y
+data-warehouse|sink|p br M10 42L50 16L90 42L90 86L10 86Z;r 28 52 44 34 dk 2;*db 38 56 24 28 lb
+data-lake|sway|e 50 68 40 18 b;s w 3 M28 70Q36 66 44 70Q52 74 60 70;*p w M42 62L58 62L54 70L46 70Z;*p co M50 34L50 58L68 58Z;*l M50 34L50 62
+spreadsheet|tap|r 14 16 72 68 w 6;r 14 16 72 16 g 3;l M14 50L86 50M14 66L86 66M38 32L38 84M62 32L62 84;*r 39 51 22 14 y 2
+data-filter|shake|p lb M14 18L86 18L58 52L58 84L42 74L42 52Z;*c 50 34 8 co
+data-sorting|lift|s k 7 M14 30L40 30M14 50L54 50M14 70L68 70;*s co 7 M82 76L82 26M72 36L82 24L92 36
+anomaly-detection|shake|l M10 84L90 84;c 20 64 5 g;c 34 68 5 g;c 48 62 5 g;c 80 66 5 g;*c 64 28 10 co;*t 64 28 10 w !
+forecast|fly|l M14 14L14 86L88 86;s b 6 M18 72L34 60L46 66L58 48;s gr 5 M62 44L66 40M72 34L76 30;*spark 80 22 12 y
+statistics-bell-curve|rise|l M8 82L92 82;*p v M10 82Q32 80 38 46Q50 6 62 46Q68 80 90 82Z;s w 3 M50 30L50 80
+data-export|fly|doc 16 18 48 66 w;s g 4 M24 40L52 40M24 54L52 54M24 68L44 68;*s co 7 M54 50L86 50M74 38L87 50L74 62
+csv-file|nod|doc 22 12 56 76 lg;t 50 72 14 k CSV;*s k 3 M32 34L68 34M32 46L68 46M44 28L44 54M56 28L56 54
+data-governance|pop|db 16 18 46 62 t;*shield 70 62 .75 y;*s k 4 M62 62L68 68L79 55
+kpi-tracker|hop|r 16 20 68 60 w 10;t 50 38 14 k KPI;*p g M50 48L68 68L57 68L57 76L43 76L43 68L32 68Z
+@Security specialists|security cybersecurity privacy
+padlock|shake|*lock 50 46 1.3 y
+unlock|lift|r 26 46 48 40 g 9;c 50 62 5 k;s k 4 M50 64L50 74;*s k 8 M36 40L36 30Q36 14 50 14Q64 14 64 30L64 46
+security-shield|pulse|*shield 50 50 1.25 b;*s w 7 M37 50L47 60L65 39
+password-field|blink|r 8 34 84 32 w 10;c 22 50 5 k;c 38 50 5 k;c 54 50 5 k;c 70 50 5 k;*s v 4 M82 42L82 58
+two-factor|pop|r 10 16 38 68 dk 8;r 15 24 28 46 w 3;t 29 46 9 k 482;*shield 70 54 .72 g;*s w 5 M62 54L68 60L79 46
+fingerprint|pulse|r 16 12 68 76 w 14;*s v 4 M34 70Q26 36 50 30Q74 34 68 70M42 74Q34 44 50 40Q66 44 60 76M50 50Q56 62 52 78
+face-scan|slide|s k 5 M16 32L16 16L32 16M84 32L84 16L68 16M16 68L16 84L32 84M84 68L84 84L68 84;c 50 50 26 sk;face 50 44;*s g 4 M14 50L86 50
+passkey|wig|man 36 38 v;*c 72 50 13 y;*s k 6 M72 63L72 88M72 78L82 78M72 88L80 88;*c 72 47 4 w
+phishing-hook|sway|r 14 56 48 32 w;l M14 56L38 74L62 56;*s k 5 M70 10L70 52Q70 68 56 66Q48 64 50 56;*c 70 12 5 co
+malware-virus|spin|*s k 4 M50 14L50 86M14 50L86 50M24 24L76 76M76 24L24 76;*c 50 50 24 lg;*face 50 45
+antivirus|tap|shield 50 52 1.15 g;*e 50 54 13 15 co;*l M50 40L50 68M32 44L40 48M68 44L60 48M32 66L40 60M68 66L60 60
+hacker-hoodie|nod|p dk M14 88Q14 66 30 62Q24 20 50 16Q76 20 70 62Q86 66 86 88Z;*e 50 44 16 19 k;*c 44 42 3.5 g;*c 56 42 3.5 g
+encryption|flip|*r 14 26 72 48 v 10;*t 50 40 12 w A7#9;*t 50 60 12 y K2!X
+vault|spin|r 12 12 76 76 gr 10;c 50 50 26 w;*s k 6 M50 26L50 74M26 50L74 50;*c 50 50 9 y
+security-camera|ring|s k 6 M12 14L40 14M24 14L24 34;*p w M18 34L76 44L70 66L14 54Z;*c 68 55 8 dk;*c 70 53 2.5 w
+access-badge|sway|s b 6 M34 8L50 28L66 8;*r 28 28 44 60 w 8;*c 50 48 10 sk;*s k 4 M38 68L62 68M42 78L58 78
+audit-trail|slide|c 24 24 4 k;c 40 40 4 k;c 30 60 4 k;c 48 74 4 k;s gr 3 M24 24L40 40L30 60L48 74;*mag 66 58 18 lb
+vulnerability-scan|slide|shield 46 50 1.2 co;s w 4 M46 26L40 44L52 52L44 74;*mag 68 62 16 w
+patch-bandage|pop|shield 50 50 1.25 lb;*p sk M26 62L62 26Q68 22 74 28Q80 34 76 40L40 76Q34 80 28 74Q22 68 26 62Z;*c 46 50 2 br;*c 52 56 2 br;*c 52 44 2 br
+privacy-mask|wig|c 50 56 30 sk;*p dk M14 42Q30 30 50 42Q70 30 86 42Q84 62 66 60Q56 58 50 52Q44 58 34 60Q16 62 14 42Z;*c 34 46 4 w;*c 66 46 4 w;s k 4 M42 72Q50 78 58 72
+zero-trust|shake|man 34 38 gr;*cross 70 62 20
+token-expired|sink|c 50 50 36 w;*p co M36 28L64 28L52 50L64 72L36 72L48 50Z;l M32 28L68 28M32 72L68 72
+sql-injection|tap|db 14 34 44 52 v;*p y M84 10L92 18L66 44L56 48L60 36Z;*s k 4 M70 20L82 32
+spam-blocker|shake|r 12 30 62 42 w;l M12 30L43 54L74 30;*s co 7 M70 52Q88 52 88 70Q88 88 70 88Q52 88 52 70Q52 52 70 52M58 58L82 82
+security-key|tap|r 36 8 28 22 gr 3;r 28 30 44 58 dk 14;*c 50 60 13 y;+rays 50 46 16

@@ -1,0 +1,66 @@
+@Chefs and hospitality|food chef cooking hospitality
+chef-hat|hop|*p w M28 58Q12 56 14 40Q18 26 32 30Q34 14 50 14Q66 14 68 30Q82 26 86 40Q88 56 72 58L72 70L28 70Z;*r 28 70 44 16 w 3;*face 50 44
+frying-pan|wig|s k 9 M62 62L90 84;c 40 46 30 dk;c 40 46 22 gr;*p w M28 40Q40 28 50 40Q64 44 52 56Q40 66 32 54Q20 50 28 40Z;*c 40 46 8 y
+cooking-pot|shake|r 20 46 60 40 co 10;s k 6 M10 56L20 56M80 56L90 56;*r 16 36 68 10 gr 4;*c 50 30 6 k;+s gr 4 M34 24Q28 16 34 8M66 24Q60 16 66 8
+steaming-bowl|sway|p b M12 50L88 50Q84 86 50 86Q16 86 12 50Z;e 50 50 38 8 w;face 50 62;*s br 4 M34 40Q28 30 34 18M50 40Q44 30 50 14M66 40Q60 30 66 18
+pizza-slice|wig|*p y M12 26Q50 8 88 26L50 90Z;*s br 9 M14 26Q50 10 86 26;*c 40 40 7 co;*c 60 44 7 co;*c 50 64 7 co
+burger|hop|p y M16 68L84 68Q84 86 70 86L30 86Q16 86 16 68Z;r 12 56 76 12 br 6;p g M12 52L24 46L36 54L50 46L64 54L76 46L88 52L88 56L12 56Z;*p y M14 44Q16 14 50 14Q84 14 86 44Z;*face 50 26
+coffee-cup-togo|lift|*p w M26 28L74 28L66 90L34 90Z;*r 22 16 56 12 dk 4;*p br M29 46L71 46L68 70L32 70Z;+s br 4 M42 10Q38 6 42 2M58 10Q54 6 58 2
+cupcake|pulse|p br M26 58L74 58L66 88L34 88Z;*p pk M20 58Q16 42 32 42Q32 24 50 24Q68 24 68 42Q84 42 80 58Z;*c 50 18 7 rd;*s w 3 M36 46L42 48M56 36L62 34M62 50L68 48
+serving-cloche|lift|r 8 72 84 8 gr 4;*p w M16 70Q18 30 50 30Q82 30 84 70Z;*c 50 24 6 y
+menu-book|flip|r 20 10 60 80 br 6;r 28 18 44 64 w 2;*t 50 32 10 k MENU;*s gr 3 M36 46L64 46M36 58L64 58M36 70L56 70
+reservation-bell|tap|r 14 72 72 12 br 4;*p y M22 70Q24 36 50 36Q76 36 78 70Z;*s k 5 M50 36L50 26;*r 40 18 20 8 gr 3;+rays 50 22 18
+hotel-key|sway|c 50 16 6 n;*s k 4 M50 22L50 40;*p y M50 36Q70 38 70 62Q70 88 50 88Q30 88 30 62Q30 38 50 36Z;*t 50 64 18 k 9;
+ice-cream|wig|*p br M32 52L68 52L50 92Z;*c 50 40 22 pk;*c 50 22 13 w;*c 50 12 5 rd;*face 50 36
+bread-loaf|hop|*p br M14 48Q14 24 50 24Q86 24 86 48Q86 58 78 58L78 82L22 82L22 58Q14 58 14 48Z;*s y 4 M36 34L30 46M52 34L46 46M68 34L62 46;*face 50 62
+salad-bowl|shake|p w M14 52L86 52Q82 86 50 86Q18 86 14 52Z;*c 32 42 13 g;*c 52 34 15 lg;*c 70 44 12 g;*c 46 48 6 rd;*c 64 36 5 o
+cocktail|sway|p lb M18 22L82 22L50 56Z;s k 5 M50 56L50 84M32 86L68 86;*s co 4 M58 40L76 8;*c 40 30 7 lg
+kitchen-timer|ring|*c 50 54 32 co;*c 50 54 22 w;*s k 4 M50 54L50 38;*r 42 12 16 10 gr 3;*c 50 54 3 k
+knife-chop|tap|r 8 70 84 16 br 6;c 68 62 10 o;*p gr M14 24L66 40L66 54L20 48Z;*r 66 38 24 14 dk 4
+@Farmers and environment|farming nature environment sustainability
+seedling|grow|p br M16 74Q50 62 84 74L84 90L16 90Z;*s g 6 M50 68L50 40;*p lg M50 48Q22 52 18 24Q48 20 50 48Z;*p g M50 40Q78 40 82 14Q52 12 50 40Z
+tractor|shake|r 18 40 30 24 g 3;p g M46 52L78 52L84 68L46 68Z;r 22 22 26 20 lb 2;*s k 5 M64 52L64 34;*c 30 70 17 dk;*c 30 70 6 y;*c 74 76 11 dk;*c 74 76 4 y
+watering-can|nod|*p t M30 40L68 40L64 80L34 80Z;*s k 5 M34 40Q48 14 64 40;*s t 7 M66 62L88 36;+c 92 48 3 b;+c 88 58 3 b;+c 94 68 3 b
+sunflower|spin|s g 6 M50 58L50 92;*p y M50 6L59 22L77 18L72 35L88 44L72 53L77 70L59 66L50 82L41 66L23 70L28 53L12 44L28 35L23 18L41 22Z;*c 50 44 15 br
+wheat|sway|*s br 4 M50 90L50 26;*p y M50 8Q60 18 50 30Q40 18 50 8Z;*p y M50 32Q70 24 72 40Q56 48 50 32Z;*p y M50 32Q30 24 28 40Q44 48 50 32Z;*p y M50 52Q70 44 72 60Q56 68 50 52Z;*p y M50 52Q30 44 28 60Q44 68 50 52Z
+recycle|spin|*s g 8 M30 44L50 16L64 36M74 52L86 74L60 74M46 74L18 74L28 54;*p g M58 40L72 44L70 28Z;*p g M66 66L56 75L68 84Z;*p g M20 58L32 50L34 64Z
+wind-turbine|spin|p w M46 46L54 46L58 92L42 92Z;*p w M50 44L45 8Q52 4 55 10Z;*p w M50 44L82 62Q81 71 74 69Z;*p w M50 44L18 62Q13 55 19 50Z;c 50 44 6 co
+solar-panel|blink|p b M18 46L82 46L92 78L8 78Z;s w 3 M42 46L38 78M58 46L62 78M13 62L87 62;s k 5 M50 78L50 90;*c 76 22 13 y;*s y 4 M76 2L76 4M94 22L96 22M56 22L58 22M90 8L88 10
+water-drop-save|pulse|s g 6 M14 70Q20 92 50 92Q80 92 86 70;*p b M50 10Q74 42 74 56Q74 78 50 78Q26 78 26 56Q26 42 50 10Z;*face 50 50
+barn|pop|p co M16 88L16 44L30 22L70 22L84 44L84 88Z;r 34 56 32 32 w 2;l M34 56L66 88M66 56L34 88;*c 50 38 8 y
+bee-pollinator|orbit|*e 52 56 24 18 y;*s k 5 M46 40L46 72M60 40L60 72;*e 40 30 12 16 lb;*e 62 30 12 16 lb;*c 36 54 2.5 k
+earth-care|pulse|*c 50 46 30 b;*p g M30 34Q44 20 56 30Q50 44 60 52Q52 66 40 58Q28 48 30 34Z;p sk M10 70Q30 92 50 88Q70 92 90 70L80 70Q66 82 50 80Q34 82 20 70Z
+@Content creators and media|creator media video content
+video-play|pulse|r 10 22 80 56 v 10;*c 50 50 19 w;*p v M44 40L62 50L44 60Z
+microphone-podcast|sway|r 24 80 52 10 dk 4;s k 6 M50 68L50 80;*r 34 10 32 58 v 16;*s w 3 M40 24L60 24M40 34L60 34
+movie-camera|wig|r 14 40 50 40 dk 6;*c 28 28 13 gr;*c 56 28 13 gr;p co M64 52L88 40L88 80L64 68Z;*c 28 28 4 k;*c 56 28 4 k
+film-reel|spin|*c 50 50 36 gr;*c 50 28 9 w;*c 71 43 9 w;*c 63 68 9 w;*c 37 68 9 w;*c 29 43 9 w;*c 50 50 5 k
+ring-light|pulse|s k 5 M50 74L50 90M34 90L66 90;*c 50 42 32 y;c 50 42 20 w;r 42 28 16 28 dk 4
+live-stream|blink|r 10 26 80 50 dk 10;t 44 51 14 w LIVE;*c 78 36 6 rd;s k 5 M30 86L70 86
+studio-headphones|shake|*s k 7 M18 62Q14 16 50 16Q86 16 82 62;*r 12 52 20 34 co 9;*r 68 52 20 34 co 9
+music-note|hop|*s k 6 M38 72L38 24L76 16L76 64;*e 28 72 12 9 v;*e 66 64 12 9 v
+vinyl-record|spin|c 50 50 40 dk;c 50 50 28 n;*c 50 50 15 o;*c 50 50 3 w;*s w 3 M22 38Q28 24 40 20
+equalizer|rise|r 14 50 12 38 co 4;*r 34 18 12 70 y 4;r 54 36 12 52 g 4;*r 74 28 12 60 b 4
+writer-typewriter|tap|r 14 54 72 34 t 8;*r 28 12 44 40 w 2;*s gr 3 M36 24L64 24M36 34L56 34;c 28 68 4 w;c 42 68 4 w;c 58 68 4 w;c 72 68 4 w;s w 4 M34 79L66 79
+blog-post|slide|win 12 14 70 66 w;s k 4 M22 40L58 40;s gr 3 M22 52L70 52M22 62L58 62;*p y M86 42L94 50L66 84L56 88L58 76Z
+thumbnail-design|pop|r 8 20 84 56 v 6;man 28 36 y;*t 62 42 13 w WOW;*p w M58 58L76 58L67 68Z
+subscribe-bell|ring|*p co M24 66Q30 62 30 44Q32 24 50 22Q68 24 70 44Q70 62 76 66L76 72L24 72Z;*c 50 80 7 y;*s k 4 M50 12L50 22;+s y 5 M16 34Q14 44 18 50M84 34Q86 44 82 50
+clapping-audience|shake|man 20 58 b;man 80 58 g;man 50 62 v;*p sk M40 18L48 10L58 30L48 38Z;*p sk M62 14L70 20L62 36L54 32Z;+rays 52 14 6
+script-pages|wig|r 30 12 50 66 gr 2;*r 20 22 50 66 w 2;*t 45 34 9 k SC.1;*s gr 3 M30 48L60 48M36 60L54 60M30 72L60 72
+photo-camera|pop|r 10 30 80 52 dk 10;r 34 18 32 14 dk 4;c 50 56 20 w;*c 50 56 12 b;c 78 42 4 y;+spark 18 18 12 y
+dj-turntable|hop|r 8 16 84 68 gr 8;*c 42 50 27 dk;*c 42 50 9 co;*c 42 32 2.5 w;l M80 24L80 48L66 62;r 74 68 12 8 y 2
+speaker-sound|pulse|r 24 10 52 80 br 8;*c 50 62 18 dk;*c 50 62 7 gr;c 50 28 9 dk
+comic-bubble|shake|*p y M50 8L60 26L80 16L76 36L94 44L76 54L86 74L62 68L54 90L44 70L20 80L28 58L6 48L28 40L18 18L40 26Z;*t 50 48 17 rd POW
+@Everyday office|office work productivity
+office-chair|hop|r 32 12 36 40 b 10;r 24 52 52 12 b 5;*s k 5 M50 64L50 78M30 90L50 78L70 90M50 78L50 90
+paperclip|wig|*s dk 7 M62 30L62 68Q62 84 50 84Q38 84 38 68L38 24Q38 14 46 14Q56 14 56 24L56 64Q56 72 50 72Q45 72 45 64L45 30
+stapler|tap|r 12 70 76 14 dk 6;*p co M14 56Q14 34 34 36L86 46L86 60L18 64Z;*c 26 52 4 k
+wall-clock|hop|c 50 50 38 br;c 50 50 29 w;*s k 4 M50 50L50 28;*s co 4 M50 50L66 50;c 50 50 4 k
+water-cooler|sink|*p lb M32 10L68 10L68 40L58 46L42 46L32 40Z;r 30 46 40 42 w 4;c 42 58 4 b;c 58 58 4 co;*c 50 72 4 b
+desk-plant|sway|p co M32 62L68 62L62 90L38 90Z;*p g M50 62Q20 56 22 30Q48 34 50 62Z;*p lg M50 62Q48 22 66 12Q76 40 50 62Z;*p g M50 62Q66 36 86 44Q76 66 50 62Z
+inbox-zero|pop|p b M12 52L34 52Q38 66 50 66Q62 66 66 52L88 52L88 84L12 84Z;*spark 50 30 20 y;*face 50 26
+to-do-done|hop|*tick 50 46 30;+spark 18 20 10 y;+spark 84 24 8 co;+spark 80 76 9 v;s gr 5 M26 88L74 88
+video-call|pulse|r 8 16 40 32 w 5;r 52 16 40 32 w 5;r 8 52 40 32 w 5;r 52 52 40 32 w 5;c 28 32 8 co;c 72 32 8 g;c 28 68 8 v;*c 72 68 10 y;*face 72 64
+focus-timer|spin|c 50 54 34 rd;*s w 7 M50 26Q78 26 78 54;t 50 54 18 w 25;p g M40 20Q50 8 60 20L50 18Z
+filing-cabinet|slide|r 22 10 56 80 gr 4;l M22 36L78 36M22 64L78 64;s k 5 M42 22L58 22M42 76L58 76;*r 18 38 64 24 w 3;*s k 5 M42 50L58 50
+whiteboard|slide|r 8 14 84 58 w 4;s k 5 M24 72L16 92M76 72L84 92;s b 4 M20 56L36 34L48 46;s co 4 M58 28L76 28M58 40L70 40;*s g 5 M20 62L44 62

@@ -1,0 +1,52 @@
+@Students and teachers|education student teacher school
+graduation-cap|hop|*p dk M50 18L94 36L50 54L6 36Z;*p dk M26 46L26 68Q50 84 74 68L74 46L50 56Z;*s y 4 M80 42L80 68;*c 80 72 5 y
+chalkboard|slide|r 10 16 80 56 g 5;s w 4 M20 30L56 30M20 44L44 44;t 66 52 14 w 2+2;s br 6 M26 72L18 90M74 72L82 90;*r 58 62 18 7 w 1
+school-bus|slide|*r 10 28 80 44 y 9;*r 18 36 16 16 lb 2;*r 40 36 16 16 lb 2;*r 62 36 20 16 lb 2;*l M10 60L90 60;*c 28 74 9 dk;*c 72 74 9 dk
+backpack|hop|*r 24 24 52 64 co 18;*s k 5 M38 24Q38 10 50 10Q62 10 62 24;*r 34 56 32 24 y 6;*face 50 40
+pencil-case|shake|r 14 48 72 36 b 14;l M22 60L78 60;*p y M28 48L28 16L34 8L40 16L40 48Z;*p co M46 48L46 22L58 22L58 48Z;*r 64 12 10 36 g 2
+abacus|slide|r 12 14 76 72 br 6;r 20 22 60 56 w 2;l M20 36L80 36M20 50L80 50M20 64L80 64;*c 34 36 6 co;*c 46 36 6 co;c 64 50 6 g;c 66 64 6 b;*c 34 50 6 g
+globe-desk|spin|s k 5 M50 74L50 86M30 88L70 88;*c 50 44 28 b;*p g M34 30Q46 24 50 34Q44 44 52 50Q46 60 38 54Q28 46 34 30Z;*p g M62 34Q74 40 70 54L60 48Z
+quiz-question|flip|*r 14 14 72 72 v 12;*t 50 50 42 w ?
+exam-a-plus|pop|doc 18 12 64 76 w;s gr 4 M28 62L70 62M28 74L60 74;*t 46 38 24 rd A+
+library-books|hop|r 16 70 68 14 co 3;r 22 56 60 14 g 3;r 18 42 62 14 b 3;*r 28 22 46 16 y 3;*face 51 26
+lecture-hall|nod|r 24 10 52 30 w 3;s b 4 M32 20L58 20M32 30L68 30;*man 50 52 v;r 18 80 64 10 br 2
+homework-desk|tap|r 8 66 84 8 br 3;l M18 74L18 90M82 74L82 90;r 26 54 36 12 w 2;*p y M70 22L80 30L60 62L52 66L52 56Z;p co M70 66L70 52L84 52L84 66Z
+math-formula|wig|r 10 18 80 64 dk 8;*t 38 40 17 w X+Y;*t 66 64 20 y =7
+geometry-compass|spin|c 50 62 26 n;*s k 6 M50 16L30 80M50 16L70 80;*c 50 16 8 co;*l M39 54L61 54
+language-learning|flip|p lb M8 14L56 14L56 48L28 48L18 58L20 48L8 48Z;t 32 31 18 k A;*p pk M44 42L92 42L92 76L80 76L82 88L70 76L44 76Z;*t 68 59 18 k Z
+online-class|pulse|r 10 18 80 54 dk 6;r 18 26 64 38 w 3;*man 50 38 o;s k 6 M30 84L70 84M50 72L50 84
+certificate-ribbon|sway|*c 50 40 28 b;*star 50 42 16 w;*p co M32 62L24 90L40 84L48 92L48 70Z;*p co M68 62L76 90L60 84L52 92L52 70Z
+study-lamp|nod|r 20 80 40 10 dk 4;s k 6 M40 80L28 52L54 26;*p y M50 14L78 38L58 52L44 24Z;+s y 4 M72 56L80 66M62 60L66 72M82 46L92 52
+alphabet-blocks|hop|r 12 56 34 34 co 5;t 29 73 20 w A;r 54 56 34 34 g 5;t 71 73 20 w B;*r 33 18 34 34 y 5;*t 50 35 20 k C
+paper-airplane-note|fly|r 12 62 40 28 w;s gr 3 M20 72L42 72M20 80L36 80;*p lb M36 40L88 12L66 62L56 46Z;*l M56 46L88 12
+school-bell|ring|*s k 5 M50 10L50 22;*p y M28 66Q30 24 50 22Q70 24 72 66L80 74L20 74Z;*c 50 80 7 br
+flashcards|flip|r 20 14 56 40 pk;r 16 24 60 46 lb;*r 12 36 64 50 w;*t 44 61 22 k QA
+crayon-art|wig|s v 6 M12 84Q28 66 40 80Q52 92 64 78;*p co M70 8L88 22L58 64L40 72L40 52Z;*l M64 18L82 32M40 52L58 64
+classroom-globe-idea|pulse|c 50 60 26 lg;s g 4 M28 60L72 60M50 34Q36 60 50 86Q64 60 50 34;*c 50 18 12 y;+rays 50 16 16
+thesis-draft|sink|r 18 70 64 16 gr 3;r 22 56 56 14 w 2;r 20 42 60 14 w 2;*r 24 18 52 22 w 2;*s k 3 M34 26L66 26M34 32L54 32
+reading-glasses|nod|*c 28 54 18 lb;*c 72 54 18 lb;*s k 4 M46 52Q50 46 54 52M10 50L6 36M90 50L94 36
+@Scientists and researchers|science research lab scientist
+flask-bubbles|shake|p w M40 14L60 14L60 38L82 78Q86 88 74 88L26 88Q14 88 18 78L40 38Z;p g M30 62L70 62L82 80Q84 86 74 86L26 86Q16 86 18 80Z;l M34 14L66 14;*c 44 52 4 lg;*c 56 44 5 lg;*c 50 30 3 lg
+test-tubes|sway|r 10 66 80 10 br 3;*r 18 18 16 64 w 8;*r 18 50 16 32 co 8;r 42 18 16 64 w 8;r 42 40 16 42 y 8;r 66 18 16 64 w 8;r 66 60 16 22 b 8
+petri-dish|spin|c 50 50 38 lb;c 50 50 30 w;*c 40 40 9 g;*c 62 46 6 pk;*c 46 64 7 y;*c 64 66 3 v
+atom|spin|*s b 4 M12 50C12 30 88 30 88 50C88 70 12 70 12 50Z;*s co 4 M31 17C49 7 87 73 69 83C51 93 13 27 31 17Z;*s g 4 M69 17C87 27 49 93 31 83C13 73 51 7 69 17Z;*c 50 50 9 y
+molecule|wig|s k 6 M28 66L46 44L72 56M46 44L52 18;*c 28 68 13 co;*c 46 44 11 b;*c 74 58 14 g;*c 52 18 9 y
+telescope|nod|s k 5 M50 58L32 90M50 58L68 90M50 58L50 88;*p v M14 48L72 16L84 36L26 68Z;*l M30 40L42 60;spark 84 68 8 y;spark 18 18 7 w
+planet-rings|sway|*c 50 50 26 o;*s y 6 M12 62Q22 80 66 58Q98 40 86 32;*s y 6 M12 62Q8 56 25 46;*face 48 42
+satellite|orbit|*r 38 38 24 24 gr;*r 8 40 24 20 b 2;*r 68 40 24 20 b 2;*l M32 50L38 50M62 50L68 50M50 38L50 24;*c 50 20 6 co;spark 18 18 7 w;spark 82 82 7 y
+space-rocket-moon|lift|c 24 26 16 y;c 20 22 3 o;c 30 32 2 o;*p w M70 34Q84 50 78 76L58 76Q52 50 70 34Z;*c 68 56 5 b;*p co M58 66L48 84L60 76Z;*p co M78 66L86 84L76 76Z
+magnet-physics|shake|*p co M22 16L40 16L40 52Q40 62 50 62Q60 62 60 52L60 16L78 16L78 54Q78 82 50 82Q22 82 22 54Z;*r 22 16 18 16 w 1;*r 60 16 18 16 w 1
+pendulum|sway|s k 6 M20 12L80 12;*s k 3 M50 12L50 68;*c 50 76 14 y
+prism-light|pulse|s w 6 M6 62L38 50;p lb M50 18L82 76L18 76Z;*s co 4 M62 48L94 40;*s y 4 M64 54L94 52;*s g 4 M66 60L94 64;*s b 4 M68 66L94 76
+lab-goggles|nod|*r 10 36 34 30 lb 12;*r 56 36 34 30 lb 12;*s k 5 M44 46Q50 40 56 46M10 46L4 40M90 46L96 40;*s w 3 M18 44L26 44M64 44L72 44
+research-paper|slide|doc 18 10 64 80 w;s k 5 M28 24L58 24;s gr 3 M28 36L72 36M28 44L72 44;r 28 52 20 24 lb 2;s gr 3 M54 56L72 56M54 66L72 66;*mag 58 68 13 y
+hypothesis|pulse|man 34 46 t;*cloud 66 28 .6 w;*t 66 28 18 v ?
+fossil-dig|sink|p br M8 60Q50 48 92 60L92 90L8 90Z;s w 4 M38 76Q52 62 60 76Q52 88 42 80Q40 72 50 72;*s br 8 M72 10L58 42;*p gr M50 36L66 46L56 60L46 52Z
+leaf-biology|sway|*p g M50 12Q86 30 78 62Q70 82 50 84Q30 82 22 62Q14 30 50 12Z;*s lg 4 M50 28L50 90M50 46L34 38M50 58L66 48M50 70L36 62
+volcano-geology|shake|p br M10 88L36 40L64 40L90 88Z;*p co M36 40L44 54L50 46L58 58L64 40Z;*c 40 24 10 gr;*c 56 18 12 gr;*c 66 30 8 gr
+weather-station|spin|s k 5 M50 46L50 88M34 88L66 88;*s k 4 M22 34L78 34M50 14L50 54;*c 20 34 9 co;*c 80 34 9 b;*c 50 14 9 y;c 50 34 6 gr
+ocean-study|sway|p b M6 58Q22 46 38 58Q54 70 70 58Q82 50 94 58L94 92L6 92Z;*p y M26 34Q26 22 40 22L66 22Q78 24 78 36Q78 48 66 48L40 48Q26 48 26 34Z;*c 44 35 6 w;*c 62 35 6 w;*l M52 22L52 12L62 12
+microchip-lab|blink|r 28 28 44 44 g 6;s k 4 M38 16L38 28M62 16L62 28M38 72L38 84M62 72L62 84M16 38L28 38M16 62L28 62M72 38L84 38M72 62L84 62;*c 50 50 9 y
+data-observation|slide|l M14 14L14 86L88 86;c 30 66 6 b;c 46 56 6 b;c 62 44 6 b;c 76 30 6 b;*s co 5 M18 76L86 24
+lab-mouse|hop|*e 46 62 26 18 w;*c 66 46 14 w;*c 60 30 9 pk;*c 78 34 9 pk;*c 72 46 2.5 k;*c 80 52 3 pk;*s pk 4 M20 64Q4 66 10 82
+quantum-orbit|orbit|c 50 50 34 n;s v 3 M16 50L84 50M50 16L50 84;*c 72 28 11 v;*c 28 72 8 t;c 50 50 7 co
