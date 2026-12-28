@@ -165,6 +165,24 @@
   "path": "icons/learning-book/learning-book.webp"
  },
  {
+  "name": "letter-c",
+  "title": "Letter C",
+  "about": "The letter C hops next to a spark.",
+  "words": [
+   "c",
+   "creative",
+   "initials",
+   "letters",
+   "spark",
+   "story",
+   "writing"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "letter-c.webp",
+  "path": "market/entries/letter-c.webp"
+ },
+ {
   "name": "letter-hop",
   "title": "Letter hop",
   "about": "A smiling letter hops out of an open envelope and drops back in.",
@@ -178,6 +196,314 @@
   "license": "CC0-1.0",
   "file": "icons/letter-hop/letter-hop.webp",
   "path": "icons/letter-hop/letter-hop.webp"
+ },
+ {
+  "name": "letter-i",
+  "title": "Letter I",
+  "about": "The letter I hops next to a rocket.",
+  "words": [
+   "i",
+   "initials",
+   "launch",
+   "letters",
+   "rocket",
+   "solo"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "letter-i.webp",
+  "path": "market/entries/letter-i.webp"
+ },
+ {
+  "name": "letter-j",
+  "title": "Letter J",
+  "about": "The letter J hops next to a flag.",
+  "words": [
+   "flag",
+   "goal",
+   "initials",
+   "j",
+   "letters",
+   "manager",
+   "product"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "letter-j.webp",
+  "path": "market/entries/letter-j.webp"
+ },
+ {
+  "name": "letter-n",
+  "title": "Letter N",
+  "about": "The letter N hops next to a coin.",
+  "words": [
+   "advice",
+   "business",
+   "coin",
+   "initials",
+   "letters",
+   "money",
+   "n"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "letter-n.webp",
+  "path": "market/entries/letter-n.webp"
+ },
+ {
+  "name": "letter-p",
+  "title": "Letter P",
+  "about": "The letter P hops next to a page.",
+  "words": [
+   "documents",
+   "initials",
+   "letters",
+   "notes",
+   "p",
+   "writer"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "letter-p.webp",
+  "path": "market/entries/letter-p.webp"
+ },
+ {
+  "name": "letter-w",
+  "title": "Letter W",
+  "about": "The letter W hops next to a set square.",
+  "words": [
+   "architect",
+   "initials",
+   "letters",
+   "ruler",
+   "structure",
+   "w"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "letter-w.webp",
+  "path": "market/entries/letter-w.webp"
+ },
+ {
+  "name": "letters-am",
+  "title": "Letters Am",
+  "about": "The letters Am hop next to a code badge.",
+  "words": [
+   "am",
+   "build",
+   "code",
+   "developer",
+   "initials",
+   "letters"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "letters-am.webp",
+  "path": "market/entries/letters-am.webp"
+ },
+ {
+  "name": "letters-an",
+  "title": "Letters An",
+  "about": "The letters An hop next to a play button.",
+  "words": [
+   "an",
+   "animation",
+   "initials",
+   "letters",
+   "motion",
+   "play"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "letters-an.webp",
+  "path": "market/entries/letters-an.webp"
+ },
+ {
+  "name": "letters-bd",
+  "title": "Letters BD",
+  "about": "The letters BD hop next to a cube.",
+  "words": [
+   "3d",
+   "bd",
+   "cube",
+   "director",
+   "initials",
+   "letters"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "letters-bd.webp",
+  "path": "market/entries/letters-bd.webp"
+ },
+ {
+  "name": "letters-bm",
+  "title": "Letters BM",
+  "about": "The letters BM hop next to a crown.",
+  "words": [
+   "bm",
+   "captain",
+   "crown",
+   "initials",
+   "lead",
+   "letters"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "letters-bm.webp",
+  "path": "market/entries/letters-bm.webp"
+ },
+ {
+  "name": "letters-cd",
+  "title": "Letters CD",
+  "about": "The letters CD hop next to a cloud.",
+  "words": [
+   "architect",
+   "cd",
+   "cloud",
+   "initials",
+   "letters"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "letters-cd.webp",
+  "path": "market/entries/letters-cd.webp"
+ },
+ {
+  "name": "letters-lf",
+  "title": "Letters LF",
+  "about": "The letters LF hop next to a game controller.",
+  "words": [
+   "controller",
+   "developer",
+   "game",
+   "initials",
+   "letters",
+   "lf"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "letters-lf.webp",
+  "path": "market/entries/letters-lf.webp"
+ },
+ {
+  "name": "letters-ma",
+  "title": "Letters Ma",
+  "about": "The letters Ma hop next to a magnifying glass.",
+  "words": [
+   "analyst",
+   "initials",
+   "letters",
+   "ma",
+   "research",
+   "search"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "letters-ma.webp",
+  "path": "market/entries/letters-ma.webp"
+ },
+ {
+  "name": "letters-mi",
+  "title": "Letters Mi",
+  "about": "The letters Mi hop next to a speech bubble.",
+  "words": [
+   "chat",
+   "guide",
+   "initials",
+   "letters",
+   "mi"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "letters-mi.webp",
+  "path": "market/entries/letters-mi.webp"
+ },
+ {
+  "name": "letters-mn",
+  "title": "Letters Mn",
+  "about": "The letters Mn hop next to a film clapper.",
+  "words": [
+   "clapper",
+   "film",
+   "initials",
+   "letters",
+   "mn",
+   "video"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "letters-mn.webp",
+  "path": "market/entries/letters-mn.webp"
+ },
+ {
+  "name": "letters-mu",
+  "title": "Letters Mu",
+  "about": "The letters Mu hop next to a shield.",
+  "words": [
+   "check",
+   "initials",
+   "letters",
+   "mu",
+   "quality",
+   "shield",
+   "test"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "letters-mu.webp",
+  "path": "market/entries/letters-mu.webp"
+ },
+ {
+  "name": "letters-sa",
+  "title": "Letters Sa",
+  "about": "The letters Sa hop next to a heart.",
+  "words": [
+   "design",
+   "heart",
+   "initials",
+   "letters",
+   "sa",
+   "user"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "letters-sa.webp",
+  "path": "market/entries/letters-sa.webp"
+ },
+ {
+  "name": "letters-sm",
+  "title": "Letters Sm",
+  "about": "The letters Sm hop next to a hammer.",
+  "words": [
+   "build",
+   "hammer",
+   "initials",
+   "letters",
+   "repair",
+   "sm",
+   "tools"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "letters-sm.webp",
+  "path": "market/entries/letters-sm.webp"
+ },
+ {
+  "name": "letters-so",
+  "title": "Letters So",
+  "about": "The letters So hop next to a check mark.",
+  "words": [
+   "check",
+   "done",
+   "initials",
+   "letters",
+   "so",
+   "tickets"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "letters-so.webp",
+  "path": "market/entries/letters-so.webp"
  },
  {
   "name": "marker-pencil",
@@ -277,6 +603,21 @@
   "license": "CC0-1.0",
   "file": "samples/round-face/out/round-face.webp",
   "path": "samples/round-face/out/round-face.webp"
+ },
+ {
+  "name": "server-care",
+  "title": "Server care",
+  "about": "A smiling server with a nurse cap sways.",
+  "words": [
+   "doctor",
+   "health",
+   "repair",
+   "server"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "server-care.webp",
+  "path": "market/entries/server-care.webp"
  },
  {
   "name": "stamp-press",
