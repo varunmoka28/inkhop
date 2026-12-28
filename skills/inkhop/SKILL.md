@@ -54,7 +54,7 @@ A recipe has tracks. A track names `parts` and the values that change, each as `
 
 `frames` is the length of the gesture, `frame_ms` the time per picture (40 is good), `rest_ms` the rest.
 
-Keep the gesture (`frames` times `frame_ms`) between 0.7 and 1.5 seconds and `rest_ms` between 9000 and 15000. The drawing must have no scripts, outside links or see-through background.
+Keep the gesture (`frames` times `frame_ms`) between 0.8 and 1.5 seconds, `frames` at most 49, and `rest_ms` between 9000 and 14800. The drawing must have no scripts, outside links or see-through background.
 
 A small move the other way before the main one, and a small overshoot after it, make it feel alive. Every track ends where it starts.
 
