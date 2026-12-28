@@ -2,6 +2,8 @@
 
 <p align="center">Hand-drawn icons that move, for channels, group chats and bots.</p>
 
+<p align="center"><a href="https://varunmoka28.github.io/inkhop/market/"><strong>Browse the icon market</strong></a></p>
+
 <p align="center">
   <a href="samples/paper-plane/"><img src="samples/gallery/paper-plane.gif" width="104" alt="A paper plane dips, banks and glides forward. Open the paper plane sample"></a>
   <a href="samples/headset-cube/"><img src="samples/gallery/headset-cube.gif" width="104" alt="A cube in headphones bobs to a beat. Open the headphones sample"></a>
@@ -19,6 +21,7 @@ Inkhop turns a layered SVG drawing and a short motion recipe into an animated We
   <a href="#from-drawing-to-motion">How it works</a> ·
   <a href="#set-an-icon-with-your-main-agent">Set an icon</a> ·
   <a href="#channel-icon-library">Channel icons</a> ·
+  <a href="#icon-market">Icon market</a> ·
   <a href="#openbot-alerts-on-mac">Mac alerts</a> ·
   <a href="#app-compatibility">App compatibility</a> ·
   <a href="#limits">Limits</a>
@@ -222,7 +225,8 @@ In [OpenBot](https://github.com/openbot-hub/openbot), the next step depends on w
 
 ## Icon market
 
-Browse, use and add moving icons: see [the icon market](market/README.md).
+- [Browse the icon market](https://varunmoka28.github.io/inkhop/market/): search, preview and download moving icons.
+- [Add your icon](market/README.md#add-your-icon): share one you drew.
 
 ## OpenBot alerts on Mac
 

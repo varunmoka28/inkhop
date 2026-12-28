@@ -117,16 +117,47 @@ def load(folder=HERE / 'entries'):
     return out
 
 
+def topics(entries):
+    """Words that at least two icons share, most used first; words picking the same icons give one button."""
+    found = {}
+    for x in entries:
+        for w in x['words']:
+            found.setdefault(w, set()).add(x['name'])
+    out, seen = [], []
+    for word, names in sorted(found.items(), key=lambda item: (-len(item[1]), item[0])):
+        if len(names) > 1 and names not in seen:
+            out.append(word)
+            seen.append(names)
+    return out[:10]
+
+
+def paper(path):
+    """The corner colour of a picture, so the card around it can be filled with the same."""
+    try:
+        with Image.open(ROOT / path) as image:
+            r, g, b, a = image.convert('RGBA').getpixel((2, 2))
+    except (OSError, IndexError):
+        return '#fffdf7'
+    return f'#{r:02x}{g:02x}{b:02x}' if a == 255 else '#fffdf7'
+
+
 def page(entries):
+    e = html.escape
     cards = []
     for x in entries:
-        e = html.escape
         src = e('../' + x['path'])
-        chips = ''.join(f'<button class="w">{w}</button>' for w in x['words'])
+        words = ''.join(f'<span class="w">{e(w)}</span>' for w in x['words'])
         text = e(' '.join([x['name'], x['title'], x['author'], *x['words']]).lower())
-        cards.append(f'<article data-t="{text}"><img src="{src}" alt="{e(x["about"])}" width="96" height="96">'
-                     f'<h2>{e(x["title"])}</h2><p>{chips}</p><a href="{src}" download>Download</a></article>')
-    return (HERE / 'template.html').read_text().replace('<!--CARDS-->', '\n'.join(cards))
+        cards.append(f'<article data-t="{text}" data-w="{e(" ".join(x["words"]))}">'
+                     f'<div class="art" style="background:{paper(x["path"])}">'
+                     f'<img src="{src}" alt="{e(x["about"])}" width="192" height="192" loading="lazy"></div>'
+                     f'<h3>{e(x["title"])}</h3><p class="words">{words}</p>'
+                     f'<a class="button" href="{src}" download aria-label="Download {e(x["title"])}">Download</a></article>')
+    buttons = ''.join(f'<button type="button" data-w="{e(w)}" aria-pressed="false">{e(w.capitalize())}</button>'
+                      for w in topics(entries))
+    count = f'{len(entries)} icon' + ('' if len(entries) == 1 else 's')
+    return ((HERE / 'template.html').read_text().replace('<!--TOPICS-->', buttons)
+            .replace('<!--COUNT-->', count).replace('<!--CARDS-->', '\n'.join(cards)))
 
 
 if __name__ == '__main__':

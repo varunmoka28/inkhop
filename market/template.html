@@ -2,42 +2,172 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Hand-drawn icons that move, free to reuse, for bots, channels and apps.">
 <title>InkHop icon market</title>
+<link rel="icon" href="../samples/pencil/out/pencil.png">
 <style>
-body{font-family:system-ui,sans-serif;margin:0;padding:24px;background:#f6f5f0;color:#1d1b20}
-h1{margin:0 0 4px}
-#q{font-size:18px;padding:12px;width:100%;max-width:420px;border:2px solid #1d1b20;border-radius:10px;margin:12px 0}
-main{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
-article{background:#fff;border-radius:14px;padding:12px;text-align:center}
-article[hidden],#none[hidden]{display:none}
-h2{font-size:16px;margin:8px 0}
-.w{font:inherit;font-size:13px;margin:2px;border:1px solid #ccc;border-radius:99px;background:none;cursor:pointer}
-#none{background:#fff;border-radius:14px;padding:16px;max-width:520px}
-pre{white-space:pre-wrap;background:#f6f5f0;padding:10px;border-radius:8px}
+:root{--paper:#f5efe1;--card:#fffdf7;--ink:#1d1b20;--quiet:#55505c}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);font-family:ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-serif;line-height:1.45}
+body{margin:0 auto;max-width:1208px;padding:0 16px 32px}
+[hidden]{display:none!important}
+html:not(.js) .needs-js{display:none!important}
+a{color:var(--ink);text-underline-offset:3px}
+:focus-visible{outline:3px solid #1d4ed8;outline-offset:3px}
+h1{font-size:clamp(40px,9vw,76px);line-height:1;letter-spacing:-.03em;margin:0 0 12px;font-weight:850}
+h2{font-size:clamp(24px,4vw,32px);line-height:1.15;margin:0 0 16px}
+header{padding:32px 0 24px}
+header p{font-size:clamp(17px,2.4vw,21px);margin:0 0 4px;max-width:40em}
+.links{display:flex;flex-wrap:wrap;column-gap:22px}
+.link{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+button,.button{font:inherit;font-weight:700;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:999px;min-height:46px;padding:8px 18px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+button:hover,.button:hover{background:#fff0b8}
+button[aria-pressed=true],button[aria-pressed=true]:hover{background:var(--ink);color:var(--card)}
+#q{width:100%;font:inherit;font-size:20px;color:var(--ink);background:var(--card);border:3px solid var(--ink);border-radius:999px;padding:12px 22px;min-height:56px;scroll-margin-top:12px}
+#q::placeholder{color:var(--quiet)}
+#topics{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+@media(max-width:639px){#topics{flex-wrap:nowrap;overflow-x:auto;margin:8px -16px 0;padding:6px 16px}#topics button{flex:none}}
+@media(pointer:coarse){#topics{scrollbar-width:none}}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;margin:14px 0 12px}
+@media(max-width:639px){.bar{margin:6px 0 12px}}
+#count{font-weight:650;margin:0}
+#count:focus{outline:none}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:640px){main{grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:18px}}
+article{display:flex;flex-direction:column;min-width:0;background:var(--card);border:2.5px solid var(--ink);border-radius:20px;overflow:hidden;text-align:center;box-shadow:0 3px 0 var(--ink)}
+article:hover,article:focus-within{box-shadow:0 6px 0 var(--ink)}
+.art{display:grid;place-items:center;padding:8px;border-bottom:2.5px solid var(--ink)}
+.art>*{grid-area:1/1;width:100%;max-width:176px;height:auto;aspect-ratio:1}
+.paused .art img{visibility:hidden}
+h3{font-size:17px;line-height:1.2;margin:10px 8px 2px;overflow-wrap:anywhere}
+.words{display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;column-gap:4px;margin:0 6px 8px;flex:1;color:var(--quiet);font-size:13px}
+.w{overflow-wrap:anywhere;padding:1px 4px}
+button.w{font-weight:400;font-size:13px;color:var(--quiet);background:none;border:0;border-radius:6px;min-height:24px;text-decoration:underline;text-decoration-color:#bdb6a6;text-underline-offset:3px}
+button.w:hover{color:var(--ink);text-decoration-color:var(--ink);background:none}
+article .button{margin:0 10px 12px;background:var(--paper)}
+article .button:hover{background:#fff0b8}
+.panel{background:var(--card);border:2.5px solid var(--ink);border-radius:24px;padding:24px 20px}
+pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);border-radius:12px;padding:14px;margin:0 0 14px;user-select:all}
+#add{margin-top:40px;scroll-margin-top:12px}
+ol{padding-left:1.3em;margin:0 0 18px;max-width:38em}
+li{margin-bottom:8px}
+footer{margin-top:28px;color:var(--quiet)}
+footer p{margin:0 0 4px}
+@media(min-width:640px){body{padding:0 24px 48px}header{padding:56px 0 32px}.panel{padding:32px}}
 </style>
+<script>document.documentElement.classList.add('js');</script>
+<header>
 <h1>InkHop icon market</h1>
-<p>Moving icons, free to reuse (CC0). Search a word, or tap one under an icon to see what connects. <a href="README.md">Add yours</a></p>
-<input id="q" type="search" placeholder="video, chat, team..." aria-label="Search icons">
-<p id="count" aria-live="polite"></p>
-<div id="none" hidden>
-<p>No icon for this word yet. Ask your agent to make one:</p>
+<p>Hand-drawn icons that move. Free for your bots, channels and apps.</p>
+<div class="links">
+<a class="link" href="https://github.com/varunmoka28/inkhop">InkHop on GitHub</a>
+<a class="link" href="#add">Add your icon</a>
+</div>
+</header>
+<div class="needs-js">
+<input id="q" type="search" enterkeyhint="search" placeholder="Search: video, chat, team..." aria-label="Search icons" autocomplete="off">
+<div id="topics" role="group" aria-label="Topics">
+<button type="button" data-w="" aria-pressed="true">All</button>
+<!--TOPICS-->
+</div>
+</div>
+<div class="bar">
+<p id="count" role="status" tabindex="-1"><!--COUNT--></p>
+<button id="pause" class="needs-js" type="button">Pause motion</button>
+</div>
+<div id="none" class="panel" hidden>
+<h2>No icon for this word yet</h2>
+<p>Ask your agent to make one. Copy this:</p>
 <pre id="ask"></pre>
+<button id="copy" type="button">Copy</button>
 </div>
 <main>
 <!--CARDS-->
 </main>
+<section id="add" class="panel">
+<h2>Add yours</h2>
+<ol>
+<li>Fork InkHop on GitHub (that makes your own copy).</li>
+<li>Put your moving icon and a few words about it in the market folder.</li>
+<li>Send it back as a pull request (a request to add it).</li>
+</ol>
+<a class="button" href="https://github.com/varunmoka28/inkhop/blob/main/market/README.md#add-your-icon">How to add your icon</a>
+</section>
+<footer>
+<p>Every icon here is free to reuse for anything, no credit needed (CC0).</p>
+<nav class="links">
+<a class="link" href="https://github.com/varunmoka28/inkhop#set-an-icon-with-your-main-agent">How to set an icon</a>
+<a class="link" href="catalogue.json">Catalogue for apps</a>
+<a class="link" href="https://github.com/varunmoka28/inkhop">GitHub</a>
+</nav>
+</footer>
 <script>
-const q = document.getElementById('q'), cards = [...document.querySelectorAll('article')];
-function show() {
-  const words = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
-  let n = 0;
-  for (const c of cards) { c.hidden = !words.every(w => c.dataset.t.includes(w)); n += !c.hidden; }
-  document.getElementById('count').textContent = n + (n === 1 ? ' icon' : ' icons');
-  document.getElementById('none').hidden = n > 0;
-  document.getElementById('ask').textContent = 'Use the InkHop skill to make a moving icon for "' + q.value.trim() + '". Show me the preview before using it.';
+const $ = id => document.getElementById(id);
+const q = $('q'), cards = [...document.querySelectorAll('article')];
+let word = '';                                   // set by a topic or a word: that exact word only
+
+for (const span of document.querySelectorAll('span.w')) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'w'; b.textContent = span.textContent; b.dataset.w = span.textContent;
+  span.replaceWith(b);
 }
-q.addEventListener('input', show);
-document.addEventListener('click', e => { if (e.target.classList.contains('w')) { q.value = e.target.textContent; show(); scrollTo(0, 0); } });
+
+function show() {
+  const parts = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  let n = 0;
+  for (const c of cards) {
+    c.hidden = !(word ? c.dataset.w.split(' ').includes(word) : parts.every(p => c.dataset.t.includes(p)));
+    n += !c.hidden;
+  }
+  $('count').textContent = n + (n === 1 ? ' icon' : ' icons');
+  $('none').hidden = n > 0;
+  $('ask').textContent = 'Use the InkHop skill to make a moving icon for "' + q.value.trim() + '". Show me the preview before using it.';
+  $('copy').textContent = 'Copy';
+  for (const b of $('topics').children) b.setAttribute('aria-pressed', b.dataset.w === word && (word !== '' || !parts.length));
+}
+// The focus goes to the count, not into the field: a phone would cover the icons with its keyboard.
+function toIcons() { $('count').focus({preventScroll: true}); q.scrollIntoView({block: 'start'}); }
+q.addEventListener('input', () => { word = ''; show(); });
+q.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) toIcons(); });
+document.addEventListener('click', e => {
+  const b = e.target.closest('button[data-w]');
+  if (!b) return;
+  q.value = word = b.dataset.w;
+  show();
+  if (b.classList.contains('w')) toIcons();
+});
+$('copy').addEventListener('click', () => {
+  const done = () => { $('copy').textContent = 'Copied'; };
+  const byHand = () => {
+    getSelection().selectAllChildren($('ask'));
+    if (document.execCommand('copy')) done(); else $('copy').textContent = 'Selected: copy it now';
+  };
+  if (navigator.clipboard) navigator.clipboard.writeText($('ask').textContent).then(done, byHand); else byHand();
+});
+
+// Pause: hide each moving picture and show its first frame on a canvas instead.
+let paused = false;
+function still(img) {
+  if (!paused || !img.complete || !img.naturalWidth || img.nextElementSibling) return;
+  const c = document.createElement('canvas');
+  c.width = img.naturalWidth; c.height = img.naturalHeight;
+  c.setAttribute('role', 'img'); c.setAttribute('aria-label', img.alt);
+  c.getContext('2d').drawImage(img, 0, 0);
+  img.after(c);
+}
+function setPaused(on) {
+  paused = on;
+  document.documentElement.classList.toggle('paused', on);
+  $('pause').textContent = on ? 'Play motion' : 'Pause motion';
+  for (const img of document.querySelectorAll('.art img')) {
+    if (on) still(img); else if (img.nextElementSibling) img.nextElementSibling.remove();
+  }
+}
+for (const img of document.querySelectorAll('.art img')) img.addEventListener('load', () => still(img));
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+$('pause').addEventListener('click', () => setPaused(!paused));
+calm.addEventListener('change', () => setPaused(calm.matches));
+setPaused(calm.matches);
 show();
 </script>
 </html>
