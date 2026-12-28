@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round">
+ <rect width="100" height="100" fill="#e4f6b9"/>
+ <g id="world" stroke="#28222b">
+  <path class="ink-main" stroke-width="4.5" fill="#65acff" d="M45 13 C63 13 77 27 77 45 C77 63 63 77 45 77 C27 77 12 64 13 45 C13 27 27 14 45 13Z"/>
+  <path fill="none" stroke-width="3.9" d="M45 14 C24 23 25 67 45 76 C65 66 66 24 45 14Z M15 45 Q44 48 75 45 M21 25 Q44 35 69 25 M20 64 Q42 54 68 64"/>
+ </g>
+ <g id="flash" fill="none" stroke="#28222b" stroke-width="7">
+  <path d="M46 46l-6 -6 M54 42l2 -9 M42 54l-9 2"/>
+  <path stroke="#ffca41" stroke-width="3.3" d="M46 46l-6 -6 M54 42l2 -9 M42 54l-9 2"/>
+ </g>
+ <g id="pointer">
+  <path class="ink-main" stroke="#28222b" stroke-width="4.5" fill="#fffaf0" d="M52 52 Q66 56 85 64 L74 69 L83 78 L76 85 L67 75 L62 85 Q56 68 52 52Z"/>
+ </g>
+</svg>

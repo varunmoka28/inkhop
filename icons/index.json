@@ -53,5 +53,10 @@
   "name": "film-friends",
   "title": "Film friends",
   "about": "Three friends pop up behind a strip of film."
+ },
+ {
+  "name": "globe-tap",
+  "title": "Globe tap",
+  "about": "A pointer taps a globe and it springs back."
  }
 ]

@@ -15,6 +15,7 @@ Hand-drawn icons that move, made for channel pictures. The artwork is [CC0](LICE
 | <img src="branching-flask/branching-flask.webp" width="96" alt="A lab flask with a branching pattern wobbles."> | **Branching flask**<br>A lab flask with a branching pattern wobbles. | [WebP](branching-flask/branching-flask.webp) · [SVG](branching-flask/branching-flask.svg) · [source](branching-flask/source.py) |
 | <img src="clapper/clapper.webp" width="96" alt="A film clapperboard claps."> | **Clapperboard**<br>A film clapperboard claps. | [WebP](clapper/clapper.webp) · [SVG](clapper/clapper.svg) · [recipe](clapper/clapper.json) |
 | <img src="film-friends/film-friends.webp" width="96" alt="Three friends pop up behind a strip of film."> | **Film friends**<br>Three friends pop up behind a strip of film. | [WebP](film-friends/film-friends.webp) · [SVG](film-friends/film-friends.svg) · [source](film-friends/source.py) |
+| <img src="globe-tap/globe-tap.webp" width="96" alt="A pointer taps a globe and it springs back."> | **Globe tap**<br>A pointer taps a globe and it springs back. | [WebP](globe-tap/globe-tap.webp) · [SVG](globe-tap/globe-tap.svg) · [recipe](globe-tap/globe-tap.json) |
 
 Each picture rests on its first frame for a few seconds, moves, and repeats.
 
