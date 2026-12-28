@@ -14,7 +14,7 @@ This add-on is optional. Installing Inkhop does not turn it on, and nothing make
 1. Get the files:
 
    ```
-   git clone --branch v0.2.0 https://github.com/varunmoka28/inkhop
+   git clone --branch v0.2.1 https://github.com/varunmoka28/inkhop
    cd inkhop/addons/openbot-mac
    ```
 
