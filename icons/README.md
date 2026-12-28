@@ -16,6 +16,10 @@ Hand-drawn icons that move, made for channel pictures. The artwork is [CC0](LICE
 | <img src="clapper/clapper.webp" width="96" alt="A film clapperboard claps."> | **Clapperboard**<br>A film clapperboard claps. | [WebP](clapper/clapper.webp) · [SVG](clapper/clapper.svg) · [recipe](clapper/clapper.json) |
 | <img src="film-friends/film-friends.webp" width="96" alt="Three friends pop up behind a strip of film."> | **Film friends**<br>Three friends pop up behind a strip of film. | [WebP](film-friends/film-friends.webp) · [SVG](film-friends/film-friends.svg) · [source](film-friends/source.py) |
 | <img src="globe-tap/globe-tap.webp" width="96" alt="A pointer taps a globe and it springs back."> | **Globe tap**<br>A pointer taps a globe and it springs back. | [WebP](globe-tap/globe-tap.webp) · [SVG](globe-tap/globe-tap.svg) · [recipe](globe-tap/globe-tap.json) |
+| <img src="bell-hop/bell-hop.webp" width="96" alt="A bell hops up once and rings."> | **Bell hop**<br>A bell hops up once and rings. | [WebP](bell-hop/bell-hop.webp) · [SVG](bell-hop/bell-hop.svg) · [recipe](bell-hop/bell-hop.json) |
+| <img src="card-fan/card-fan.webp" width="96" alt="The front card pops up out of a fan of three cards."> | **Card fan**<br>The front card pops up out of a fan of three cards. | [WebP](card-fan/card-fan.webp) · [SVG](card-fan/card-fan.svg) · [recipe](card-fan/card-fan.json) |
+| <img src="stamp-press/stamp-press.webp" width="96" alt="A hand stamp presses once onto a card."> | **Stamp press**<br>A hand stamp presses once onto a card. | [WebP](stamp-press/stamp-press.webp) · [SVG](stamp-press/stamp-press.svg) · [recipe](stamp-press/stamp-press.json) |
+| <img src="letter-hop/letter-hop.webp" width="96" alt="A smiling letter hops out of an open envelope and drops back in."> | **Letter hop**<br>A smiling letter hops out of an open envelope and drops back in. | [WebP](letter-hop/letter-hop.webp) · [SVG](letter-hop/letter-hop.svg) · [recipe](letter-hop/letter-hop.json) |
 
 Each picture rests on its first frame for a few seconds, moves, and repeats.
 

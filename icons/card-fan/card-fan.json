@@ -1,0 +1,9 @@
+{
+ "version":1,"name":"card-fan","gesture":"The front card pops up out of the fan and drops back.","drawing":"card-fan.svg",
+ "size":192,"loop":"rest","frames":30,"frame_ms":40,"rest_ms":9900,
+ "tracks":[
+  {"parts":["front"],"pivot":[50,62],"y":[[0,0],[5,3],[11,-15],[17,-14],[22,2],[26,-1],[30,0]],"scale":[[0,1],[5,0.95],[11,1.05],[17,1.04],[22,0.97],[26,1],[30,1]],"rotate":[[0,0],[11,-4],[15,3],[18,0],[30,0]]},
+  {"parts":["left"],"pivot":[50,80],"rotate":[[0,0],[6,0],[12,-4],[18,-3],[24,1.5],[30,0]]},
+  {"parts":["right"],"pivot":[50,80],"rotate":[[0,0],[6,0],[12,4],[18,3],[24,-1.5],[30,0]]}
+ ]
+}

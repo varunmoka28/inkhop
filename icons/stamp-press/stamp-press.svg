@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round">
+ <rect width="100" height="100" fill="#eadcc6"/>
+ <g id="card" stroke="#28222b">
+  <path class="ink-main" stroke-width="4.5" fill="#fffaf0" d="M23 62 Q50 61 77 62 Q82 62 82 67 L81 81 Q81 86 76 86 Q50 87 24 86 Q19 86 19 81 L18 67 Q18 62 23 62Z"/>
+  <path fill="#45d5ad" stroke-width="3.2" d="M34 69 Q50 68 66 69 L66 78 Q50 79 34 78Z"/>
+ </g>
+ <g id="burst" fill="none" stroke="#28222b" stroke-width="4">
+  <path d="M18 54 L9 50 M19 45 L13 38 M82 54 L91 50 M81 45 L87 38"/>
+ </g>
+ <g id="stamp" stroke="#28222b">
+  <path class="ink-main" stroke-width="4.5" fill="#ff624a" d="M43 23 Q46 30 42 36 L58 36 Q54 30 57 23Z"/>
+  <path class="ink-main" stroke-width="4.5" fill="#ff624a" d="M50 7 C57 7 62 11 62 17 C62 23 57 27 50 27 C43 27 38 23 38 17 C38 11 43 7 50 7Z"/>
+  <path class="ink-main" stroke-width="4.5" fill="#ffc044" d="M33 35 Q50 34 67 35 Q71 36 71 40 L71 47 L29 47 L29 40 Q29 36 33 35Z"/>
+  <path class="ink-main" stroke-width="4.5" fill="#65acff" d="M27 47 Q50 46 73 47 L72 53 Q50 54 28 53Z"/>
+  <path fill="none" stroke="#fffaf0" stroke-width="2.6" d="M43 16 Q44 12 49 11 M34 41 L42 41"/>
+ </g>
+</svg>

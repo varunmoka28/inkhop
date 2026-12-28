@@ -58,5 +58,25 @@
   "name": "globe-tap",
   "title": "Globe tap",
   "about": "A pointer taps a globe and it springs back."
+ },
+ {
+  "name": "bell-hop",
+  "title": "Bell hop",
+  "about": "A bell hops up once and rings."
+ },
+ {
+  "name": "card-fan",
+  "title": "Card fan",
+  "about": "The front card pops up out of a fan of three cards."
+ },
+ {
+  "name": "stamp-press",
+  "title": "Stamp press",
+  "about": "A hand stamp presses once onto a card."
+ },
+ {
+  "name": "letter-hop",
+  "title": "Letter hop",
+  "about": "A smiling letter hops out of an open envelope and drops back in."
  }
 ]

@@ -1,0 +1,9 @@
+{
+ "version":1,"name":"letter-hop","gesture":"The letter hops out of the open envelope and drops back in.","drawing":"letter-hop.svg",
+ "size":192,"loop":"rest","frames":28,"frame_ms":40,"rest_ms":9900,
+ "tracks":[
+  {"parts":["letter"],"pivot":[50,50],"y":[[0,0],[5,4],[11,-18],[15,-19],[21,2],[24,-1.5],[28,0]],"rotate":[[0,0],[5,0],[11,-7],[16,5],[21,0],[28,0]]},
+  {"parts":["back","front"],"pivot":[50,82],"scale":[[0,1],[5,0.95],[10,1.03],[15,1],[21,0.96],[25,1.01],[28,1]]},
+  {"parts":["burst"],"accent":true,"show":[10,17],"pivot":[50,40],"scale":[[0,1],[10,0.92],[14,1.02],[17,1.03],[28,1]]}
+ ]
+}

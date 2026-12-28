@@ -1,0 +1,9 @@
+{
+ "version":1,"name":"stamp-press","gesture":"The hand stamp presses once onto the card and lifts again.","drawing":"stamp-press.svg",
+ "size":192,"loop":"rest","frames":28,"frame_ms":40,"rest_ms":9900,
+ "tracks":[
+  {"parts":["stamp"],"pivot":[50,53],"y":[[0,0],[6,-4],[10,12],[14,12],[19,-3],[23,1],[28,0]],"rotate":[[0,0],[6,-7],[10,0],[28,0]]},
+  {"parts":["card"],"pivot":[50,86],"scale":[[0,1],[9,1],[11,0.95],[14,0.97],[18,1.02],[22,1],[28,1]]},
+  {"parts":["burst"],"accent":true,"show":[10,17],"pivot":[50,54],"scale":[[0,1],[10,0.92],[14,1.05],[17,1.08],[28,1]]}
+ ]
+}

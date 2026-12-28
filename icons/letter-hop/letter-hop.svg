@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round">
+ <rect width="100" height="100" fill="#ffc7bd"/>
+ <g id="back" stroke="#28222b">
+  <path class="ink-main" stroke-width="4.5" fill="#3f87dc" d="M18 49 Q34 33 47 21 Q50 18 53 21 Q66 33 82 49 L81 79 Q50 81 19 79Z"/>
+ </g>
+ <g id="letter" stroke="#28222b">
+  <path class="ink-main" stroke-width="4.5" fill="#fffaf0" d="M31 31 Q50 30 69 31 Q72 31 72 35 L71 68 L29 68 L28 35 Q28 31 31 31Z"/>
+  <path fill="none" stroke-width="5" d="M42 41 L42 42 M58 41 L58 42"/>
+  <path fill="none" stroke-width="3.6" d="M43 49 Q50 55 57 49"/>
+ </g>
+ <g id="front" stroke="#28222b">
+  <path class="ink-main" stroke-width="4.5" fill="#65acff" d="M18 49 Q34 60 47 68 Q50 70 53 68 Q66 60 82 49 L81 78 Q81 82 77 82 Q50 83 23 82 Q19 82 19 78Z"/>
+  <path fill="none" stroke-width="3.4" d="M22 79 L40 64 M78 79 L60 64"/>
+ </g>
+ <g id="burst" fill="none" stroke="#28222b" stroke-width="4">
+  <path d="M20 35 L13 31 M25 25 L20 19 M80 35 L87 31 M75 25 L80 19"/>
+ </g>
+</svg>
