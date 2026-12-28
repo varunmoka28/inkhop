@@ -1,0 +1,57 @@
+[
+ {
+  "name": "two-bubbles",
+  "title": "Two bubbles",
+  "about": "A tick bubble and a cross bubble bump and spring apart."
+ },
+ {
+  "name": "puzzle-hands",
+  "title": "Puzzle hands",
+  "about": "Two hands fit a puzzle piece."
+ },
+ {
+  "name": "friendly-handshake",
+  "title": "High five",
+  "about": "Two friends raise their open hands and high-five."
+ },
+ {
+  "name": "marker-pencil",
+  "title": "Marker pencil",
+  "about": "A pencil leaves a short thick mark."
+ },
+ {
+  "name": "puzzle-friends",
+  "title": "Puzzle friends",
+  "about": "Four puzzle friends click together."
+ },
+ {
+  "name": "window-panels",
+  "title": "Window panels",
+  "about": "Layout panels lift out of a window and snap back."
+ },
+ {
+  "name": "learning-book",
+  "title": "Learning book",
+  "about": "A graduation cap hops above an open book."
+ },
+ {
+  "name": "folder-star",
+  "title": "Folder star",
+  "about": "A star pops out of a folder."
+ },
+ {
+  "name": "branching-flask",
+  "title": "Branching flask",
+  "about": "A lab flask with a branching pattern wobbles."
+ },
+ {
+  "name": "clapper",
+  "title": "Clapperboard",
+  "about": "A film clapperboard claps."
+ },
+ {
+  "name": "film-friends",
+  "title": "Film friends",
+  "about": "Three friends pop up behind a strip of film."
+ }
+]

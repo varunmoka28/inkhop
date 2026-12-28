@@ -18,6 +18,7 @@ Inkhop turns a layered SVG drawing and a short motion recipe into an animated We
   <a href="#install">Install</a> ·
   <a href="#from-drawing-to-motion">How it works</a> ·
   <a href="#set-an-icon-with-your-main-agent">Set an icon</a> ·
+  <a href="#channel-icon-library">Channel icons</a> ·
   <a href="#openbot-alerts-on-mac">Mac alerts</a> ·
   <a href="#app-compatibility">App compatibility</a> ·
   <a href="#limits">Limits</a>
@@ -215,6 +216,10 @@ In [OpenBot](https://github.com/openbot-hub/openbot), the next step depends on w
 
 </details>
 
+## Channel icon library
+
+[`icons/`](icons/) holds finished channel pictures you can download and reuse: animated WebP files, their drawings and the code that makes them. The [index](icons/README.md) shows every one, and explains how to change an icon or add a new one. The artwork is [CC0](icons/LICENSE.md).
+
 ## OpenBot alerts on Mac
 
 The optional [Mac add-on](addons/openbot-mac/README.md) watches for new OpenBot question cards and requests marked `INKHOP ASK`. It chimes once, names the caller and reads the question. A silent card with a moving icon stays on screen. Click an agent card to open its chat. A channel card names the channel and thread for you to select in OpenBot. Dismissing a card never answers the question or grants approval.
@@ -275,4 +280,4 @@ for t in tests/fix/test_*.py; do python "$t" || break; done
 
 ## Licence
 
-The code uses the [MIT licence](LICENSE). The sample artwork, recipes and icons are [CC0](samples/LICENSE.md).
+The code uses the [MIT licence](LICENSE). The sample artwork, recipes and icons are [CC0](samples/LICENSE.md). The channel icon library has [its own note](icons/LICENSE.md): artwork and recipes are CC0, its code is MIT.

@@ -77,3 +77,20 @@ Fix one fault at a time, then repeat steps 4 and 5. At most 5 rounds. Stop earli
 
 ## 7. Report
 Give the files, the marks, the judge's answers and every fault that is left. Do not upload or publish the icon unless the user asks.
+
+## 8. Keep a public icon library in step
+Only for a library owner who has asked for their channel icons to be published, working in their copy of the Inkhop repository. Then this step is required after every new or revised channel icon, and the icon is not delivered until it is done.
+
+Start from a fresh copy of the current public `main` and note its full commit id (`git rev-parse HEAD`).
+
+```
+python3 -B icons/update.py add NAME --webp out/name.webp --svg name.svg --recipe name.json --title "TITLE" --about "ONE LINE"
+python3 -B icons/update.py pending --base COMMIT
+```
+
+- Use a generic artwork name and title. Never put a channel name, a private path or private data in them or in the files.
+- The files must be named `NAME.webp`, `NAME.svg` and `NAME.json` in the library, and the recipe must name `NAME.svg` as its `drawing`. For an icon made by your own code, use `--source source.py` instead of `--recipe`.
+- `pending` lists the library files to upload. Have the change reviewed, publish only the reviewed files that belong to it, with the owner's permission, then run `pending` again with the same commit. It must report nothing waiting.
+- The first publication also needs `README.md` and this skill: compare them separately with `python3 -B icons/update.py pending --docs --base COMMIT`.
+- If a command says STALE, publish nothing. Start again from a fresh copy of `main`, add the icon again and have it reviewed again. Never retry a stale change automatically.
+- If a command is refused or publishing fails, say so in your report and keep the step open.
