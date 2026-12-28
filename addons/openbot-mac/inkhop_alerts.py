@@ -1,0 +1,713 @@
+#!/usr/bin/env python3
+"""Inkhop OpenBot alerts for Mac: one call per new question, plus a quiet card until it is handled.
+
+Reads the local OpenBot database (read only) and, if you name one, a local open.json file.
+It uses no network, and it never answers, approves or sends anything. The optional Kokoro voice runs
+model files that you supply, on this Mac. The watcher itself uses only the standard library and runs on the Python that comes with the Mac developer tools (3.9 or newer).
+"""
+import argparse
+import ctypes
+import hashlib
+import json
+import os
+import re
+import secrets
+import signal
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import time
+import wave
+from datetime import datetime, timedelta, timezone
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DEFAULT_DB = os.path.expanduser("~/Library/Application Support/OpenBot/openbot.db")
+DEFAULT_STATE = os.path.expanduser("~/Library/Application Support/Inkhop Alerts")
+SAMPLES = os.path.normpath(os.path.join(HERE, "..", "..", "samples"))
+
+CHIMES = ("Ping", "Glass", "Tink")
+ICONS = ("pencil", "clapper", "paper-plane", "headset-cube", "round-face")
+NEEDS = ("approval", "review", "answer")
+GENERIC_PROMPT = "A question card waits for you. Open that chat to read it."
+
+WINDOW = timedelta(days=7)             # how far back the database is read
+FEED_MAX_AGE = 20 * 60                 # seconds; an older feed starts no new call
+FEED_MAX_BYTES = 1024 * 1024
+KEEP = 7 * 86400                       # how long "already called" and "dismissed" are remembered
+QUESTION_CHARS = 250
+SOUND_LIMIT = 29.0                     # seconds; macOS system sounds are meant to be 30 seconds or shorter
+STOP_WAIT = 30                         # seconds that `stop` waits for the watcher to leave
+ANSWER_TYPES = (None, "agentMessage", "final_answer")   # OpenBot's plain agent answers
+
+SAFE_LINK = re.compile(
+    r"openbot://chat/(?:local|[A-Za-z0-9-]{1,64})/[A-Za-z0-9][A-Za-z0-9_-]{0,126}"
+    r"(?:\?thread=[A-Za-z0-9_-]{1,200})?")
+ASK = re.compile(r"INKHOP ASK ([A-Za-z0-9][A-Za-z0-9._-]{0,63})(?: \[(approval|review|answer)\])?: (\S.*)")
+DONE = re.compile(r"INKHOP DONE ([A-Za-z0-9][A-Za-z0-9._-]{0,63})\s*")
+FENCE = re.compile(r" {0,3}(`{3,}|~{3,})")
+
+
+class SourceError(Exception):
+    """A source could not be read. The last good list stays."""
+
+
+class Stop(BaseException):
+    """Raised by SIGINT and SIGTERM so that cleanup runs."""
+
+
+def digest(text):
+    return hashlib.sha256(text.encode("utf-8", "replace")).hexdigest()[:16]
+
+
+def clean(text, limit=QUESTION_CHARS):
+    """One plain line. Removes speech commands such as [[volm 1]] and control characters."""
+    if not isinstance(text, str):
+        return ""
+    text = re.sub(r"\[\[.*?\]\]", " ", text, flags=re.S).replace("[[", " ").replace("]]", " ")
+    text = "".join(c if c.isprintable() else " " for c in text)
+    return " ".join(text.split())[:limit]
+
+
+def safe_link(link):
+    return link if isinstance(link, str) and SAFE_LINK.fullmatch(link) else ""
+
+
+def markers(text):
+    """Yield ("ask", id, needs, question) and ("done", id). Lines inside code blocks are ignored."""
+    fence = ""
+    for line in (text or "").splitlines():
+        found = FENCE.match(line)
+        if fence:
+            if found and found.group(1).startswith(fence) and not line[found.end():].strip():
+                fence = ""
+            continue
+        if found:
+            fence = found.group(1)
+            continue
+        ask = ASK.fullmatch(line.rstrip())
+        if ask:
+            yield ("ask", ask.group(1), ask.group(2) or "answer", ask.group(3))
+            continue
+        done = DONE.fullmatch(line)
+        if done:
+            yield ("done", done.group(1))
+
+
+def item(key, caller, needs, question, link="", channel="", thread=""):
+    return {"key": key, "caller": clean(caller, 80) or "OpenBot", "needs": needs if needs in NEEDS else "answer",
+            "question": clean(question), "link": safe_link(link), "channel": clean(channel, 120),
+            "thread": clean(thread, 120)}
+
+
+def _object(text):
+    try:
+        value = json.loads(text)
+    except (TypeError, ValueError):
+        return {}
+    return value if isinstance(value, dict) else {}
+
+
+def _dict(value):
+    return value if isinstance(value, dict) else {}
+
+
+def request_tag(request):
+    """OpenBot request ids are numbers (0 included) or strings. Returns "" for anything else."""
+    if type(request) is int:
+        return "n%d" % request
+    if isinstance(request, str) and request:
+        return "s" + request
+    return ""
+
+
+def question_text(questions):
+    """The words of a prompt card. A secret prompt is never shown or spoken."""
+    if not isinstance(questions, list) or any(_dict(q).get("isSecret") for q in questions):
+        return GENERIC_PROMPT
+    words = " ".join(filter(None, (clean(_dict(q).get("question")) for q in questions)))
+    return words or GENERIC_PROMPT
+
+
+def normal_answer(message):
+    return (message.get("status") == "completed" and message.get("itemType") in ANSWER_TYPES
+            and not message.get("questionPrompt") and not message.get("subagents") and not message.get("plan"))
+
+
+def _read_db(db, since):
+    channels = {c: _object(j) for c, j in db.execute("select channel_id, channel_json from projection_channels")}
+    names = {a: _object(j).get("name") for a, j in db.execute("select agent_id, agent_json from projection_agents")}
+    titles = {t: (a, n) for t, a, n in db.execute("select thread_id, agent_id, title from projection_threads")}
+    sidebar, archived = {}, set()
+    for t, title, archived_at in db.execute("select thread_id, title, archived_at from projection_agent_threads"):
+        sidebar[t] = title
+        if archived_at is not None:
+            archived.add(t)
+    contexts, sessions = {}, {}             # internal channel thread <-> (channel, agent)
+    for cid, agent, tid in db.execute("select channel_id, agent_id, thread_id from projection_channel_contexts"):
+        contexts[tid] = (cid, agent)
+        sessions[(cid, agent)] = tid
+
+    def root(cid):
+        parent = channels.get(cid, {}).get("parentChannelId")
+        return channels.get(parent) if parent else None
+
+    def closed_channel(cid):
+        return cid not in channels or bool(channels[cid].get("archived") or (root(cid) or {}).get("archived"))
+
+    def channel_place(cid, agent):
+        """Caller name, link, channel name and channel sub-thread."""
+        channel, parent = channels[cid], root(cid)
+        top = parent or channel
+        name = top.get("name") or "channel"
+        sub = (channel.get("name") or "") if parent else ""
+        lead = top.get("leadAgentId")
+        caller = "%s in #%s%s" % (names.get(agent) or "an agent", name, " > " + sub if sub else "")
+        return (caller, "openbot://chat/local/%s" % lead if lead else "", name, sub)
+
+    def thread_place(tid):
+        agent = titles.get(tid, ("", ""))[0]
+        bot = names.get(agent) or "an agent"
+        main = tid == "openbot-thread-%s" % agent
+        caller = "chat with %s" % bot if main else "%s (%s)" % (sidebar.get(tid) or titles.get(tid, ("", ""))[1]
+                                                                 or "a thread", bot)
+        link = "openbot://chat/local/%s%s" % (agent, "" if main else "?thread=" + tid) if agent else ""
+        return (caller, link, "", "")
+
+    asked = {}          # (place, author, question id) -> (needs, question, place details); only DONE closes one
+    found, done, pending = {}, set(), {}    # prompt cards, by (thread, turn, request)
+
+    def note(place, author, text, details):
+        for marker in markers(text):
+            key = (place, author, marker[1])
+            if marker[0] == "ask":
+                asked[key] = (marker[2], clean(marker[3]), details)
+            else:
+                asked.pop(key, None)
+
+    def card(tid, turn, message, details, gone):
+        prompt = _dict(message.get("questionPrompt"))
+        tag = request_tag(prompt.get("requestId"))
+        if not (tag and isinstance(turn, str) and turn and "resolution" in prompt):
+            return
+        key = (tid, turn, tag)
+        if gone or prompt["resolution"] is not None:
+            done.add(key)
+        else:
+            found.setdefault(key, (question_text(prompt.get("questions")), details))
+
+    # Channel history. SQLite filters by time and content, so little reaches Python.
+    for cid, raw in db.execute(
+            "select channel_id, message_json from projection_channel_messages where "
+            "case when json_valid(message_json) then json_extract(message_json,'$.message.createdAt') >= ? "
+            "else 0 end and (instr(message_json,'INKHOP ')>0 or instr(message_json,'\"questionPrompt\"')>0) "
+            "order by channel_id, sequence", (since,)):
+        data = _object(raw)
+        message, author = _dict(data.get("message")), _dict(data.get("author"))
+        agent = author.get("id")
+        if author.get("kind") != "agent" or not isinstance(agent, str) or closed_channel(cid):
+            continue
+        gone = bool(data.get("superseded") or data.get("deleted"))
+        details = channel_place(cid, agent)
+        if message.get("questionPrompt"):
+            tid = sessions.get((cid, agent)) or "channel:%s:%s" % (cid, agent)
+            if tid not in archived:
+                card(tid, message.get("turnId"), message, details, gone)
+        elif not gone and normal_answer(message):
+            note(cid, agent, message.get("text"), details)
+
+    # Markers in agent threads. Internal channel threads only repeat the channel history.
+    for tid, raw in db.execute(
+            "select thread_id, message_json from projection_thread_messages where author='assistant' "
+            "and status='completed' and (item_type is null or item_type in ('agentMessage','final_answer')) "
+            "and created_at >= ? and instr(message_json,'INKHOP ')>0 order by created_at, ordinal", (since,)):
+        if tid not in archived and tid not in contexts:
+            message = _object(raw)
+            if normal_answer(dict(message, status="completed")):
+                note(tid, titles.get(tid, ("", ""))[0], message.get("text"), thread_place(tid))
+
+    def prompt_place(tid):
+        """None when the thread or its channel is archived."""
+        if tid in archived:
+            return None
+        if tid in contexts:
+            cid, agent = contexts[tid]
+            return None if closed_channel(cid) else channel_place(cid, agent)
+        return thread_place(tid)
+
+    for tid, turn, raw in db.execute(
+            "select thread_id, turn_id, message_json from projection_thread_messages "
+            "where item_type='question_prompt' and created_at >= ? order by created_at, ordinal", (since,)):
+        details, message = prompt_place(tid), _object(raw)
+        if details:
+            card(tid, message.get("turnId") or turn, message, details, False)
+
+    # Activities carry only ids. They serve as a general fallback when no prompt message is stored.
+    for tid, turn, kind, raw in db.execute(
+            "select thread_id, turn_id, activity_type, payload_json from projection_thread_activities "
+            "where activity_type in ('prompt.requested','prompt.resolved') and created_at >= ? "
+            "order by last_event_sequence", (since,)):
+        payload = _object(raw)
+        tag, turn = request_tag(payload.get("requestId")), payload.get("turnId") or turn
+        if not (tag and isinstance(turn, str) and turn):
+            continue
+        key = (tid, turn, tag)
+        if kind == "prompt.resolved":
+            done.add(key)
+        else:
+            details = prompt_place(tid)
+            if details:
+                pending[key] = (GENERIC_PROMPT, details)
+
+    result = [item("local:%s:%s:%s" % (place, author, qid), details[0], needs, question, *details[1:])
+              for (place, author, qid), (needs, question, details) in asked.items()]
+    for key, (question, details) in {**pending, **found}.items():
+        if key not in done:
+            result.append(item("prompt:%s:%s:%s" % key, details[0], "answer", question, *details[1:]))
+    return result
+
+
+class DatabaseSource:
+    name = "database"
+
+    def __init__(self, path=DEFAULT_DB):
+        self.path = os.path.abspath(path)
+
+    def read(self, now):
+        if not os.path.isfile(self.path):
+            raise SourceError("OpenBot database not found at %s" % self.path)
+        since = (datetime.fromtimestamp(now, timezone.utc) - WINDOW).strftime("%Y-%m-%dT%H:%M:%S")
+        uri = "file:%s?mode=ro" % self.path.replace("%", "%25").replace("?", "%3f").replace("#", "%23").replace(" ", "%20")
+        try:
+            db = sqlite3.connect(uri, uri=True, timeout=5)
+            try:
+                return _read_db(db, since)
+            finally:
+                db.close()
+        except (sqlite3.Error, TypeError, AttributeError) as error:
+            raise SourceError("Could not read the OpenBot database (%s). OpenBot may have changed its layout."
+                              % type(error).__name__)
+
+
+def _feed_time(value):
+    if not isinstance(value, str):
+        raise ValueError("no time")
+    text = re.sub(r"\.\d+", "", value.strip()).replace("Z", "+00:00")
+    stamp = datetime.fromisoformat(text)
+    if stamp.tzinfo is None:
+        stamp = stamp.replace(tzinfo=timezone.utc)
+    return stamp.timestamp()
+
+
+def _feed_item(entry):
+    if not isinstance(entry, dict):
+        return None
+    where, place, question = entry.get("where"), entry.get("place"), entry.get("question")
+    if not (clean(where) and clean(place) and clean(question)):
+        return None
+    number = entry.get("number")
+    number = clean(str(number), 40) if type(number) in (int, str) else ""
+    by = clean(entry.get("by"), 40)
+    channel = entry.get("channelName")
+    link = entry.get("link")
+    if clean(channel):      # a channel request may name the chat that leads to the right place
+        link = safe_link(entry.get("switchLink")) or link
+    ident = "#" + number if number else "q" + digest(clean(question))    # without a number, the words identify it
+    return item("feed:%s:%s:%s" % (clean(place, 200), by, ident),
+                "%s in %s" % (by, clean(where, 60)) if by else where, entry.get("needs"), question,
+                link, channel, entry.get("channelThread"))
+
+
+class FeedSource:
+    name = "feed"
+
+    def __init__(self, path):
+        self.path = path
+
+    def read(self, now):
+        try:
+            if not os.path.isfile(self.path) or os.path.getsize(self.path) > FEED_MAX_BYTES:
+                raise SourceError("The feed file is missing, not a normal file, or larger than 1 MB.")
+            with open(self.path, encoding="utf-8") as handle:
+                data = json.load(handle)
+            age = now - _feed_time(data["updated"])
+            entries = data["items"]
+            if not isinstance(entries, list):
+                raise ValueError("items")
+        except (OSError, ValueError, KeyError, TypeError, RecursionError):
+            raise SourceError("The feed file is not valid open.json.")
+        if age > FEED_MAX_AGE:
+            raise SourceError("The feed is more than 20 minutes old.")
+        if age < -300:
+            raise SourceError("The feed time is in the future. Check the clock of the computer that writes it.")
+        return [i for i in map(_feed_item, entries) if i]
+
+
+def private_dir(path):
+    """Create a private folder. Permissions are changed only on the add-on's own folder."""
+    os.makedirs(path, mode=0o700, exist_ok=True)
+    if path == DEFAULT_STATE:
+        os.chmod(path, 0o700)
+
+
+def write_private(path, value):
+    handle, temp = tempfile.mkstemp(dir=os.path.dirname(path))      # mkstemp creates it with mode 0600
+    try:
+        with os.fdopen(handle, "w", encoding="utf-8") as out:
+            json.dump(value, out)
+        os.replace(temp, path)
+    finally:
+        if os.path.exists(temp):
+            os.unlink(temp)
+
+
+def read_times(path):
+    try:
+        with open(path, encoding="utf-8") as handle:
+            data = json.load(handle)
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    return {k: v for k, v in data.items() if isinstance(v, (int, float))}
+
+
+class Watcher:
+    """Decides what gets called and what stays on a card. `call` and `log` are passed in."""
+
+    def __init__(self, sources, state_dir, call, log=None):
+        self.sources, self.call = sources, call
+        self.log = log or (lambda text: print(text, file=sys.stderr))
+        private_dir(state_dir)
+        self.state_file = os.path.join(state_dir, "state.json")
+        self.dismissed_file = os.path.join(state_dir, "dismissed.json")
+        self.cards_file = os.path.join(state_dir, "cards.json")
+        try:
+            with open(self.state_file, encoding="utf-8") as handle:
+                saved = json.load(handle)
+            self.called, self.dismissed = dict(saved["called"]), dict(saved["dismissed"])
+        except FileNotFoundError:
+            self.called, self.dismissed = {}, {}
+        except (OSError, ValueError, KeyError, TypeError):
+            self.log("The saved state was unreadable. Open questions are shown without a new call.")
+            self.called, self.dismissed = {}, {}
+        self.good, self.previous, self.errors = {}, {}, {}
+        self.cards = None
+
+    def poll(self, now):
+        """One pass. Returns the item that was called, or None."""
+        ready, shown = [], []
+        for source in self.sources:
+            name = source.name
+            try:
+                items = source.read(now)
+            except SourceError as error:
+                if self.errors.get(name) != str(error):
+                    self.errors[name] = str(error)
+                    self.log(str(error))
+                self.previous.pop(name, None)
+                shown += [dict(i, stale=True) for i in self.good.get(name, [])]
+                continue
+            if self.errors.pop(name, None):
+                self.log("The %s can be read again." % name)
+            if name not in self.good:            # first good read in this run: show, never call
+                for i in items:
+                    self.called[i["key"]] = now
+            else:                                # call only what was the same on two reads in a row
+                ready += [i for i in items if i["key"] in self.previous.get(name, ())]
+            items = list({i["key"]: i for i in items}.values())
+            self.good[name] = items
+            self.previous[name] = {i["key"] for i in items}
+            shown += items
+
+        for key, at in read_times(self.dismissed_file).items():
+            self.dismissed.setdefault(key, at)
+        for i in shown:                          # still open: keep remembering it
+            for table in (self.called, self.dismissed):
+                if i["key"] in table:
+                    table[i["key"]] = now
+        self.called = {k: v for k, v in self.called.items() if now - v < KEEP}
+        self.dismissed = {k: v for k, v in self.dismissed.items() if now - v < KEEP}
+
+        visible = [i for i in shown if i["key"] not in self.dismissed]
+        self._write_cards(visible)
+        next_call = next((i for i in ready if i["key"] not in self.called and i["key"] not in self.dismissed), None)
+        if next_call:
+            self.called[next_call["key"]] = now     # saved before playing, so it can never ring twice
+        write_private(self.state_file, {"called": self.called, "dismissed": self.dismissed})
+        if next_call:
+            try:
+                self.call(next_call)
+            except Exception as error:              # a sound failure must not end the watcher
+                self.log("The call could not be played (%s). The card stays." % type(error).__name__)
+        return next_call
+
+    def _write_cards(self, visible):
+        cards = [{"key": i["key"], "title": "%s needs your %s%s" % (
+                      i["caller"], i["needs"], " (not refreshed)" if i.get("stale") else ""),
+                  "question": i["question"], "link": i["link"], "channel": i["channel"], "thread": i["thread"],
+                  "icon": ICONS[int(digest(i["caller"]), 16) % len(ICONS)]} for i in visible]
+        if cards != self.cards:
+            write_private(self.cards_file, {"cards": cards})
+            self.cards = cards
+
+
+def play(path, seconds):
+    """Play a sound file through AudioToolbox and wait for it."""
+    cf = ctypes.CDLL("/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation")
+    audio = ctypes.CDLL("/System/Library/Frameworks/AudioToolbox.framework/AudioToolbox")
+    cf.CFURLCreateFromFileSystemRepresentation.restype = ctypes.c_void_p
+    cf.CFURLCreateFromFileSystemRepresentation.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_long, ctypes.c_bool]
+    cf.CFRelease.argtypes = [ctypes.c_void_p]
+    audio.AudioServicesCreateSystemSoundID.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_uint32)]
+    audio.AudioServicesPlaySystemSound.argtypes = [ctypes.c_uint32]
+    audio.AudioServicesDisposeSystemSoundID.argtypes = [ctypes.c_uint32]
+    name = os.fsencode(path)
+    url = cf.CFURLCreateFromFileSystemRepresentation(None, name, len(name), False)
+    if not url:
+        raise OSError("no sound URL")
+    sound = ctypes.c_uint32(0)
+    try:
+        if audio.AudioServicesCreateSystemSoundID(url, ctypes.byref(sound)) != 0:
+            raise OSError("sound not loaded")
+    finally:
+        cf.CFRelease(url)
+    try:
+        audio.AudioServicesPlaySystemSound(sound)
+        time.sleep(seconds)
+    finally:
+        audio.AudioServicesDisposeSystemSoundID(sound)
+
+
+def wave_seconds(path):
+    with wave.open(path, "rb") as sound:
+        return sound.getnframes() / float(sound.getframerate())
+
+
+class Caller:
+    """One chime, then the caller and the question. Text goes to the speech tool on standard input."""
+
+    def __init__(self, silent=False, voice="mac", chime=None, kokoro_dir=None, kokoro_python=None, log=None):
+        self.silent, self.voice, self.chime = silent, voice, chime
+        self.kokoro_dir, self.kokoro_python = kokoro_dir, kokoro_python or sys.executable
+        self.log = log or (lambda text: print(text, file=sys.stderr))
+
+    def __call__(self, i):
+        if self.silent:
+            return
+        text = clean("%s needs your %s: %s" % (i["caller"], i["needs"], i["question"]), 360)
+        chime = self.chime or CHIMES[int(digest(i["caller"]), 16) % len(CHIMES)]
+        try:
+            play("/System/Library/Sounds/%s.aiff" % chime, 1.5)
+        except OSError:
+            self.log("The chime could not be played.")
+        with tempfile.TemporaryDirectory() as folder:       # removed right after playing
+            out = os.path.join(folder, "call.wav")
+            seconds = self._speak(text, out)
+            if seconds > SOUND_LIMIT:
+                seconds = self._speak(clean("%s needs your %s. The question is long. Read it on the card."
+                                            % (i["caller"], i["needs"]), 200), out)
+            if seconds > SOUND_LIMIT:
+                self.log("The speech was too long to play. Read the card.")
+                return
+            play(out, seconds + 0.3)
+
+    def _speak(self, text, out):
+        """Write the speech to `out` and return its length. Words go on standard input only."""
+        if not (self.voice == "kokoro" and self._kokoro(text, out)):
+            subprocess.run(["/usr/bin/say", "-o", out, "--data-format=LEI16@22050"],
+                           input=text.encode("utf-8"), check=True, timeout=60)
+        return wave_seconds(out)
+
+    def _kokoro(self, text, out):
+        try:
+            subprocess.run([self.kokoro_python, "-I", os.path.join(HERE, "kokoro_say.py"), self.kokoro_dir or "", out],
+                           input=text.encode("utf-8"), check=True, timeout=120,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            if wave_seconds(out) <= 0:
+                raise OSError("empty")
+            return True
+        except (OSError, subprocess.SubprocessError, wave.Error, EOFError):
+            self.log("Kokoro did not work, so the Mac voice is used. Check --kokoro-python and --kokoro-dir.")
+            return False
+
+
+class CardApp:
+    """Starts the compiled card window and ends it with the watcher."""
+
+    def __init__(self, binary, watcher, log):
+        self.binary, self.watcher, self.log, self.process, self.warned = binary, watcher, log, None, False
+
+    def keep(self):
+        if not self.watcher.cards or (self.process and self.process.poll() is None):
+            return
+        if not os.access(self.binary, os.X_OK):
+            if not self.warned:
+                self.warned = True
+                self.log("No cards: build cards.swift first (see README). Calls still work.")
+            return
+        self.process = subprocess.Popen([self.binary, self.watcher.cards_file, self.watcher.dismissed_file,
+                                         SAMPLES, str(os.getpid())])
+
+    def close(self):
+        if self.process and self.process.poll() is None:
+            self.process.terminate()
+
+
+def lock(state_dir):
+    """Returns the open lock file, or None when another watcher holds it."""
+    import fcntl
+    private_dir(state_dir)
+    handle = os.fdopen(os.open(os.path.join(state_dir, "watch.lock"), os.O_RDWR | os.O_CREAT, 0o600), "r+")
+    try:
+        fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        handle.close()
+        return None
+    return handle
+
+
+def requested(state_dir, token):
+    """True when `stop` asked this run, and no other, to end."""
+    try:
+        with open(os.path.join(state_dir, "stop.request"), encoding="utf-8") as handle:
+            return json.load(handle).get("token") == token
+    except (OSError, ValueError, AttributeError):
+        return False
+
+
+def forget_stop(state_dir):
+    try:
+        os.unlink(os.path.join(state_dir, "stop.request"))
+    except OSError:
+        pass
+
+
+def stop(state_dir=DEFAULT_STATE, wait=STOP_WAIT):
+    """Ask the running watcher to leave. No process is ever signalled."""
+    handle = lock(state_dir)
+    if handle:
+        handle.close()
+        print("Alerts are not running.")
+        return 0
+    until = time.monotonic() + wait
+    while True:
+        try:
+            with open(os.path.join(state_dir, "watch.lock"), encoding="utf-8") as current:
+                token = current.read().strip()
+            if token:
+                write_private(os.path.join(state_dir, "stop.request"), {"token": token})
+        except (OSError, ValueError):
+            print("Could not ask alerts to stop. Press Ctrl+C in their window.", file=sys.stderr)
+            return 1
+        handle = lock(state_dir)
+        if handle:
+            forget_stop(state_dir)
+            handle.close()
+            print("Alerts stopped.")
+            return 0
+        if time.monotonic() >= until:
+            print("Stop requested, but alerts are still running. A call may be finishing. "
+                  "Run stop again, or press Ctrl+C in their window.", file=sys.stderr)
+            return 1
+        time.sleep(0.5)
+
+
+def parser():
+    top = argparse.ArgumentParser(description="Inkhop OpenBot alerts for Mac")
+    top.add_argument("command", choices=("run", "check", "stop"))
+    top.add_argument("--silent", action="store_true", help="cards only, no chime and no speech")
+    top.add_argument("--voice", choices=("mac", "kokoro"), default="mac")
+    top.add_argument("--chime", choices=CHIMES)
+    top.add_argument("--kokoro-dir", help="folder with kokoro-v1.0.onnx and voices-v1.0.bin")
+    top.add_argument("--kokoro-python", help="Python that has kokoro-onnx installed")
+    top.add_argument("--db", default=DEFAULT_DB)
+    top.add_argument("--no-db", action="store_true")
+    top.add_argument("--feed", help="path to a local open.json")
+    top.add_argument("--no-cards", action="store_true")
+    return top
+
+
+def sources(args):
+    found = [] if args.no_db else [DatabaseSource(args.db)]
+    if args.feed:
+        found.append(FeedSource(os.path.expanduser(args.feed)))
+    return found
+
+
+def check(args):
+    status = 0
+    for source in sources(args):
+        try:
+            items = source.read(time.time())
+        except SourceError as error:
+            print(error, file=sys.stderr)
+            status = 1
+            continue
+        print("%s: %d open" % (source.name, len(items)))
+        for i in items:
+            print("  %s needs your %s: %s" % (i["caller"], i["needs"], i["question"]))
+    return status
+
+
+def run(args):
+    handle = lock(DEFAULT_STATE)
+    if not handle:
+        print("Alerts are already running.", file=sys.stderr)
+        return 1
+    forget_stop(DEFAULT_STATE)
+    token = secrets.token_hex(16)
+    handle.seek(0)
+    handle.truncate()
+    handle.write(token)
+    handle.flush()
+
+    def on_signal(signum, frame):
+        raise Stop()
+
+    signal.signal(signal.SIGINT, on_signal)
+    signal.signal(signal.SIGTERM, on_signal)
+    caller = Caller(args.silent, args.voice, args.chime, args.kokoro_dir, args.kokoro_python)
+    watcher = Watcher(sources(args), DEFAULT_STATE, caller)
+    cards = None if args.no_cards else CardApp(os.path.join(HERE, "inkhop-cards"), watcher, watcher.log)
+    print("Alerts are on%s. Press Ctrl+C to stop." % (" (silent)" if args.silent else ""))
+    try:
+        while not requested(DEFAULT_STATE, token):
+            watcher.poll(time.time())
+            if cards:
+                cards.keep()
+            for _ in range(5):
+                if requested(DEFAULT_STATE, token):
+                    break
+                time.sleep(1)
+        return 0
+    except Stop:
+        return 0
+    finally:
+        if cards:
+            cards.close()
+        try:
+            os.unlink(watcher.cards_file)
+        except OSError:
+            pass
+        forget_stop(DEFAULT_STATE)
+        handle.close()
+
+
+def main(argv=None):
+    args = parser().parse_args(argv)
+    if args.command == "stop":
+        return stop()
+    if not sources(args):
+        print("Nothing to watch: remove --no-db or add --feed.", file=sys.stderr)
+        return 2
+    if args.command == "check":
+        return check(args)
+    if sys.platform != "darwin":
+        print("Alerts run on macOS only.", file=sys.stderr)
+        return 2
+    return run(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

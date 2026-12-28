@@ -10,15 +10,15 @@ Give a channel, group chat or bot a hand-drawn icon that moves. Inkhop turns a l
 
 **Give them ten seconds.** The plane banks, the headphones bounce, the face looks around, the pencil draws a curl and the clapper snaps shut. Each icon then rests again. Select an icon for its drawing, recipe and ready-to-use files in `out/`. All five [samples](samples/LICENSE.md) are free to reuse.
 
-[Install](#install) · [Set an icon with your main agent](#set-an-icon-with-your-main-agent) · [Check app compatibility](#app-compatibility)
+[Install](#install) · [OpenBot alerts on Mac](#openbot-alerts-on-mac) · [Set an icon with your main agent](#set-an-icon-with-your-main-agent) · [Check app compatibility](#app-compatibility)
 
 ## Install
 
 You need Python 3.10 or newer, Git, and [uv](https://docs.astral.sh/uv/) or [pipx](https://pipx.pypa.io/). Pick one line:
 
 ```
-uv tool install git+https://github.com/varunmoka28/inkhop@v0.1.0
-pipx install git+https://github.com/varunmoka28/inkhop@v0.1.0
+uv tool install git+https://github.com/varunmoka28/inkhop@v0.2.0
+pipx install git+https://github.com/varunmoka28/inkhop@v0.2.0
 ```
 
 If your terminal then does not find `inkhop`, run `uv tool update-shell` or `pipx ensurepath` and open a new terminal.
@@ -26,7 +26,7 @@ If your terminal then does not find `inkhop`, run `uv tool update-shell` or `pip
 Make your first icon from a sample:
 
 ```
-git clone https://github.com/varunmoka28/inkhop
+git clone --branch v0.2.0 https://github.com/varunmoka28/inkhop
 cd inkhop
 inkhop make samples/pencil/pencil.json --out motion-out/pencil
 ```
@@ -46,6 +46,12 @@ Then ask your agent for an icon, for example "make a bell icon that rings once".
 ### Update
 
 New versions are listed under [Releases](https://github.com/varunmoka28/inkhop/releases). Run the install line again with the new version number and `--force` at the end.
+
+## OpenBot alerts on Mac
+
+The optional [Mac add-on](addons/openbot-mac/README.md) watches for new OpenBot question cards and requests marked `INKHOP ASK`. It chimes once, names the caller and reads the question. A silent card with a moving icon stays on screen. Click an agent card to open its chat. A channel card names the channel and thread for you to select in OpenBot. Dismissing a card never answers the question or grants approval.
+
+**Mac preview.** This add-on has not been tested on macOS. It runs from the source folder and stays off until you start it. Use the Mac voice, supply local Kokoro Heart files or choose silent mode. For ordinary messages, give agents the [ASK and DONE rule](addons/openbot-mac/README.md#the-rule-for-your-agents). Command and file approval dialogs and sign-in prompts need a separate ASK message.
 
 ## Set an icon with your main agent
 
