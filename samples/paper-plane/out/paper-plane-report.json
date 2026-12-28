@@ -1,0 +1,43 @@
+{
+ "name": "paper-plane",
+ "gesture": "the plane dips back, banks and glides forward",
+ "warnings": [],
+ "marks": {
+  "A1": {
+   "status": "PASS",
+   "detail": "WEBP 192x192, 31 stored pictures"
+  },
+  "A2": {
+   "status": "PASS",
+   "detail": "78452 bytes"
+  },
+  "A3": {
+   "status": "PASS",
+   "detail": "loop count 0, first and last identical"
+  },
+  "A4": {
+   "status": "PASS",
+   "detail": "file matches the recipe at every moment, all parts present"
+  },
+  "A5": {
+   "status": "PASS",
+   "detail": "farthest ink at 44.9% of the side"
+  },
+  "A6": {
+   "status": "PASS",
+   "detail": "peak 22.3% of circle pixels differ from rest; moving part travels 6.19 px at 46 px"
+  },
+  "A7": {
+   "status": "PASS",
+   "detail": "gesture 1.16 s, rest 9.94 s"
+  },
+  "A8": {
+   "status": "PASS",
+   "detail": "thinnest main line 3.36 units (1.55 px at 46 px)"
+  },
+  "A9": {
+   "status": "PASS",
+   "detail": "no unasked pause"
+  }
+ }
+}

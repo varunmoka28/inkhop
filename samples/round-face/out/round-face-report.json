@@ -1,0 +1,43 @@
+{
+ "name": "round-face",
+ "gesture": "the face hops, looks left, then right, and settles",
+ "warnings": [],
+ "marks": {
+  "A1": {
+   "status": "PASS",
+   "detail": "WEBP 192x192, 35 stored pictures"
+  },
+  "A2": {
+   "status": "PASS",
+   "detail": "86244 bytes"
+  },
+  "A3": {
+   "status": "PASS",
+   "detail": "loop count 0, first and last identical"
+  },
+  "A4": {
+   "status": "PASS",
+   "detail": "file matches the recipe at every moment, all parts present"
+  },
+  "A5": {
+   "status": "PASS",
+   "detail": "farthest ink at 43.6% of the side"
+  },
+  "A6": {
+   "status": "PASS",
+   "detail": "peak 35.8% of circle pixels differ from rest; moving part travels 6.11 px at 46 px"
+  },
+  "A7": {
+   "status": "PASS",
+   "detail": "gesture 1.32 s, rest 9.94 s"
+  },
+  "A8": {
+   "status": "PASS",
+   "detail": "thinnest main line 4.40 units (2.02 px at 46 px)"
+  },
+  "A9": {
+   "status": "PASS",
+   "detail": "no unasked pause"
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "name": "headset-cube",
+  "gesture": "the cube in headphones bobs twice to the beat",
+  "drawing": "headset-cube.svg",
+  "size": 192,
+  "loop": "rest",
+  "frame_ms": 40,
+  "frames": 32,
+  "rest_ms": 9900,
+  "tracks": [
+    {"parts": ["band", "cube", "left", "right"], "pivot": [50, 50], "scale": [[0, 0.9], [32, 0.9]]},
+    {"parts": ["band", "cube", "left", "right"], "pivot": [50, 70], "y": [[0, 0], [4, 4], [9, -5], [14, 4], [20, -5], [26, 2], [32, 0]], "rotate": [[0, 0], [4, 0], [9, -10], [14, 0], [20, 10], [26, -2], [32, 0]]},
+    {"parts": ["left"], "pivot": [22, 59], "scale": [[0, 1], [4, 1.18], [9, 1], [14, 1.18], [20, 1], [32, 1]]},
+    {"parts": ["right"], "pivot": [78, 58], "scale": [[0, 1], [4, 1.18], [9, 1], [14, 1.18], [20, 1], [32, 1]]}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "name": "round-face",
+  "gesture": "the face hops, looks left, then right, and settles",
+  "drawing": "round-face.svg",
+  "size": 192,
+  "loop": "rest",
+  "frame_ms": 40,
+  "frames": 34,
+  "rest_ms": 9900,
+  "tracks": [
+    {"parts": ["shape"], "y": [[0, 0], [4, 4], [10, -10], [16, 3], [22, -5], [28, 1], [34, 0]]},
+    {"parts": ["face"], "x": [[0, 0], [8, -9], [14, -8], [21, 8], [27, 7], [34, 0]]}
+  ]
+}

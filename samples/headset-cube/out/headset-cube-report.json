@@ -1,0 +1,43 @@
+{
+ "name": "headset-cube",
+ "gesture": "the cube in headphones bobs twice to the beat",
+ "warnings": [],
+ "marks": {
+  "A1": {
+   "status": "PASS",
+   "detail": "WEBP 192x192, 33 stored pictures"
+  },
+  "A2": {
+   "status": "PASS",
+   "detail": "123774 bytes"
+  },
+  "A3": {
+   "status": "PASS",
+   "detail": "loop count 0, first and last identical"
+  },
+  "A4": {
+   "status": "PASS",
+   "detail": "file matches the recipe at every moment, all parts present"
+  },
+  "A5": {
+   "status": "PASS",
+   "detail": "farthest ink at 39.5% of the side"
+  },
+  "A6": {
+   "status": "PASS",
+   "detail": "peak 35.0% of circle pixels differ from rest; moving part travels 5.13 px at 46 px"
+  },
+  "A7": {
+   "status": "PASS",
+   "detail": "gesture 1.24 s, rest 9.94 s"
+  },
+  "A8": {
+   "status": "PASS",
+   "detail": "thinnest main line 3.42 units (1.57 px at 46 px)"
+  },
+  "A9": {
+   "status": "PASS",
+   "detail": "no unasked pause"
+  }
+ }
+}

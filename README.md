@@ -1,10 +1,16 @@
 # Inkhop
 
-Inkhop turns one hand-drawn SVG and a small recipe into an icon that moves: it rests, makes one short gesture, and rests again.
+Give a channel, group chat or bot a hand-drawn icon that moves. Inkhop turns a layered SVG and a short motion recipe into an animated WebP, a GIF and a still PNG. It runs locally without an AI service.
 
-![A pencil jumps back and draws its curl](samples/pencil/out/pencil.gif) ![A clapperboard claps once](samples/clapper/out/clapper.gif)
+<a href="samples/paper-plane/"><img src="samples/paper-plane/out/paper-plane.gif" width="112" alt="Announcements. A paper plane dips, banks and glides forward"></a>
+<a href="samples/headset-cube/"><img src="samples/headset-cube/out/headset-cube.gif" width="112" alt="Listening group. A cube in headphones bobs twice to the beat"></a>
+<a href="samples/round-face/"><img src="samples/round-face/out/round-face.gif" width="112" alt="Welcome bot. A smiling face hops and looks left and right"></a>
+<a href="samples/pencil/"><img src="samples/pencil/out/pencil.gif" width="112" alt="Writing room. A pencil draws a curl"></a>
+<a href="samples/clapper/"><img src="samples/clapper/out/clapper.gif" width="112" alt="Video team. A clapperboard snaps shut and springs back"></a>
 
-It runs on your own computer, needs no AI model, and gives the same picture for the same input. An AI agent can write the drawing and the recipe for you with the skill in `skills/inkhop`.
+**Give them ten seconds.** The plane banks, the headphones bounce, the face looks around, the pencil draws a curl and the clapper snaps shut. Each icon then rests again. Select an icon for its drawing, recipe and ready-to-use files in `out/`. All five [samples](samples/LICENSE.md) are free to reuse.
+
+[Install](#install) · [Set an icon with your main agent](#set-an-icon-with-your-main-agent) · [Check app compatibility](#app-compatibility)
 
 ## Install
 
@@ -40,6 +46,48 @@ Then ask your agent for an icon, for example "make a bell icon that rings once".
 ### Update
 
 New versions are listed under [Releases](https://github.com/varunmoka28/inkhop/releases). Run the install line again with the new version number and `--force` at the end.
+
+## Set an icon with your main agent
+
+Inkhop makes the image files. Your main agent needs permission to use your chat app’s setup tools to apply them. It can reuse a finished sample or use the [Inkhop skill](skills/inkhop/SKILL.md) to make a new picture.
+
+Try one of these requests in your main chat.
+
+> Create an Announcements channel for the launch team. Use the paper plane from Inkhop as its picture. If the channel already exists, keep its current picture and show me the preview.
+
+> Start a listening group with the music and podcast bots. Use the bouncing headphones as the group picture. Leave the bots’ own pictures alone.
+
+> Create a welcome bot that helps new members find their way around. Give it the smiling face and show me its saved profile.
+
+The agent can use [the finished WebP](samples/paper-plane/out/paper-plane.webp) directly. To change the gesture, edit [the recipe](samples/paper-plane/paper-plane.json) and run this from the repository folder.
+
+```sh
+inkhop make samples/paper-plane/paper-plane.json --out motion-out/announcements
+```
+
+Check the report and the 46 px frame sheet before applying the picture. Keep the subject inside the circle. In [OpenBot](https://github.com/openbot-hub/openbot), the next step depends on what you create.
+
+| Create | Picture | What the main agent does |
+| --- | --- | --- |
+| [Channel](https://github.com/openbot-hub/openbot/blob/79a93d1e40771b01d4266ac4c465d01c0bc28d7d/src/backend/agent/channel-agent-tools.ts#L70-L113) | [Paper plane](samples/paper-plane/out/paper-plane.webp) for announcements | Pass the local WebP path as `imagePath` to `create_channel`. For an approved change later, use `update_channel` with that channel’s ID and the new path. |
+| [Group chat](https://github.com/openbot-hub/openbot/blob/79a93d1e40771b01d4266ac4c465d01c0bc28d7d/src/backend/agent/channel-agent-tools.ts#L75-L90) | [Headphones](samples/headset-cube/out/headset-cube.webp) for a listening group | Create a shared channel with the chosen `memberAgentIds` and `imagePath`. A [sidebar folder](https://github.com/openbot-hub/openbot/blob/79a93d1e40771b01d4266ac4c465d01c0bc28d7d/src/backend/agent/sidebar-tools.ts#L16-L21) only groups items and has no picture field. |
+| [Bot](https://github.com/openbot-hub/openbot/blob/79a93d1e40771b01d4266ac4c465d01c0bc28d7d/src/backend/agent/profile-tools.ts#L135-L151) | [Smiling face](samples/round-face/out/round-face.webp) for a welcome bot | [Create the agent](https://github.com/openbot-hub/openbot/blob/79a93d1e40771b01d4266ac4c465d01c0bc28d7d/src/backend/agent/profile-tools.ts#L60-L70) first. Check its profile, then call `update_profile` with the returned `agentId` and the local WebP path as `avatarPath`. |
+
+Use a square WebP or PNG up to 512 KB for these OpenBot tools. Read back the saved picture and watch a full loop in the app. If the app flattens the animation, use the PNG. If the agent cannot change pictures, it can hand you the file to upload.
+
+## App compatibility
+
+We checked the picture settings in the source code of [these seven projects](https://github.com/abdshomad/awesome-openbot-as-grok-bot-alternatives). We haven't tested playback in the apps. The links below point to the exact versions reviewed, which may be newer than the copies in the collection.
+
+| Project | Bot picture | Channel or group picture |
+| --- | --- | --- |
+| [OpenMausBot](https://github.com/milind-soni/OpenMausBot/blob/1aa6f5fc2855e8fad4aafe66b96208a261b2a83d/skills/animated-avatar/SKILL.md#L18) | Choose **Identity → Upload image** and try the GIF. Its own guide describes looping GIFs. The [upload code](https://github.com/milind-soni/OpenMausBot/blob/1aa6f5fc2855e8fad4aafe66b96208a261b2a83d/src/lib/avatar-picture.ts#L16-L36) also preserves animated WebP. | No separate picture field found in the [group creation form](https://github.com/milind-soni/OpenMausBot/blob/1aa6f5fc2855e8fad4aafe66b96208a261b2a83d/src/components/team/CreateGroupDialog.tsx#L29-L36). |
+| [Rakazo web](https://github.com/elie222/rakazo/blob/e1279b9c01873a980600914832028f3fe4a47850/apps/web/src/pages/shell/bots/avatar-upload.ts#L15-L31) | Use the PNG. The web uploader saves a single frame. | [Group icons](https://github.com/elie222/rakazo/blob/e1279b9c01873a980600914832028f3fe4a47850/packages/ui-web/src/group-avatar.tsx#L17-L52) use member pictures. |
+| [Grok Bot Reconstructed](https://github.com/b-nnett/grok-bot-0.18-reconstructed/blob/a9f633e09d49a85829b8236331b9e21f7e612634/frontend/src/recovered/features/agent-info/avatar-editor/model.ts#L116-L124) | The editor converts uploads to a still PNG. This is a separate project from the official Grok Bot. | Custom group upload unconfirmed. |
+| [OpenGrokBot](https://github.com/wolfqing/OpenGrokBot/blob/d95990d326655718389ae34b9d4b202403f0e9f7/web/src/components/BotAvatar.tsx#L89-L126) | Draws a face from a seed and emoji. | [Group rows](https://github.com/wolfqing/OpenGrokBot/blob/d95990d326655718389ae34b9d4b202403f0e9f7/web/src/components/Sidebar.tsx#L197-L215) use the same built-in faces. |
+| [CopilotKit OpenBot](https://github.com/CopilotKit/openbot/blob/b267acafb2f9aed9a8c8182c3fdb774f6b28ad63/app/src/components/bot-profile/profile.tsx#L52-L77) | Builds a picture from the bot’s avatar seed. | [Conversation pictures](https://github.com/CopilotKit/openbot/blob/b267acafb2f9aed9a8c8182c3fdb774f6b28ad63/app/src/components/channels/avatar.tsx#L113-L165) come from IDs or participants. |
+| [MeetOpenBot](https://github.com/meetopenbot/openbot/blob/276c20ee2f171ddeb0622d349e59d71a77f086ad/src/plugins/storage/service.ts#L534-L552) | Reads an agent’s `image` setting. Display and playback depend on the client. | No dedicated picture field found in the [channel model](https://github.com/meetopenbot/openbot/blob/276c20ee2f171ddeb0622d349e59d71a77f086ad/src/services/plugins/domain.ts#L104-L121). |
+| [Hardware OpenBot](https://github.com/ob-f/OpenBot/blob/75e7f8323c3be0e3e9360f5ca57d511eedbd34a6/README.md#L27) | Smartphone robotics project. | No chat avatar workflow applies. |
 
 ## What you get
 
