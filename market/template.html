@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>InkHop icon market</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;padding:24px;background:#f6f5f0;color:#1d1b20}
+h1{margin:0 0 4px}
+#q{font-size:18px;padding:12px;width:100%;max-width:420px;border:2px solid #1d1b20;border-radius:10px;margin:12px 0}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+article{background:#fff;border-radius:14px;padding:12px;text-align:center}
+article[hidden],#none[hidden]{display:none}
+h2{font-size:16px;margin:8px 0}
+.w{font:inherit;font-size:13px;margin:2px;border:1px solid #ccc;border-radius:99px;background:none;cursor:pointer}
+#none{background:#fff;border-radius:14px;padding:16px;max-width:520px}
+pre{white-space:pre-wrap;background:#f6f5f0;padding:10px;border-radius:8px}
+</style>
+<h1>InkHop icon market</h1>
+<p>Moving icons, free to reuse (CC0). Search a word, or tap one under an icon to see what connects. <a href="README.md">Add yours</a></p>
+<input id="q" type="search" placeholder="video, chat, team..." aria-label="Search icons">
+<p id="count" aria-live="polite"></p>
+<div id="none" hidden>
+<p>No icon for this word yet. Ask your agent to make one:</p>
+<pre id="ask"></pre>
+</div>
+<main>
+<!--CARDS-->
+</main>
+<script>
+const q = document.getElementById('q'), cards = [...document.querySelectorAll('article')];
+function show() {
+  const words = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  let n = 0;
+  for (const c of cards) { c.hidden = !words.every(w => c.dataset.t.includes(w)); n += !c.hidden; }
+  document.getElementById('count').textContent = n + (n === 1 ? ' icon' : ' icons');
+  document.getElementById('none').hidden = n > 0;
+  document.getElementById('ask').textContent = 'Use the InkHop skill to make a moving icon for "' + q.value.trim() + '". Show me the preview before using it.';
+}
+q.addEventListener('input', show);
+document.addEventListener('click', e => { if (e.target.classList.contains('w')) { q.value = e.target.textContent; show(); scrollTo(0, 0); } });
+show();
+</script>
+</html>

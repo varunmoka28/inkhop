@@ -1,0 +1,332 @@
+[
+ {
+  "name": "bell-hop",
+  "title": "Bell hop",
+  "about": "A bell hops up once and rings.",
+  "words": [
+   "alert",
+   "bell",
+   "notification",
+   "reminder"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "icons/bell-hop/bell-hop.webp",
+  "path": "icons/bell-hop/bell-hop.webp"
+ },
+ {
+  "name": "branching-flask",
+  "title": "Branching flask",
+  "about": "A lab flask with a branching pattern wobbles.",
+  "words": [
+   "branching",
+   "experiment",
+   "flask",
+   "lab",
+   "research",
+   "science"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "icons/branching-flask/branching-flask.webp",
+  "path": "icons/branching-flask/branching-flask.webp"
+ },
+ {
+  "name": "card-fan",
+  "title": "Card fan",
+  "about": "The front card pops up out of a fan of three cards.",
+  "words": [
+   "cards",
+   "choose",
+   "deck",
+   "fan"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "icons/card-fan/card-fan.webp",
+  "path": "icons/card-fan/card-fan.webp"
+ },
+ {
+  "name": "clapper",
+  "title": "Clapperboard",
+  "about": "A film clapperboard claps.",
+  "words": [
+   "action",
+   "clapper",
+   "film",
+   "media",
+   "movie",
+   "video"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "icons/clapper/clapper.webp",
+  "path": "icons/clapper/clapper.webp"
+ },
+ {
+  "name": "film-friends",
+  "title": "Film friends",
+  "about": "Three friends pop up behind a strip of film.",
+  "words": [
+   "film",
+   "friends",
+   "media",
+   "people",
+   "team",
+   "video"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "icons/film-friends/film-friends.webp",
+  "path": "icons/film-friends/film-friends.webp"
+ },
+ {
+  "name": "folder-star",
+  "title": "Folder star",
+  "about": "A star pops out of a folder.",
+  "words": [
+   "favourite",
+   "files",
+   "folder",
+   "project",
+   "star"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "icons/folder-star/folder-star.webp",
+  "path": "icons/folder-star/folder-star.webp"
+ },
+ {
+  "name": "friendly-handshake",
+  "title": "High five",
+  "about": "Two friends raise their open hands and high-five.",
+  "words": [
+   "five",
+   "friendly",
+   "handshake",
+   "high",
+   "partnership",
+   "team",
+   "welcome"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "icons/friendly-handshake/friendly-handshake.webp",
+  "path": "icons/friendly-handshake/friendly-handshake.webp"
+ },
+ {
+  "name": "globe-tap",
+  "title": "Globe tap",
+  "about": "A pointer taps a globe and it springs back.",
+  "words": [
+   "globe",
+   "internet",
+   "tap",
+   "web",
+   "website",
+   "world"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "icons/globe-tap/globe-tap.webp",
+  "path": "icons/globe-tap/globe-tap.webp"
+ },
+ {
+  "name": "headset-cube",
+  "title": "Headphones",
+  "about": "Headphones, from the samples.",
+  "words": [
+   "audio",
+   "cube",
+   "headphones",
+   "headset",
+   "music",
+   "support"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "samples/headset-cube/out/headset-cube.webp",
+  "path": "samples/headset-cube/out/headset-cube.webp"
+ },
+ {
+  "name": "learning-book",
+  "title": "Learning book",
+  "about": "A graduation cap hops above an open book.",
+  "words": [
+   "book",
+   "course",
+   "learning",
+   "school",
+   "study"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "icons/learning-book/learning-book.webp",
+  "path": "icons/learning-book/learning-book.webp"
+ },
+ {
+  "name": "letter-hop",
+  "title": "Letter hop",
+  "about": "A smiling letter hops out of an open envelope and drops back in.",
+  "words": [
+   "email",
+   "inbox",
+   "letter",
+   "mail"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "icons/letter-hop/letter-hop.webp",
+  "path": "icons/letter-hop/letter-hop.webp"
+ },
+ {
+  "name": "marker-pencil",
+  "title": "Marker pencil",
+  "about": "A pencil leaves a short thick mark.",
+  "words": [
+   "design",
+   "draw",
+   "edit",
+   "marker",
+   "pencil",
+   "write"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "icons/marker-pencil/marker-pencil.webp",
+  "path": "icons/marker-pencil/marker-pencil.webp"
+ },
+ {
+  "name": "paper-plane",
+  "title": "Paper plane",
+  "about": "Paper plane, from the samples.",
+  "words": [
+   "launch",
+   "message",
+   "paper",
+   "plane",
+   "send",
+   "travel"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "samples/paper-plane/out/paper-plane.webp",
+  "path": "samples/paper-plane/out/paper-plane.webp"
+ },
+ {
+  "name": "pencil",
+  "title": "Pencil",
+  "about": "Pencil, from the samples.",
+  "words": [
+   "draft",
+   "draw",
+   "notes",
+   "pencil",
+   "write"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "samples/pencil/out/pencil.webp",
+  "path": "samples/pencil/out/pencil.webp"
+ },
+ {
+  "name": "puzzle-friends",
+  "title": "Puzzle friends",
+  "about": "Four puzzle friends click together.",
+  "words": [
+   "friends",
+   "integration",
+   "plugin",
+   "puzzle",
+   "team"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "icons/puzzle-friends/puzzle-friends.webp",
+  "path": "icons/puzzle-friends/puzzle-friends.webp"
+ },
+ {
+  "name": "puzzle-hands",
+  "title": "Puzzle hands",
+  "about": "Two hands fit a puzzle piece.",
+  "words": [
+   "connect",
+   "fit",
+   "hands",
+   "knowledge",
+   "puzzle"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "icons/puzzle-hands/puzzle-hands.webp",
+  "path": "icons/puzzle-hands/puzzle-hands.webp"
+ },
+ {
+  "name": "round-face",
+  "title": "Round face",
+  "about": "Round face, from the samples.",
+  "words": [
+   "bot",
+   "chat",
+   "face",
+   "friendly",
+   "hello",
+   "round"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "samples/round-face/out/round-face.webp",
+  "path": "samples/round-face/out/round-face.webp"
+ },
+ {
+  "name": "stamp-press",
+  "title": "Stamp press",
+  "about": "A hand stamp presses once onto a card.",
+  "words": [
+   "approve",
+   "audit",
+   "sign",
+   "stamp"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "icons/stamp-press/stamp-press.webp",
+  "path": "icons/stamp-press/stamp-press.webp"
+ },
+ {
+  "name": "two-bubbles",
+  "title": "Two bubbles",
+  "about": "A tick bubble and a cross bubble bump and spring apart.",
+  "words": [
+   "bubbles",
+   "chat",
+   "decision",
+   "feedback",
+   "no",
+   "review",
+   "two",
+   "yes"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "icons/two-bubbles/two-bubbles.webp",
+  "path": "icons/two-bubbles/two-bubbles.webp"
+ },
+ {
+  "name": "window-panels",
+  "title": "Window panels",
+  "about": "Layout panels lift out of a window and snap back.",
+  "words": [
+   "app",
+   "dashboard",
+   "layout",
+   "panels",
+   "web",
+   "window"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "icons/window-panels/window-panels.webp",
+  "path": "icons/window-panels/window-panels.webp"
+ }
+]

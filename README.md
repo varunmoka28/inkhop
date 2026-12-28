@@ -220,6 +220,10 @@ In [OpenBot](https://github.com/openbot-hub/openbot), the next step depends on w
 
 [`icons/`](icons/) holds finished channel pictures you can download and reuse: animated WebP files, their drawings and the code that makes them. The [index](icons/README.md) shows every one, and explains how to change an icon or add a new one. The artwork is [CC0](icons/LICENSE.md).
 
+## Icon market
+
+Browse, use and add moving icons: see [the icon market](market/README.md).
+
 ## OpenBot alerts on Mac
 
 The optional [Mac add-on](addons/openbot-mac/README.md) watches for new OpenBot question cards and requests marked `INKHOP ASK`. It chimes once, names the caller and reads the question. A silent card with a moving icon stays on screen. Click an agent card to open its chat. A channel card names the channel and thread for you to select in OpenBot. Dismissing a card never answers the question or grants approval.
