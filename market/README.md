@@ -2,7 +2,7 @@
 
 A free, open collection of moving icons for OpenBot and any app that shows an animated WebP.
 
-- **Browse:** <https://varunmoka28.github.io/inkhop/market/>, search a word, download. In your own copy, open `index.html`.
+- **Browse:** <https://icons-that-hop.vercel.app>, search a word, download. In your own copy, open `index.html`.
 - **Use from an app or bot:** read [catalogue.json](catalogue.json). Each icon has `name`, `title`, `about`, `words`, `author`, `license` and `path` (from the top of this repository).
 
 ## Add your icon

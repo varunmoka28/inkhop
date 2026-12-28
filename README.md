@@ -2,7 +2,7 @@
 
 <p align="center">Hand-drawn icons that move, for channels, group chats and bots.</p>
 
-<p align="center"><a href="https://varunmoka28.github.io/inkhop/market/"><strong>Browse the icon market</strong></a></p>
+<p align="center"><a href="https://icons-that-hop.vercel.app"><strong>Browse the icon market</strong></a></p>
 
 <p align="center">
   <a href="samples/paper-plane/"><img src="samples/gallery/paper-plane.gif" width="104" alt="A paper plane dips, banks and glides forward. Open the paper plane sample"></a>
@@ -225,7 +225,7 @@ In [OpenBot](https://github.com/openbot-hub/openbot), the next step depends on w
 
 ## Icon market
 
-- [Browse the icon market](https://varunmoka28.github.io/inkhop/market/): search, preview and download moving icons.
+- [Browse the icon market](https://icons-that-hop.vercel.app): search, preview and download moving icons.
 - [Add your icon](market/README.md#add-your-icon): share one you drew.
 
 ## OpenBot alerts on Mac
