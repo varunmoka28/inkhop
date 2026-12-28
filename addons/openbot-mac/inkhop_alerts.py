@@ -45,6 +45,8 @@ SAFE_LINK = re.compile(
     r"(?:\?thread=[A-Za-z0-9_-]{1,200})?")
 ASK = re.compile(r"INKHOP ASK ([A-Za-z0-9][A-Za-z0-9._-]{0,63})(?: \[(approval|review|answer)\])?: (\S.*)")
 DONE = re.compile(r"INKHOP DONE ([A-Za-z0-9][A-Za-z0-9._-]{0,63})\s*")
+JOB_ID = r"[A-Za-z][A-Za-z0-9-]{0,63}"
+COMPLETE = re.compile(r"INKHOP COMPLETE (" + JOB_ID + r"): (\S.*)")
 FENCE = re.compile(r" {0,3}(`{3,}|~{3,})")
 
 
@@ -73,10 +75,22 @@ def safe_link(link):
     return link if isinstance(link, str) and SAFE_LINK.fullmatch(link) else ""
 
 
+def completion_summary(value):
+    """Check the original result before cleanup can shorten or flatten it."""
+    if not isinstance(value, str) or not 1 <= len(value) <= 120 or not value.isprintable():
+        return ""
+    return clean(value)
+
+
 def markers(text):
-    """Yield ("ask", id, needs, question) and ("done", id). Lines inside code blocks are ignored."""
+    """Only an unquoted, unindented final line outside a fence can report completion."""
+    if not isinstance(text, str):
+        return
     fence = ""
-    for line in (text or "").splitlines():
+    lines = text.splitlines()
+    while lines and not lines[-1].strip():
+        lines.pop()
+    for index, line in enumerate(lines):
         found = FENCE.match(line)
         if fence:
             if found and found.group(1).startswith(fence) and not line[found.end():].strip():
@@ -92,12 +106,33 @@ def markers(text):
         done = DONE.fullmatch(line)
         if done:
             yield ("done", done.group(1))
+        elif index == len(lines) - 1:
+            complete = COMPLETE.fullmatch(line)
+            if complete:
+                summary = completion_summary(complete.group(2))
+                if summary:
+                    yield ("complete", complete.group(1), summary)
 
 
 def item(key, caller, needs, question, link="", channel="", thread=""):
     return {"key": key, "caller": clean(caller, 80) or "OpenBot", "needs": needs if needs in NEEDS else "answer",
             "question": clean(question), "link": safe_link(link), "channel": clean(channel, 120),
             "thread": clean(thread, 120)}
+
+
+def completion(source, place, author, job, summary, details):
+    # Keep the Swift card body field. Only questions have a "needs" value.
+    identity = json.dumps([source, place, author, job], separators=(",", ":"))
+    key = "complete:" + hashlib.sha256(identity.encode()).hexdigest()
+    caller, link, channel, thread = details
+    return {"key": key, "caller": clean(caller, 80) or "OpenBot", "summary": summary,
+            "link": safe_link(link), "channel": clean(channel, 120), "thread": clean(thread, 120)}
+
+
+def title(i):
+    if "summary" in i:
+        return "Completed: " + i["caller"]
+    return "%s needs your %s" % (i["caller"], i["needs"])
 
 
 def _object(text):
@@ -127,6 +162,10 @@ def question_text(questions):
         return GENERIC_PROMPT
     words = " ".join(filter(None, (clean(_dict(q).get("question")) for q in questions)))
     return words or GENERIC_PROMPT
+
+
+def removed(message):
+    return any(message.get(flag) for flag in ("deleted", "superseded", "archived"))
 
 
 def normal_answer(message):
@@ -159,9 +198,11 @@ def _read_db(db, since):
         """Caller name, link, channel name and channel sub-thread."""
         channel, parent = channels[cid], root(cid)
         top = parent or channel
-        name = top.get("name") or "channel"
+        name = top.get("name")
         sub = (channel.get("name") or "") if parent else ""
         lead = top.get("leadAgentId")
+        if not clean(name):
+            name, lead = "unnamed channel", None
         caller = "%s in #%s%s" % (names.get(agent) or "an agent", name, " > " + sub if sub else "")
         return (caller, "openbot://chat/local/%s" % lead if lead else "", name, sub)
 
@@ -177,13 +218,18 @@ def _read_db(db, since):
     asked = {}          # (place, author, question id) -> (needs, question, place details); only DONE closes one
     found, done, pending = {}, set(), {}    # prompt cards, by (thread, turn, request)
 
-    def note(place, author, text, details):
+    completed = {}
+
+    def note(place, author, text, details, source, eligible):
         for marker in markers(text):
             key = (place, author, marker[1])
             if marker[0] == "ask":
                 asked[key] = (marker[2], clean(marker[3]), details)
-            else:
+            elif marker[0] == "done":
                 asked.pop(key, None)
+            elif eligible and clean(author):
+                result = completion(source, *key, marker[2], details)
+                completed[result["key"]] = result
 
     def card(tid, turn, message, details, gone):
         prompt = _dict(message.get("questionPrompt"))
@@ -214,7 +260,8 @@ def _read_db(db, since):
             if tid not in archived:
                 card(tid, message.get("turnId"), message, details, gone)
         elif not gone and normal_answer(message):
-            note(cid, agent, message.get("text"), details)
+            note(cid, agent, message.get("text"), details, "channel",
+                 sessions.get((cid, agent)) not in archived and not removed(message) and not data.get("archived"))
 
     # Markers in agent threads. Internal channel threads only repeat the channel history.
     for tid, raw in db.execute(
@@ -224,7 +271,8 @@ def _read_db(db, since):
         if tid not in archived and tid not in contexts:
             message = _object(raw)
             if normal_answer(dict(message, status="completed")):
-                note(tid, titles.get(tid, ("", ""))[0], message.get("text"), thread_place(tid))
+                note(tid, titles.get(tid, ("", ""))[0], message.get("text"), thread_place(tid), "thread",
+                     not removed(message) and message.get("status", "completed") == "completed")
 
     def prompt_place(tid):
         """None when the thread or its channel is archived."""
@@ -264,6 +312,7 @@ def _read_db(db, since):
     for key, (question, details) in {**pending, **found}.items():
         if key not in done:
             result.append(item("prompt:%s:%s:%s" % key, details[0], "answer", question, *details[1:]))
+    result.extend(completed.values())
     return result
 
 
@@ -289,18 +338,48 @@ class DatabaseSource:
                               % type(error).__name__)
 
 
-def _feed_time(value):
+def _feed_time(value, *, completion=False):
     if not isinstance(value, str):
         raise ValueError("no time")
-    text = re.sub(r"\.\d+", "", value.strip()).replace("Z", "+00:00")
+    text = value if completion else value.strip()
+    if completion and not re.fullmatch(
+            r"[0-9]{4}-[0-9]{2}-[0-9]{2}[T ][0-9]{2}:[0-9]{2}(?::[0-9]{2}(?:\.[0-9]+)?)?"
+            r"(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])?", text):
+        raise ValueError("invalid completion timestamp")
+    if text.endswith("Z"):
+        text = text[:-1] + "+00:00"
+    # Older Python versions require three or six fractional digits.
+    text = re.sub(r"(?<=:[0-9]{2}:[0-9]{2})\.([0-9]+)(?=[+-]|$)",
+                  lambda m: "." + m[1][:6].ljust(6, "0"), text)
     stamp = datetime.fromisoformat(text)
     if stamp.tzinfo is None:
         stamp = stamp.replace(tzinfo=timezone.utc)
     return stamp.timestamp()
 
 
+def _missing_channel(entry):
+    thread = entry.get("channelThread")
+    name = entry.get("channelName")
+    has_thread = bool(thread.strip() if isinstance(thread, str) else thread)
+    return (has_thread or name not in (None, "")) and not clean(name)
+
+
+def _feed_place(entry, by):
+    where = entry["where"]
+    channel = entry.get("channelName")
+    link = entry.get("link")
+    if _missing_channel(entry):
+        link = ""
+    elif clean(channel):
+        link = safe_link(entry.get("switchLink")) or link
+    return ("%s in %s" % (by, clean(where, 60)) if by else where, link, channel, entry.get("channelThread"))
+
+
 def _feed_item(entry):
-    if not isinstance(entry, dict):
+    if not isinstance(entry, dict) or "completionId" in entry:
+        return None
+    if any(clean(entry.get(field)).lower() in ("complete", "completed", "completion")
+           for field in ("kind", "type", "needs")):
         return None
     where, place, question = entry.get("where"), entry.get("place"), entry.get("question")
     if not (clean(where) and clean(place) and clean(question)):
@@ -308,14 +387,27 @@ def _feed_item(entry):
     number = entry.get("number")
     number = clean(str(number), 40) if type(number) in (int, str) else ""
     by = clean(entry.get("by"), 40)
-    channel = entry.get("channelName")
-    link = entry.get("link")
-    if clean(channel):      # a channel request may name the chat that leads to the right place
-        link = safe_link(entry.get("switchLink")) or link
-    ident = "#" + number if number else "q" + digest(clean(question))    # without a number, the words identify it
+    ident = "#" + number if number else "q" + digest(clean(question))
+    caller, link, channel, thread = _feed_place(entry, by)
     return item("feed:%s:%s:%s" % (clean(place, 200), by, ident),
-                "%s in %s" % (by, clean(where, 60)) if by else where, entry.get("needs"), question,
-                link, channel, entry.get("channelThread"))
+                caller, entry.get("needs"), question, link, channel, thread)
+
+
+def _feed_completion(entry):
+    if not isinstance(entry, dict) or "question" in entry or "needs" in entry or _missing_channel(entry):
+        return None
+    job = entry.get("completionId")
+    if not isinstance(job, str) or not re.fullmatch(JOB_ID, job):
+        return None
+    summary = completion_summary(entry.get("summary"))
+    if not summary or not all(clean(entry.get(field)) for field in ("place", "where", "by")):
+        return None
+    try:
+        _feed_time(entry.get("at"), completion=True)
+    except (ValueError, OverflowError, OSError):
+        return None
+    return completion("feed", entry["place"], entry["by"], job, summary,
+                      _feed_place(entry, clean(entry["by"], 40)))
 
 
 class FeedSource:
@@ -340,7 +432,16 @@ class FeedSource:
             raise SourceError("The feed is more than 20 minutes old.")
         if age < -300:
             raise SourceError("The feed time is in the future. Check the clock of the computer that writes it.")
-        return [i for i in map(_feed_item, entries) if i]
+        result = [i for i in map(_feed_item, entries) if i]
+        completions = data.get("completions")
+        if isinstance(completions, list):
+            jobs = {}
+            for entry in completions:
+                job = _feed_completion(entry)
+                if job:
+                    jobs[job["key"]] = job
+            result.extend(jobs.values())
+        return result
 
 
 def private_dir(path):
@@ -410,14 +511,15 @@ class Watcher:
                 continue
             if self.errors.pop(name, None):
                 self.log("The %s can be read again." % name)
+            questions = [i for i in items if "needs" in i]
             if name not in self.good:            # first good read in this run: show, never call
-                for i in items:
+                for i in questions:
                     self.called[i["key"]] = now
             else:                                # call only what was the same on two reads in a row
-                ready += [i for i in items if i["key"] in self.previous.get(name, ())]
+                ready += [i for i in questions if i["key"] in self.previous.get(name, ())]
             items = list({i["key"]: i for i in items}.values())
             self.good[name] = items
-            self.previous[name] = {i["key"] for i in items}
+            self.previous[name] = {i["key"] for i in questions}
             shown += items
 
         for key, at in read_times(self.dismissed_file).items():
@@ -427,7 +529,8 @@ class Watcher:
                 if i["key"] in table:
                     table[i["key"]] = now
         self.called = {k: v for k, v in self.called.items() if now - v < KEEP}
-        self.dismissed = {k: v for k, v in self.dismissed.items() if now - v < KEEP}
+        self.dismissed = {k: v for k, v in self.dismissed.items()
+                          if k.startswith("complete:") or now - v < KEEP}
 
         visible = [i for i in shown if i["key"] not in self.dismissed]
         self._write_cards(visible)
@@ -443,9 +546,9 @@ class Watcher:
         return next_call
 
     def _write_cards(self, visible):
-        cards = [{"key": i["key"], "title": "%s needs your %s%s" % (
-                      i["caller"], i["needs"], " (not refreshed)" if i.get("stale") else ""),
-                  "question": i["question"], "link": i["link"], "channel": i["channel"], "thread": i["thread"],
+        cards = [{"key": i["key"], "title": title(i) + (" (not refreshed)" if i.get("stale") else ""),
+                  "question": i.get("summary") or i["question"],
+                  "link": i["link"], "channel": i["channel"], "thread": i["thread"],
                   "icon": ICONS[int(digest(i["caller"]), 16) % len(ICONS)]} for i in visible]
         if cards != self.cards:
             write_private(self.cards_file, {"cards": cards})
@@ -644,9 +747,10 @@ def check(args):
             print(error, file=sys.stderr)
             status = 1
             continue
-        print("%s: %d open" % (source.name, len(items)))
+        count = sum("summary" in i for i in items)
+        print("%s: %d open questions, %d completed" % (source.name, len(items) - count, count))
         for i in items:
-            print("  %s needs your %s: %s" % (i["caller"], i["needs"], i["question"]))
+            print("  %s: %s" % (title(i), i.get("summary") or i["question"]))
     return status
 
 

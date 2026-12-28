@@ -51,7 +51,7 @@ func follow(_ card: Card) {
     let place = card.channel.isEmpty ? "" :
         "channel \"" + card.channel + "\"" + (card.thread.isEmpty ? "" : ", thread \"" + card.thread + "\"")
     guard let openBot = NSWorkspace.shared.urlForApplication(withBundleIdentifier: openBotID) else {
-        notice("OpenBot is not installed on this Mac." + (place.isEmpty ? "" : " The question is in " + place + "."))
+        notice("OpenBot is not installed on this Mac." + (place.isEmpty ? "" : " Find the message in " + place + "."))
         return
     }
     let link = safeURL(card.link)
@@ -63,7 +63,7 @@ func follow(_ card: Card) {
     // OpenBot has no link to a channel, and the cards cannot tell which server is shown.
     let alert = NSAlert()
     alert.messageText = "Choose the channel yourself"
-    alert.informativeText = "The question is in " + place + ".\n\n"
+    alert.informativeText = "Find the message in " + place + ".\n\n"
         + (link == nil ? "Open OpenBot" : "Open OpenBot (it shows the lead agent's chat)")
         + ", check that you are on the right server, then choose that channel in the sidebar."
     alert.addButton(withTitle: "Open OpenBot")
@@ -80,7 +80,7 @@ var hidden = Set<String>()
 func dismiss(_ card: Card) {
     let now = Date().timeIntervalSince1970
     var all = (try? JSONDecoder().decode([String: Double].self, from: Data(contentsOf: dismissedFile))) ?? [:]
-    all = all.filter { now - $0.value < 30 * 86400 }
+    all = all.filter { $0.key.hasPrefix("complete:") || now - $0.value < 30 * 86400 }
     all[card.key] = now
     do {
         try JSONEncoder().encode(all).write(to: dismissedFile, options: .atomic)

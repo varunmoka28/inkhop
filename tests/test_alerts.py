@@ -120,10 +120,10 @@ class Case(unittest.TestCase):
     def items(self):
         return alerts.DatabaseSource(self.path).read(NOW)
 
-    def feed(self, items, updated="2027-01-15T09:59:00Z"):
+    def feed(self, items, updated="2027-01-15T09:59:00Z", **extra):
         path = os.path.join(self.folder, "open.json")
         with open(path, "w") as handle:
-            json.dump({"updated": updated, "count": len(items), "items": items}, handle)
+            json.dump({"updated": updated, "count": len(items), "items": items, **extra}, handle)
         return path
 
 
@@ -218,6 +218,234 @@ class Detection(Case):
         self.assertEqual(len({i["key"] for i in self.items()}), 2)
         post(self.db, "INKHOP DONE a", agent=OTHER)
         self.assertEqual([i["question"] for i in self.items()], ["Writer asks?"])
+
+
+class Completions(Case):
+    line = "INKHOP COMPLETE job-1a-2: Draft ready."
+    job = {"completionId": "A", "summary": "Draft ready.", "by": "Writer", "place": "c1",
+           "where": "#launch", "at": AT, "channelName": "launch", "channelThread": "draft",
+           "link": "openbot://chat/local/agent-1", "switchLink": "openbot://chat/local/agent-2"}
+
+    def test_completion_boundaries_in_markers_and_feed(self):
+        valid = [("A", "!"), ("b" + "9-a" * 21, "é" * 119 + "."), ("X-7", "Gotowe, już!")]
+        invalid = [(job, "Ready.") for job in ("", "a" * 65, "1a", "-a", "a_b", "a.b", "a b", "aó")]
+        invalid += [("A", result) for result in (
+            "", "   ", "a\nb", "a\rb", "a\u2028b", "a\tb", "a" * 121, "a" * 120 + " ",
+            "a" + " " * 119 + "b", "[[volm 1]]")]
+        for job, result in valid + invalid:
+            with self.subTest(job=job, result=result):
+                accepted = (job, result) in valid
+                line = f"INKHOP COMPLETE {job}: {result}"
+                self.assertEqual(list(alerts.markers(line)), [("complete", job, result)] if accepted else [])
+                entry = dict(self.job, completionId=job, summary=result)
+                source = alerts.FeedSource(self.feed([], completions=[entry]))
+                self.assertEqual([i["summary"] for i in source.read(NOW)], [result] if accepted else [])
+
+    def test_question_ids_still_allow_digit_start_dot_and_underscore(self):
+        text = "INKHOP ASK 1_a.b: Ready?\nINKHOP DONE 1_a.b"
+        self.assertEqual(list(alerts.markers(text)), [("ask", "1_a.b", "answer", "Ready?"), ("done", "1_a.b")])
+
+    def test_only_final_standalone_marker(self):
+        for prefix in ("    ", "\t", "> ", "Example: ", "```text\n", "~~~\n", "````\n```\n"):
+            say(self.db, prefix + self.line)
+        for text in ("Completed", "Status: done", self.line + "\nMore words", "INKHOP COMPLETE a: ",
+                     "INKHOP COMPLETE .bad: No", "INKHOP COMPLETE a: [[volm 1]]",
+                     "INKHOP COMPLETE " + "x" * 65 + ": No"):
+            post(self.db, text)
+        self.assertEqual(self.items(), [])
+        say(self.db, "INKHOP COMPLETE earlier: Example\n" + self.line + "\r\n", item_type="final_answer")
+        self.assertEqual([i["summary"] for i in self.items()], ["Draft ready."])
+
+    def test_excluded_messages(self):
+        say(self.db, self.line, author="user")
+        post(self.db, self.line, kind="user")
+        say(self.db, self.line, thread=SESSION)
+        for fields in ({"status": "streaming"}, {"item_type": "commentary"}, {"item_type": "plan"}):
+            say(self.db, self.line, **fields)
+            post(self.db, self.line, **fields)
+        for flag in ("deleted", "superseded", "archived"):
+            post(self.db, self.line, **{flag: True})
+            store(self.db, {"text": self.line, "createdAt": AT, "status": "completed", flag: True},
+                  "assistant", MAIN)
+        channel(self.db, "old", archived=True)
+        post(self.db, self.line, channel_id="old")
+        self.assertEqual(self.items(), [])
+
+    def test_places_authors_and_done(self):
+        channel(self.db, "side", name="draft", parentChannelId="channel-1")
+        self.db.execute("insert into projection_threads values (?,?,?)", ("side", AGENT, "Draft"))
+        say(self.db, self.line)
+        say(self.db, self.line, thread="side")
+        post(self.db, self.line, channel_id="side")
+        post(self.db, self.line, agent=OTHER)
+        post(self.db, "INKHOP ASK job-1a-2: Ready?\n" + self.line)
+        self.assertEqual(len({i["key"] for i in self.items()}), 6)
+        post(self.db, "INKHOP DONE job-1a-2")
+        jobs = self.items()
+        self.assertEqual(len(jobs), 5)
+        self.assertTrue(all("summary" in i for i in jobs))
+        self.assertIn(("launch", "draft", self.job["link"]),
+                      [(i["channel"], i["thread"], i["link"]) for i in jobs])
+        self.assertEqual({i["link"] for i in jobs if not i["channel"]},
+                         {self.job["link"], self.job["link"] + "?thread=side"})
+
+    def test_correction_dismissal_restart_and_mixed_calls(self):
+        watcher = self.watcher()
+        watcher.poll(NOW)
+        say(self.db, self.line)
+        watcher.poll(NOW + 1)
+        key = self.cards()[0]["key"]
+        self.assertNotIn(key, watcher.previous["database"])
+        say(self.db, self.line.replace("Draft", "Revision"))
+        say(self.db, "INKHOP ASK job-1a-2: Ready?")
+        watcher.poll(NOW + 2)
+        self.assertEqual([c["question"] for c in self.cards() if c["key"] == key], ["Revision ready."])
+        self.assertTrue(self.cards()[-1]["title"].startswith("Completed"))
+        with open(watcher.dismissed_file, "w") as handle:
+            json.dump({key: NOW + 2}, handle)
+        watcher.poll(NOW + 3)
+        say(self.db, self.line)
+        again = self.watcher()
+        again.poll(NOW + 4)
+        again.poll(NOW + 5)
+        self.assertNotIn(key, again.called)
+        self.assertEqual([c["question"] for c in self.cards()], ["Ready?"])
+        self.assertEqual([i["question"] for i in self.calls], ["Ready?"])
+
+    def test_check_reports_both_kinds(self):
+        say(self.db, "INKHOP ASK a: Ready?\n" + self.line)
+        args = mock.Mock(no_db=False, db=self.path, feed=None)
+        with mock.patch.object(alerts.time, "time", return_value=NOW), mock.patch("builtins.print") as output:
+            self.assertEqual(alerts.check(args), 0)
+        output.assert_any_call("database: 1 open questions, 1 completed")
+        output.assert_any_call("  Completed: chat with Writer: Draft ready.")
+
+    def test_unusable_database_channel_keeps_manual_choice_without_lead(self):
+        channel(self.db, "blank", name="   ", leadAgentId=AGENT)
+        channel(self.db, "hidden", name="[[draft]]", leadAgentId=AGENT)
+        channel(self.db, "child", name="draft", parentChannelId="hidden")
+        for cid in ("blank", "hidden", "child", "channel-1"):
+            post(self.db, "INKHOP ASK a: Ready?\n" + self.line, channel_id=cid)
+        items = self.items()
+        for completed in (False, True):
+            routes = [(i["channel"], i["thread"], i["link"]) for i in items if ("summary" in i) == completed]
+            self.assertCountEqual(routes, [("unnamed channel", "", "")] * 2 +
+                                  [("unnamed channel", "draft", ""), ("launch", "", self.job["link"])])
+
+    def test_channel_route_requires_a_usable_name(self):
+        for name, thread in ((None, "draft"), ("", "draft"), (" ", "draft"), ("[[volm 1]]", "draft"),
+                             (7, "draft"), (" ", ""), ("[[draft]]", "")):
+            route = dict(channelName=name, channelThread=thread, switchLink=self.job["switchLink"])
+            path = self.feed([dict(Feed.entry, **route)], completions=[dict(self.job, **route)])
+            question, = alerts.FeedSource(path).read(NOW)
+            self.assertEqual((question["question"], question["link"]), ("May I?", ""))
+
+    def test_direct_chat_ignores_switch_link_with_absent_or_empty_channel(self):
+        for fields in ({}, {"channelName": "", "channelThread": ""}):
+            def direct(entry):
+                data = {k: v for k, v in entry.items() if k not in ("channelName", "channelThread")}
+                return dict(data, switchLink=self.job["switchLink"], **fields)
+            path = self.feed([direct(Feed.entry)], completions=[direct(self.job)])
+            items = alerts.FeedSource(path).read(NOW)
+            self.assertEqual([(i["channel"], i["link"]) for i in items], [("", self.job["link"])] * 2)
+
+    def test_question_metadata_and_misfiled_jobs(self):
+        watcher = self.watcher(alerts.FeedSource(self.feed([])))
+        watcher.poll(NOW)
+        items = [dict(Feed.entry, number=1, summary=None),
+                 dict(Feed.entry, number=2, summary="Metadata", question="Second?"),
+                 dict(Feed.entry, number=3, completionId=None)]
+        for number, field in enumerate(("type", "kind", "needs"), 4):
+            items.append(dict(Feed.entry, number=number, **{field: "Completion"}))
+        self.feed(items)
+        for step in range(1, 6):
+            watcher.poll(NOW + step)
+        self.assertEqual([i["question"] for i in self.calls], ["May I?", "Second?"])
+        self.assertEqual(len(self.cards()), 2)
+
+    def test_invalid_time_cannot_replace_valid_completion(self):
+        invalid = ["2027-01-15T09:58:00Z.1", "2027-01-15", "2027-02-29T10:00:00Z",
+                   "2027-01-15T25:00:00Z", "2027-01-15T09:58:00+01:60"]
+        for at in ("2027-01-15T09:58:00Z", "2027-01-15T09:58:00.1Z", "2027-01-15T10:58:00.1234567+01:00",
+                   "2027-01-15T04:58:00-05:00"):
+            jobs = [dict(self.job, at=at)] + [dict(self.job, at=t, summary="Invalid") for t in invalid]
+            path = self.feed([], updated="2027-01-15T09:59:00.1234Z", completions=jobs)
+            job, = alerts.FeedSource(path).read(NOW)
+            self.assertEqual(job["summary"], self.job["summary"], at)
+
+    def test_mixed_stale_feed_needs_two_fresh_reads(self):
+        watcher = self.watcher(alerts.FeedSource(self.feed([])))
+        watcher.poll(NOW)
+        self.feed([Feed.entry], completions=[self.job])
+        watcher.poll(NOW + 1)
+        self.feed([], updated="2027-01-15T08:00:00Z")
+        watcher.poll(NOW + 2)
+        self.assertEqual([c["question"] for c in self.cards()], ["May I?", "Draft ready."])
+        self.assertTrue(all("not refreshed" in c["title"] for c in self.cards()))
+        self.feed([Feed.entry], completions=[self.job])
+        watcher.poll(NOW + 3)
+        self.assertEqual(self.calls, [])
+        self.assertFalse(any("not refreshed" in c["title"] for c in self.cards()))
+        watcher.poll(NOW + 4)
+        watcher.poll(NOW + 5)
+        self.assertEqual([i["question"] for i in self.calls], ["May I?"])
+
+    def test_dismissal_survives_absence_and_restart_only_for_same_server(self):
+        first = dict(self.job, place="server-a/channel-1/thread-2")
+        second = dict(self.job, place="server-b/channel-1/thread-2", summary="Other server")
+        source = alerts.FeedSource(self.feed([], completions=[first, second]))
+        watcher = self.watcher(source)
+        watcher.poll(NOW)
+        a, b = self.cards()
+        self.assertNotEqual(a["key"], b["key"])
+        with open(watcher.dismissed_file, "w") as handle:
+            json.dump({a["key"]: NOW}, handle)
+        self.feed([])
+        watcher.poll(NOW + 1)
+        # Isolate saved watcher state from the UI dismissal file.
+        with open(watcher.dismissed_file, "w") as handle:
+            json.dump({}, handle)
+        later = NOW + alerts.KEEP + 60
+        updated = datetime.fromtimestamp(later, timezone.utc).isoformat()
+        self.feed([], updated=updated)
+        watcher.poll(later)
+        edited = dict(first, summary="Corrected", where="#renamed", switchLink=first["link"])
+        self.feed([], updated=updated, completions=[edited, second])
+        restarted = self.watcher(source)
+        restarted.poll(later + 1)
+        restarted.poll(later + 2)
+        self.assertEqual(self.cards(), [b])
+        self.assertEqual(self.calls, [])
+
+    def test_feed_mixed_validation_routing_and_dismissal(self):
+        source = alerts.FeedSource(self.feed([]))
+        watcher = self.watcher(source)
+        watcher.poll(NOW)
+        question = dict(Feed.entry, by="Writer")
+        items = [question, dict(question, completionId="A", summary="Wrong list", question="Wrong?"),
+                 dict(question, number=2, needs="completed"), dict(question, number=3, completionId=None)]
+        bad = [None, question, dict(self.job, question="Call?")]
+        for field in ("completionId", "summary", "at", "place", "where", "by"):
+            bad.append(dict(self.job, **{field: []}))
+        bad.extend([dict(self.job, completionId="/"), dict(self.job, at="bad")])
+        self.feed(items, completions=bad)
+        watcher.poll(NOW + 1)
+        self.assertEqual([c["question"] for c in self.cards()], ["May I?"])
+        self.feed(items, completions=[self.job, dict(self.job, summary="Edited")])
+        watcher.poll(NOW + 2)
+        watcher.poll(NOW + 3)
+        self.assertEqual(len(self.cards()), 2)
+        job = self.cards()[-1]
+        self.assertEqual((job["question"], job["thread"], job["link"]), ("Edited", "draft", self.job["switchLink"]))
+        with open(watcher.dismissed_file, "w") as handle:
+            json.dump({job["key"]: NOW + 3}, handle)
+        self.feed(items, completions={})
+        watcher.poll(NOW + 4)
+        self.feed(items, completions=[dict(self.job, switchLink="file:///x", link="https://example.invalid")])
+        self.assertEqual(source.read(NOW)[-1]["link"], "")
+        self.watcher(source).poll(NOW + 5)
+        self.assertEqual([c["question"] for c in self.cards()], ["May I?"])
+        self.assertEqual([i["question"] for i in self.calls], ["May I?"])
 
 
 class Calls(Case):
