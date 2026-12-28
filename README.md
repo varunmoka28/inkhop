@@ -8,14 +8,38 @@ It runs on your own computer, needs no AI model, and gives the same picture for 
 
 ## Install
 
-You need Python 3.10 or newer. Download this repository, open a terminal in its folder, and run:
+You need Python 3.10 or newer, Git, and [uv](https://docs.astral.sh/uv/) or [pipx](https://pipx.pypa.io/). Pick one line:
 
 ```
-python3 -m venv .venv
-. .venv/bin/activate
-pip install .
+uv tool install git+https://github.com/varunmoka28/inkhop@v0.1.0
+pipx install git+https://github.com/varunmoka28/inkhop@v0.1.0
+```
+
+If your terminal then does not find `inkhop`, run `uv tool update-shell` or `pipx ensurepath` and open a new terminal.
+
+Make your first icon from a sample:
+
+```
+git clone https://github.com/varunmoka28/inkhop
+cd inkhop
 inkhop make samples/pencil/pencil.json --out motion-out/pencil
 ```
+
+Open `motion-out/pencil/pencil.webp` in a browser. The pencil rests about ten seconds between its moves.
+
+### For AI agents
+
+Copy the folder `skills/inkhop` into your agent's skills folder, or, with Node 22.20 or newer:
+
+```
+npx skills add varunmoka28/inkhop --skill inkhop
+```
+
+Then ask your agent for an icon, for example "make a bell icon that rings once".
+
+### Update
+
+New versions are listed under [Releases](https://github.com/varunmoka28/inkhop/releases). Run the install line again with the new version number and `--force` at the end.
 
 ## What you get
 
@@ -55,7 +79,6 @@ A recipe has tracks. A track names `parts` and the values that change, each as `
 
 To check a finished file again, run `inkhop check my-icon.webp --recipe my-icon.json`. Without the recipe, A4, A6, A8 and A9 are not fully checked.
 
-
 | Mark | Question |
 |---|---|
 | A1 | right format and size |
@@ -82,14 +105,24 @@ Passing does not make an icon good. Four questions need a person, or an agent th
 - Flat backgrounds only. No see-through icons.
 - Rest loops only: one gesture, then a long rest.
 - No gradients and no blur. A drawing that uses them fails mark A8.
-- A drawing with very many heavy effects can take minutes. There is no time limit, so do not run drawings from strangers on a server without one.
+- A drawing with hundreds of parts or many heavy effects can take minutes. There is no time limit, so do not run drawings from strangers on a server without one.
+- Very faint or very small movements can be judged wrongly. Look at the result yourself.
 - Tested on Linux with Python 3.12 only. macOS and Windows are not tested.
 - Drawings with scripts, outside links or very large contents are refused. This is a safety measure, not a guarantee.
 - Do not use characters or logos you have no right to.
 
+## Help and faults
+
+Report a fault under [Issues](https://github.com/varunmoka28/inkhop/issues), with the drawing, the recipe and the report file if you can share them. For a security problem, follow [SECURITY.md](SECURITY.md) instead.
+
 ## Test
 
+From a copy of this repository:
+
 ```
+python3 -m venv .venv
+. .venv/bin/activate
+pip install .
 python tests/test_extras.py
 python tests/test_make_check.py
 for t in tests/fix/test_*.py; do python "$t" || break; done

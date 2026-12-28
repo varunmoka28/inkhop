@@ -6,7 +6,14 @@ license: MIT
 
 # Make a motion icon with Inkhop
 
-Needs the `inkhop` command (`pip install .` in the Inkhop repository). Field names and limits are in the repository's `README.md`.
+Needs the `inkhop` command. Check with `inkhop --help`. If it is missing, ask the user, then install it with one of these (Python 3.10 or newer and Git):
+
+```
+uv tool install git+https://github.com/varunmoka28/inkhop@v0.1.0
+pipx install git+https://github.com/varunmoka28/inkhop@v0.1.0
+```
+
+Tested on Linux only. More examples: https://github.com/varunmoka28/inkhop/tree/main/samples
 
 ## 1. Choose one gesture
 Say in one line what the thing does in real life: "the lid claps once". One object, one gesture. No characters or logos of others, unless the user has the right to use them.
@@ -32,6 +39,22 @@ Write `name.json` next to it. Start from this:
   ]
 }
 ```
+
+A recipe has tracks. A track names `parts` and the values that change, each as `[[frame, value], ...]` from frame 0 to the last frame, ending where it began:
+
+| Field | Meaning |
+|---|---|
+| `x`, `y` | move, in drawing units |
+| `rotate`, `scale` | turn in degrees, or resize, around `pivot` |
+| `opacity` | 0 to 1 |
+| `draw` | 0 to 1, how much of a line is drawn |
+| `path` | the shape itself; every shape needs the same commands |
+| `show` | `[from, to]`, the part is visible only then |
+| `accent` | `true` for small extras such as sparks |
+
+`frames` is the length of the gesture, `frame_ms` the time per picture (40 is good), `rest_ms` the rest.
+
+Keep the gesture (`frames` times `frame_ms`) between 0.7 and 1.5 seconds and `rest_ms` between 9000 and 15000. The drawing must have no scripts, outside links or see-through background.
 
 A small move the other way before the main one, and a small overshoot after it, make it feel alive. Every track ends where it starts.
 

@@ -12,6 +12,11 @@ license = "MIT"
 license-files = ["LICENSE"]
 dependencies = ["resvg-py==0.6.0", "Pillow>=11", "numpy>=1.26"]
 
+[project.urls]
+Homepage = "https://github.com/varunmoka28/inkhop"
+Issues = "https://github.com/varunmoka28/inkhop/issues"
+Releases = "https://github.com/varunmoka28/inkhop/releases"
+
 [project.scripts]
 inkhop = "inkhop.cli:main"
 
