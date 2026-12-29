@@ -253,7 +253,7 @@ def _read_db(db, since):
         agent = author.get("id")
         if author.get("kind") != "agent" or not isinstance(agent, str) or closed_channel(cid):
             continue
-        gone = bool(data.get("superseded") or data.get("deleted"))
+        gone = removed(data) or removed(message)
         details = channel_place(cid, agent)
         if message.get("questionPrompt"):
             tid = sessions.get((cid, agent)) or "channel:%s:%s" % (cid, agent)
@@ -261,7 +261,7 @@ def _read_db(db, since):
                 card(tid, message.get("turnId"), message, details, gone)
         elif not gone and normal_answer(message):
             note(cid, agent, message.get("text"), details, "channel",
-                 sessions.get((cid, agent)) not in archived and not removed(message) and not data.get("archived"))
+                 sessions.get((cid, agent)) not in archived)
 
     # Markers in agent threads. Internal channel threads only repeat the channel history.
     for tid, raw in db.execute(
@@ -270,9 +270,9 @@ def _read_db(db, since):
             "and created_at >= ? and instr(message_json,'INKHOP ')>0 order by created_at, ordinal", (since,)):
         if tid not in archived and tid not in contexts:
             message = _object(raw)
-            if normal_answer(dict(message, status="completed")):
+            if not removed(message) and normal_answer(dict(message, status="completed")):
                 note(tid, titles.get(tid, ("", ""))[0], message.get("text"), thread_place(tid), "thread",
-                     not removed(message) and message.get("status", "completed") == "completed")
+                     message.get("status", "completed") == "completed")
 
     def prompt_place(tid):
         """None when the thread or its channel is archived."""
@@ -288,7 +288,7 @@ def _read_db(db, since):
             "where item_type='question_prompt' and created_at >= ? order by created_at, ordinal", (since,)):
         details, message = prompt_place(tid), _object(raw)
         if details:
-            card(tid, message.get("turnId") or turn, message, details, False)
+            card(tid, message.get("turnId") or turn, message, details, removed(message))
 
     # Activities carry only ids. They serve as a general fallback when no prompt message is stored.
     for tid, turn, kind, raw in db.execute(
@@ -389,7 +389,14 @@ def _feed_item(entry):
     by = clean(entry.get("by"), 40)
     ident = "#" + number if number else "q" + digest(clean(question))
     caller, link, channel, thread = _feed_place(entry, by)
-    return item("feed:%s:%s:%s" % (clean(place, 200), by, ident),
+    fields = (clean(place, 200), by, ident)
+    if any(":" in field for field in fields):
+        # Joined with colons, two questions could share a key, and one cross would hide both.
+        # Keys without colons stay as they were, so saved dismissals still apply.
+        key = "feed2:" + hashlib.sha256(json.dumps(fields, separators=(",", ":")).encode()).hexdigest()
+    else:
+        key = "feed:%s:%s:%s" % fields
+    return item(key,
                 caller, entry.get("needs"), question, link, channel, thread)
 
 
@@ -511,13 +518,13 @@ class Watcher:
                 continue
             if self.errors.pop(name, None):
                 self.log("The %s can be read again." % name)
+            items = list({i["key"]: i for i in items}.values())      # ring and show the same record
             questions = [i for i in items if "needs" in i]
             if name not in self.good:            # first good read in this run: show, never call
                 for i in questions:
                     self.called[i["key"]] = now
             else:                                # call only what was the same on two reads in a row
                 ready += [i for i in questions if i["key"] in self.previous.get(name, ())]
-            items = list({i["key"]: i for i in items}.values())
             self.good[name] = items
             self.previous[name] = {i["key"] for i in questions}
             shown += items

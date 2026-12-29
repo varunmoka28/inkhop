@@ -68,12 +68,12 @@ def say(db, text, author="assistant", at=AT, status="completed", item_type=None,
     store(db, message, author, thread)
 
 
-def card(request, turn="turn-1", question="Pick one?", resolution=None, secret=False, at=AT):
+def card(request, turn="turn-1", question="Pick one?", resolution=None, secret=False, at=AT, **flags):
     """A question_prompt message as OpenBot stores it."""
     return {"text": "INKHOP ASK never: from prompt text", "createdAt": at, "status": "completed",
             "itemType": "question_prompt", "turnId": turn,
             "questionPrompt": {"requestId": request, "resolution": resolution, "questions": [
-                {"id": "q", "header": "Choice", "question": question, "isSecret": secret, "options": None}]}}
+                {"id": "q", "header": "Choice", "question": question, "isSecret": secret, "options": None}]}, **flags}
 
 
 def prompt(db, request, thread=MAIN, **fields):
@@ -165,6 +165,25 @@ class Detection(Case):
         post(self.db, line, deleted=True)
         say(self.db, line, thread=SESSION)                  # the channel history is the source for these
         say(self.db, line, at="2026-12-01T09:00:00.000Z")   # older than the window
+        self.assertEqual(self.items(), [])
+
+    def test_removed_markers_neither_ask_nor_close(self):
+        say(self.db, "INKHOP ASK live: Still open?")
+        post(self.db, "INKHOP ASK shared: Channel open?")
+        for flag in ("deleted", "superseded", "archived"):
+            ask = "INKHOP ASK %s: Gone?" % flag
+            for text in (ask, "INKHOP DONE live"):
+                store(self.db, {"text": text, "createdAt": AT, "status": "completed", flag: True}, "assistant", MAIN)
+            for text in (ask, "INKHOP DONE shared"):
+                post(self.db, text, **{flag: True})                                        # flag on the entry
+                post(self.db, message={"text": text, "createdAt": AT, "status": "completed", flag: True})
+        self.assertEqual(sorted(i["question"] for i in self.items()), ["Channel open?", "Still open?"])
+
+    def test_removed_prompts_do_not_ring(self):
+        for number, flag in enumerate(("deleted", "superseded", "archived")):
+            prompt(self.db, number, **{flag: True})
+            post(self.db, message=card(10 + number), **{flag: True})
+            post(self.db, message=dict(card(20 + number), **{flag: True}))
         self.assertEqual(self.items(), [])
 
     def test_archived_places_are_skipped(self):
@@ -560,6 +579,50 @@ class Feed(Case):
         self.assertEqual(read(), read(question="Other words?"))
         self.assertNotEqual(read(by="Writer"), read(by="Editor"))
         self.assertNotEqual(read(), read(number=2))
+
+    def test_colons_never_make_two_questions_share_one_dismissal(self):
+        west = dict(self.entry, place="ops:west", by="Sam", number=7, question="Deploy west?")
+        other = dict(self.entry, place="ops", by="west:Sam", number=7, question="Delete the logs?")
+        path = self.feed([])
+        watcher = self.watcher(alerts.FeedSource(path))
+        watcher.poll(NOW)
+        self.feed([west])
+        watcher.poll(NOW + 5)
+        watcher.poll(NOW + 10)
+        with open(os.path.join(self.state, "dismissed.json"), "w") as handle:
+            json.dump({self.cards()[0]["key"]: NOW + 11}, handle)
+        self.feed([west, other])
+        watcher.poll(NOW + 15)
+        watcher.poll(NOW + 20)
+        self.assertEqual([c["question"] for c in self.cards()], ["Delete the logs?"])
+        self.assertEqual([i["question"] for i in self.calls], ["Deploy west?", "Delete the logs?"])
+
+    def test_an_old_colliding_dismissal_hides_neither_question_on_any_read(self):
+        west = dict(self.entry, place="ops:west", by="Sam", number=7, question="Deploy west?")
+        other = dict(self.entry, place="ops", by="west:Sam", number=7, question="Delete the logs?")
+        path = self.feed([])
+        watcher = self.watcher(alerts.FeedSource(path))
+        watcher.poll(NOW)
+        with open(os.path.join(self.state, "dismissed.json"), "w") as handle:
+            json.dump({"feed:ops:west:Sam:#7": NOW}, handle)     # saved by the old code; could mean either one
+        for step, entries in enumerate(([west], [west], [west, other], [west, other], [other], [other])):
+            self.feed(entries)
+            watcher.poll(NOW + 5 * (step + 1))
+            self.assertEqual(sorted(c["question"] for c in self.cards()), sorted(e["question"] for e in entries))
+
+    def test_a_key_without_colons_is_unchanged_so_old_dismissals_hold(self):
+        found = alerts.FeedSource(self.feed([dict(self.entry, by="Sam")])).read(NOW)[0]
+        self.assertEqual(found["key"], "feed:c1:Sam:#1")
+
+    def test_a_repeated_item_rings_with_the_words_on_its_card(self):
+        path = self.feed([])
+        watcher = self.watcher(alerts.FeedSource(path))
+        watcher.poll(NOW)
+        self.feed([dict(self.entry, question="Old words?"), dict(self.entry, question="New words?")])
+        watcher.poll(NOW + 5)
+        watcher.poll(NOW + 10)
+        self.assertEqual([i["question"] for i in self.calls], ["New words?"])
+        self.assertEqual([c["question"] for c in self.cards()], ["New words?"])
 
     def test_switch_link_only_when_valid_and_for_a_channel(self):
         lead, switch = self.entry["link"], "openbot://chat/local/agent-2"
