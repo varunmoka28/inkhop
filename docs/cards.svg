@@ -12,14 +12,57 @@
 .draw{stroke-dasharray:100;animation:draw 4s ease-in-out infinite}
 @keyframes draw{0%{stroke-dashoffset:100}60%,100%{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-.c{animation:in 9s ease-out infinite both}@keyframes in{0%{transform:translateX(420px)}7%{transform:translateX(-8px)}10%,93%{transform:translateX(0)}100%{transform:translateX(420px)}}</style>
+.c{animation:in 9s ease-out infinite both}.c .tilt{animation-duration:1.8s}@keyframes in{0%{transform:translateX(420px)}7%{transform:translateX(-8px)}10%,93%{transform:translateX(0)}100%{transform:translateX(420px)}}</style>
 <rect width="412" height="478" rx="16" fill="#141414"/><rect x="196" y="20" width="200" height="34" rx="17" fill="#28222b"/><rect x="196" y="16" width="200" height="34" rx="17" fill="#f2ac76" stroke="#28222b" stroke-width="3"/><text x="296.0" y="39" font-size="16" font-weight="800" text-anchor="middle">3 waiting for you &#9652;</text><g class="c" style="animation-delay:0.0s"><rect x="16" y="68" width="380" height="104" rx="20" fill="#28222b"/><rect x="16" y="62" width="380" height="104" rx="20" fill="#fffaf0" stroke="#28222b" stroke-width="4"/>
-<path d="M36 62H112V166H36q-20 0-20-20V82q0-20 20-20z" fill="#fdf0bf" stroke="#28222b" stroke-width="4"/><g transform="translate(32,92)"><path d="M8 0h36q8 0 8 8v20q0 8-8 8H24L10 46l3-10H8q-8 0-8-8V8q0-8 8-8z" fill="#fffaf0" stroke="#28222b" stroke-width="4"/><circle class="m pop" style="animation-delay:-0.0s" cx="14" cy="18" r="3.5"/><circle class="m pop" style="animation-delay:-0.25s" cx="26" cy="18" r="3.5"/><circle class="m pop" style="animation-delay:-0.5s" cx="38" cy="18" r="3.5"/></g>
+<path d="M36 62H112V166H36q-20 0-20-20V82q0-20 20-20z" fill="#eadcc6" stroke="#28222b" stroke-width="4"/><g class="m hop"><svg x="25" y="75" width="78" height="78" viewBox="0 0 100 100" overflow="visible" stroke-linecap="round" stroke-linejoin="round">
+ 
+ <g id="t29-card" stroke="#28222b">
+  <path class="ink-main" stroke-width="4.5" fill="#fffaf0" d="M23 62 Q50 61 77 62 Q82 62 82 67 L81 81 Q81 86 76 86 Q50 87 24 86 Q19 86 19 81 L18 67 Q18 62 23 62Z"/>
+  <path fill="#45d5ad" stroke-width="3.2" d="M34 69 Q50 68 66 69 L66 78 Q50 79 34 78Z"/>
+ </g>
+ <g id="t29-burst" fill="none" stroke="#28222b" stroke-width="4">
+  <path d="M18 54 L9 50 M19 45 L13 38 M82 54 L91 50 M81 45 L87 38"/>
+ </g>
+ <g id="t29-stamp" stroke="#28222b">
+  <path class="ink-main" stroke-width="4.5" fill="#ff624a" d="M43 23 Q46 30 42 36 L58 36 Q54 30 57 23Z"/>
+  <path class="ink-main" stroke-width="4.5" fill="#ff624a" d="M50 7 C57 7 62 11 62 17 C62 23 57 27 50 27 C43 27 38 23 38 17 C38 11 43 7 50 7Z"/>
+  <path class="ink-main" stroke-width="4.5" fill="#ffc044" d="M33 35 Q50 34 67 35 Q71 36 71 40 L71 47 L29 47 L29 40 Q29 36 33 35Z"/>
+  <path class="ink-main" stroke-width="4.5" fill="#65acff" d="M27 47 Q50 46 73 47 L72 53 Q50 54 28 53Z"/>
+  <path fill="none" stroke="#fffaf0" stroke-width="2.6" d="M43 16 Q44 12 49 11 M34 41 L42 41"/>
+ </g>
+</svg></g>
 <text x="128" y="92" font-size="17" font-weight="800">Release checklist</text><text x="128" y="113" font-size="15" font-weight="600" fill="#6f6a70">Open thread</text><text x="128" y="135" font-size="15">May the helper start the</text><text x="128" y="155" font-size="15">final check?</text>
 <circle cx="370" cy="90" r="15" fill="none" stroke="#28222b" stroke-width="3"/><path d="M364 84l12 12M376 84l-12 12" stroke="#28222b" stroke-width="3" stroke-linecap="round"/></g><rect x="186" y="192" width="210" height="34" rx="17" fill="#28222b"/><rect x="186" y="188" width="210" height="34" rx="17" fill="#f2ac76" stroke="#28222b" stroke-width="3"/><text x="291.0" y="211" font-size="16" font-weight="800" text-anchor="middle">Seen, still open · 2 &#9652;</text><g class="c" style="animation-delay:0.35s"><rect x="16" y="240" width="380" height="104" rx="20" fill="#28222b"/><rect x="16" y="234" width="380" height="104" rx="20" fill="#fffaf0" stroke="#28222b" stroke-width="4"/>
-<path d="M36 234H112V338H36q-20 0-20-20V254q0-20 20-20z" fill="#f9dbe6" stroke="#28222b" stroke-width="4"/><g transform="translate(32,264)"><path d="M8 0h36q8 0 8 8v20q0 8-8 8H24L10 46l3-10H8q-8 0-8-8V8q0-8 8-8z" fill="#fffaf0" stroke="#28222b" stroke-width="4"/><circle class="m pop" style="animation-delay:-0.0s" cx="14" cy="18" r="3.5"/><circle class="m pop" style="animation-delay:-0.25s" cx="26" cy="18" r="3.5"/><circle class="m pop" style="animation-delay:-0.5s" cx="38" cy="18" r="3.5"/></g>
+<path d="M36 234H112V338H36q-20 0-20-20V254q0-20 20-20z" fill="#b9eef2" stroke="#28222b" stroke-width="4"/><g class="m sway"><svg x="25" y="247" width="78" height="78" viewBox="0 0 100 100" overflow="visible" stroke-linecap="round" stroke-linejoin="round">
+ 
+ <g id="t30-clapper" stroke="#28222b">
+  <path class="ink-main" stroke-width="4.5" fill="#ff624a" d="M41 71 C40 87 60 87 59 71Z"/>
+ </g>
+ <g id="t30-bell" stroke="#28222b">
+  <path class="ink-main" stroke-width="4.5" fill="#fffaf0" d="M44 24 C42 11 58 11 56 24Z"/>
+  <path class="ink-main" stroke-width="4.8" fill="#ffc044" d="M50 21 C63 21 68 33 69 47 C69.5 57 72 62 76 66 C80 70 78 74 73 74 C58 75.5 42 75 27 74 C22 74 20 70 24 66 C28 62 30.5 57 31 47 C32 33 37 21 50 21Z"/>
+  <path fill="none" stroke="#fffaf0" stroke-width="3.6" d="M38 45 Q38.5 34 44 30"/>
+  <g stroke-width="3.8" fill="none"><path d="M40 50 h.2 M60 50 h.2" stroke-width="6.4"/><path d="M43 58 Q50 65 57 58"/></g>
+ </g>
+ <g id="t30-rings" fill="none" stroke="#28222b" stroke-width="3.8">
+  <path d="M15 29 Q9 36 9 45 M85 29 Q91 36 91 45 M22.5 19 l-2.5 -2.5 M77.5 19 l2.5 -2.5"/>
+ </g>
+</svg></g>
 <text x="128" y="264" font-size="17" font-weight="800">Design</text><text x="128" y="285" font-size="15" font-weight="600" fill="#6f6a70">Open channel</text><text x="128" y="307" font-size="15">May the new front page</text><text x="128" y="327" font-size="15">go public?</text>
 <circle cx="370" cy="262" r="15" fill="none" stroke="#28222b" stroke-width="3"/><path d="M364 256l12 12M376 256l-12 12" stroke="#28222b" stroke-width="3" stroke-linecap="round"/></g><g class="c" style="animation-delay:0.7s"><rect x="16" y="358" width="380" height="104" rx="20" fill="#28222b"/><rect x="16" y="352" width="380" height="104" rx="20" fill="#fffaf0" stroke="#28222b" stroke-width="4"/>
-<path d="M36 352H112V456H36q-20 0-20-20V372q0-20 20-20z" fill="#f9d9ae" stroke="#28222b" stroke-width="4"/><g transform="translate(32,382)"><path d="M8 0h36q8 0 8 8v20q0 8-8 8H24L10 46l3-10H8q-8 0-8-8V8q0-8 8-8z" fill="#fffaf0" stroke="#28222b" stroke-width="4"/><circle class="m pop" style="animation-delay:-0.0s" cx="14" cy="18" r="3.5"/><circle class="m pop" style="animation-delay:-0.25s" cx="26" cy="18" r="3.5"/><circle class="m pop" style="animation-delay:-0.5s" cx="38" cy="18" r="3.5"/></g>
+<path d="M36 352H112V456H36q-20 0-20-20V372q0-20 20-20z" fill="#ffe59a" stroke="#28222b" stroke-width="4"/><g class="m tilt"><svg x="25" y="365" width="78" height="78" viewBox="0 0 100 100" overflow="visible" stroke-linecap="round" stroke-linejoin="round">
+<path id="t31-curl" class="ink-main" d="M17.5 66C20.5 75 33 79.5 39 71.5C45 63 40 54 32.5 56.5C24.5 59.5 26.5 72 35.5 77C41 80 47 77.5 52 72" fill="none" stroke="#28222b" stroke-width="5.4"/>
+<g id="t31-pencil"><g transform="translate(52 72) rotate(33)">
+<path d="M0 0L-13.2 -16.6L-13.4 -42.6Q-14.3 -52.8 -6.5 -54.2Q-2 -55 4.5 -54.4Q14.6 -53.5 13.7 -43L13.5 -17Z" fill="#ff6b52"/>
+<path d="M0 0L-13.2 -16.6Q-9 -13.8 -4.5 -17.2Q0 -13.6 4.6 -17.3Q9 -14.2 13.5 -17Z" fill="#fff3dc"/>
+<path d="M-13.6 -35.4Q0 -37.2 14 -35.8L13.7 -43Q0 -44.1 -13.4 -42.4Z" fill="#fffaf0"/>
+<path d="M-13.4 -42.6Q0 -44.1 13.7 -43Q14.6 -53.5 4.5 -54.4Q-2 -55 -6.5 -54.2Q-14.3 -52.8 -13.4 -42.6Z" fill="#ff9db4"/>
+<path d="M0 0L-5.2 -6.5Q0 -8.2 5.3 -6.7Z" fill="#28222b" stroke="#28222b" stroke-width="2.6"/>
+<path d="M-7.4 -21.5l.3 -9.5" fill="none" stroke="#fffaf0" stroke-width="3"/>
+<path d="M-13.2 -16.6Q-9 -13.8 -4.5 -17.2Q0 -13.6 4.6 -17.3Q9 -14.2 13.5 -17M-13.6 -35.4Q0 -37.2 14 -35.8M-13.4 -42.6Q0 -44.1 13.7 -43" fill="none" stroke="#28222b" stroke-width="4.2" class="ink-main"/>
+<path d="M0 0L-13.2 -16.6L-13.4 -42.6Q-14.3 -52.8 -6.5 -54.2Q-2 -55 4.5 -54.4Q14.6 -53.5 13.7 -43L13.5 -17Z" fill="none" stroke="#28222b" stroke-width="4.2" class="ink-main"/>
+</g></g>
+<g id="t31-spark"><path d="M39.5 41.5L32 36M48 31.5L45.5 22.5M33 50.5L24 49.5" fill="none" stroke="#c2412c" stroke-width="4"/></g>
+</svg></g>
 <text x="128" y="382" font-size="17" font-weight="800">chat with Writer</text><text x="128" y="403" font-size="15" font-weight="600" fill="#6f6a70">Open chat</text><text x="128" y="425" font-size="15">May I publish the draft?</text><text x="128" y="445" font-size="15"></text>
 <circle cx="370" cy="380" r="15" fill="none" stroke="#28222b" stroke-width="3"/><path d="M364 374l12 12M376 374l-12 12" stroke="#28222b" stroke-width="3" stroke-linecap="round"/></g></svg>

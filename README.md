@@ -54,7 +54,7 @@ Open `motion-out/pencil/pencil.webp` in a browser.
 
 <p align="center"><img src="docs/cards.svg" width="420" alt="Example pop-up cards: three questions waiting, grouped into new and already seen"></p>
 
-<p align="center"><i>How the cards look in our own daily setup, redrawn with example names. The public download still draws a simpler card.</i></p>
+<p align="center"><i>Example cards with made-up names and icons from the gallery. The public download still draws a simpler card.</i></p>
 
 <table>
 <tr>
