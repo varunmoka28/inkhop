@@ -2,7 +2,7 @@
 
 When an agent or channel asks you something, your Mac chimes once, says who is asking and reads the question. A quiet card with a moving icon stays until the question is closed or you dismiss the card.
 
-A **Completed** card shows a finished job in silence. Completion cards are unreleased. The setup below targets `main`.
+A **Completed** card shows a finished job in silence. Completion cards are part of release 0.3.0. The setup below uses `main`.
 
 This add-on is optional. Installing Inkhop does not turn it on, and nothing makes a sound until you start it. It has not yet been checked on a real Mac.
 
