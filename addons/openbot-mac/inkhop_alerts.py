@@ -231,13 +231,25 @@ def _read_db(db, since):
                 result = completion(source, *key, marker[2], details)
                 completed[result["key"]] = result
 
-    def card(tid, turn, message, details, gone):
+    # A removed copy is not an answer: a live replacement with the same request still asks.
+    removed_prompts, shown_in_channel, removed_in_channel = set(), set(), set()
+
+    def card(tid, turn, message, details, gone, in_channel=False):
         prompt = _dict(message.get("questionPrompt"))
         tag = request_tag(prompt.get("requestId"))
-        if not (tag and isinstance(turn, str) and turn and "resolution" in prompt):
+        if not (tag and isinstance(turn, str) and turn):
             return
         key = (tid, turn, tag)
-        if gone or prompt["resolution"] is not None:
+        if gone:
+            removed_prompts.add(key)
+            if in_channel:
+                removed_in_channel.add(key)
+            return
+        if "resolution" not in prompt:
+            return
+        if in_channel:
+            shown_in_channel.add(key)
+        if prompt["resolution"] is not None:
             done.add(key)
         else:
             found.setdefault(key, (question_text(prompt.get("questions")), details))
@@ -258,7 +270,7 @@ def _read_db(db, since):
         if message.get("questionPrompt"):
             tid = sessions.get((cid, agent)) or "channel:%s:%s" % (cid, agent)
             if tid not in archived:
-                card(tid, message.get("turnId"), message, details, gone)
+                card(tid, message.get("turnId"), message, details, gone, in_channel=True)
         elif not gone and normal_answer(message):
             note(cid, agent, message.get("text"), details, "channel",
                  sessions.get((cid, agent)) not in archived)
@@ -309,6 +321,11 @@ def _read_db(db, since):
 
     result = [item("local:%s:%s:%s" % (place, author, qid), details[0], needs, question, *details[1:])
               for (place, author, qid), (needs, question, details) in asked.items()]
+    # A removed prompt silences its stale activity, and its thread copy unless the channel still shows one.
+    for key in removed_prompts:
+        pending.pop(key, None)
+    for key in removed_in_channel - shown_in_channel:
+        found.pop(key, None)
     for key, (question, details) in {**pending, **found}.items():
         if key not in done:
             result.append(item("prompt:%s:%s:%s" % key, details[0], "answer", question, *details[1:]))
@@ -389,13 +406,14 @@ def _feed_item(entry):
     by = clean(entry.get("by"), None)
     # Identity uses the whole text: cut to length, two questions could look the same.
     whole = (clean(place, None), by, number or clean(question, None))
-    cut = any(len(field) > limit for field, limit in zip(whole, (200, 40, 40 if number else QUESTION_CHARS)))
+    cut = any(len(field) >= limit for field, limit in zip(whole, (200, 40, 40 if number else QUESTION_CHARS)))
     ident = "#" + number if number else "q" + digest(whole[2])
     caller, link, channel, thread = _feed_place(entry, by[:40])
     fields = (whole[0], by, ident)
     if cut or any(":" in field for field in fields):
         # Joined with colons, two questions could share a key, and one cross would hide both.
-        # Short keys without colons stay as they were, so saved dismissals still apply.
+        # The old reader cut long fields, so a saved key at a limit may belong to another question.
+        # Keys below every limit and without colons stay as they were, so saved dismissals still apply.
         key = "feed2:" + hashlib.sha256(json.dumps(fields, separators=(",", ":")).encode()).hexdigest()
     else:
         key = "feed:%s:%s:%s" % fields

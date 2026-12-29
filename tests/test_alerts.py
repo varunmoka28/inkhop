@@ -218,6 +218,40 @@ class Detection(Case):
         activity(self.db, "prompt.resolved", 11, "gone")
         self.assertEqual(self.items(), [])
 
+    def test_a_live_replacement_survives_the_removed_prompt(self):
+        for number, flag in enumerate(("deleted", "superseded", "archived")):
+            turn = "turn-%d" % number
+            prompt(self.db, number, turn=turn, question="Old %s?" % flag, **{flag: True})
+            prompt(self.db, number, turn=turn, question="New %s?" % flag)
+            post(self.db, message=card(10 + number, turn=turn, question="Old channel %s?" % flag), **{flag: True})
+            post(self.db, message=card(10 + number, turn=turn, question="New channel %s?" % flag))
+        self.assertEqual(sorted(i["question"] for i in self.items()), sorted(
+            "New %s%s?" % (where, flag) for where in ("", "channel ")
+            for flag in ("deleted", "superseded", "archived")))
+
+    def test_a_removed_prompt_without_resolution_blocks_its_stale_event(self):
+        for number, flag in enumerate(("deleted", "superseded", "archived")):
+            bare = card(number, **{flag: True})
+            del bare["questionPrompt"]["resolution"]
+            store(self.db, bare, "assistant", MAIN)
+            activity(self.db, "prompt.requested", number, number)
+            channel_bare = card(10 + number)
+            del channel_bare["questionPrompt"]["resolution"]
+            post(self.db, message=channel_bare, **{flag: True})
+            activity(self.db, "prompt.requested", 10 + number, 10 + number, thread=SESSION)
+        self.assertEqual(self.items(), [])
+
+    def test_a_removed_channel_prompt_is_not_revived_by_its_thread_copy(self):
+        prompt(self.db, 0, thread=SESSION)
+        post(self.db, message=card(0), superseded=True)
+        activity(self.db, "prompt.requested", 1, 0, thread=SESSION)
+        self.assertEqual(self.items(), [])
+
+    def test_a_removed_thread_copy_does_not_hide_the_live_channel_prompt(self):
+        prompt(self.db, 0, thread=SESSION, superseded=True)
+        post(self.db, message=card(0, question="Ship it?"))
+        self.assertEqual([i["question"] for i in self.items()], ["Ship it?"])
+
     def test_activity_alone_gives_a_general_line(self):
         activity(self.db, "prompt.requested", 1, 0)
         self.assertEqual([i["question"] for i in self.items()], [alerts.GENERIC_PROMPT])
@@ -588,7 +622,36 @@ class Feed(Case):
             self.assertNotEqual(key(**{field: "x" * length}), key(**{field: "x" * length + "b"}), field)
         self.assertNotEqual(key(number="9" * 40 + "1"), key(number="9" * 40 + "2"))
         self.assertNotEqual(key(number=None, question="q" * 250 + "a"), key(number=None, question="q" * 250 + "b"))
-        self.assertEqual(key(by="x" * 40), "feed:c1:%s:#1" % ("x" * 40))
+        self.assertEqual(key(by="x" * 39), "feed:c1:%s:#1" % ("x" * 39))
+
+    def test_old_dismissals_at_the_cut_length_hide_nothing(self):
+        # The old reader cut these fields, so a key this long may belong to a longer, different question.
+        text = "q" * 250
+        cases = {"by": (dict(self.entry, by="x" * 40), "feed:c1:%s:#1" % ("x" * 40)),
+                 "place": (dict(self.entry, place="p" * 200), "feed:%s::#1" % ("p" * 200)),
+                 "number": (dict(self.entry, number="9" * 40), "feed:c1::#" + "9" * 40),
+                 "text": (dict(self.entry, number=None, question=text), "feed:c1::q" + alerts.digest(text))}
+        for field, (entry, old) in cases.items():
+            for saved in ("state.json", "dismissed.json"):
+                with self.subTest(field=field, saved=saved):
+                    self.state = os.path.join(self.folder, field + saved)
+                    self.calls.clear()
+                    os.makedirs(self.state)
+                    content = {"called": {old: NOW}, "dismissed": {old: NOW}} if saved == "state.json" else {old: NOW}
+                    with open(os.path.join(self.state, saved), "w") as handle:
+                        json.dump(content, handle)
+                    path = self.feed([])
+                    watcher = self.watcher(alerts.FeedSource(path))
+                    watcher.poll(NOW)
+                    self.feed([entry])
+                    for step in (5, 10, 15):
+                        watcher.poll(NOW + step)
+                        self.assertEqual([c["question"] for c in self.cards()], [entry["question"]])
+                    watcher = self.watcher(alerts.FeedSource(path))
+                    watcher.poll(NOW + 20)
+                    watcher.poll(NOW + 25)
+                    self.assertEqual([c["question"] for c in self.cards()], [entry["question"]])
+                    self.assertEqual([i["question"] for i in self.calls], [entry["question"]])
 
     def test_dismissing_one_long_name_leaves_the_other_after_restart(self):
         first = dict(self.entry, by="x" * 40 + " east", question="Deploy east?")
@@ -633,6 +696,8 @@ class Feed(Case):
             json.dump({"feed:ops:west:Sam:#7": NOW}, handle)     # saved by the old code; could mean either one
         for step, entries in enumerate(([west], [west], [west, other], [west, other], [other], [other])):
             self.feed(entries)
+            if step in (1, 3, 5):
+                watcher = self.watcher(alerts.FeedSource(path))      # restart
             watcher.poll(NOW + 5 * (step + 1))
             self.assertEqual(sorted(c["question"] for c in self.cards()), sorted(e["question"] for e in entries))
 
