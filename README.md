@@ -1,14 +1,60 @@
-<p align="center"><img src="docs/mosaic.svg" width="100%" alt="InkHop: a mosaic of moving hand-drawn tiles. Moving icons and notification cards."></p>
+<p align="center"><img src="docs/mosaic.svg" width="100%" alt="InkHop: a mosaic of moving hand-drawn tiles. Icons for agents and agent channels."></p>
 
-<p align="center"><i>Hand-drawn things that move. Some decorate your channels. Some tap you on the shoulder.</i></p>
+<p align="center"><i>Moving icons for your agents and agent channels. And a tap on the shoulder when one needs you.</i></p>
 
-<p align="center"><a href="#-notification-cards"><b>Notification cards</b></a> · <a href="#-moving-icons"><b>Moving icons</b></a> · <a href="https://icons-that-hop.vercel.app/"><b>Gallery</b></a> · <a href="docs/GUIDE.md"><b>Guide</b></a></p>
+<p align="center"><a href="#-icons-for-agents-and-agent-channels"><b>Agent icons</b></a> · <a href="#-notification-cards"><b>Notification cards</b></a> · <a href="https://icons-that-hop.vercel.app/"><b>Gallery</b></a> · <a href="docs/GUIDE.md"><b>Guide</b></a></p>
+
+## 🎨 Icons for agents and agent channels
+
+Give each agent a face and each channel a picture, so you can tell who is who at a glance. Download the WebP and set it as the picture. Some apps show only the still first frame.
+
+<p align="center"><img src="docs/agents.svg" width="100%" alt="Example: four agents and four channels, each with its own moving icon"></p>
+
+<p align="center"><i>An example with made-up names, in the style of an OpenBot sidebar.</i></p>
+
+<table>
+<tr><td align="center" width="20%"><img src="samples/gallery/pencil.gif" width="120" alt="A pencil drawing a curl"></td><td align="center" width="20%"><img src="samples/gallery/paper-plane.gif" width="120" alt="A paper plane flying"></td><td align="center" width="20%"><img src="samples/gallery/round-face.gif" width="120" alt="A smiling face"></td><td align="center" width="20%"><img src="samples/gallery/headset-cube.gif" width="120" alt="A cube with headphones"></td><td align="center" width="20%"><img src="samples/gallery/clapper.gif" width="120" alt="A film clapper snapping"></td></tr>
+<tr><td align="center" width="20%"><img src="icons/bell-hop/bell-hop.webp" width="120" alt="A bell ringing"></td><td align="center" width="20%"><img src="icons/card-fan/card-fan.webp" width="120" alt="A fan of cards"></td><td align="center" width="20%"><img src="icons/globe-tap/globe-tap.webp" width="120" alt="A pointer tapping a globe"></td><td align="center" width="20%"><img src="icons/two-bubbles/two-bubbles.webp" width="120" alt="Two chat bubbles bumping"></td><td align="center" width="20%"><img src="icons/puzzle-hands/puzzle-hands.webp" width="120" alt="Hands joining a puzzle"></td></tr>
+</table>
+
+<p align="center"><a href="https://icons-that-hop.vercel.app/"><b>Browse 616 free moving icons →</b></a></p>
+
+<table>
+<tr>
+<td width="50%" valign="top"><h3>Pick one</h3><p>Search, preview and download. Free to reuse. <a href="https://icons-that-hop.vercel.app/">Open the gallery</a></p></td>
+<td width="50%" valign="top"><h3>Make your own</h3><p>Draw a picture, say what moves, run one command. <a href="docs/GUIDE.md#make-your-own">See how</a></p></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><h3>Ask your agent</h3><p>Say “make a bell icon that rings once”. <a href="skills/inkhop/SKILL.md">Get the skill</a></p></td>
+<td width="50%" valign="top"><h3>Channel pictures</h3><p>Ready-made moving pictures for channels and groups. <a href="icons/README.md">See them all</a></p></td>
+</tr>
+</table>
+
+<p align="center"><img src="docs/how-it-works.svg" width="100%" alt="Draw a picture, describe what moves, and get a moving icon"></p>
+
+<details>
+<summary><b>Make your first icon</b></summary>
+
+You need Python 3.10 or newer, Git and [uv](https://docs.astral.sh/uv/).
+
+```sh
+uv tool install git+https://github.com/varunmoka28/inkhop@v0.3.0
+git clone --branch v0.3.0 https://github.com/varunmoka28/inkhop
+cd inkhop
+inkhop make samples/pencil/pencil.json --out motion-out/pencil
+```
+
+Open `motion-out/pencil/pencil.webp` in a browser.
+
+</details>
 
 ## 🔔 Notification cards
 
-When a bot in OpenBot needs you, your Mac chimes once, says who is asking and reads the question. A card with a moving picture stays in the corner until the question is closed.
+**Why they exist:** agents work while you do something else, and a question buried in a busy sidebar stops the work. A card brings that question to the top of your screen and keeps it there until it is closed, so nothing waits on you unnoticed.
 
-<p align="center"><img src="docs/cards.svg" width="100%" alt="A ringing bell beside three example cards: an approval, a review and a completed job"></p>
+<p align="center"><img src="docs/cards.svg" width="420" alt="Example pop-up cards: three questions waiting, grouped into new and already seen"></p>
+
+<p align="center"><i>How the cards look in our own daily setup, redrawn with example names. The public download still draws a simpler card.</i></p>
 
 <table>
 <tr>
@@ -39,44 +85,6 @@ python3 inkhop_alerts.py run
 `check` looks without sound or cards. `run` turns alerts on; add `--silent` for cards only. Press Ctrl+C to stop.
 
 Then give your agents [the two-line rule](addons/openbot-mac/README.md#the-rule-for-your-agents). Everything else is in the [add-on guide](addons/openbot-mac/README.md).
-
-</details>
-
-## 🎨 Moving icons
-
-<table>
-<tr><td align="center" width="20%"><img src="samples/gallery/pencil.gif" width="120" alt="A pencil drawing a curl"></td><td align="center" width="20%"><img src="samples/gallery/paper-plane.gif" width="120" alt="A paper plane flying"></td><td align="center" width="20%"><img src="samples/gallery/round-face.gif" width="120" alt="A smiling face"></td><td align="center" width="20%"><img src="samples/gallery/headset-cube.gif" width="120" alt="A cube with headphones"></td><td align="center" width="20%"><img src="samples/gallery/clapper.gif" width="120" alt="A film clapper snapping"></td></tr>
-<tr><td align="center" width="20%"><img src="icons/bell-hop/bell-hop.webp" width="120" alt="A bell ringing"></td><td align="center" width="20%"><img src="icons/card-fan/card-fan.webp" width="120" alt="A fan of cards"></td><td align="center" width="20%"><img src="icons/globe-tap/globe-tap.webp" width="120" alt="A pointer tapping a globe"></td><td align="center" width="20%"><img src="icons/two-bubbles/two-bubbles.webp" width="120" alt="Two chat bubbles bumping"></td><td align="center" width="20%"><img src="icons/puzzle-hands/puzzle-hands.webp" width="120" alt="Hands joining a puzzle"></td></tr>
-</table>
-
-<p align="center"><a href="https://icons-that-hop.vercel.app/"><b>Browse 616 free moving icons →</b></a></p>
-
-<table>
-<tr>
-<td width="50%" valign="top"><h3>Pick one</h3><p>Search, preview and download. Free to reuse. <a href="https://icons-that-hop.vercel.app/">Open the gallery</a></p></td>
-<td width="50%" valign="top"><h3>Make your own</h3><p>Draw a picture, say what moves, run one command. <a href="docs/GUIDE.md#make-your-own">See how</a></p></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><h3>Ask your agent</h3><p>Say “make a bell icon that rings once”. <a href="skills/inkhop/SKILL.md">Get the skill</a></p></td>
-<td width="50%" valign="top"><h3>Dress up your channels</h3><p>Ready pictures for channels and groups. <a href="icons/README.md">See them all</a></p></td>
-</tr>
-</table>
-
-<p align="center"><img src="docs/how-it-works.svg" width="100%" alt="Draw a picture, describe what moves, and get a moving icon"></p>
-
-<details>
-<summary><b>Make your first icon</b></summary>
-
-You need Python 3.10 or newer, Git and [uv](https://docs.astral.sh/uv/).
-
-```sh
-uv tool install git+https://github.com/varunmoka28/inkhop@v0.3.0
-git clone --branch v0.3.0 https://github.com/varunmoka28/inkhop
-cd inkhop
-inkhop make samples/pencil/pencil.json --out motion-out/pencil
-```
-
-Open `motion-out/pencil/pencil.webp` in a browser.
 
 </details>
 
