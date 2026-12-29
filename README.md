@@ -1,20 +1,12 @@
 <h1 align="center">Inkhop</h1>
 
-<p align="center">Hand-drawn icons that move, for channels, group chats and bots.</p>
+<a href="https://icons-that-hop.vercel.app/"><img width="100%" src="docs/cover.webp" alt="InkHop. 24 illustrated tiles surround the InkHop name"></a>
 
-<p align="center"><a href="https://icons-that-hop.vercel.app"><strong>Browse the icon market</strong></a></p>
-
-<p align="center">
-  <a href="samples/paper-plane/"><img src="samples/gallery/paper-plane.gif" width="104" alt="A paper plane dips, banks and glides forward. Open the paper plane sample"></a>
-  <a href="samples/headset-cube/"><img src="samples/gallery/headset-cube.gif" width="104" alt="A cube in headphones bobs to a beat. Open the headphones sample"></a>
-  <a href="samples/round-face/"><img src="samples/gallery/round-face.gif" width="104" alt="A smiling face hops and looks left and right. Open the round face sample"></a>
-  <a href="samples/pencil/"><img src="samples/gallery/pencil.gif" width="104" alt="A pencil draws a curl. Open the pencil sample"></a>
-  <a href="samples/clapper/"><img src="samples/gallery/clapper.gif" width="104" alt="A clapperboard snaps shut and springs back. Open the clapper sample"></a>
-</p>
+<div align="center"><p><strong><a href="https://icons-that-hop.vercel.app/">Browse all 616 free moving icons</a></strong> · <a href="https://github.com/varunmoka28/inkhop/blob/main/icons/LICENSE.md">CC0</a></p><p>Pick a pencil for design, a rocket for releases or a bug for triage.</p></div><p><b>Search</b> → Download the file or choose <b>Copy to agents</b> and paste the instructions into your agent.</p><p>Need another icon? Give your agent the <a href="https://github.com/varunmoka28/inkhop/blob/main/market/source/README.md#make-a-new-moving-icon">code and script</a>, then describe what should move.</p>
 
 Inkhop turns a layered SVG drawing and a short motion recipe into an animated WebP, a GIF and a still PNG. It runs on your computer without an AI service.
 
-[Download the continuous loops](samples/gallery/) or pick an icon above for the drawing, recipe and quieter sidebar files. Each preview takes about a second. The sidebar versions pause for ten seconds between gestures. All five are [free to reuse](samples/LICENSE.md).
+Start from a [sample](samples/) with its drawing, recipe and quieter sidebar files, or [download the five loops](samples/gallery/). They are [free to reuse](samples/LICENSE.md).
 
 <p align="center">
   <a href="#install">Install</a> ·
