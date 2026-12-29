@@ -580,6 +580,32 @@ class Feed(Case):
         self.assertNotEqual(read(by="Writer"), read(by="Editor"))
         self.assertNotEqual(read(), read(number=2))
 
+    def test_long_names_places_and_questions_keep_separate_cards(self):
+        def key(**changes):
+            return alerts.FeedSource(self.feed([dict(self.entry, **changes)])).read(NOW)[0]["key"]
+        for field, length in (("by", 40), ("place", 200)):
+            self.assertNotEqual(key(**{field: "x" * length + "a"}), key(**{field: "x" * length + "b"}), field)
+            self.assertNotEqual(key(**{field: "x" * length}), key(**{field: "x" * length + "b"}), field)
+        self.assertNotEqual(key(number="9" * 40 + "1"), key(number="9" * 40 + "2"))
+        self.assertNotEqual(key(number=None, question="q" * 250 + "a"), key(number=None, question="q" * 250 + "b"))
+        self.assertEqual(key(by="x" * 40), "feed:c1:%s:#1" % ("x" * 40))
+
+    def test_dismissing_one_long_name_leaves_the_other_after_restart(self):
+        first = dict(self.entry, by="x" * 40 + " east", question="Deploy east?")
+        second = dict(self.entry, by="x" * 40 + " west", question="Deploy west?")
+        path = self.feed([])
+        watcher = self.watcher(alerts.FeedSource(path))
+        watcher.poll(NOW)
+        self.feed([first])
+        watcher.poll(NOW + 5)
+        with open(os.path.join(self.state, "dismissed.json"), "w") as handle:
+            json.dump({self.cards()[0]["key"]: NOW + 6}, handle)
+        watcher.poll(NOW + 10)
+        self.feed([first, second])
+        watcher = self.watcher(alerts.FeedSource(path))
+        watcher.poll(NOW + 15)
+        self.assertEqual([c["question"] for c in self.cards()], ["Deploy west?"])
+
     def test_colons_never_make_two_questions_share_one_dismissal(self):
         west = dict(self.entry, place="ops:west", by="Sam", number=7, question="Deploy west?")
         other = dict(self.entry, place="ops", by="west:Sam", number=7, question="Delete the logs?")

@@ -385,14 +385,17 @@ def _feed_item(entry):
     if not (clean(where) and clean(place) and clean(question)):
         return None
     number = entry.get("number")
-    number = clean(str(number), 40) if type(number) in (int, str) else ""
-    by = clean(entry.get("by"), 40)
-    ident = "#" + number if number else "q" + digest(clean(question))
-    caller, link, channel, thread = _feed_place(entry, by)
-    fields = (clean(place, 200), by, ident)
-    if any(":" in field for field in fields):
+    number = clean(str(number), None) if type(number) in (int, str) else ""
+    by = clean(entry.get("by"), None)
+    # Identity uses the whole text: cut to length, two questions could look the same.
+    whole = (clean(place, None), by, number or clean(question, None))
+    cut = any(len(field) > limit for field, limit in zip(whole, (200, 40, 40 if number else QUESTION_CHARS)))
+    ident = "#" + number if number else "q" + digest(whole[2])
+    caller, link, channel, thread = _feed_place(entry, by[:40])
+    fields = (whole[0], by, ident)
+    if cut or any(":" in field for field in fields):
         # Joined with colons, two questions could share a key, and one cross would hide both.
-        # Keys without colons stay as they were, so saved dismissals still apply.
+        # Short keys without colons stay as they were, so saved dismissals still apply.
         key = "feed2:" + hashlib.sha256(json.dumps(fields, separators=(",", ":")).encode()).hexdigest()
     else:
         key = "feed:%s:%s:%s" % fields
