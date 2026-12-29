@@ -37,9 +37,11 @@ main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(min-width:640px){main{grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:18px}}
 article{display:flex;flex-direction:column;min-width:0;background:var(--card);border:2.5px solid var(--ink);border-radius:20px;overflow:hidden;text-align:center;box-shadow:0 3px 0 var(--ink)}
 article:hover,article:focus-within{box-shadow:0 6px 0 var(--ink)}
-.art{display:grid;place-items:center;padding:8px;border-bottom:2.5px solid var(--ink)}
-.art>*{grid-area:1/1;width:100%;max-width:176px;height:auto;aspect-ratio:1}
-.paused .art img{visibility:hidden}
+.art,.art:hover,.art[aria-pressed=true]{display:grid;place-items:center;width:100%;min-height:0;padding:8px;border:0;border-bottom:2.5px solid var(--ink);border-radius:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.art:disabled{cursor:default}
+.art:focus-visible{outline-offset:-6px}
+.art>img{grid-area:1/1;width:100%;max-width:176px;height:auto;aspect-ratio:1}
+.art>.still-hidden{visibility:hidden}
 h3{flex:1;font-size:17px;line-height:1.2;margin:10px 8px;overflow-wrap:anywhere}
 article .button{margin:0 10px 12px;background:var(--paper)}
 article .button:hover{background:#fff0b8}
@@ -64,6 +66,7 @@ footer p{margin:0 0 4px}
 <header>
 <h1>InkHop icon market</h1>
 <p>Little icons that move. Free for your bots, channels and apps.</p>
+<p class="needs-js">Point at an icon, or tap it, to see it move.</p>
 <div class="links">
 <a class="link" href="#icons">Browse icons</a>
 <a class="link" href="#more">Make more</a>
@@ -159,6 +162,7 @@ function show() {
     const exact = word ? c.dataset.w.split(' ').includes(word) : parts.every(p => c.dataset.t.includes(p));
     const score = close.get(c.dataset.n) || 0;
     c.hidden = !(exact || score);
+    if (c.hidden && playing && c.contains(playing.button)) stop();
     c.style.order = '';
     if (c.hidden) continue;
     // Whole-word matches first, then other keyword matches, then icons found by meaning only.
@@ -234,25 +238,83 @@ document.addEventListener('click', e => {
   if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, byHand); else byHand();
 });
 
-// Pause: hide each moving picture and show its first frame on a canvas instead.
-let paused = false;
-function still(img) {
-  if (!paused || !img.complete || !img.naturalWidth || img.nextElementSibling) return;
-  const c = document.createElement('canvas');
-  c.width = img.naturalWidth; c.height = img.naturalHeight;
-  c.setAttribute('role', 'img'); c.setAttribute('aria-label', img.alt);
-  c.getContext('2d').drawImage(img, 0, 0);
-  img.after(c);
+// Every card shows a still. Only the one asked for moves: pointed at, focused with the keyboard, or tapped.
+// One moving picture at a time, laid over its still; the still stays until the moving one has loaded.
+let paused = false, playing = null, touched = false;
+// Most icons hold one pose for about ten seconds, then move. Someone pointing at an icon should not wait
+// for that, so the preview shortens the holds in its own copy. The downloaded file is not changed.
+function quicken(bytes) {
+  const file = new Uint8Array(bytes), size = new DataView(bytes);
+  for (let at = 12, first = true; at + 8 <= file.length;) {
+    const length = size.getUint32(at + 4, true);
+    if (String.fromCharCode(...file.subarray(at, at + 4)) === 'ANMF') {
+      const d = at + 20;                         // a frame's time in ms, 3 bytes, low byte first
+      const ms = Math.min(file[d] | file[d + 1] << 8 | file[d + 2] << 16, first ? 300 : 1000);
+      file.set([ms & 255, ms >> 8 & 255, ms >> 16], d);
+      first = false;
+    }
+    at += 8 + length + (length & 1);
+  }
+  return new Blob([file], {type: 'image/webp'});
 }
+function stop() {
+  if (!playing) return;
+  const {button, still, moving} = playing;
+  playing = null;
+  watch.unobserve(button);
+  moving.remove();
+  if (moving.src.startsWith('blob:')) URL.revokeObjectURL(moving.src);
+  moving.removeAttribute('src');
+  still.classList.remove('still-hidden');
+  button.setAttribute('aria-pressed', 'false');
+}
+function play(button) {
+  if (paused || document.hidden || (playing && playing.button === button)) return;
+  stop();
+  const still = button.querySelector('img'), moving = new Image();
+  const mine = playing = {button, still, moving};
+  moving.alt = '';
+  moving.onload = () => {                        // a late answer for a card already left is dropped
+    if (playing !== mine) return;
+    button.append(moving);
+    still.classList.add('still-hidden');
+  };
+  moving.onerror = () => { if (playing === mine) stop(); };
+  const file = '../' + button.closest('article').dataset.f;
+  // A fresh address each time also starts the motion from its first frame.
+  fetch(file).then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status))
+    .then(bytes => { if (playing === mine) moving.src = URL.createObjectURL(quicken(bytes)); })
+    .catch(() => { if (playing === mine) moving.src = file; });   // opened as a file: play it as it is
+  button.setAttribute('aria-pressed', 'true');
+  watch.observe(button);
+}
+const watch = new IntersectionObserver(seen => {
+  for (const s of seen) if (!s.isIntersecting && playing && playing.button === s.target) stop();
+});
+for (const button of document.querySelectorAll('.art')) {
+  button.disabled = false;
+  const leave = () => { if (playing && playing.button === button) stop(); };
+  button.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') play(button); });
+  button.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') leave(); });
+  button.addEventListener('pointerdown', e => { touched = e.pointerType === 'touch'; });
+  button.addEventListener('focus', () => { if (button.matches(':focus-visible')) play(button); });
+  button.addEventListener('blur', leave);
+  button.addEventListener('click', e => {
+    // A tap or a key switches it on and off. A mouse is already on it, so its click only starts.
+    const toggles = touched || e.detail === 0;
+    touched = false;
+    if (paused) $('said').textContent = 'Motion is paused. Press Play motion first.';
+    else if (toggles && playing && playing.button === button) stop();
+    else play(button);
+  });
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') stop(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
 function setPaused(on) {
   paused = on;
-  document.documentElement.classList.toggle('paused', on);
+  if (on) stop();
   $('pause').textContent = on ? 'Play motion' : 'Pause motion';
-  for (const img of document.querySelectorAll('.art img')) {
-    if (on) still(img); else if (img.nextElementSibling) img.nextElementSibling.remove();
-  }
 }
-for (const img of document.querySelectorAll('.art img')) img.addEventListener('load', () => still(img));
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 $('pause').addEventListener('click', () => setPaused(!paused));
 calm.addEventListener('change', () => setPaused(calm.matches));

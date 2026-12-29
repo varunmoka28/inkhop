@@ -146,6 +146,20 @@ def paper(path):
     return f'#{r:02x}{g:02x}{b:02x}' if a == 255 else '#fffdf7'
 
 
+def stills(entries):
+    """The first frame of every icon as a small still in market/stills; the page plays only the one asked for."""
+    folder = HERE / 'stills'
+    folder.mkdir(exist_ok=True)
+    for x in entries:
+        with Image.open(ROOT / x['path']) as image:
+            first = image.convert('RGBA')
+        first.thumbnail((384, 384))
+        first.save(folder / f'{x["name"]}.webp', quality=90, method=6)
+    for old in folder.glob('*.webp'):
+        if old.stem not in {x['name'] for x in entries}:
+            old.unlink()
+
+
 def sources():
     """Set icons are one line each in market/source/sets: name -> that file."""
     return {line.split('|')[0]: f.relative_to(ROOT).as_posix()
@@ -176,8 +190,10 @@ def page(entries):
         text = e(' '.join([x['name'], x['title'], x['author'], *x['words']]).lower())
         cards.append(f'<article data-n="{e(x["name"])}" data-t="{text}" data-w="{e(" ".join(x["words"]))}" '
                      f'data-f="{e(x["path"])}" data-s="{e(source(x, drawn))}">'
-                     f'<div class="art" style="background:{paper(x["path"])}">'
-                     f'<img src="{src}" alt="{e(x["about"])}" width="192" height="192" loading="lazy"></div>'
+                     f'<button type="button" class="art" style="background:{paper(x["path"])}" disabled '
+                     f'aria-label="Play motion: {e(x["title"])}" aria-describedby="d-{e(x["name"])}" aria-pressed="false">'
+                     f'<img id="d-{e(x["name"])}" src="../market/stills/{e(x["name"])}.webp" alt="{e(x["about"])}" '
+                     f'width="192" height="192" loading="lazy"></button>'
                      f'<h3>{e(x["title"])}</h3>'
                      f'<a class="button" href="{src}" download aria-label="Download {e(x["title"])}">Download</a>'
                      f'<button type="button" class="button agent needs-js" aria-label="Copy to agents: {e(x["title"])}">'
@@ -193,5 +209,6 @@ if __name__ == '__main__':
     entries = load()
     if '--check' not in sys.argv:
         (HERE / 'catalogue.json').write_text(json.dumps(entries, indent=1) + '\n')
+        stills(entries)
         (HERE / 'index.html').write_text(page(entries))
     print(f'ok, {len(entries)} icons')

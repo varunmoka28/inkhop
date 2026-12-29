@@ -24,6 +24,6 @@ The page searches by keyword and by meaning. The meaning search is a ready table
 
 For the maintainer: a pull request that touches any other file, `build.py` and `template.html` included, is not an icon. Read it before running anything from it. The check cannot spot film or game characters, so look at every picture.
 
-Your fork works on its own too: run `python3 -B market/build.py` and use your copy without sending anything back.
+Your fork works on its own too: run `python3 -B market/build.py` and use your copy without sending anything back. The build also writes `stills/`, the first frame of every icon: the page shows these and plays only the icon you point at or tap.
 
 Only share what you drew or may give away. No game or film characters, logos or private names. Icons here are [CC0](../icons/LICENSE.md): anyone may use them for anything.
