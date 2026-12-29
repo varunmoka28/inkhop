@@ -24,8 +24,8 @@ Start from a [sample](samples/) with its drawing, recipe and quieter sidebar fil
 You need Python 3.10 or newer, Git, and [uv](https://docs.astral.sh/uv/) or [pipx](https://pipx.pypa.io/). Choose one installer.
 
 ```sh
-uv tool install git+https://github.com/varunmoka28/inkhop@v0.2.1
-pipx install git+https://github.com/varunmoka28/inkhop@v0.2.1
+uv tool install git+https://github.com/varunmoka28/inkhop@v0.3.0
+pipx install git+https://github.com/varunmoka28/inkhop@v0.3.0
 ```
 
 If your terminal then does not find `inkhop`, run `uv tool update-shell` or `pipx ensurepath` and open a new terminal.
@@ -33,7 +33,7 @@ If your terminal then does not find `inkhop`, run `uv tool update-shell` or `pip
 Try the pencil first.
 
 ```sh
-git clone --branch v0.2.1 https://github.com/varunmoka28/inkhop
+git clone --branch v0.3.0 https://github.com/varunmoka28/inkhop
 cd inkhop
 inkhop make samples/pencil/pencil.json --out motion-out/pencil
 ```
