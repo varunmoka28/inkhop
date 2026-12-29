@@ -407,7 +407,21 @@ def _feed_item(entry):
     # Identity uses the whole text: cut to length, two questions could look the same.
     whole = (clean(place, None), by, number or clean(question, None))
     cut = any(len(field) >= limit for field, limit in zip(whole, (200, 40, 40 if number else QUESTION_CHARS)))
-    ident = "#" + number if number else "q" + digest(whole[2])
+    # The card gets the whole wording and its terms; the spoken alert stays short.
+    terms = []
+    for field, label in (("for", "For"), ("purpose", "Purpose"), ("cost", "Cost"), ("advice", "Advice"),
+                         ("options", "Options"), ("option", "Option"), ("yes", "Yes means"), ("no", "No means")):
+        value = clean(entry.get(field), FEED_MAX_BYTES)
+        if value:
+            terms.append(label + ": " + value)
+    # Without a number the terms are part of the identity: one question at two costs is two decisions.
+    # Questions without terms keep their key, so saved dismissals still apply.
+    if number:
+        ident = "#" + number
+    elif terms:
+        ident = "t" + digest(json.dumps([whole[2]] + terms))
+    else:
+        ident = "q" + digest(whole[2])
     caller, link, channel, thread = _feed_place(entry, by[:40])
     fields = (whole[0], by, ident)
     if cut or any(":" in field for field in fields):
@@ -418,13 +432,7 @@ def _feed_item(entry):
     else:
         key = "feed:%s:%s:%s" % fields
     result = item(key, caller, entry.get("needs"), question, link, channel, thread)
-    # The card gets the whole wording and its terms; the spoken alert stays short.
-    lines = [clean(question, FEED_MAX_BYTES)]
-    for field, label in (("for", "For"), ("purpose", "Purpose"), ("cost", "Cost"), ("advice", "Advice"),
-                         ("options", "Options"), ("option", "Option"), ("yes", "Yes means"), ("no", "No means")):
-        value = clean(entry.get(field), FEED_MAX_BYTES)
-        if value:
-            lines.append(label + ": " + value)
+    lines = [clean(question, FEED_MAX_BYTES)] + terms
     if lines != [result["question"]]:
         result["body"] = "\n".join(lines)
     return result

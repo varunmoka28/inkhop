@@ -624,6 +624,43 @@ class Feed(Case):
         self.assertNotEqual(key(number=None, question="q" * 250 + "a"), key(number=None, question="q" * 250 + "b"))
         self.assertEqual(key(by="x" * 39), "feed:c1:%s:#1" % ("x" * 39))
 
+    def test_unnumbered_questions_with_different_terms_keep_separate_cards(self):
+        entry = dict(self.entry, number=None, question="Approve the order?")
+        for field in ("for", "purpose", "cost", "advice", "options", "option", "yes", "no"):
+            with self.subTest(field=field):
+                self.state = os.path.join(self.folder, "both-" + field)
+                path = self.feed([dict(entry, **{field: "10"}), dict(entry, **{field: "100"})])
+                watcher = self.watcher(alerts.FeedSource(path))
+                watcher.poll(NOW)
+                self.assertEqual(len(self.cards()), 2)
+
+    def test_dismissed_terms_do_not_hide_a_later_question_with_other_terms(self):
+        entry = dict(self.entry, number=None, question="Approve the order?")
+        path = self.feed([])
+        watcher = self.watcher(alerts.FeedSource(path))
+        watcher.poll(NOW)
+        self.feed([dict(entry, cost="10")])
+        watcher.poll(NOW + 5)
+        with open(os.path.join(self.state, "dismissed.json"), "w") as handle:
+            json.dump({self.cards()[0]["key"]: NOW + 6}, handle)
+        watcher.poll(NOW + 10)
+        self.assertEqual(self.cards(), [])
+        self.feed([dict(entry, cost="100")])
+        watcher.poll(NOW + 15)
+        watcher.poll(NOW + 20)
+        self.assertEqual([c["question"] for c in self.cards()], ["Approve the order?\nCost: 100"])
+
+    def test_terms_leave_numbered_and_term_free_keys_unchanged(self):
+        def key(**changes):
+            return alerts.FeedSource(self.feed([dict(self.entry, **changes)])).read(NOW)[0]["key"]
+        self.assertEqual(key(cost="10"), "feed:c1::#1")
+        self.assertEqual(key(cost="100"), "feed:c1::#1")
+        old = "feed:c1::q" + alerts.digest("May I?")
+        self.assertEqual(key(number=None), old)
+        self.assertEqual(key(number=None, cost=" ", advice=7, options=["a"]), old)
+        self.assertEqual(key(number=None, cost="10  EUR"), key(number=None, cost="10 EUR"))
+        self.assertNotEqual(key(number=None, cost="10"), key(number=None, advice="10"))
+
     def test_old_dismissals_at_the_cut_length_hide_nothing(self):
         # The old reader cut these fields, so a key this long may belong to a longer, different question.
         text = "q" * 250
