@@ -88,6 +88,8 @@ Channel routes require a nonblank `channelName`. Select the channel manually aft
 
 For questions, `summary` metadata is ignored. Reserve `completionId` for jobs. Entries in `items` with that field or a completion label in `type`, `kind` or `needs` are skipped. For each question, `where`, `place` and `question` are required. Give each item a `number` that stays the same: `place`, `by` and `number` then identify it, even if the words change. Without a number, edited words count as a new question. A channel item may add `switchLink`, a second `openbot://chat/...` address that is used for the click when valid. An item that leaves the list closes its card. `updated` must be rewritten at least every 20 minutes, even when nothing changed.
 
+A question may also carry `for`, `purpose`, `cost`, `advice`, `options`, `option`, `yes` and `no`. They are added to the card text and are not read aloud. The card window shows four lines, so long text is cut on screen.
+
 Only the text fields are used. A link must be an `openbot://chat/...` address; anything else is ignored. The feed cannot choose sounds, pictures, files or commands. Use only a file from a writer you trust, because questions are read aloud. If the feed and the local database list the same question, you hear it twice.
 
 ## Sound

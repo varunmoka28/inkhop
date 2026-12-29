@@ -417,8 +417,17 @@ def _feed_item(entry):
         key = "feed2:" + hashlib.sha256(json.dumps(fields, separators=(",", ":")).encode()).hexdigest()
     else:
         key = "feed:%s:%s:%s" % fields
-    return item(key,
-                caller, entry.get("needs"), question, link, channel, thread)
+    result = item(key, caller, entry.get("needs"), question, link, channel, thread)
+    # The card gets the whole wording and its terms; the spoken alert stays short.
+    lines = [clean(question, FEED_MAX_BYTES)]
+    for field, label in (("for", "For"), ("purpose", "Purpose"), ("cost", "Cost"), ("advice", "Advice"),
+                         ("options", "Options"), ("option", "Option"), ("yes", "Yes means"), ("no", "No means")):
+        value = clean(entry.get(field), FEED_MAX_BYTES)
+        if value:
+            lines.append(label + ": " + value)
+    if lines != [result["question"]]:
+        result["body"] = "\n".join(lines)
+    return result
 
 
 def _feed_completion(entry):
@@ -575,7 +584,7 @@ class Watcher:
 
     def _write_cards(self, visible):
         cards = [{"key": i["key"], "title": title(i) + (" (not refreshed)" if i.get("stale") else ""),
-                  "question": i.get("summary") or i["question"],
+                  "question": i.get("summary") or i.get("body") or i["question"],
                   "link": i["link"], "channel": i["channel"], "thread": i["thread"],
                   "icon": ICONS[int(digest(i["caller"]), 16) % len(ICONS)]} for i in visible]
         if cards != self.cards:
