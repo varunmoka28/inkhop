@@ -8,3 +8,4 @@
   removed one now shows, and a removed question no longer comes back from its old activity record.
 - Questions whose sender, place, number or text differ only after the shortened length now get separate cards. A dismissed card with a value at or over that length may show once more.
 - A moving path no longer glues two numbers together when a sign or dot separated them, as in `10-5`.
+- The Mac card window source declares the watcher process number so that it can be built. Not yet built on a Mac.

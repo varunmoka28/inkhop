@@ -8,7 +8,8 @@ struct Card: Codable, Equatable { let key, title, question, link, channel, threa
 struct CardList: Codable { let cards: [Card] }
 
 let arguments = CommandLine.arguments
-guard arguments.count == 5, let watcherPID = Int32(arguments[4]) else { exit(2) }
+guard arguments.count == 5, let number = Int32(arguments[4]) else { exit(2) }
+let watcherPID = number
 let cardsFile = URL(fileURLWithPath: arguments[1])
 let dismissedFile = URL(fileURLWithPath: arguments[2])
 let samplesFolder = URL(fileURLWithPath: arguments[3], isDirectory: true)
