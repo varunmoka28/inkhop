@@ -146,17 +146,42 @@ def paper(path):
     return f'#{r:02x}{g:02x}{b:02x}' if a == 255 else '#fffdf7'
 
 
+def sources():
+    """Set icons are one line each in market/source/sets: name -> that file."""
+    return {line.split('|')[0]: f.relative_to(ROOT).as_posix()
+            for f in sorted((HERE / 'source' / 'sets').glob('*.txt'))
+            for line in f.read_text().splitlines() if '|' in line and not line.startswith(('@', '#'))}
+
+
+def source(x, drawn):
+    """Where the code that draws and moves one icon is kept, as a path in the repository ('' if unknown)."""
+    name = x['name']
+    if x['path'].startswith(('icons/', 'samples/')):
+        return '/'.join(x['path'].split('/')[:2])
+    if name in drawn:
+        return drawn[name]
+    if name == 'server-care':
+        return 'market/source/server_care.py'
+    if name.startswith(('letter-', 'letters-')):
+        return 'market/source/letters.py'
+    return ''
+
+
 def page(entries):
     e = html.escape
     cards = []
+    drawn = sources()
     for x in entries:
         src = e('../' + x['path'])
         text = e(' '.join([x['name'], x['title'], x['author'], *x['words']]).lower())
-        cards.append(f'<article data-n="{e(x["name"])}" data-t="{text}" data-w="{e(" ".join(x["words"]))}">'
+        cards.append(f'<article data-n="{e(x["name"])}" data-t="{text}" data-w="{e(" ".join(x["words"]))}" '
+                     f'data-f="{e(x["path"])}" data-s="{e(source(x, drawn))}">'
                      f'<div class="art" style="background:{paper(x["path"])}">'
                      f'<img src="{src}" alt="{e(x["about"])}" width="192" height="192" loading="lazy"></div>'
                      f'<h3>{e(x["title"])}</h3>'
-                     f'<a class="button" href="{src}" download aria-label="Download {e(x["title"])}">Download</a></article>')
+                     f'<a class="button" href="{src}" download aria-label="Download {e(x["title"])}">Download</a>'
+                     f'<button type="button" class="button agent needs-js" aria-label="Copy to agents: {e(x["title"])}">'
+                     f'Copy to agents</button></article>')
     buttons = ''.join(f'<button type="button" data-w="{e(w)}" aria-pressed="false">{e('AI' if w == 'ai' else w.capitalize())}</button>'
                       for w in topics(entries))
     count = f'{len(entries)} icon' + ('' if len(entries) == 1 else 's')

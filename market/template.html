@@ -11,6 +11,7 @@
 html{background:var(--paper);color:var(--ink);font-family:ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-serif;line-height:1.45}
 body{margin:0 auto;max-width:1208px;padding:0 16px 32px}
 [hidden]{display:none!important}
+.unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
 html:not(.js) .needs-js{display:none!important}
 a{color:var(--ink);text-underline-offset:3px}
 :focus-visible{outline:3px solid #1d4ed8;outline-offset:3px}
@@ -42,6 +43,11 @@ article:hover,article:focus-within{box-shadow:0 6px 0 var(--ink)}
 h3{flex:1;font-size:17px;line-height:1.2;margin:10px 8px;overflow-wrap:anywhere}
 article .button{margin:0 10px 12px;background:var(--paper)}
 article .button:hover{background:#fff0b8}
+.js article a.button{margin-bottom:8px}
+article .agent{padding:8px 4px}
+@media(max-width:639px){article .agent{font-size:14px;margin-left:6px;margin-right:6px}}
+article .agent.done{background:var(--ink);color:var(--card)}
+dialog{color:var(--ink);background:var(--card);border:2.5px solid var(--ink);border-radius:24px;padding:20px;width:min(560px,calc(100% - 32px))}
 .panel{background:var(--card);border:2.5px solid var(--ink);border-radius:24px;padding:24px 20px}
 pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);border-radius:12px;padding:14px;margin:0 0 14px;user-select:all}
 #more{margin:0 0 16px;padding:0 20px;scroll-margin-top:12px}
@@ -93,9 +99,15 @@ Show me the preview. My icons: </pre>
 <pre id="ask"></pre>
 <button type="button" data-copy="ask">Copy</button>
 </div>
+<p id="said" class="unseen" role="status"></p>
 <main>
 <!--CARDS-->
 </main>
+<dialog id="byhand" aria-label="Text for your agent">
+<p>Copy this and paste it to your agent:</p>
+<pre id="agent"></pre>
+<form method="dialog"><button>Close</button></form>
+</dialog>
 <footer>
 <p>Every icon here is free to reuse for anything, no credit needed (CC0).</p>
 <nav class="links">
@@ -185,6 +197,42 @@ for (const button of document.querySelectorAll('[data-copy]'))
     };
     if (navigator.clipboard) navigator.clipboard.writeText(text.textContent).then(done, byHand); else byHand();
   });
+
+// "Copy to agents": plain text any agent can follow, with a command that fetches this icon and the place of its source code.
+const REPO = 'https://github.com/varunmoka28/inkhop';
+const RAW = 'https://raw.githubusercontent.com/varunmoka28/inkhop/main/';
+function forAgent(card) {
+  const name = card.dataset.n, from = card.dataset.s;
+  const lines = ['Add the InkHop icon "' + card.querySelector('h3').textContent + '" to my project. It is a moving WebP, free to use (CC0).',
+    'Download it with this command, or fetch the address any other way:',
+    'curl -fsSLo ' + name + '.webp ' + RAW + card.dataset.f];
+  if (from) {
+    const folder = !from.includes('.');
+    lines.push('Its source code: ' + REPO + (folder ? '/tree/main/' : '/blob/main/') + from
+      + (from.endsWith('.txt') ? ' (the line starting "' + name + '|"), drawn and moved by ' + REPO + '/blob/main/market/source/engine.py' : ''));
+  }
+  lines.push('Show it to me, then add it where I say. If you cannot reach the web, tell me.');
+  return lines.join('\n');
+}
+const copied = new Map();                        // button -> timer that gives it its label back
+document.addEventListener('click', e => {
+  const b = e.target.closest('button.agent');
+  if (!b) return;
+  const text = forAgent(b.closest('article'));
+  const done = () => {
+    clearTimeout(copied.get(b));
+    b.textContent = 'Copied!'; b.classList.add('done');
+    $('said').textContent = 'Copied. Now paste it into your agent.';
+    copied.set(b, setTimeout(() => { b.textContent = 'Copy to agents'; b.classList.remove('done'); $('said').textContent = ''; }, 2500));
+  };
+  const byHand = () => {                         // no clipboard access: show the text, selected
+    $('agent').textContent = text;
+    $('byhand').showModal();
+    getSelection().selectAllChildren($('agent'));
+    if (document.execCommand('copy')) { $('byhand').close(); done(); }
+  };
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, byHand); else byHand();
+});
 
 // Pause: hide each moving picture and show its first frame on a canvas instead.
 let paused = false;
