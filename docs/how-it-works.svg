@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 210" font-family="system-ui,sans-serif" fill="#28222b">
+<style>
+.line{stroke-dasharray:100;animation:draw 3s ease-in-out infinite}
+@keyframes draw{0%{stroke-dashoffset:100}60%,100%{stroke-dashoffset:0}}
+.bar{transform-box:fill-box;transform-origin:left;animation:grow 3s ease-in-out infinite}
+.b1{animation-delay:.25s}.b2{animation-delay:.5s}
+@keyframes grow{0%,100%{transform:scaleX(.25)}45%,75%{transform:scaleX(1)}}
+.hop{animation:hop 1.2s ease-in-out infinite}
+@keyframes hop{0%,55%,100%{transform:translateY(0)}28%{transform:translateY(-22px)}}
+.arrow{animation:nudge 1.2s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<g class="step s1"><rect x="8" y="10" width="220" height="190" rx="18" fill="#fffaf0" stroke="#28222b" stroke-width="3"/>
+<path class="line" d="M55 105 C80 40 115 40 110 80 S135 125 180 55" fill="none" stroke="#28222b" stroke-width="6" stroke-linecap="round" pathLength="100"/>
+<text x="118" y="160" font-size="21" font-weight="700" text-anchor="middle">1. Draw</text><text x="118" y="184" font-size="14" text-anchor="middle">a small SVG picture</text></g><path class="arrow" d="M236 105h24m-8 -8l8 8l-8 8" fill="none" stroke="#ff624a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="step s2"><rect x="270" y="10" width="220" height="190" rx="18" fill="#fffaf0" stroke="#28222b" stroke-width="3"/>
+<rect class="bar b0" x="325" y="45" width="110" height="14" rx="7" fill="#ffc044"/><rect class="bar b1" x="325" y="73" width="75" height="14" rx="7" fill="#ff624a"/><rect class="bar b2" x="325" y="101" width="95" height="14" rx="7" fill="#4bb8c4"/>
+<text x="380" y="160" font-size="21" font-weight="700" text-anchor="middle">2. Describe</text><text x="380" y="184" font-size="14" text-anchor="middle">what should move</text></g><path class="arrow" d="M498 105h24m-8 -8l8 8l-8 8" fill="none" stroke="#ff624a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="step s3"><rect x="532" y="10" width="220" height="190" rx="18" fill="#fffaf0" stroke="#28222b" stroke-width="3"/>
+<g class="hop"><circle cx="630" cy="82" r="38" fill="#ffc044" stroke="#28222b" stroke-width="4"/><path d="M617 76h.2M643 76h.2" stroke="#28222b" stroke-width="7" stroke-linecap="round"/><path d="M614 93q16 14 32 0" fill="none" stroke="#28222b" stroke-width="4" stroke-linecap="round"/></g>
+<text x="642" y="160" font-size="21" font-weight="700" text-anchor="middle">3. It moves</text><text x="642" y="184" font-size="14" text-anchor="middle">WebP, GIF and PNG</text></g>
+</svg>

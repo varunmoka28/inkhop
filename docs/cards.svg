@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="system-ui,sans-serif" fill="#28222b" stroke-linejoin="round">
+<style>
+.m,.w{transform-box:fill-box;transform-origin:50% 80%}
+.hop{animation:hop 2.4s ease-in-out infinite}
+.sway{animation:sway 3s ease-in-out infinite}
+.pop{animation:pop 2.7s ease-in-out infinite}
+.tilt{transform-origin:50% 50%;animation:tilt 3.6s ease-in-out infinite}
+@keyframes hop{0%,55%,100%{transform:translateY(0) scale(1)}12%{transform:translateY(0) scale(1.08,.9)}30%{transform:translateY(-13px) scale(.95,1.06)}46%{transform:translateY(0) scale(1.05,.94)}}
+@keyframes sway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes pop{0%,60%,100%{transform:scale(1)}25%{transform:scale(1.12)}42%{transform:scale(.96)}}
+@keyframes tilt{0%,70%,100%{transform:rotate(0)}80%{transform:rotate(-10deg)}90%{transform:rotate(8deg)}}
+.draw{stroke-dasharray:100;animation:draw 4s ease-in-out infinite}
+@keyframes draw{0%{stroke-dashoffset:100}60%,100%{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.ringing{transform-box:fill-box;transform-origin:50% 12%;animation:ring 2s ease-in-out infinite}
+@keyframes ring{0%,45%,100%{transform:rotate(0)}8%{transform:rotate(14deg)}16%{transform:rotate(-12deg)}24%{transform:rotate(8deg)}32%{transform:rotate(-4deg)}}
+.c{animation:in 8s ease-out infinite}.c2{animation-delay:.5s}.c3{animation-delay:1s}
+@keyframes in{0%{transform:translateX(420px)}7%{transform:translateX(-10px)}10%,92%{transform:translateX(0)}100%{transform:translateX(420px)}}
+</style>
+<clipPath id="frame"><rect width="760" height="360" rx="18"/></clipPath>
+<g clip-path="url(#frame)"><rect x="0" y="0" width="60" height="60" fill="#4bb8c4"/><rect x="0" y="60" width="60" height="60" fill="#56c0cb"/><rect x="0" y="120" width="60" height="60" fill="#4bb8c4"/><rect x="0" y="180" width="60" height="60" fill="#56c0cb"/><rect x="0" y="240" width="60" height="60" fill="#4bb8c4"/><rect x="0" y="300" width="60" height="60" fill="#56c0cb"/><rect x="60" y="0" width="60" height="60" fill="#56c0cb"/><rect x="60" y="60" width="60" height="60" fill="#4bb8c4"/><rect x="60" y="120" width="60" height="60" fill="#56c0cb"/><rect x="60" y="180" width="60" height="60" fill="#4bb8c4"/><rect x="60" y="240" width="60" height="60" fill="#56c0cb"/><rect x="60" y="300" width="60" height="60" fill="#4bb8c4"/><rect x="120" y="0" width="60" height="60" fill="#4bb8c4"/><rect x="120" y="60" width="60" height="60" fill="#56c0cb"/><rect x="120" y="120" width="60" height="60" fill="#4bb8c4"/><rect x="120" y="180" width="60" height="60" fill="#56c0cb"/><rect x="120" y="240" width="60" height="60" fill="#4bb8c4"/><rect x="120" y="300" width="60" height="60" fill="#56c0cb"/><rect x="180" y="0" width="60" height="60" fill="#56c0cb"/><rect x="180" y="60" width="60" height="60" fill="#4bb8c4"/><rect x="180" y="120" width="60" height="60" fill="#56c0cb"/><rect x="180" y="180" width="60" height="60" fill="#4bb8c4"/><rect x="180" y="240" width="60" height="60" fill="#56c0cb"/><rect x="180" y="300" width="60" height="60" fill="#4bb8c4"/><rect x="240" y="0" width="60" height="60" fill="#4bb8c4"/><rect x="240" y="60" width="60" height="60" fill="#56c0cb"/><rect x="240" y="120" width="60" height="60" fill="#4bb8c4"/><rect x="240" y="180" width="60" height="60" fill="#56c0cb"/><rect x="240" y="240" width="60" height="60" fill="#4bb8c4"/><rect x="240" y="300" width="60" height="60" fill="#56c0cb"/><rect x="300" y="0" width="60" height="60" fill="#56c0cb"/><rect x="300" y="60" width="60" height="60" fill="#4bb8c4"/><rect x="300" y="120" width="60" height="60" fill="#56c0cb"/><rect x="300" y="180" width="60" height="60" fill="#4bb8c4"/><rect x="300" y="240" width="60" height="60" fill="#56c0cb"/><rect x="300" y="300" width="60" height="60" fill="#4bb8c4"/><rect x="360" y="0" width="60" height="60" fill="#4bb8c4"/><rect x="360" y="60" width="60" height="60" fill="#56c0cb"/><rect x="360" y="120" width="60" height="60" fill="#4bb8c4"/><rect x="360" y="180" width="60" height="60" fill="#56c0cb"/><rect x="360" y="240" width="60" height="60" fill="#4bb8c4"/><rect x="360" y="300" width="60" height="60" fill="#56c0cb"/><rect x="420" y="0" width="60" height="60" fill="#56c0cb"/><rect x="420" y="60" width="60" height="60" fill="#4bb8c4"/><rect x="420" y="120" width="60" height="60" fill="#56c0cb"/><rect x="420" y="180" width="60" height="60" fill="#4bb8c4"/><rect x="420" y="240" width="60" height="60" fill="#56c0cb"/><rect x="420" y="300" width="60" height="60" fill="#4bb8c4"/><rect x="480" y="0" width="60" height="60" fill="#4bb8c4"/><rect x="480" y="60" width="60" height="60" fill="#56c0cb"/><rect x="480" y="120" width="60" height="60" fill="#4bb8c4"/><rect x="480" y="180" width="60" height="60" fill="#56c0cb"/><rect x="480" y="240" width="60" height="60" fill="#4bb8c4"/><rect x="480" y="300" width="60" height="60" fill="#56c0cb"/><rect x="540" y="0" width="60" height="60" fill="#56c0cb"/><rect x="540" y="60" width="60" height="60" fill="#4bb8c4"/><rect x="540" y="120" width="60" height="60" fill="#56c0cb"/><rect x="540" y="180" width="60" height="60" fill="#4bb8c4"/><rect x="540" y="240" width="60" height="60" fill="#56c0cb"/><rect x="540" y="300" width="60" height="60" fill="#4bb8c4"/><rect x="600" y="0" width="60" height="60" fill="#4bb8c4"/><rect x="600" y="60" width="60" height="60" fill="#56c0cb"/><rect x="600" y="120" width="60" height="60" fill="#4bb8c4"/><rect x="600" y="180" width="60" height="60" fill="#56c0cb"/><rect x="600" y="240" width="60" height="60" fill="#4bb8c4"/><rect x="600" y="300" width="60" height="60" fill="#56c0cb"/><rect x="660" y="0" width="60" height="60" fill="#56c0cb"/><rect x="660" y="60" width="60" height="60" fill="#4bb8c4"/><rect x="660" y="120" width="60" height="60" fill="#56c0cb"/><rect x="660" y="180" width="60" height="60" fill="#4bb8c4"/><rect x="660" y="240" width="60" height="60" fill="#56c0cb"/><rect x="660" y="300" width="60" height="60" fill="#4bb8c4"/><rect x="720" y="0" width="60" height="60" fill="#4bb8c4"/><rect x="720" y="60" width="60" height="60" fill="#56c0cb"/><rect x="720" y="120" width="60" height="60" fill="#4bb8c4"/><rect x="720" y="180" width="60" height="60" fill="#56c0cb"/><rect x="720" y="240" width="60" height="60" fill="#4bb8c4"/><rect x="720" y="300" width="60" height="60" fill="#56c0cb"/>
+<g class="ringing"><svg x="40" y="74" width="190" height="190" viewBox="0 0 100 100" overflow="visible" stroke-linecap="round" stroke-linejoin="round">
+ 
+ <g id="t21-clapper" stroke="#28222b">
+  <path class="ink-main" stroke-width="4.5" fill="#ff624a" d="M41 71 C40 87 60 87 59 71Z"/>
+ </g>
+ <g id="t21-bell" stroke="#28222b">
+  <path class="ink-main" stroke-width="4.5" fill="#fffaf0" d="M44 24 C42 11 58 11 56 24Z"/>
+  <path class="ink-main" stroke-width="4.8" fill="#ffc044" d="M50 21 C63 21 68 33 69 47 C69.5 57 72 62 76 66 C80 70 78 74 73 74 C58 75.5 42 75 27 74 C22 74 20 70 24 66 C28 62 30.5 57 31 47 C32 33 37 21 50 21Z"/>
+  <path fill="none" stroke="#fffaf0" stroke-width="3.6" d="M38 45 Q38.5 34 44 30"/>
+  <g stroke-width="3.8" fill="none"><path d="M40 50 h.2 M60 50 h.2" stroke-width="6.4"/><path d="M43 58 Q50 65 57 58"/></g>
+ </g>
+ <g id="t21-rings" fill="none" stroke="#28222b" stroke-width="3.8">
+  <path d="M15 29 Q9 36 9 45 M85 29 Q91 36 91 45 M22.5 19 l-2.5 -2.5 M77.5 19 l2.5 -2.5"/>
+ </g>
+</svg></g>
+<text x="135" y="300" font-size="21" font-weight="700" text-anchor="middle">Chimes once.</text>
+<text x="135" y="327" font-size="17" text-anchor="middle">Reads the question.</text>
+<g class="c c1"><g transform="translate(356,18)"><rect width="380" height="98" rx="13" fill="#fffaf0" stroke="#28222b" stroke-width="3"/>
+<rect x="12" y="13" width="72" height="72" rx="8" fill="#ffe59a"/><g class="m tilt"><svg x="14" y="15" width="68" height="68" viewBox="0 0 100 100" overflow="visible" stroke-linecap="round" stroke-linejoin="round">
+<path id="t22-curl" class="ink-main" d="M17.5 66C20.5 75 33 79.5 39 71.5C45 63 40 54 32.5 56.5C24.5 59.5 26.5 72 35.5 77C41 80 47 77.5 52 72" fill="none" stroke="#28222b" stroke-width="5.4"/>
+<g id="t22-pencil"><g transform="translate(52 72) rotate(33)">
+<path d="M0 0L-13.2 -16.6L-13.4 -42.6Q-14.3 -52.8 -6.5 -54.2Q-2 -55 4.5 -54.4Q14.6 -53.5 13.7 -43L13.5 -17Z" fill="#ff6b52"/>
+<path d="M0 0L-13.2 -16.6Q-9 -13.8 -4.5 -17.2Q0 -13.6 4.6 -17.3Q9 -14.2 13.5 -17Z" fill="#fff3dc"/>
+<path d="M-13.6 -35.4Q0 -37.2 14 -35.8L13.7 -43Q0 -44.1 -13.4 -42.4Z" fill="#fffaf0"/>
+<path d="M-13.4 -42.6Q0 -44.1 13.7 -43Q14.6 -53.5 4.5 -54.4Q-2 -55 -6.5 -54.2Q-14.3 -52.8 -13.4 -42.6Z" fill="#ff9db4"/>
+<path d="M0 0L-5.2 -6.5Q0 -8.2 5.3 -6.7Z" fill="#28222b" stroke="#28222b" stroke-width="2.6"/>
+<path d="M-7.4 -21.5l.3 -9.5" fill="none" stroke="#fffaf0" stroke-width="3"/>
+<path d="M-13.2 -16.6Q-9 -13.8 -4.5 -17.2Q0 -13.6 4.6 -17.3Q9 -14.2 13.5 -17M-13.6 -35.4Q0 -37.2 14 -35.8M-13.4 -42.6Q0 -44.1 13.7 -43" fill="none" stroke="#28222b" stroke-width="4.2" class="ink-main"/>
+<path d="M0 0L-13.2 -16.6L-13.4 -42.6Q-14.3 -52.8 -6.5 -54.2Q-2 -55 4.5 -54.4Q14.6 -53.5 13.7 -43L13.5 -17Z" fill="none" stroke="#28222b" stroke-width="4.2" class="ink-main"/>
+</g></g>
+<g id="t22-spark"><path d="M39.5 41.5L32 36M48 31.5L45.5 22.5M33 50.5L24 49.5" fill="none" stroke="#c2412c" stroke-width="4"/></g>
+</svg></g>
+<text x="98" y="31" font-size="16" font-weight="700">Writer needs your approval</text><text x="98" y="56" font-size="15">May I publish the draft?</text><text x="98" y="78" font-size="15"></text>
+<text x="356" y="28" font-size="15">&#x2715;</text></g></g>
+<g class="c c2"><g transform="translate(356,131)"><rect width="380" height="98" rx="13" fill="#fffaf0" stroke="#28222b" stroke-width="3"/>
+<rect x="12" y="13" width="72" height="72" rx="8" fill="#caf4e6"/><g class="m sway"><svg x="14" y="15" width="68" height="68" viewBox="0 0 100 100" overflow="visible" stroke-linecap="round" stroke-linejoin="round"><g id="t23-shape"><path class="ink-main" d="M19 51C17 31 33 19 50 19C69 18 82 32 81 51C82 68 68 81 50 81C33 82 19 69 19 51Z" fill="#21bd94" stroke="#28222b" stroke-width="4.4"/><g id="t23-shine"><path d="M29 40Q31 33 39 30" fill="none" stroke="#fffaf0" stroke-width="4"/><circle cx="28" cy="47" r="1.8" fill="#fffaf0"/></g><g id="t23-face"><circle cx="42" cy="50" r="3.6" fill="#28222b"/><circle cx="65" cy="49" r="3.6" fill="#28222b"/><path d="M48 58Q54 66 60 57" fill="none" stroke="#28222b" stroke-width="3.6"/></g></g></svg></g>
+<text x="98" y="31" font-size="16" font-weight="700">Reviewer needs your review</text><text x="98" y="56" font-size="15">Can you check the new page</text><text x="98" y="78" font-size="15">before Friday?</text>
+<text x="356" y="28" font-size="15">&#x2715;</text></g></g>
+<g class="c c3"><g transform="translate(356,244)"><rect width="380" height="98" rx="13" fill="#fffaf0" stroke="#28222b" stroke-width="3"/>
+<rect x="12" y="13" width="72" height="72" rx="8" fill="#d7ecff"/><g class="m hop"><svg x="14" y="15" width="68" height="68" viewBox="0 0 100 100" overflow="visible" stroke-linecap="round" stroke-linejoin="round"><g id="t24-trail"><path d="M17 70Q31 54 37 63C42 73 22 82 25 68Q27 61 34 58" fill="none" stroke="#2673dc" stroke-width="3.6"/></g><g id="t24-plane"><path class="ink-main" d="M16 45Q45 33 82 19Q76 47 64 79L47 63L36 74L34 54Z" fill="#fffaf0" stroke="#28222b" stroke-width="4"/><path d="M34 54L82 19L45 61L36 74Z" fill="#4898ff" stroke="#28222b" stroke-width="3.5"/><path d="M45 61L82 19L64 79Z" fill="#fffaf0" stroke="#28222b" stroke-width="3.7"/><path d="M59 64l4 4 5-15" fill="none" stroke="#4898ff" stroke-width="3"/></g></svg></g>
+<text x="98" y="31" font-size="16" font-weight="700">Completed: Writer</text><text x="98" y="56" font-size="15">The revised draft is ready.</text><text x="98" y="78" font-size="15"></text>
+<text x="356" y="28" font-size="15">&#x2715;</text></g></g>
+</g><rect x="2" y="2" width="756" height="356" rx="17" fill="none" stroke="#28222b" stroke-width="4"/></svg>
