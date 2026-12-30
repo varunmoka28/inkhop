@@ -2,7 +2,7 @@
 
 <a href="https://icons-that-hop.vercel.app/"><img width="100%" src="cover.webp" alt="InkHop. 24 illustrated tiles surround the InkHop name"></a>
 
-<div align="center"><p><strong><a href="https://icons-that-hop.vercel.app/">Browse the gallery</a></strong> · <a href="../market/catalogue.json">3,505 free moving icons in the catalogue</a> · <a href="https://github.com/varunmoka28/inkhop/blob/main/icons/LICENSE.md">CC0</a></p><p>Pick a pencil for design, a rocket for releases or a bug for triage.</p></div><p><b>Search</b> → Download the file or choose <b>Copy agent prompt</b> and paste the instructions into your agent.</p><p>Need another icon? Give your agent the <a href="https://github.com/varunmoka28/inkhop/blob/main/market/source/README.md#make-a-new-moving-icon">code and script</a>, then describe what should move.</p>
+<div align="center"><p><strong><a href="https://icons-that-hop.vercel.app/">Browse the gallery</a></strong> · <a href="../market/catalogue.json">3,505 free moving icons in the catalogue</a> · <a href="https://github.com/varunmoka28/inkhop/blob/main/icons/LICENSE.md">CC0</a></p><p>Pick a pencil for design, a rocket for releases or a bug for triage.</p></div><p><b>Search</b> → Choose a format. Select <b>GitHub</b> to open the file, or <b>Copy link</b> to share its GitHub page.</p><p>Need another icon? Give your agent the <a href="https://github.com/varunmoka28/inkhop/blob/main/market/source/README.md#make-a-new-moving-icon">code and script</a>, then describe what should move.</p>
 
 Inkhop turns a layered SVG drawing and a short motion recipe into an animated WebP, a GIF and a still PNG. It runs on your computer without an AI service.
 
@@ -24,8 +24,8 @@ Start from a [sample](../samples/) with its drawing, recipe and quieter sidebar 
 You need Python 3.10 or newer, Git, and [uv](https://docs.astral.sh/uv/) or [pipx](https://pipx.pypa.io/). Choose one installer.
 
 ```sh
-uv tool install git+https://github.com/varunmoka28/inkhop@v0.4.0
-pipx install git+https://github.com/varunmoka28/inkhop@v0.4.0
+uv tool install git+https://github.com/varunmoka28/inkhop@v0.5.0
+pipx install git+https://github.com/varunmoka28/inkhop@v0.5.0
 ```
 
 If your terminal then does not find `inkhop`, run `uv tool update-shell` or `pipx ensurepath` and open a new terminal.
@@ -33,7 +33,7 @@ If your terminal then does not find `inkhop`, run `uv tool update-shell` or `pip
 Try the pencil first.
 
 ```sh
-git clone --branch v0.4.0 https://github.com/varunmoka28/inkhop
+git clone --branch v0.5.0 https://github.com/varunmoka28/inkhop
 cd inkhop
 inkhop make samples/pencil/pencil.json --out motion-out/pencil
 ```
@@ -174,7 +174,7 @@ Ask someone else to watch the loop and answer four questions.
 
 ## Set a Grok Bot avatar
 
-In the [gallery](https://icons-that-hop.vercel.app/market/), choose **PNG avatar · Grok Bot** and download the icon. On desktop, open a Bot you own, click its picture in the Bot details, choose **Upload**, adjust the crop and select **Set avatar**. See [Grok Bot’s instructions](https://docs.grok.com/grok-bot/bots).
+In the [gallery](https://icons-that-hop.vercel.app/market/), choose **PNG avatar · Grok Bot** and select **GitHub**. Save the PNG from the file page. On desktop, open a Bot you own, click its picture in the Bot details, choose **Upload**, adjust the crop and select **Set avatar**. See [Grok Bot’s instructions](https://docs.grok.com/grok-bot/bots).
 
 InkHop exports a still first frame below the 25 MB upload limit. A live Grok Bot upload remains untested. The notification cards below belong to the OpenBot add-on for Mac.
 
@@ -223,7 +223,7 @@ In [OpenBot](https://github.com/openbot-hub/openbot), the next step depends on w
 
 ## Icon market
 
-- [Browse the icon market](https://icons-that-hop.vercel.app): search, preview and download moving icons.
+- [Browse the icon market](https://icons-that-hop.vercel.app): select **AI mascots** or choose an industry and search by task. Hover or tap to preview the motion.
 - [Add your icon](../market/README.md#add-your-icon): share one you drew.
 
 ## OpenBot alerts on Mac

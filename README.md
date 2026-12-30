@@ -4,11 +4,17 @@
 
 <p align="center"><a href="#-icons-for-agents-and-agent-channels"><b>Bots and channels</b></a> · <a href="#-notification-cards"><b>Notification bar</b></a> · <a href="#motion-snapshots"><b>Motion snapshots</b></a> · <a href="docs/GUIDE.md"><b>Guide</b></a></p>
 
-[Browse the free icons](https://icons-that-hop.vercel.app/market/) · [Get a PNG for Grok Bot](docs/GUIDE.md#set-a-grok-bot-avatar) · [See InkHop in OpenBot](https://icons-that-hop.vercel.app/market/#examples)
+[Browse 3,505 free icons](https://icons-that-hop.vercel.app/market/) · [Get a PNG for Grok Bot](docs/GUIDE.md#set-a-grok-bot-avatar) · [See InkHop in OpenBot](https://icons-that-hop.vercel.app/market/#examples)
 
 ## 🎨 Icons for agents and agent channels
 
 Give a writing bot a [pencil](samples/pencil/out/pencil.webp) and an announcements channel a [paper plane](samples/paper-plane/out/paper-plane.webp). Download the WebP and set it as the bot avatar or channel picture. Apps that do not play animated WebP may show only the first frame.
+
+### AI mascots
+
+<p align="center"><img src="market/entries/claude-fox.webp" width="90" alt="Claude fox"> <img src="market/entries/codex-terminal.webp" width="90" alt="Codex terminal"> <img src="market/entries/chatgpt-sprout.webp" width="90" alt="ChatGPT sprout"> <img src="market/entries/gemini-twins.webp" width="90" alt="Gemini twins"> <img src="market/entries/dot-beats.webp" width="90" alt="Dot beats"> <img src="market/entries/grok-racer.webp" width="90" alt="Grok racer"></p>
+
+Select **AI mascots** in the [gallery](https://icons-that-hop.vercel.app/market/) to see all 21 characters. These are unofficial InkHop drawings. To find an icon by task, choose one of 33 industries and search within it.
 
 ### Inside a real OpenBot sidebar
 
@@ -38,7 +44,7 @@ The BMAD team has its own folder. Manny, Paige and Indie each have a different b
 
 <table>
 <tr>
-<td width="50%" valign="top"><h3>Pick one</h3><p>Search, preview and download. Free to reuse. <a href="https://icons-that-hop.vercel.app/">Open the gallery</a></p></td>
+<td width="50%" valign="top"><h3>Pick one</h3><p>Preview the motion. Open the file on GitHub or copy its link. <a href="https://icons-that-hop.vercel.app/">Open the gallery</a></p></td>
 <td width="50%" valign="top"><h3>Make your own</h3><p>Draw a picture, say what moves, run one command. <a href="docs/GUIDE.md#make-your-own">See how</a></p></td>
 </tr>
 <tr>
@@ -55,8 +61,8 @@ The BMAD team has its own folder. Manny, Paige and Indie each have a different b
 You need Python 3.10 or newer, Git and [uv](https://docs.astral.sh/uv/).
 
 ```sh
-uv tool install git+https://github.com/varunmoka28/inkhop@v0.4.0
-git clone --branch v0.4.0 https://github.com/varunmoka28/inkhop
+uv tool install git+https://github.com/varunmoka28/inkhop@v0.5.0
+git clone --branch v0.5.0 https://github.com/varunmoka28/inkhop
 cd inkhop
 inkhop make samples/pencil/pencil.json --out motion-out/pencil
 ```

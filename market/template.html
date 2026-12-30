@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Find free icons for bots, channels and apps. Preview OpenBot examples, download animated WebP files or choose a PNG avatar for Grok Bot.">
+<meta name="description" content="Find free icons for bots, channels and apps. Preview motion, see OpenBot examples and find the WebP or PNG files on GitHub.">
 <title>InkHop | Free animated icons</title>
 <link rel="icon" href="../samples/pencil/out/pencil.png">
 <style>
@@ -188,6 +188,15 @@ article .agent.done{position:relative;background:#caf4e7;color:#154535;border-co
   #topics button{padding-inline:6px}
 }
 @media(forced-colors:active){article a:before,.agent:not(.done):before{forced-color-adjust:none;background:ButtonText}}
+main.showcase article{grid-template-columns:1fr 1fr;row-gap:2px}
+.showcase h3{grid-column:1/-1;text-align:center;margin:5px 0 0}
+.showcase article .button{width:100%;font-size:0;gap:4px;min-height:40px}
+.showcase article .button:before{width:14px;height:14px}
+.showcase article a.button:before{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 3h8v8M21 3L10 14M9 5H4v15h15v-5'/%3E%3C/svg%3E")}
+.showcase article a.button:after,.showcase.png article a.button:after{content:"GitHub";font-size:12px;margin:0}
+.showcase article .agent:not(.done):after{content:"Copy link";font-size:12px;margin:0}
+.showcase article .agent.done{font-size:12px}
+@media(max-width:370px){.showcase article .button:not(.done):before{display:none}}
 dialog{color:var(--ink);background:var(--card);border:2.5px solid var(--ink);border-radius:24px;padding:20px;width:min(560px,calc(100% - 32px))}
 .panel{background:var(--card);border:2.5px solid var(--ink);border-radius:24px;padding:24px 20px}
 pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);border-radius:12px;padding:14px;margin:0 0 14px;user-select:all}
@@ -297,7 +306,7 @@ html:not(.motion) :is(#topics button,.featured,.search>svg),html:not(.motion) ar
 <div>
 <img src="../docs/agents.svg" width="760" height="440" alt="Illustrated sidebar with moving icons for four agents and four channels">
 <h3>One glance at the sidebar</h3>
-<p>Give your writing bot a <a href="../samples/pencil/out/pencil.webp" download>pencil</a> or an announcements channel a <a href="../samples/paper-plane/out/paper-plane.webp" download>paper plane</a>. Set the WebP as its picture. Some apps show only the first frame.</p>
+<p>Give your writing bot a pencil or an announcements channel a paper plane. Set the WebP as its picture. Some apps show only the first frame.</p>
 </div>
 <div>
 <img src="../docs/cards.svg" width="412" height="478" alt="Example notification cards for a release check, the Design channel and a writing bot">
@@ -316,7 +325,7 @@ html:not(.motion) :is(#topics button,.featured,.search>svg),html:not(.motion) ar
 <img src="../docs/openbot-channels.jpg" width="348" alt="Departments, task channels and archived channels"></div>
 </div>
 </div>
-<p class="grok"><strong>Using Grok Bot?</strong> Choose <b>PNG avatar</b> below and download an icon. In your Bot’s details, click its picture, choose Upload, adjust the crop and select Set avatar. <a href="https://docs.grok.com/grok-bot/bots">Grok Bot guide ↗</a></p>
+<p class="grok"><strong>Using Grok Bot?</strong> Choose <b>PNG avatar</b> below. Use the PNG file for your bot. In your Bot’s details, click its picture, choose Upload, adjust the crop and select Set avatar. <a href="https://docs.grok.com/grok-bot/bots">Grok Bot guide ↗</a></p>
 <details class="snapshots">
 <summary>Motion snapshots at 46 px</summary>
 <p>Follow the pencil as it draws a curl, frame by frame. Select the sheet for a closer look.</p>
@@ -355,7 +364,7 @@ Show me the preview. My icons: </pre>
 <option value="">All industries</option>
 <!--INDUSTRIES-->
 </select>
-<select id="format" class="needs-js" aria-label="Download format" autocomplete="off">
+<select id="format" class="needs-js" aria-label="Icon file format" autocomplete="off">
 <option value="webp">Animated WebP</option>
 <option value="png">PNG avatar · Grok Bot</option>
 </select>
@@ -368,11 +377,11 @@ Show me the preview. My icons: </pre>
 <button type="button" data-copy="ask">Copy</button>
 </div>
 <p id="said" class="unseen" role="status"></p>
-<main>
+<main class="<!--MODE-->">
 <!--CARDS-->
 </main>
-<dialog id="byhand" aria-label="Text for your agent">
-<p>Copy this and paste it to your agent:</p>
+<dialog id="byhand" aria-label="Copy manually">
+<p>Select and copy this text:</p>
 <pre id="agent"></pre>
 <form method="dialog"><button>Close</button></form>
 </dialog>
@@ -554,22 +563,24 @@ for (const button of document.querySelectorAll('[data-copy]'))
 
 // "Copy agent prompt": plain text any agent can follow, with a command that fetches this icon and the place of its source code.
 const REPO = 'https://github.com/varunmoka28/inkhop';
+const showcase = document.querySelector('main').classList.contains('showcase');
 const RAW = 'https://raw.githubusercontent.com/varunmoka28/inkhop/main/';
 function downloadPath(card) {
   return $('format').value === 'png' ? 'market/avatars/' + card.dataset.n + '.png' : card.dataset.f;
 }
-function updateDownloads() {
+function updateFileLinks() {
   const png = $('format').value === 'png';
   document.querySelector('main').classList.toggle('png', png);
   for (const card of cards) {
-    const link = card.querySelector('a[download]');
-    link.href = '../' + downloadPath(card);
-    link.title = link.textContent = png ? 'Download PNG' : 'Download WebP';
+    const link = card.querySelector('a.button');
+    link.href = (showcase ? REPO + '/blob/main/' : '../') + downloadPath(card);
+    const format = png ? 'PNG' : 'WebP';
+    link.title = link.textContent = showcase ? 'Open ' + format + ' on GitHub' : 'Download ' + format;
     link.setAttribute('aria-label', link.title + ': ' + card.querySelector('h3').textContent);
   }
 }
-$('format').addEventListener('change', updateDownloads);
-if ($('format').value === 'png') updateDownloads();
+$('format').addEventListener('change', updateFileLinks);
+if ($('format').value === 'png') updateFileLinks();
 function forAgent(card) {
   const name = card.dataset.n, from = card.dataset.s;
   const png = $('format').value === 'png';
@@ -588,12 +599,13 @@ const copied = new Map();                        // button -> timer that gives i
 document.addEventListener('click', e => {
   const b = e.target.closest('button.agent');
   if (!b) return;
-  const text = forAgent(b.closest('article'));
+  const card = b.closest('article');
+  const text = showcase ? card.querySelector('a.button').href : forAgent(card);
   const done = () => {
     clearTimeout(copied.get(b));
     b.textContent = 'Copied!'; b.classList.add('done');
-    $('said').textContent = 'Copied. Now paste it into your agent.';
-    copied.set(b, setTimeout(() => { b.textContent = 'Copy agent prompt'; b.classList.remove('done'); $('said').textContent = ''; }, 2500));
+    $('said').textContent = showcase ? 'GitHub link copied.' : 'Copied. Now paste it into your agent.';
+    copied.set(b, setTimeout(() => { b.textContent = b.title; b.classList.remove('done'); $('said').textContent = ''; }, 2500));
   };
   const byHand = () => {                         // no clipboard access: show the text, selected
     $('agent').textContent = text;

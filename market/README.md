@@ -2,9 +2,10 @@
 
 A free, open collection of moving icons for OpenBot and any app that shows an animated WebP.
 
-- **Browse:** <https://icons-that-hop.vercel.app>, search a word, download. In your own copy, open `index.html`.
+- **Browse:** <https://icons-that-hop.vercel.app>, search by task and preview the motion. Select **GitHub** or **Copy link** for the selected file. In your own copy, open `index.html` to download files or copy an agent prompt.
 - **Use from an app or bot:** read [catalogue.json](catalogue.json). Each icon has `name`, `title`, `about`, `words`, `author`, `license` and `path` (from the top of this repository).
-- **Still avatars:** choose PNG in the gallery or use `avatars/NAME.png`. The build exports the first frame of each icon. See [Grok Bot setup](../docs/GUIDE.md#set-a-grok-bot-avatar).
+- **Industries:** [industries.json](industries.json) maps each icon name to one or more industry keys. For example, `pollinator` belongs to both `farming` and `climate`.
+- **Still avatars:** choose PNG in the gallery and select **GitHub**, or use `avatars/NAME.png`. The build exports the first frame of each icon. See [Grok Bot setup](../docs/GUIDE.md#set-a-grok-bot-avatar).
 
 ## Search and source
 
@@ -21,7 +22,7 @@ The page searches by keyword and by meaning. The meaning search is a ready table
 ```
 
 4. Run `python3 -B market/build.py --check` (needs Pillow: `pip install "Pillow>=11"`). The `.json` file may be at most 4,096 bytes.
-5. Open a pull request with those two files only. The maintainer looks at it, then rebuilds the catalogue.
+5. Open a pull request with those two files only. The maintainer looks at it, then assigns industry keys in `industries.json` and rebuilds the catalogue.
 
 For the maintainer: a pull request that touches any other file, `build.py` and `template.html` included, is not an icon. Read it before running anything from it. The check cannot spot film or game characters, so look at every picture.
 

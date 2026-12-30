@@ -1,6 +1,7 @@
 """The icon market: one small file per icon in market/entries/, so two people's additions never clash.
 
     python3 -B market/build.py --check   check every entry (contributors run this)
+    python3 -B market/build.py --showcase   write the hosted page with GitHub file links to stdout
     python3 -B market/build.py           write catalogue.json (the database) and index.html (the page)
 """
 import html
@@ -194,7 +195,7 @@ def source(x, drawn):
     return ''
 
 
-def page(entries):
+def page(entries, *, showcase=False):
     e = html.escape
     cards = []
     drawn = sources()
@@ -207,8 +208,12 @@ def page(entries):
                 'brush-stroke', 'solar-yield', 'meditation-timer', 'vocal-recording', 'parcel-van', 'tooth-crown',
                 'prompt-coach', 'pizza-delivery', 'key-vault', 'kitten', 'contract-redline', 'release-rocket')
     priority = {name: i for i, name in enumerate(featured)}
+    prefix = 'https://github.com/varunmoka28/inkhop/blob/main/' if showcase else '../'
+    action = 'Open WebP on GitHub' if showcase else 'Download WebP'
+    attrs = 'target="_blank" rel="noopener"' if showcase else 'download'
+    copy = 'Copy link' if showcase else 'Copy agent prompt'
     for x in sorted(entries, key=lambda x: priority.get(x['name'], len(featured))):
-        src = e('../' + x['path'])
+        src = e(prefix + x['path'])
         tags = ' '.join(x['words']) + (' @latest' if x['name'] in latest else '')
         if x['name'] in mascots:
             tags += ' @mascots'
@@ -226,9 +231,9 @@ def page(entries):
                      f'<img id="d-{e(x["name"])}" src="../market/stills/{e(x["name"])}.webp" alt="{e(x["about"])}" '
                      f'width="192" height="192" loading="lazy"></button>'
                      f'<h3>{e(x["title"])}</h3>'
-                     f'<a class="button" href="{src}" download title="Download WebP" aria-label="Download WebP: {e(x["title"])}">Download WebP</a>'
-                     f'<button type="button" class="button agent needs-js" title="Copy instructions for your agent to add this icon" aria-label="Copy agent prompt: {e(x["title"])}">'
-                     f'Copy agent prompt</button></article>')
+                     f'<a class="button" href="{src}" {attrs} title="{action}" aria-label="{action}: {e(x["title"])}">{action}</a>'
+                     f'<button type="button" class="button agent needs-js" title="{copy}" aria-label="{copy}: {e(x["title"])}">'
+                     f'{copy}</button></article>')
     buttons = ''.join(f'<button type="button" data-w="{e(w)}" aria-pressed="false">{e('AI' if w == 'ai' else w.capitalize())}</button>'
                       for w in topics(entries))
     if latest:
@@ -250,12 +255,16 @@ def page(entries):
     count = f'{len(entries):,} icon' + ('' if len(entries) == 1 else 's')
     return ((HERE / 'template.html').read_text().replace('<!--TOPICS-->', buttons)
             .replace('<!--INDUSTRIES-->', ''.join(options))
+            .replace('<!--MODE-->', 'showcase' if showcase else 'local')
             .replace('<!--MASCOT_COUNT-->', str(len(mascots)))
             .replace('<!--TOTAL-->', f'{len(entries):,}').replace('<!--COUNT-->', count).replace('<!--CARDS-->', '\n'.join(cards)))
 
 
 if __name__ == '__main__':
     entries = load()
+    if '--showcase' in sys.argv:
+        print(page(entries, showcase=True), end='')
+        sys.exit()
     if '--check' not in sys.argv:
         (HERE / 'catalogue.json').write_text(json.dumps(entries, indent=1) + '\n')
         stills(entries)

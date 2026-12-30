@@ -9,13 +9,13 @@ license: MIT
 Needs the `inkhop` command. Check with `inkhop --help`. If it is missing, ask the user, then install it with one of these (Python 3.10 or newer and Git):
 
 ```
-uv tool install git+https://github.com/varunmoka28/inkhop@v0.4.0
-pipx install git+https://github.com/varunmoka28/inkhop@v0.4.0
+uv tool install git+https://github.com/varunmoka28/inkhop@v0.5.0
+pipx install git+https://github.com/varunmoka28/inkhop@v0.5.0
 ```
 
 Tested on Linux only. More examples: https://github.com/varunmoka28/inkhop/tree/main/samples
 
-For spoken alerts in OpenBot, see the [optional Mac add-on](https://github.com/varunmoka28/inkhop/tree/v0.4.0/addons/openbot-mac). This preview has not been tested on macOS. Making an icon does not enable notifications. Leave alerts off unless the owner explicitly requests them.
+For spoken alerts in OpenBot, see the [optional Mac add-on](https://github.com/varunmoka28/inkhop/tree/v0.5.0/addons/openbot-mac). This preview has not been tested on macOS. Making an icon does not enable notifications. Leave alerts off unless the owner explicitly requests them.
 
 ## 1. Choose one gesture
 Say in one line what the thing does in real life: "the lid claps once". One object, one gesture. No characters or logos of others, unless the user has the right to use them.

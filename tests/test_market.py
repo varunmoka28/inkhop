@@ -36,6 +36,13 @@ class IndustryTest(unittest.TestCase):
             self.assertIn('data-w="mascot @latest @mascots" data-i="ai"', page)
             self.assertEqual(page.count('<article '), 3)
             self.assertNotIn('@mascots', build.page(entries[:1]))
+            self.assertIn('href="../market/entries/fox.webp" download', page)
+            entries[1]['path'] = 'icons/tooth/tooth.webp'
+            hosted = build.page(entries, showcase=True)
+            for entry in entries:
+                self.assertIn('href="https://github.com/varunmoka28/inkhop/blob/main/' + entry['path'] + '"', hosted)
+            self.assertNotIn(' download', hosted)
+            self.assertEqual(hosted.count('>Copy link</button>'), 3)
             for keys in (['bad/key'], ['ai', 'ai']):
                 data.write_text(json.dumps({'fox': keys}))
                 with self.subTest(keys=keys), self.assertRaisesRegex(ValueError, 'industry'):
