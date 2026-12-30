@@ -150,16 +150,20 @@ def paper(path):
 
 
 def stills(entries):
-    """The first frame of every icon as a small still in market/stills; the page plays only the one asked for."""
+    """Export the first frame as a PNG avatar and a compact WebP preview."""
+    avatars = HERE / 'avatars'
+    avatars.mkdir(exist_ok=True)
     folder = HERE / 'stills'
     folder.mkdir(exist_ok=True)
     for x in entries:
         with Image.open(ROOT / x['path']) as image:
             first = image.convert('RGBA')
+        first.save(avatars / f'{x["name"]}.png')
         first.thumbnail((384, 384))
         first.save(folder / f'{x["name"]}.webp', quality=90, method=6)
-    for old in folder.glob('*.webp'):
-        if old.stem not in {x['name'] for x in entries}:
+    current = {x['name'] for x in entries}
+    for old in [*folder.glob('*.webp'), *avatars.glob('*.png')]:
+        if old.stem not in current:
             old.unlink()
 
 

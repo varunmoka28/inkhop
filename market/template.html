@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Browse free animated icons for apps, AI agents and chat channels. Preview each animation and download the WebP. No credit required.">
+<meta name="description" content="Find free icons for bots, channels and apps. Preview OpenBot examples, download animated WebP files or choose a PNG avatar for Grok Bot.">
 <title>InkHop | Free animated icons</title>
 <link rel="icon" href="../samples/pencil/out/pencil.png">
 <style>
@@ -43,6 +43,27 @@ h2{font-size:22px;line-height:1.2;margin:0 0 6px}
 .sticker:nth-child(2){left:29%;top:2%;width:19%;transform:rotate(11deg)}
 .sticker:nth-child(3){left:46%;top:30%;width:26%;transform:rotate(-6deg)}
 .sticker:nth-child(4){left:76%;top:8%;width:21%;transform:rotate(14deg)}
+.demo{color:var(--blue);font-size:clamp(13px,1.4vw,16px);margin-top:4px}
+#examples:not(:target){display:none}
+#examples{padding:10px 0 22px;scroll-margin-top:8px}
+#examples .bar{margin:0 0 14px;flex-wrap:wrap;gap:4px 16px}
+#examples h2{margin:0 auto 0 0}
+.scenes{display:grid;grid-template-columns:2fr 1fr;gap:24px}
+.scenes img{display:block;width:100%;height:auto;border-radius:16px}
+.scenes h3{margin:16px 0 4px;font-size:19px}
+.scenes p{margin:0 0 8px;color:var(--quiet)}
+.scenes a{font-weight:600}
+.proof{margin:28px 0 16px}
+.proof h3{margin:0 0 6px;font-size:20px}
+.proof p{margin:0 0 16px;color:var(--quiet)}
+.sidebar{display:flex;align-items:center;justify-content:space-evenly;flex-wrap:wrap;gap:20px;padding:24px 12px;background:#141414;border-radius:16px}
+.sidebar img{display:block;max-width:100%;height:auto}
+.sidebar div{display:grid;justify-items:center;gap:6px;max-width:100%}
+@media(max-width:610px){.sidebar{gap:16px}.sidebar>img{width:90px}.sidebar>div:first-child{width:130px}}
+.snapshots{margin-top:22px}
+.snapshots summary{cursor:pointer;font-weight:700;padding:10px 0}
+.snapshots img{max-width:100%;height:auto}
+@media(max-width:740px){.scenes{grid-template-columns:1fr}.scenes img{max-width:100%}.scenes>div:last-child img{max-width:412px}}
 #marker{height:1px}
 .search{position:sticky;top:0;z-index:2;margin:0 auto;padding:12px 0 16px}
 .search.docked:before{content:"";position:absolute;inset:0;background:var(--paper);box-shadow:0 0 0 100vw var(--paper);clip-path:inset(0 -100vw);z-index:-1}
@@ -69,6 +90,9 @@ kbd{position:absolute;right:17px;top:50%;transform:translateY(-56%);border:1px s
 .hint{font-size:14px;color:var(--quiet);margin:0 auto 0 0}
 #count{font-size:19px;font-weight:750;letter-spacing:-.035em;margin:0}
 #count:focus{outline:none}
+#format{border:1px solid var(--line);border-radius:10px;font:inherit;font-weight:600;font-size:14px;min-height:40px;padding:6px 10px;background:white;color:var(--ink)}
+.grok{background:#eeebff;border-radius:14px;padding:16px 20px;margin-top:22px}
+@media(max-width:610px){#format{grid-column:1/-1;margin-top:8px;width:100%}}
 #pause{font-size:14px;padding:6px 8px;min-height:40px}
 #pause:before{content:"";width:4px;height:12px;border-inline:3px solid}
 #pause.resume:before{border:6px solid transparent;border-left:10px solid;width:0;height:0;margin-right:-5px}
@@ -134,6 +158,7 @@ article .agent.done{position:relative;background:#caf4e7;color:#154535;border-co
   article .button{width:100%;min-height:40px}
   article .button:before{width:15px;height:15px}
   article .button:after{font-size:12px;margin-left:4px;content:"WebP"}
+  main.png article a.button:after{content:"PNG"}
   article .agent:not(.done):after{content:"Prompt"}
   article .agent.done{font-size:12px;gap:4px}
   article .agent.done:after{content:none}
@@ -232,7 +257,8 @@ html:not(.motion) :is(#topics button,.featured,.search>svg),html:not(.motion) ar
 <div class="hero">
 <div>
 <h1>Icons that <span>hop.<svg viewBox="0 0 180 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13Q85 -3 175 8Q147 7 110 17" fill="none" stroke="#ffca31" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></h1>
-<p><strong><!--TOTAL--> free animated icons</strong> for apps and AI agents.<br> Download a WebP or copy an agent prompt.</p>
+<p><strong><!--TOTAL--> free animated icons</strong> for bots, channels and apps.<br> Download an animated WebP, or choose a still PNG for Grok Bot.</p>
+<a class="link demo" href="#examples">See the OpenBot sidebar and notification bar ↓</a>
 </div>
 <div class="stage" aria-hidden="true">
 <img class="sticker" alt="" src="../market/stills/planet-rings.webp">
@@ -246,6 +272,43 @@ html:not(.motion) :is(#topics button,.featured,.search>svg),html:not(.motion) ar
 </svg>
 </div>
 </div>
+<section id="examples" aria-labelledby="example-title" tabindex="-1">
+<div class="bar">
+<h2 id="example-title">Spot the right bot at a glance</h2>
+<button class="needs-js" id="demo-pause" type="button">Pause motion</button>
+<a class="link" href="#icons">Browse icons ↓</a>
+</div>
+<div class="scenes">
+<div>
+<img src="../docs/agents.svg" width="760" height="440" alt="Illustrated sidebar with moving icons for four agents and four channels">
+<h3>One glance at the sidebar</h3>
+<p>Give your writing bot a <a href="../samples/pencil/out/pencil.webp" download>pencil</a> or an announcements channel a <a href="../samples/paper-plane/out/paper-plane.webp" download>paper plane</a>. Set the WebP as its picture. Some apps show only the first frame.</p>
+</div>
+<div>
+<img src="../docs/cards.svg" width="412" height="478" alt="Example notification cards for a release check, the Design channel and a writing bot">
+<h3>Notification bar · Hop on. Hop off.</h3>
+<p>A question hops on. Dismiss the reminder and it hops off without answering. This animation illustrates the <a href="https://github.com/varunmoka28/inkhop/tree/main/addons/openbot-mac">OpenBot add-on for Mac</a>. The add-on uses a simpler layout and five built-in icons.</p>
+</div>
+</div>
+<div class="proof">
+<h3>Inside a real OpenBot workspace</h3>
+<p>These sidebar screenshots show the BMAD team, pinned agents and channel folders. The animations above are illustrations.</p>
+<div class="sidebar">
+<div><img src="../docs/openbot-agents.jpg" width="170" alt="Two pinned agents with illustrated avatars">
+<img src="../docs/openbot-codex.jpg" width="92" alt="Codex with an envelope avatar"></div>
+<img src="../docs/openbot-roles.png" width="115" alt="BMAD agents Manny, Paige and Indie with individual initials">
+<div><img src="../docs/openbot-bmad.jpg" width="348" alt="BMAD team and side agents in the sidebar">
+<img src="../docs/openbot-channels.jpg" width="348" alt="Departments, task channels and archived channels"></div>
+</div>
+</div>
+<p class="grok"><strong>Using Grok Bot?</strong> Choose <b>PNG avatar</b> below and download an icon. In your Bot’s details, click its picture, choose Upload, adjust the crop and select Set avatar. <a href="https://docs.grok.com/grok-bot/bots">Grok Bot guide ↗</a></p>
+<details class="snapshots">
+<summary>Motion snapshots at 46 px</summary>
+<p>Follow the pencil as it draws a curl, frame by frame. Select the sheet for a closer look.</p>
+<a href="../samples/pencil/out/pencil-46.png"><img src="../samples/pencil/out/pencil-46.png" width="700" height="304" alt="Timed frames of the pencil drawing a curl, hopping and settling"></a>
+<p><a href="../samples/paper-plane/out/paper-plane-46.png">Paper plane frames</a> · <a href="../samples/clapper/out/clapper-46.png">Clapperboard frames</a></p>
+</details>
+</section>
 <div id="marker"></div>
 <div id="icons" class="search needs-js">
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
@@ -273,6 +336,10 @@ Show me the preview. My icons: </pre>
 <div class="bar">
 <p id="count" role="status" tabindex="-1"><!--COUNT--></p>
 <p class="hint needs-js"><span>Hover or </span>tap to preview.</p>
+<select id="format" class="needs-js" aria-label="Download format" autocomplete="off">
+<option value="webp">Animated WebP</option>
+<option value="png">PNG avatar · Grok Bot</option>
+</select>
 <button id="pause" class="needs-js" type="button">Pause motion</button>
 </div>
 <div id="none" class="panel" hidden>
@@ -458,11 +525,27 @@ for (const button of document.querySelectorAll('[data-copy]'))
 // "Copy agent prompt": plain text any agent can follow, with a command that fetches this icon and the place of its source code.
 const REPO = 'https://github.com/varunmoka28/inkhop';
 const RAW = 'https://raw.githubusercontent.com/varunmoka28/inkhop/main/';
+function downloadPath(card) {
+  return $('format').value === 'png' ? 'market/avatars/' + card.dataset.n + '.png' : card.dataset.f;
+}
+function updateDownloads() {
+  const png = $('format').value === 'png';
+  document.querySelector('main').classList.toggle('png', png);
+  for (const card of cards) {
+    const link = card.querySelector('a[download]');
+    link.href = '../' + downloadPath(card);
+    link.title = link.textContent = png ? 'Download PNG' : 'Download WebP';
+    link.setAttribute('aria-label', link.title + ': ' + card.querySelector('h3').textContent);
+  }
+}
+$('format').addEventListener('change', updateDownloads);
+if ($('format').value === 'png') updateDownloads();
 function forAgent(card) {
   const name = card.dataset.n, from = card.dataset.s;
-  const lines = ['Add the InkHop icon "' + card.querySelector('h3').textContent + '" to my project. It is a moving WebP, free to use (CC0).',
+  const png = $('format').value === 'png';
+  const lines = ['Add the InkHop icon "' + card.querySelector('h3').textContent + '" to my project. It is a ' + (png ? 'still PNG' : 'moving WebP') + ', free to use (CC0).',
     'Download it with this command, or fetch the address any other way:',
-    'curl -fsSLo ' + name + '.webp ' + RAW + card.dataset.f];
+    'curl -fsSLo ' + name + (png ? '.png ' : '.webp ') + RAW + downloadPath(card)];
   if (from) {
     const folder = !from.includes('.');
     lines.push('Its source code: ' + REPO + (folder ? '/tree/main/' : '/blob/main/') + from
@@ -570,10 +653,14 @@ function setPaused(on) {
   $('pause').classList.toggle('resume', on);
   document.querySelector('main').classList.toggle('paused', on);
   if (on) { stopWave(); stop(); }
-  $('pause').textContent = on ? 'Play motion' : 'Pause motion';
+  for (const img of document.querySelectorAll('.scenes img')) {
+    const src = img.getAttribute('src').split('#')[0] + (on ? '#still' : '');
+    if (img.getAttribute('src') !== src) img.src = src;
+  }
+  $('demo-pause').textContent = $('pause').textContent = on ? 'Play motion' : 'Pause motion';
 }
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
-$('pause').addEventListener('click', () => setPaused(!paused));
+for (const button of [$('pause'), $('demo-pause')]) button.addEventListener('click', () => setPaused(!paused));
 calm.addEventListener('change', () => setPaused(calm.matches));
 setPaused(calm.matches);
 if (!paused) {

@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 478" font-family="system-ui,sans-serif" fill="#28222b" stroke-linejoin="round">
+<svg id="still" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 478" font-family="system-ui,sans-serif" fill="#28222b" stroke-linejoin="round">
 <style>
+:target *{animation:none!important}
 .m,.w{transform-box:fill-box;transform-origin:50% 80%}
 .hop{animation:hop 2.4s ease-in-out infinite}
 .sway{animation:sway 3s ease-in-out infinite}

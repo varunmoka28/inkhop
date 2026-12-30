@@ -4,6 +4,7 @@ A free, open collection of moving icons for OpenBot and any app that shows an an
 
 - **Browse:** <https://icons-that-hop.vercel.app>, search a word, download. In your own copy, open `index.html`.
 - **Use from an app or bot:** read [catalogue.json](catalogue.json). Each icon has `name`, `title`, `about`, `words`, `author`, `license` and `path` (from the top of this repository).
+- **Still avatars:** choose PNG in the gallery or use `avatars/NAME.png`. The build exports the first frame of each icon. See [Grok Bot setup](../docs/GUIDE.md#set-a-grok-bot-avatar).
 
 ## Search and source
 

@@ -24,8 +24,8 @@ Start from a [sample](../samples/) with its drawing, recipe and quieter sidebar 
 You need Python 3.10 or newer, Git, and [uv](https://docs.astral.sh/uv/) or [pipx](https://pipx.pypa.io/). Choose one installer.
 
 ```sh
-uv tool install git+https://github.com/varunmoka28/inkhop@v0.3.0
-pipx install git+https://github.com/varunmoka28/inkhop@v0.3.0
+uv tool install git+https://github.com/varunmoka28/inkhop@v0.4.0
+pipx install git+https://github.com/varunmoka28/inkhop@v0.4.0
 ```
 
 If your terminal then does not find `inkhop`, run `uv tool update-shell` or `pipx ensurepath` and open a new terminal.
@@ -33,7 +33,7 @@ If your terminal then does not find `inkhop`, run `uv tool update-shell` or `pip
 Try the pencil first.
 
 ```sh
-git clone --branch v0.3.0 https://github.com/varunmoka28/inkhop
+git clone --branch v0.4.0 https://github.com/varunmoka28/inkhop
 cd inkhop
 inkhop make samples/pencil/pencil.json --out motion-out/pencil
 ```
@@ -171,6 +171,12 @@ Ask someone else to watch the loop and answer four questions.
 - **J4** Is it clear at 46 px?
 
 </details>
+
+## Set a Grok Bot avatar
+
+In the [gallery](https://icons-that-hop.vercel.app/market/), choose **PNG avatar · Grok Bot** and download the icon. On desktop, open a Bot you own, click its picture in the Bot details, choose **Upload**, adjust the crop and select **Set avatar**. See [Grok Bot’s instructions](https://docs.grok.com/grok-bot/bots).
+
+InkHop exports a still first frame below the 25 MB upload limit. A live Grok Bot upload remains untested. The notification cards below belong to the OpenBot add-on for Mac.
 
 ## Set an icon with your main agent
 
