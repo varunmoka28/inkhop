@@ -1,0 +1,188 @@
+@Road and rail|travel transport vehicle
+city-car|hop|*p co M12 63L12 42Q17 38 24 38L34 24L60 24L70 40Q88 41 88 53L88 63Z;*p lb M27 41L37 29L56 29L64 41Z;*l M46 29L46 41;*c 30 66 10 dk;*c 70 66 10 dk;*c 30 66 4 gr;*c 70 66 4 gr;*c 81 50 4 y|auto drive ride
+convertible|slide|*p y M12 41L24 42L30 51L59 51L63 41Q87 40 87 56L87 64L12 64Z;*s k 5 M60 49L53 28L46 28;*c 30 66 10 dk;*c 70 66 10 dk;*c 30 66 4 gr;*c 70 66 4 gr;*l M39 57L51 57|car roadster drive
+camper-van|wig|*r 14 26 72 40 t 10;*r 11 19 54 11 w;*r 21 36 24 14 y;*r 56 34 29 18 lb;*s w 4 M20 56L46 56;*c 30 66 10 dk;*c 70 66 10 dk;*c 30 66 4 gr;*c 70 66 4 gr|holiday van trip
+fire-engine|shake|r 12 38 45 27 rd;r 56 28 31 37 co;r 64 35 17 14 lb;r 15 23 43 12 gr;l M25 24L25 34M36 24L36 34M47 24L47 34;c 30 66 10 dk;c 70 66 10 dk;c 30 66 4 gr;c 70 66 4 gr;*r 64 16 13 12 b;+rays 70 14 5|rescue truck siren emergency
+police-car|pulse|*p w M11 65L11 46L24 42L34 29L64 29L74 43Q88 45 88 58L88 65Z;*p lb M31 44L38 34L60 34L66 44Z;*s b 7 M16 52L82 52;*c 30 66 10 dk;*c 70 66 10 dk;*c 30 66 4 gr;*c 70 66 4 gr;*r 38 18 12 11 rd;*r 50 18 12 11 b;+rays 50 16 11|patrol emergency siren
+scooter|hop|*c 23 66 13 dk;*c 77 66 13 dk;*p y M11 55Q35 40 44 59L59 59L67 28L74 28L83 57L69 63L44 63Z;*r 20 39 28 9 co;*l M70 28L56 28;*c 76 25 7 w|moped bike ride
+motorcycle|wig|*c 24 65 15 dk;*c 76 65 15 dk;*s gr 5 M24 65L48 51M76 65L60 28L49 28;*p co M12 34L34 43Q55 25 61 46L49 62L37 62Z;*c 67 34 7 y;*c 44 53 7 gr|bike ride engine
+rickshaw|sway|*p g M16 26L61 26L75 55L65 67L16 67Z;*r 14 20 50 12 y;*r 21 33 23 20 w;*p lb M52 34L63 34L70 52L52 52Z;*l M76 61L71 49;*c 30 66 10 dk;*c 70 66 10 dk;*c 30 66 4 gr;*c 70 66 4 gr|tuk tuk taxi three wheels
+electric-kickboard|slide|*c 23 71 9 dk;*c 77 71 9 dk;*s k 6 M23 71L30 62L61 62L71 51L65 22M53 22L76 22M77 71L71 51;*s g 4 M26 62L57 62;*bolt 35 38 .75 y|scooter urban mobility
+double-decker|shake|*r 19 13 62 61 rd 9;*r 25 21 50 15 lb;*r 25 44 50 15 lb;*l M42 21L42 36M60 21L60 36M42 44L42 59M60 44L60 59;*c 32 74 9 dk;*c 68 74 9 dk|london red city bus
+tram|sway|*l M50 30L34 17L50 9L66 17L50 30M35 72L25 88M65 72L75 88;*r 21 26 58 51 y 10;*r 28 34 44 23 lb;*l M50 34L50 57;*c 33 66 5 w;*c 67 66 5 w|trolley streetcar railway
+metro|lift|*l M36 70L22 87M64 70L78 87;*r 22 14 56 62 b 15;*r 28 30 44 24 w;*s w 4 M42 22L58 22;*c 36 65 6 y;*c 64 65 6 y|subway transit underground
+steam-engine|slide|*r 15 28 31 40 co;*r 24 35 14 13 y;*r 46 41 35 25 b;*r 61 26 15 15 dk;*r 57 21 23 8 dk;*c 31 66 15 gr;*c 69 67 10 gr;*l M31 66L69 67;+cloud 56 15 .36 w|locomotive train coal
+bullet-train|slide|*p w M11 32L45 32Q62 32 89 60L86 67L11 67Z;*p lb M50 38L59 38L79 54L60 54Z;*s b 6 M16 58L53 58;*r 18 39 21 11 dk;*l M16 74L83 74|fast express railway
+monorail|slide|*r 40 58 20 29 gr;*r 10 54 80 10 dk;*r 15 21 70 34 t 13;*r 21 28 58 16 w;*l M40 29L40 43M60 29L60 43|elevated train transit
+cable-car|ring|l M18 29L79 10M50 20L50 35;*r 21 34 58 45 co 13;*r 27 41 46 21 w;*l M50 42L50 62;*s y 4 M36 70L64 70|gondola lift mountain
+dump-truck|nod|r 16 55 69 11 dk;r 60 32 24 27 y;r 64 37 15 12 w;c 30 66 10 dk;c 70 66 10 dk;c 30 66 4 gr;c 70 66 4 gr;*p o M10 26L58 26L52 54L21 54Z;*l M24 34L28 46M40 34L40 46|tipper construction haul
+cement-mixer|wig|r 14 57 72 10 dk;r 61 31 24 27 co;r 66 36 14 13 w;c 30 66 10 dk;c 70 66 10 dk;c 30 66 4 gr;c 70 66 4 gr;*p gr M18 16L48 21L59 42L42 57L19 48L12 25Z;*s y 8 M24 43L40 25|concrete truck construction
+tow-truck|tap|r 14 55 72 11 o;r 55 29 29 32 y;r 62 35 16 15 w;c 30 66 10 dk;c 70 66 10 dk;c 30 66 4 gr;c 70 66 4 gr;s k 7 M48 55L35 25L19 25;*l M20 26L20 43Q14 44 16 49Q22 54 26 46|rescue roadside hook
+snowplow|slide|*r 11 46 58 20 b;*r 27 24 33 27 b;*r 33 30 21 15 w;*c 26 67 12 dk;*c 56 67 12 dk;*p o M70 46L74 75L90 75Q77 64 82 44Z|winter plough snow road
+fuel-tanker|shake|*r 10 28 50 32 gr 13;*r 60 37 27 25 t;*r 65 40 17 12 w;*c 30 66 10 dk;*c 70 66 10 dk;*c 30 66 4 gr;*c 70 66 4 gr;*p b M35 32Q16 54 35 54Q54 54 35 32Z|oil truck gasoline
+caravan|hop|*p w M14 62L14 34Q13 17 44 17Q76 18 76 51L76 62Z;*r 23 30 21 17 lb;*r 52 28 15 33 co;*c 39 65 12 dk;*l M76 59L88 65|camper trailer holiday
+parking-meter|sink|r 44 53 12 36 gr;r 28 21 44 44 b 17;r 35 31 30 15 w;l M44 54L56 54;*c 50 13 10 y|street toll coin
+traffic-light|pulse|r 30 9 40 82 dk 12;c 50 25 10 rd;c 50 50 10 y;*c 50 75 10 g;+s k 4 M25 67L14 61M75 67L86 61|signal street stop go
+rail-crossing|wig|r 45 25 10 61 gr;r 27 39 46 21 dk 10;c 39 49 7 rd;c 61 49 7 rd;*s k 13 M26 12L74 34M74 12L26 34;*s w 6 M26 12L74 34M74 12L26 34|railroad train barrier
+
+@Sea and air|travel transport journey
+sailboat|sway|*p co M12 64L88 64L73 82L28 82Z;*l M50 64L50 14;*p w M45 18L16 57L45 57Z;*p y M56 27L56 57L78 57Z|boat yacht ocean
+speedboat|slide|*p b M12 49L88 49L66 71L18 71Z;*p w M22 48L34 32L55 32L67 48Z;*l M45 33L45 48;*s w 4 M28 58L56 58;+s b 4 M12 74L26 76|fast boat sea
+tugboat|nod|*p y M12 55L88 55L76 76L24 76Z;*r 32 32 36 23 co;*r 39 15 13 17 dk;*l M27 31L74 31;*c 42 43 4 w;*c 58 43 4 w;*c 32 65 8 dk;*c 68 65 8 dk|port harbor tow
+cruise-liner|sway|*p b M9 56L91 56L74 76L24 76Z;*r 21 41 58 15 w;*r 29 28 42 13 w;*r 37 15 12 13 co;*c 34 48 3 k;*c 50 48 3 k;*c 66 48 3 k;*s w 4 M31 65L69 65|ship ocean holiday
+submarine|sink|*l M45 31L45 17L55 17;*r 37 27 26 16 y;*p y M21 37L70 37Q92 37 88 60Q86 74 68 74L21 74L9 80L9 30Z;*c 43 55 10 lb;*c 71 55 10 lb|underwater dive sonar
+canoe|wig|p o M9 46Q50 63 91 46Q85 79 50 76Q15 79 9 46Z;s y 4 M32 65L67 65;*s k 5 M67 22L37 53;*p br M43 49L28 46L17 58L27 68Z|paddle river boat
+raft|slide|*r 14 29 72 42 co 21;*r 26 39 48 22 lb 10;*l M35 40L35 61M65 40L65 61;*s y 6 M50 24L50 75;*r 42 67 16 17 y|inflatable rapids river boat
+anchor|ring|*c 50 21 10 y;*s k 9 M50 31L50 81M27 42L73 42;*s gr 4 M50 31L50 77;*s k 7 M16 57Q50 106 84 57;*p dk M12 51L12 72L30 58Z;*p dk M88 51L88 72L70 58Z|ship port nautical
+ship-wheel|spin|*s k 7 M50 12L50 88M12 50L88 50M24 24L76 76M24 76L76 24;*c 50 50 28 br;*c 50 50 20 y;*l M50 30L50 70M30 50L70 50M36 36L64 64M64 36L36 64;*c 50 50 9 w|steering helm nautical
+life-ring|wig|*c 50 50 36 w;*s co 15 M50 23L50 77M23 50L77 50;*c 50 50 17 lb|rescue buoy sea
+diving-mask|pop|*p t M11 29L80 29L80 48Q79 80 46 61Q11 80 11 48Z;*r 18 37 22 20 lb;*r 51 37 22 20 lb;*s k 7 M45 67Q89 93 86 43L86 19;*s o 4 M86 19L86 37|snorkel ocean swim
+periscope|lift|*p t M31 81L31 32Q31 16 47 16L67 16L67 40L55 40L55 81Z;*r 59 12 16 32 y;*s w 4 M39 49L39 67;+rays 73 23 10|watch submarine lookout
+lighthouse|blink|p w M31 83L40 34L60 34L69 83Z;p rd M36 53L64 60L67 72L34 65Z;r 34 26 32 16 y;p co M29 26L50 10L71 26Z;*p y M32 32L9 21L9 45Z;*p y M68 32L91 21L91 45Z|coast sea beacon
+buoy|sway|s b 5 M14 76Q32 86 50 76Q68 86 86 76;*p rd M23 75L39 26L61 26L77 75Z;*p w M35 39L65 39L70 53L30 53Z;*c 50 18 9 y|marker ocean floating
+seaplane|lift|*p y M10 24L24 24L34 40L62 40Q89 39 89 56L14 56Z;*r 49 29 23 12 w;*l M32 56L32 71M64 56L64 71;*r 16 68 68 10 rd;*p o M39 45L21 57L51 57L59 45Z|floatplane flight water
+helicopter|lift|*p co M12 33L21 33L31 49L42 49Q45 31 62 34Q88 34 88 62Q78 77 44 66L41 58L12 53Z;*p lb M61 39Q79 37 82 56L61 56Z;*l M57 34L57 23M27 23L87 23M49 68L49 79M70 68L70 79M36 79L84 79;*c 15 44 9 y|air rescue rotor
+glider|fly|*p w M12 61L34 58L43 47L16 29L24 21L59 37L78 21Q92 16 85 31L67 50L73 78L66 84L52 59L40 66L35 85L27 82L25 68L11 67Z;*s b 6 M33 58L57 43|plane flying aircraft
+hot-air-balloon|lift|*p co M42 68C-9 24 31 11 50 11C69 11 109 24 58 68Z;*p y M46 68Q22 14 50 11Q78 14 54 68Z;*l M43 68L43 76M57 68L57 76;*r 39 73 22 15 br|balloon ride floating sky
+airship|slide|*r 38 59 25 15 br;*p rd M28 42L11 23L11 67L28 54Z;*e 55 44 35 21 y;*s co 6 M24 44L86 44;*s w 4 M38 35Q55 27 69 35|zeppelin blimp balloon
+parachute|ring|*p co M13 43C15 2 85 2 87 43Q76 34 65 43Q50 33 35 43Q24 34 13 43Z;*p w M35 43Q38 14 50 13Q62 14 65 43Q50 33 35 43Z;*l M13 43L43 70L35 43M87 43L57 70L65 43;*r 37 65 26 19 y|airdrop skydive package
+windsock|sway|s k 6 M22 18L22 85;*p w M23 21L86 39L84 54L23 53Z;*p co M36 25L54 30L53 54L35 53Z;*p co M70 35L86 39L84 54L68 54Z|wind airfield airport
+propeller|spin|*p b M43 47Q19 11 44 10Q58 8 54 44Q94 30 88 54Q84 71 54 55Q59 91 39 87Q24 82 43 55Z;*c 50 50 11 y|rotor airplane fan
+runway|hop|*p dk M31 16L69 16L83 84L17 84Z;*s y 4 M34 22L24 78M66 22L76 78;*s w 5 M50 24L50 32M50 44L50 52M50 65L50 76|airport landing flight
+control-tower|pulse|*p gr M33 83L39 46L61 46L67 83Z;*l M50 25L50 10;*p b M16 25L84 25L70 50L30 50Z;*l M39 26L42 49M61 26L58 49M40 63L60 63;*c 50 15 7 co;+rays 50 16 13|airport flight radar
+hang-glider|sway|*p y M9 52L50 20L91 52L50 45Z;*p co M9 52L50 20L50 45Z;*l M50 45L50 62M35 48L50 72L65 48;*c 50 64 8 sk;*s k 6 M50 71L50 83|sport flight wing
+
+@Trip essentials|travel holiday trip
+passport|wig|*r 23 11 54 78 b 7;*c 50 43 18 y;*e 50 43 8 18 n;*l M32 43L68 43;*s w 5 M36 73L64 73|visa border identity
+boarding-pass|slide|*p w M10 26L90 26L90 41Q76 50 90 59L90 74L10 74L10 59Q24 50 10 41Z;*l M65 29L65 37M65 46L65 54M65 63L65 71;*p b M23 44L34 44L29 32L37 32L45 44L54 44Q61 48 54 52L45 52L37 65L29 65L34 52L23 52Z|air ticket flight seat
+suitcase|hop|*l M40 35L40 15L60 15L60 35;*r 21 29 58 51 o 9;*l M34 30L34 78M66 30L66 78;*c 33 83 5 dk;*c 67 83 5 dk;*star 50 51 12 w|luggage baggage packing
+luggage-tag|ring|*e 50 25 11 17 n;*p co M24 82L24 40L40 25L60 25L76 40L76 82Z;*c 50 36 4 k;*r 33 47 34 25 w;*l M40 59L59 59|bag label name
+duffel|sway|*e 50 36 17 20 n;*r 11 36 78 39 v 16;*l M33 37L33 74M67 37L67 74;*s w 4 M44 52L56 52|weekend gym bag luggage
+trolley|slide|*s k 6 M12 18L27 18L27 73L83 73;*c 37 81 7 dk;*c 73 81 7 dk;*r 36 44 45 25 co;*r 39 22 33 22 y;*l M50 23L50 43|airport baggage cart
+folded-map|pop|*p w M12 24L38 15L62 24L88 15L88 75L62 84L38 75L12 84Z;*p lg M38 15L62 24L62 84L38 75Z;*s b 6 M19 40L42 61L78 36;*c 74 40 8 co|route navigation explore
+wayfinder|wig|r 45 18 10 70 br;*p y M19 18L69 18L84 30L69 42L19 42Z;*p g M81 47L31 47L16 59L31 71L81 71Z;*l M33 30L62 30M39 59L67 59|direction sign trail
+postcard|flip|*r 11 22 78 56 w;*r 62 29 19 21 co;*c 28 37 7 y;*p g M17 66L30 48L45 66Z;*l M52 32L52 68M62 59L79 59M62 68L73 68|letter souvenir mail
+travel-pillow|pulse|*p v M36 85C-8 71 16 11 50 11C84 11 108 71 64 85Q48 84 57 64Q76 36 50 36Q24 36 43 64Q52 84 36 85Z;*s w 4 M26 42Q28 25 46 23|sleep neck flight
+sleep-mask|nod|*p dk M9 42Q10 19 50 29Q90 19 91 42L91 61Q81 84 58 65L50 56L42 65Q19 84 9 61Z;*s w 4 M20 47Q30 57 40 47M60 47Q70 57 80 47;*star 50 22 10 y|eye rest flight
+flip-flops|tap|r 17 18 27 66 t 13;l M19 51L30 33L42 51;*r 55 18 27 66 co 13;*l M57 51L68 33L80 51|beach sandals feet
+beach-chair|nod|*l M17 21L50 82M18 82L78 47M42 70L82 81;*p co M21 29L67 25L81 55L36 63Z;*s w 8 M43 29L56 56|deck lounger seaside
+parasol|sway|*s k 6 M50 17L50 85;*p y M10 49Q50 -8 90 49Q80 65 70 49Q50 65 30 49Q20 65 10 49Z;*p co M30 49Q50 -8 70 49Q50 65 30 49Z|beach shade umbrella
+sun-cream|shake|*p y M24 15L76 15L66 74L34 74Z;*r 32 74 36 13 w;*c 50 45 13 o;*s w 4 M38 25L62 25|sunscreen lotion sun
+binoculars|lift|*p dk M10 63L24 25L39 25L50 63L60 25L76 25L90 63Z;*r 35 33 30 19 dk;*c 29 62 19 t;*c 71 62 19 t;*c 34 55 4 w;*c 76 55 4 w|sightseeing view watch
+tent|grow|*p o M9 78L41 20L69 78Z;*p y M41 20L66 20L92 78L69 78Z;*p dk M25 78L41 48L53 78Z;*l M34 10L45 28M48 10L37 28|camping shelter outdoors
+camp-lantern|pulse|e 50 30 21 21 n;r 29 28 42 46 t;r 23 70 54 15 dk;r 24 24 52 13 dk;*r 36 39 28 30 y;+rays 50 55 32|camping light lamp
+sleeping-bag|wig|*r 28 8 44 84 g 21;*e 50 27 14 12 w;*l M29 45L71 45M29 60L71 60M33 75L67 75M58 39L58 71|tent camping rest
+hiking-boot|tap|*p br M18 16L52 16L58 52Q85 56 85 71L18 71Z;*r 15 68 72 14 dk;*s w 4 M38 29L54 29M40 40L56 40M42 51L58 51|trekking trail boots
+trail-blaze|pulse|p br M24 19L72 14L78 84L22 84Z;l M34 31L34 68M64 28L64 73;*r 37 34 25 30 w;*r 38 44 23 11 co|hiking trail marker
+road-barrier|lift|l M22 48L22 81M78 48L78 81;r 14 61 72 10 gr;*r 10 24 80 29 w;*s co 9 M17 44L28 32M39 44L50 32M61 44L72 32|detour construction street
+roundabout|spin|*c 50 50 37 b;*s w 5 M32 40Q47 15 67 39M71 48Q76 71 53 72M41 70Q23 64 28 49;*s w 5 M56 38L67 39L67 29M60 64L53 72L61 79M20 53L28 49L35 56|traffic circle road
+highway|slide|*p dk M36 17L64 17L87 83L13 83Z;*s w 4 M50 23L50 30M50 41L50 52M50 65L50 77;*r 18 33 20 17 g;*l M28 50L28 65;*s w 3 M24 42L32 42|road route freeway
+tunnel|hop|*p gr M11 77L11 48C11 1 89 1 89 48L89 77Z;*p dk M25 77L25 51C25 17 75 17 75 51L75 77Z;*s w 4 M50 69L50 75M50 54L50 57;*c 50 43 7 y|road mountain underground
+
+@Places|travel architecture place building
+castle|lift|r 28 26 44 54 w;p v M14 80L14 29L25 29L25 39L34 39L34 29L45 29L45 80Z;p v M55 80L55 29L66 29L66 39L75 39L75 29L86 29L86 80Z;p br M39 80L39 62Q50 44 61 62L61 80Z;*p co M42 28L42 7L69 16Z|fort kingdom palace
+clock-tower|wig|r 31 34 38 51 y;p t M23 34L50 9L77 34Z;l M41 72L59 72;*c 50 51 15 w;*l M50 42L50 51L58 57|time landmark town
+pagoda|rise|*r 28 26 44 55 co;*p y M14 32L50 11L86 32Z;*p y M10 55L50 35L90 55Z;*r 43 63 14 18 dk;*l M20 81L80 81|temple asia landmark
+pyramids|grow|*p o M41 73L70 30L91 73Z;*p y M9 77L41 20L72 77Z;*p br M41 20L72 77L53 77Z;*c 71 20 9 co|desert tomb egypt
+suspension-bridge|rise|*r 25 19 10 62 rd;*r 65 19 10 62 rd;*l M10 52L29 21Q50 72 71 21L90 52M40 43L40 60M60 43L60 60;*r 9 56 82 10 co;*s b 5 M15 79Q27 70 39 79Q51 88 63 79Q75 70 87 79|river crossing landmark
+stone-arch|tap|*p br M13 81L13 27L87 27L87 81L66 81L66 55Q50 31 34 55L34 81Z;*r 10 16 80 14 y;*l M14 65L33 65M68 65L86 65M50 30L50 42|gate monument ruins
+ferris-wheel|spin|p co M29 88L50 38L71 88Z;*c 50 42 29 w;*l M22 42L78 42M50 14L50 70M30 22L70 62M30 62L70 22;*c 50 42 9 y;*c 50 14 8 g;*c 50 70 8 b;*c 22 42 8 co;*c 78 42 8 v|carnival ride fair
+fountain|rise|p lb M13 50L87 50Q81 69 57 69L57 78L68 78L68 85L32 85L32 78L43 78L43 69Q19 69 13 50Z;*s b 6 M50 47Q28 1 17 35M50 47Q72 1 83 35M50 47L50 13|water plaza park
+windmill|spin|p y M23 86L40 37L60 37L77 86Z;r 43 68 14 18 br;*p w M50 40L16 32L22 19L50 40L58 7L71 13L50 40L84 48L78 61L50 40L42 73L29 67Z;c 50 40 8 co|mill countryside sails
+observatory|wig|r 16 51 68 29 b;r 41 61 18 19 w;*p v M16 51Q20 11 50 15Q80 11 84 51Z;*p y M40 42L71 9L86 24L51 48Z;*c 46 41 9 w|astronomy dome telescope
+cabin|pop|*r 22 41 56 41 br;*l M24 53L76 53M24 64L76 64M24 74L76 74;*r 42 54 16 28 y;*p g M10 44L50 13L90 44Z;*c 50 33 7 w|lodge cottage forest
+igloo|grow|*p w M9 73Q8 23 43 23Q78 23 80 73Z;*l M18 42L69 42M12 58L53 58M40 24L40 42M27 42L27 58M40 58L40 73;*p lb M45 75Q45 44 66 44Q87 44 87 75Z;*p dk M57 75Q66 39 75 75Z|ice snow home
+stilt-house|sway|*l M30 60L30 83M70 60L70 83M30 60L70 83M30 83L70 60;*r 20 31 60 32 g;*p y M10 38L50 12L90 38Z;*r 41 44 18 19 w;*s b 5 M16 82L84 82|water hut village
+townhouse|rise|*r 14 32 35 50 co;*r 49 25 36 57 y;*p dk M11 33L31 16L51 33Z;*p dk M45 26L66 8L87 26Z;*r 24 42 14 13 w;*r 59 36 16 13 w;*r 25 65 13 17 br;*r 62 61 13 21 br|city row houses
+apartment|lift|*r 19 15 50 69 t;*r 58 38 25 46 y;*r 28 25 11 12 w;*r 46 25 11 12 w;*r 28 45 11 12 w;*r 46 45 11 12 w;*r 35 67 15 17 dk;*l M68 50L75 50M68 61L75 61|residential block housing
+hotel|pulse|*r 24 13 52 72 v;*r 38 62 24 23 y;*r 14 27 72 27 w;*s co 6 M41 34L41 47M59 34L59 47M41 40L59 40;+rays 50 26 19|stay rooms lodging
+shop-awning|ring|r 18 28 64 54 w;r 26 48 21 21 lb;r 55 48 17 34 y;*p co M21 18L79 18L90 38Q80 50 64 38Q50 50 36 38Q20 50 10 38Z;*p w M42 18L58 18L64 38Q50 50 36 38Z|store retail boutique
+cinema|pulse|r 21 31 58 51 co;r 38 61 24 21 lb;r 11 24 78 29 y;*star 50 37 15 w;*c 24 38 4 k;*c 76 38 4 k;+rays 50 21 15|movie theater marquee
+post-office|hop|*r 19 33 62 49 b;*r 42 60 16 22 w;*r 12 19 76 31 y;*r 31 24 38 21 w;*l M31 24L50 36L69 24|mail service envelope
+train-station|tap|p co M12 35L50 12L88 35L88 79L12 79Z;r 24 46 52 33 dk;l M37 66L29 86M63 66L71 86;r 32 51 36 18 lb;*c 50 30 10 w;*l M50 24L50 30L55 30|railway platform clock
+bus-stop|nod|r 18 30 48 41 lb;r 11 20 62 13 g;l M20 61L58 61M24 61L24 79M54 61L54 79M76 37L76 83;*c 76 29 13 y;*r 69 23 14 10 w|transit stop shelter
+gazebo|sway|*r 21 36 9 39 br;*r 70 36 9 39 br;*r 13 74 74 9 br;*p g M10 36L50 12L90 36Z;*l M31 58L69 58M38 58L38 73M50 58L50 73M62 58L62 73|park pavilion shelter
+water-tower|wig|*l M36 53L27 87M64 53L73 87M32 57L70 81M68 57L30 81;*r 22 23 56 36 b;*p rd M16 25L50 9L84 25Z;*s w 4 M31 44L69 44|utility tank storage
+park-bench|sink|*r 14 23 72 15 br;*r 14 41 72 15 y;*r 11 58 78 10 br;*l M26 68L26 80M74 68L74 80|seat rest outdoors
+street-lamp|blink|r 44 48 12 34 dk;r 32 78 36 10 dk;p dk M18 29L50 9L82 29Z;*p y M23 30L77 30L65 55L35 55Z;*l M50 30L50 55;+s y 6 M20 47L10 54M80 47L90 54|light lantern road
+
+@Living spaces|home furniture room
+armchair|sink|*r 20 17 60 49 pk 13;*r 24 48 52 24 co;*r 11 40 20 35 pk 9;*r 69 40 20 35 pk 9;*l M22 75L22 84M78 75L78 84;*c 50 32 3 k|chair cozy cushion
+sofa|wig|*r 14 25 72 45 t 13;*l M50 26L50 50M22 66L22 77M78 66L78 77;*r 18 51 64 18 g;*r 8 41 16 28 t 6;*r 76 41 16 28 t 6|couch living room
+rocking-chair|sway|*s k 6 M22 76Q50 93 78 76M39 59L31 78M61 59L69 78;*p br M13 16L27 16L42 52L79 52L79 64L33 64Z;*r 38 41 42 13 y|seat nursery chair
+stool|hop|*s k 8 M31 41L20 83M69 41L80 83M50 41L50 74;*l M25 63L75 63;*r 16 19 68 27 o 11;*s w 4 M28 28L50 28|seat bar kitchen
+bunk-bed|hop|*r 11 18 9 68 br;*r 80 18 9 68 br;*r 20 27 60 15 lb;*r 20 58 60 15 g;*r 22 17 20 10 w;*r 22 48 20 10 w;*l M53 32L53 82M71 32L71 82M53 51L71 51M53 70L71 70|sleep hostel bedroom
+double-bed|sink|r 17 17 66 44 br;r 23 25 25 24 w;r 52 25 25 24 w;l M22 68L22 80M78 68L78 80;*r 11 44 78 26 b 9;*s w 5 M22 57L78 57|sleep bedroom blanket
+bedside-table|tap|r 22 25 56 50 o;r 16 16 68 12 y;r 29 36 42 28 w;l M28 75L28 84M72 75L72 84;*r 42 44 16 10 co|drawer nightstand cabinet
+wardrobe|wig|*r 20 12 60 70 br;*l M50 12L50 82M30 82L30 88M70 82L70 88;*r 27 19 17 54 lb;*c 57 47 4 y;*s w 4 M32 41L39 30|closet clothes dresser
+shoe-rack|sink|*r 12 19 8 63 br;*r 80 19 8 63 br;*l M20 40L80 40M20 70L80 70;*p co M29 24L43 24L48 30Q72 31 68 40L29 40Z;*p g M29 54L43 54L48 60Q72 61 68 70L29 70Z|entryway shelf shoes
+bookcase|nod|*r 19 11 62 77 br;*r 26 18 48 27 w;*r 26 54 48 27 w;*r 27 19 12 26 rd;*r 40 23 11 22 y;*p b M53 25L64 22L72 43L61 45Z;*r 29 67 34 12 t;*r 35 56 32 11 v|books shelf library
+dining-table|sway|*r 24 48 10 34 br;*r 66 48 10 34 br;*r 9 40 82 13 y;*e 50 35 16 7 w;*s k 5 M16 31L16 36M84 31L84 36|kitchen furniture dinner
+crib|wig|r 14 37 72 32 w;l M14 23L14 80M86 23L86 80M28 42L28 67M42 42L42 67M56 42L56 67M70 42L70 67;r 9 31 82 11 pk;*star 50 23 14 y|baby cot nursery
+hammock|sway|s k 7 M16 25L16 79M84 25L84 79;*p g M16 31Q50 57 84 31Q50 110 16 31Z;*s w 4 M34 48Q50 60 66 48|sleep swing rest
+throw-pillow|pop|*p pk M18 19Q50 27 82 19Q73 50 82 81Q50 73 18 81Q27 50 18 19Z;*heart 50 49 .85 co|cushion decorative bedding
+rug|slide|*s k 4 M11 28L89 28M11 43L89 43M11 57L89 57M11 72L89 72;*r 19 19 62 62 co;*p y M50 26L74 50L50 74L26 50Z;*c 50 50 10 t|carpet mat floor
+fireplace|pulse|r 17 29 66 51 br;r 10 19 80 13 y;r 27 42 46 38 dk;*p co M49 80Q17 73 41 51L47 63L55 41Q85 79 49 80Z;*p y M50 80Q41 76 53 60Q63 76 50 80Z|fire hearth cozy
+window-curtains|sway|r 19 23 62 55 lb;l M49 23L49 78M19 48L81 48M11 17L89 17;*p co M14 17L42 17Q42 35 28 48L36 79L14 79Z;*p co M86 17L58 17Q58 35 72 48L64 79L86 79Z|drapes shade blinds
+chandelier|ring|l M50 9L50 27;*s k 6 M50 25L50 73M16 42Q16 85 50 64Q84 85 84 42;*r 10 24 13 22 y;*r 77 24 13 22 y;*c 50 77 9 t;*c 50 36 8 y|lighting ceiling lamp
+floor-lamp|blink|l M50 41L50 82M64 42L64 60;r 28 79 44 9 dk;c 64 62 5 y;*p y M30 12L70 12L82 45L18 45Z;*s w 4 M36 20L30 35;+rays 50 27 18|light lampshade
+wall-mirror|wig|*e 50 50 31 40 y;*e 50 50 23 32 lb;*s w 5 M36 48L53 31M44 62L60 46;+spark 73 28 11 w|reflection decor
+ceiling-fan|spin|*p t M46 46Q17 8 48 9Q64 9 53 46Q92 17 91 48Q91 64 54 53Q83 92 52 91Q36 91 47 54Q8 83 9 52Q9 36 46 46Z;c 50 50 12 y|cool air breeze
+vase|nod|*p b M31 15L69 15Q49 31 72 47Q91 64 66 86L34 86Q9 64 28 47Q51 31 31 15Z;*s w 5 M33 55Q50 64 67 55M35 69Q50 77 65 69|pottery ceramic decor
+candle|blink|r 30 39 40 43 w;p y M30 39L70 39L70 55Q62 67 55 54Q44 48 42 63Q30 72 30 52Z;l M50 25L50 39;*p co M50 35Q27 32 50 7Q73 32 50 35Z;+rays 50 29 18|light flame wax
+pendant-lamp|ring|l M50 9L50 27;*r 40 24 20 18 dk;*c 50 69 14 y;*p t M14 62Q50 5 86 62Z;*s w 4 M33 51L40 44|ceiling light shade
+storage-chest|lift|r 15 38 70 40 br;l M29 47L29 77M71 47L71 77;*p o M15 42Q13 19 33 19L67 19Q87 19 85 42Z;*r 41 35 18 22 y;*c 50 45 4 k|box trunk treasure
+
+@Daily routines|home household
+washing-machine|spin|r 20 12 60 76 w 8;l M20 30L80 30M29 22L42 22;c 68 21 4 co;*c 50 57 21 dk;*c 50 57 15 lb;*p b M36 57Q45 48 52 57Q59 64 64 57Q50 84 36 57Z|washer laundry appliance
+laundry-basket|hop|*c 32 36 14 y;*c 50 28 15 w;*c 67 34 14 co;*p t M12 42L88 42L76 81L24 81Z;*l M34 53L38 71M50 53L50 71M66 53L62 71|clothes hamper wash
+clothesline|ring|l M9 28Q50 47 91 28;*p y M19 30L33 32Q39 44 45 34L56 35L59 48L51 51L50 71L22 68L23 47L15 44Z;*r 62 34 19 29 co;l M28 22L28 36M72 22L72 36|laundry dry shirt
+iron|slide|*p b M10 69Q18 40 56 40L78 40L89 69Z;*r 9 68 82 10 gr;*s k 8 M34 44Q33 20 55 21L69 21L75 41;*c 65 54 6 y;+s w 5 M15 45L9 39M22 35L18 28|clothes steam laundry
+vacuum-cleaner|slide|*s k 7 M38 55Q15 52 22 28Q33 8 53 24L76 70;*r 13 44 43 33 co 14;*c 29 70 11 dk;*r 62 68 27 11 gr;*s w 4 M28 53L39 53|cleaning dust hoover
+broom|sway|*s k 8 M67 12L43 52;*p y M36 40L57 53L47 87L12 65Z;*s co 6 M33 50L50 60;*l M26 73L34 63M37 80L43 68|sweep cleaning floor
+dustpan|nod|*p g M29 29L71 29L89 80L11 80Z;*r 42 9 16 31 y;*r 10 72 80 10 dk;*c 36 53 4 k;*c 45 62 3 k;*c 59 56 4 k|dust sweep cleaning
+mop|slide|*s k 7 M50 12L50 59;*r 34 44 32 15 t;*p w M34 59Q33 70 19 78Q50 91 81 78Q67 70 66 59Z;*l M43 66L35 80M56 66L63 80|floor wash cleaning
+spray-bottle|tap|p t M38 32L60 32L60 48Q73 56 73 84L27 84L27 65Q27 56 38 46Z;r 35 59 30 17 w;*p y M28 16L64 16L77 22L67 31L39 31L28 25Z;*l M64 29L73 42;+s b 4 M79 21L87 18M79 28L89 32|cleaner mist cleaning
+soap-bar|wig|r 15 38 70 41 pk 15;s w 5 M27 53Q33 43 51 49;*c 64 26 12 w;*c 37 19 8 lb;*c 82 35 6 lb|bubbles bath wash
+shampoo|shake|*r 27 29 46 58 v 12;*r 39 15 22 15 w;*l M50 16L50 10L73 10;*r 34 44 32 30 w;*p t M50 49Q32 69 50 69Q68 69 50 49Z|hair shower pump
+bathtub|pulse|l M21 49L21 23Q34 12 39 29M31 70L25 83M69 70L75 83;*c 38 44 14 lb;*c 58 34 14 w;*c 76 41 10 lb;p w M9 49Q14 76 37 76L63 76Q86 76 91 49Z;r 8 44 84 11 t|bath soak bubbles
+shower|sink|s k 7 M22 80L22 29Q43 1 57 28;p t M33 43Q57 10 81 43Z;*s b 5 M44 52L40 63M57 53L57 66M70 52L74 63M49 73L47 80M65 73L67 80|water bathroom wash
+faucet|sink|l M20 31L48 31M34 30L34 42;r 11 42 60 18 gr;p gr M55 42L70 42Q82 42 82 56L82 64L65 64L65 60L55 60Z;*p b M73 65Q55 87 73 87Q91 87 73 65Z|tap sink plumbing water
+toilet-roll|wig|*r 17 26 67 53 w;*l M17 59L27 59M37 59L47 59;*c 57 46 29 w;*c 57 46 12 br;*l M58 25Q74 27 76 41|paper bathroom tissue
+towel|sway|l M11 22L89 22;*r 25 19 50 65 t 6;*s w 5 M30 65L70 65M30 74L70 74;*l M36 23L36 39|bathroom dry cloth
+hairdryer|shake|*p co M15 28L58 17Q87 13 88 39Q89 61 62 60L71 82L50 85L40 56L15 51Z;*c 65 38 14 w;*l M60 32L60 44M69 32L69 44;+s b 4 M8 32L3 32M8 45L3 45|hair blower dry
+comb|slide|*r 13 21 74 20 o;*s k 6 M18 41L18 74M31 41L31 68M44 41L44 74M57 41L57 68M70 41L70 74M83 41L83 68|hair grooming teeth
+razor|wig|*p t M37 35L63 35L57 85L43 85Z;*r 17 14 66 25 gr 9;*l M27 23L73 23M27 31L73 31;*s w 4 M50 50L50 70|shave grooming blade
+tissue-box|lift|*p w M35 50Q27 28 18 24Q35 12 50 24Q68 31 73 16L64 50Z;r 13 42 74 40 t 9;l M30 50L70 50;face 50 61|sneeze paper napkin
+alarm-clock|ring|l M23 82L31 71M77 82L69 71;*c 50 52 31 w;*l M50 33L50 52L64 59;*p co M12 31Q12 6 36 12Z;*p co M88 31Q88 6 64 12Z;+rays 50 22 12|time wake morning
+doorbell|tap|r 27 11 46 78 y 11;l M39 26L61 26M39 36L61 36;*c 50 62 16 w;*c 50 62 8 co;+rays 50 43 33|entrance ring button
+mailbox|ring|l M43 66L43 87M56 66L56 87;p b M12 64L12 41Q12 24 31 24L70 24Q87 24 87 41L87 64Z;p w M12 64L12 41Q31 9 50 41L50 64Z;l M21 46L41 46;*p co M62 50L62 12L81 12L81 26L62 26Z|post letter flag
+trash-can|lift|p t M20 33L80 33L71 84L29 84Z;l M36 45L39 72M50 45L50 72M64 45L61 72;*r 37 15 26 12 dk;*r 13 24 74 12 g|garbage bin waste
+batteries|hop|*r 20 21 24 60 g;*r 56 21 24 60 y;*r 26 13 12 8 dk;*r 62 13 12 8 dk;*l M26 37L38 37M32 31L32 43M62 37L74 37;*s w 4 M26 69L38 69M62 69L74 69|power cells household
+
+@Clothes and accessories|fashion clothing wear
+tee-shirt|hop|*p t M35 15Q50 34 65 15L88 30L77 46L68 41L68 83L32 83L32 41L23 46L12 30Z;*face 50 46|apparel top cotton
+sweater|sway|*p co M37 13L63 13L77 25L91 66L73 72L67 51L67 84L33 84L33 51L27 72L9 66L23 25Z;*r 35 12 30 14 y;*s w 6 M35 43L65 43M35 57L65 57|knit jumper winter
+jacket|wig|*p g M35 16L65 16L81 35L89 71L72 74L67 55L67 85L33 85L33 55L28 74L11 71L19 35Z;*p w M35 16L50 42L65 16Z;*l M50 42L50 84M34 59L42 52M66 59L58 52|coat zipper outerwear
+dress|sway|*p pk M34 12L43 12Q50 30 57 12L66 12L60 43L84 77Q50 94 16 77L40 43Z;*r 37 39 26 10 y;*s w 4 M38 59L31 73|skirt outfit gown
+jeans|hop|*p b M27 13L73 13L80 85L57 85L50 48L43 85L20 85Z;*l M26 26L74 26M49 26L49 38M35 26Q36 39 25 39M65 26Q64 39 75 39;*s w 4 M25 76L40 76M60 76L75 76|pants denim trousers
+shorts|wig|*p o M22 22L78 22L86 74L54 74L50 54L46 74L14 74Z;*r 21 17 58 16 co;*s w 4 M50 33L42 48M50 33L57 43M21 63L42 63M58 63L79 63|summer pants casual
+scarf|ring|*p co M26 26L49 22L67 77L45 85Z;*p y M69 26L84 43L36 79L20 63Z;*r 18 16 63 29 co 13;*s w 4 M32 24L32 37M47 24L47 37M62 24L62 37|warm winter neckwear
+mitten|wig|*p co M29 68Q8 62 12 43Q16 32 30 43L30 31Q31 9 53 10Q78 10 77 40Q77 57 68 69Z;*r 25 65 49 18 w;*heart 51 39 .65 pk|glove winter hand
+beanie|hop|*c 50 16 10 w;*p v M18 61Q18 23 50 23Q82 23 82 61Z;*r 12 59 76 21 pk 9;*l M32 41L32 56M50 36L50 56M68 41L68 56|hat wool winter
+baseball-cap|nod|*p b M15 57Q14 20 48 20Q80 20 80 57Z;*p t M14 57L79 57Q93 61 85 76Z;*l M43 20Q59 34 55 57;*c 45 19 5 y;*star 35 41 11 w|hat visor sporty
+top-hat|lift|*p dk M21 18L79 18L72 70L28 70Z;*p co M26 51L74 51L72 68L28 68Z;*r 10 65 80 15 dk 7;*s w 4 M34 29L36 43|formal hat magic
+sun-hat|sway|*e 50 62 42 17 y;*p y M22 59L31 24Q50 16 69 24L78 59Z;*p co M25 45L75 45L78 59L22 59Z;*heart 66 52 .58 pk|summer straw hat
+sneaker|tap|*p w M14 25L31 25Q39 42 47 28L60 46Q92 48 89 69L13 69Z;*r 12 66 77 13 co;*p b M15 35L38 53L16 53Z;*l M41 46L51 39M51 53L61 46|shoe running trainers
+high-heel|nod|*p co M12 30Q29 36 39 26Q55 70 76 55Q90 57 89 75L54 75L27 49L23 75L15 75Z;*s w 4 M55 61L63 67|shoe pumps formal
+sock|sway|*p t M40 12L72 12L72 61Q72 74 61 77L33 88Q15 88 17 69L40 53Z;*r 35 12 42 16 w;*p y M40 53Q62 59 58 78L33 88Q15 88 17 69Z|footwear ankle knit
+bow-tie|wig|*p co M46 40L14 23L14 77L46 60L54 60L86 77L86 23L54 40Z;*l M25 50L75 50;*r 39 35 22 30 y 8|formal suit tuxedo
+necktie|sway|*p b M41 30L59 30L69 70L50 88L31 70Z;*p y M30 12L70 12L60 32L40 32Z;*s w 5 M39 57L59 42M38 72L61 55|suit office tie
+sunglasses|nod|*p dk M8 33L45 33L45 46Q42 70 25 67Q8 64 8 33Z;*p dk M55 33L92 33Q92 64 75 67Q58 70 55 46Z;*l M45 42Q50 36 55 42;*s lb 5 M19 49L26 42M66 49L73 42;+spark 81 28 11 y|shades eyes glasses
+handbag|ring|e 50 37 20 23 n;*p pk M23 36L77 36L86 82L14 82Z;*p co M23 36L77 36L68 58L32 58Z;*r 43 50 14 15 y|purse bag luxury
+coin-purse|shake|*p g M28 33Q50 14 72 33Q111 86 50 82Q-11 86 28 33Z;*s y 6 M27 38Q50 19 73 38;*c 42 21 8 y;*c 58 21 8 y;*face 50 55|money pouch wallet
+wristwatch|wig|*r 35 8 30 84 br 8;*r 74 43 10 15 y;*c 50 50 29 y;*c 50 50 20 w;*l M50 37L50 50L61 57|watch time clock
+necklace|ring|s k 7 M16 20Q50 106 84 20;s y 3 M16 20Q50 106 84 20;*heart 50 68 .95 co|jewelry pendant heart
+diamond-ring|pulse|*c 50 58 28 y;*c 50 58 17 w;*p t M26 24L37 12L63 12L74 24L50 43Z;*l M26 24L74 24M42 24L50 43L58 24;+spark 79 31 10 w|engagement wedding jewelry
+perfume|shake|*r 20 36 60 49 pk 13;*r 37 24 26 12 y;*r 42 13 16 11 dk;*r 31 47 38 27 w;*heart 50 60 .55 co;+s v 5 M64 17L80 12M65 23L78 28|fragrance cosmetics bottle
+lipstick|lift|r 30 47 40 40 dk;r 34 36 32 19 y;*p rd M38 37L38 15Q38 3 62 22L62 37Z;s pk 5 M35 68L65 68|makeup cosmetics beauty

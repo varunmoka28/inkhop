@@ -17,7 +17,7 @@ Give each agent a face and each channel a picture, so you can tell who is who at
 <tr><td align="center" width="20%"><img src="icons/bell-hop/bell-hop.webp" width="120" alt="A bell ringing"></td><td align="center" width="20%"><img src="icons/card-fan/card-fan.webp" width="120" alt="A fan of cards"></td><td align="center" width="20%"><img src="icons/globe-tap/globe-tap.webp" width="120" alt="A pointer tapping a globe"></td><td align="center" width="20%"><img src="icons/two-bubbles/two-bubbles.webp" width="120" alt="Two chat bubbles bumping"></td><td align="center" width="20%"><img src="icons/puzzle-hands/puzzle-hands.webp" width="120" alt="Hands joining a puzzle"></td></tr>
 </table>
 
-<p align="center"><a href="https://icons-that-hop.vercel.app/"><b>Browse 616 free moving icons →</b></a></p>
+<p align="center"><a href="https://icons-that-hop.vercel.app/"><b>Browse the gallery →</b></a> · <a href="market/catalogue.json">1,141 free moving icons in the catalogue</a></p>
 
 <table>
 <tr>

@@ -1,0 +1,181 @@
+@Athletes|sport sports training
+basketball|hop|*c 50 53 33 o;*l M17 53L83 53M50 20L50 86M28 29Q54 53 28 77M72 29Q46 53 72 77|hoops bounce court
+soccer-ball|spin|*c 50 50 35 w;*p k M50 36L64 46L58 62L42 62L36 46Z;*l M50 36L50 17M36 46L17 39M42 62L30 77M58 62L70 77M64 46L83 39;*s k 7 M42 20L58 20M18 45L23 34M30 74L39 79M61 79L70 74M77 34L82 45|football pitch kick
+tennis-ball|hop|*c 50 52 33 lg;*s w 6 M27 33Q50 53 73 33M27 71Q50 51 73 71|court racket bounce
+baseball|spin|*c 50 50 33 w;*s rd 4 M31 25Q49 50 31 75M69 25Q51 50 69 75;*s rd 3 M32 38L42 34M35 51L44 51M32 63L42 67M58 34L68 38M56 51L65 51M58 67L68 63|pitch throw stadium
+rugby-ball|wig|*e 50 50 40 25 br;*s w 6 M26 34L26 66M74 34L74 66;*s w 4 M36 50L64 50M42 45L42 55M50 45L50 55M58 45L58 55|football pass touchdown
+volleyball|spin|*c 50 50 34 w;*p b M50 50Q29 36 42 17Q67 11 80 34Q64 33 50 50Z;*p y M50 50Q71 42 83 56Q78 81 53 84Q66 64 50 50Z;*l M50 50Q26 60 17 42M50 50Q32 72 45 83|beach serve net
+bowling-ball|slide|*c 50 50 34 v;*c 38 34 5 k;*c 53 31 5 k;*c 53 47 5 k;*s w 5 M72 50Q71 65 58 71|lane strike roll
+bowling-pin|sway|*p w M39 35C25 7 75 7 61 35C55 50 84 58 66 84L34 84C16 58 45 50 39 35Z;*s rd 7 M41 39L59 39;*s rd 4 M39 49L61 49|strike spare skittle
+tennis-racket|wig|*s k 12 M23 78L43 58;*s co 8 M23 78L34 67;*e 60 38 21 24 lg;*l M53 20L53 56M66 20L66 56M42 32L78 32M42 44L78 44|racket court serve
+table-tennis|nod|*p br M42 38L58 38L59 83L41 83Z;*c 50 39 27 rd;*l M29 55L71 55;c 76 68 10 w|paddle ping pong
+shuttlecock|fly|*p w M38 61L16 32L28 21L50 27L72 21L84 32L62 61Z;*l M28 21L45 61M72 21L55 61M50 27L50 61;*r 35 58 30 25 y 12;*s k 6 M37 62L63 62|badminton feather serve
+golf-tee|lift|p co M37 60L63 60L50 87Z;*c 50 40 23 w;*c 39 36 3 gr;*c 46 45 3 gr;*c 54 35 3 gr;*c 57 51 3 gr|ball club green
+golf-green|sway|e 50 69 37 15 g;e 42 66 10 5 k;*l M42 67L42 15;*p co M42 15L75 28L42 39Z;c 68 64 7 w|putt hole flag
+hockey-puck|slide|*r 16 39 68 28 dk 8;*e 50 40 34 13 gr;*s w 4 M26 55L36 58|ice skate goal
+hockey-stick|wig|*p y M24 16L35 16L53 64L80 60L81 74L44 78Z;*s k 6 M27 29L36 27M57 66L59 74M68 64L70 73|ice field goal
+baseball-bat|nod|*p y M30 78L21 69Q43 48 59 20Q69 6 82 20Q92 32 77 42Q49 58 30 78Z;*s k 7 M17 68L32 83M28 64L35 71M34 58L41 65|swing hit softball
+cricket-wicket|shake|r 24 22 10 60 y;r 45 22 10 60 y;r 66 22 10 60 y;*r 22 15 56 10 br;*c 61 55 15 rd;*s w 3 M50 61L72 49|stumps game bails ball
+basketball-hoop|sink|r 18 17 64 36 w;l M24 49L34 84L66 84L76 49M30 66L70 66M36 50L46 84M64 50L54 84;*c 50 39 18 o;*l M32 39L68 39M50 21L50 57;r 19 47 62 8 co|score net dunk
+soccer-goal|slide|r 13 27 74 47 lb;l M31 28L31 74M50 28L50 74M69 28L69 74M13 50L87 50;*c 45 60 19 w;*p k M45 50L55 56L51 67L39 67L35 56Z|football keeper net
+archery-bow|sway|*p y M28 12Q93 50 28 88Q73 50 28 12Z;*l M28 12L28 88M16 50L83 50M18 42L26 50L18 58;*p co M69 40L84 50L69 60Z|target arrow aim
+boxing-glove|tap|*r 34 63 36 23 w;*p rd M30 69C9 55 16 26 31 44C23 4 80 4 80 36Q82 58 69 69Z;*l M31 44Q46 45 43 56M45 77L58 77|punch fight sparring
+kettlebell|lift|*r 31 18 38 36 dk 14;*r 40 27 20 24 w 7;*r 20 42 60 42 b 19;*s w 5 M32 59Q34 52 43 52|weights gym fitness
+barbell|lift|*r 9 44 82 12 gr;*r 19 23 14 54 co;*r 67 23 14 54 co;*r 9 32 10 36 dk;*r 81 32 10 36 dk|weightlifting bench gym
+jump-rope|wig|*s k 6 M20 30C2 104 98 104 80 30;*r 13 17 14 32 pk 7;*r 73 17 14 32 pk 7|fitness skip cardio
+whistle|ring|*p y M42 30L86 30L86 46L61 53C64 82 15 89 13 54Q13 30 42 30Z;*c 36 53 11 dk;*l M56 30L56 40L68 30;+rays 63 26 11|referee coach signal
+winners-cup|hop|*r 12 23 76 28 y 12;*r 44 52 12 26 y;*p y M25 17L75 17Q75 65 50 65Q25 65 25 17Z;*star 50 38 12 w;*r 29 73 42 11 br;+spark 78 63 10 y|trophy champion prize award
+gold-medal|ring|*p b M18 14L37 14L58 45L42 52Z;*p co M82 14L63 14L42 45L58 52Z;*c 50 62 24 y;*star 50 62 15 w|award winner champion
+podium|rise|r 12 48 25 32 t;r 63 60 25 20 co;*r 37 35 26 45 y;*star 50 19 13 y|winner ranking prize
+roller-skate|slide|*p pk M23 17L53 17L55 40Q86 40 83 63L21 63Z;*l M40 29L52 29M42 39L54 39M45 49L61 49;*c 33 73 10 y;*c 69 73 10 y|rink wheels derby
+skateboard|hop|*c 30 65 9 t;*c 70 65 9 t;*p co M10 33L27 44L73 44L90 33Q91 57 71 57L29 57Q9 57 10 33Z|trick deck wheels
+surfboard|sway|*p y M50 8Q79 29 64 87L50 81L36 87Q21 29 50 8Z;*s co 8 M35 48L64 32M35 64L66 48;*l M50 12L50 80|beach waves ocean
+snowboard|wig|*r 33 9 34 82 b 17;*p w M35 22L65 34L65 45L35 33Z;*p co M35 55L65 67L65 78L35 66Z;*s k 7 M44 38L56 32M44 62L56 68|winter snow slope
+ice-skate|slide|*l M29 59L29 78M65 59L65 78M16 78L73 78Q85 78 85 67;*p w M20 16L51 16L54 43Q83 42 81 62L20 62Z;*l M36 28L51 28M40 38L53 38M45 48L58 48|winter skate rink
+swim-goggles|wig|*r 11 36 78 16 y;*r 15 30 31 37 t 13;*r 54 30 31 37 t 13;*s w 5 M24 48L31 41M64 48L71 41|swimming pool lenses
+relay-torch|sway|p y M32 41L68 41L56 86L44 86Z;r 26 39 48 10 gr;*p co M37 39Q27 29 44 14L47 24L60 6Q78 29 62 39Z;*p y M44 39L52 22L57 39Z|flame race athletics
+@Players|games play fun
+game-controller|shake|*p v M16 38Q21 17 42 30L58 30Q79 17 84 38L92 68Q90 88 71 72L62 62L38 62L29 72Q10 88 8 68Z;*s k 7 M22 46L40 46M31 37L31 55;*c 65 51 6 y;*c 76 41 6 co|console gamepad multiplayer
+arcade-stick|wig|r 14 56 72 26 b 7;r 60 48 15 9 y;*r 31 30 11 30 gr;*c 36 28 16 rd;*c 31 23 4 w|joystick controller retro
+handheld-console|hop|*r 25 12 50 76 lg 10;*r 32 20 36 31 dk;*star 50 36 11 y;*s k 5 M32 66L46 66M39 59L39 73;*c 56 70 4 rd;*c 66 64 4 rd|portable retro screen
+arcade-cabinet|pulse|*p co M19 15L81 15L75 47L83 57L77 86L23 86L17 57L25 47Z;*r 30 22 40 29 dk;*heart 50 36 .7 pk;*s k 6 M33 58L41 58M59 58L67 58;*r 44 66 12 12 y|retro pixel coin
+game-cartridge|lift|*r 20 15 60 70 gr;*r 29 24 42 34 b;*bolt 50 41 .65 y;*r 32 68 36 16 dk;*s y 4 M40 73L40 82M50 73L50 82M60 73L60 82|retro chip slot
+die-roll|spin|*r 18 18 64 64 co 13;*c 33 33 6 w;*c 67 33 6 w;*c 50 50 6 w;*c 33 67 6 w;*c 67 67 6 w|dice random tabletop chance
+twenty-sided-die|wig|*p v M50 10L84 30L84 70L50 90L16 70L16 30Z;*p lb M50 25L73 65L27 65Z;*l M16 30L50 25L84 30L73 65L50 90L27 65L16 30M50 10L50 25M16 70L27 65M84 70L73 65|dice d20 roleplaying tabletop
+domino|sway|*r 29 12 42 76 w 6;*l M29 50L71 50;*c 40 24 5 co;*c 60 38 5 co;*c 39 59 4 k;*c 61 78 4 k;*c 50 69 4 k|tiles chain dots
+chess-knight|hop|*p w M23 75L45 51L32 55L16 43L40 25L41 12Q83 25 73 75Z;*c 43 34 4 k;*l M56 29Q70 44 59 64;*r 19 73 61 12 y|horse board strategy
+chess-rook|slide|*p dk M22 16L36 16L36 28L44 28L44 16L56 16L56 28L64 28L64 16L78 16L78 38L66 48L72 74L28 74L34 48L22 38Z;*r 22 73 56 11 t;*s w 4 M35 46L65 46|castle tower board strategy
+checkers|slide|r 17 17 66 66 w;p dk M17 17L50 17L50 50L17 50ZM50 50L83 50L83 83L50 83Z;*c 32 31 13 co;*c 68 69 13 y|board draughts strategy
+ace-of-hearts|flip|*r 23 13 54 74 w 7;*heart 50 50 1 co;*c 32 23 4 rd;*c 68 77 4 rd|card deck poker
+poker-chip|spin|*c 50 50 36 rd;*s w 9 M50 20L50 32M50 68L50 80M20 50L32 50M68 50L80 50;*c 50 50 22 w;*star 50 50 13 y|casino token coin
+jigsaw-piece|wig|*p g M20 30L40 30C27 3 73 3 60 30L75 30L75 47C102 34 102 80 75 67L75 82L20 82L20 67C47 80 47 34 20 47Z|puzzle fit connect
+pinball|orbit|r 20 12 60 76 v 12;c 36 32 10 y;c 65 43 10 pk;s w 6 M30 65L43 72M57 72L70 65;*c 46 56 9 w|arcade flipper ball
+maze|slide|r 15 15 70 70 y;l M38 15L38 42L65 42M15 61L63 61L63 85M65 15L65 28M35 85L35 75;*c 53 28 8 rd|labyrinth puzzle route
+tic-tac-toe|pop|l M38 13L38 87M62 13L62 87M13 38L87 38M13 62L87 62;c 24 23 9 t;c 74 75 9 t;*s rd 7 M17 82L32 67M17 67L32 82M42 42L58 58M58 42L42 58M68 17L83 32M83 17L68 32|board noughts crosses
+spinning-top|shake|*r 43 13 14 20 br;*p co M12 46Q50 2 88 46L50 87Z;*l M12 46L88 46;*s y 7 M33 58L67 58|toy swivel gyro
+yo-yo|sink|l M48 12Q76 8 66 25L55 52;*c 50 56 27 b;*c 50 56 18 t;*star 50 56 11 y|toy string trick
+kite|sway|*l M50 65Q49 87 73 85;*p pk M50 9L79 33L50 70L21 33Z;*p y M50 9L50 70L21 33Z;*l M21 33L79 33;*p co M45 85L66 73L66 87L45 73Z|wind toy diamond
+pinwheel|spin|r 46 39 8 50 br;*p co M46 40L23 13L51 13L51 40Z;*p b M50 36L77 13L77 41L50 41Z;*p y M54 40L77 67L49 67L49 40Z;*p g M50 44L23 67L23 39L50 39Z;*c 50 40 7 w|wind toy spinner
+building-brick|hop|*r 20 26 23 20 rd 6;*r 57 26 23 20 rd 6;*r 12 39 76 36 co;*s w 5 M23 60L23 49L42 49|blocks construction toy
+bubble-wand|lift|r 32 58 34 30 pk;r 29 54 40 10 y;*l M48 59L48 35;*c 48 28 15 t;*c 73 38 8 lb;*c 28 45 7 w;*s w 4 M40 28Q41 21 47 21|soap bubbles toy
+jack-in-the-box|rise|*s k 5 M50 62L37 53L64 47L45 40;*c 50 28 17 y;*face 50 26;r 21 55 58 31 co;star 50 69 11 w|toy surprise spring
+fortune-ball|shake|*c 50 50 35 dk;*c 50 50 24 v;*p lb M50 31L68 61L32 61Z;*c 27 30 4 w|prediction magic oracle
+@Musicians|music instrument sound
+acoustic-guitar|wig|*p y M43 37C23 30 33 48 19 54C-2 68 32 102 49 80C55 67 72 77 63 55Z;*p br M38 53L72 14L86 28L47 62Z;*c 40 60 10 dk;*l M22 66L34 78M67 21L78 32|strings folk strum
+electric-guitar|shake|*p co M39 27Q35 55 68 52Q69 61 55 64C43 67 65 93 23 80Q7 67 23 53Q33 49 24 41Z;*s k 11 M39 59L77 21;*p y M65 20L83 11L87 29L76 32Z;*l M24 62L37 75;*c 42 76 4 w|rock bass solo
+banjo|wig|*c 38 62 25 y;*c 38 62 19 w;*s br 10 M38 62L75 24;*r 66 13 19 19 br;*l M26 62L38 74M38 62L74 24|country folk strings
+violin|nod|*p o M23 29C15 38 36 42 26 52C-1 75 58 98 57 66C55 48 45 64 53 44Q67 27 45 28Z;*r 34 10 8 50 br;*l M26 64L49 64M29 15L47 15;*s k 6 M82 18L66 82|fiddle strings bow
+harp|sway|*p y M18 14Q32 37 81 20L63 81L47 81Z;*p w M34 35Q55 41 70 33L57 71L52 71Z;*l M46 40L46 58M56 40L56 70|strings pluck classical
+piano-keys|tap|r 10 22 80 56 w;l M26 22L26 78M42 22L42 78M58 22L58 78M74 22L74 78;*r 20 24 12 30 dk 2;*r 36 24 12 30 dk 2;*r 68 24 12 30 dk 2|synth keyboard melody
+grand-piano|nod|l M23 55L23 80M73 55L73 80M52 56L52 71M68 29L68 48;*p dk M14 45L70 13Q85 14 84 25L14 50Z;r 13 45 74 18 dk;r 19 48 62 11 w;l M31 48L31 54M42 48L42 54M62 48L62 54M72 48L72 54|concert classical keys
+accordion|slide|r 13 23 23 54 rd;r 63 23 23 54 rd;*p y M32 26L39 21L46 26L53 21L60 26L67 21L67 79L60 74L53 79L46 74L39 79L32 74Z;*l M40 24L40 74M53 24L53 74;s w 6 M22 35L22 65;c 76 40 4 w;c 76 54 4 w|squeeze folk bellows
+xylophone|tap|l M10 44L90 44M10 61L90 61;r 15 18 17 64 co;r 33 24 17 52 y;r 51 30 17 40 t;r 69 36 17 28 v;*s k 5 M45 56L76 18;*c 44 57 9 w|mallet bars percussion
+snare-drum|tap|r 16 42 68 37 co;l M17 45L33 76L50 45L67 76L83 45;e 50 42 34 11 w;*s k 6 M21 13L46 43M79 13L54 43;+rays 50 41 13|beat drums sticks percussion
+bongos|pulse|*p y M9 31L17 78L41 78L50 31Z;*p t M50 42L58 77L82 77L91 42Z;*e 29 31 21 9 w;*e 71 42 21 9 w;*l M13 48L47 48M54 57L87 57|drums hand percussion
+cymbal|wig|l M50 34L50 72L25 84M50 72L75 84;*p y M12 43Q47 11 88 43Q50 62 12 43Z;*c 50 32 8 o;*l M25 43Q49 50 75 43;+rays 50 30 14|percussion crash gong
+tambourine|shake|*c 50 50 32 o;*c 50 50 22 w;*e 50 22 10 6 gr;*e 50 78 10 6 gr;*e 22 50 6 10 gr;*e 78 50 6 10 gr|drum jingle percussion
+maracas|shake|*s k 11 M37 34L70 79M63 34L30 79;*e 28 33 17 22 t;*e 72 33 17 22 co;*s y 7 M15 31L41 31M59 31L85 31|shaker percussion rhythm
+triangle-chime|ring|*s k 10 M66 76L16 76L50 17L85 76;*s gr 4 M66 76L16 76L50 17L85 76;s k 6 M43 57L85 41;+rays 68 43 12|percussion metal strike
+trumpet|wig|*p y M12 41L51 41L79 22L79 70L51 51L12 51Z;*r 26 50 34 21 y 8;*l M37 60L49 60M28 34L28 43M40 34L40 43M52 34L52 43;*e 79 46 8 24 o|brass horns jazz
+saxophone|sway|*p y M17 19Q49 3 49 36L49 66Q57 81 64 64L52 42L88 42L82 66Q72 88 50 86Q31 82 31 64L31 28L17 28Z;*c 40 39 4 k;*c 40 52 4 k;*c 40 65 4 k;*e 70 42 18 7 o|jazz wind sax
+recorder-flute|wig|*p y M46 10L54 10L60 24L60 74L66 88L34 88L40 74L40 24Z;*l M41 24L59 24M40 74L60 74;*c 50 34 4 k;*c 50 46 4 k;*c 50 58 4 k|woodwind holes whistle
+panpipes|nod|*r 16 16 17 68 y;*r 33 16 17 58 y;*r 50 16 17 48 y;*r 67 16 17 38 y;*r 13 31 74 15 co;*s w 3 M22 38L78 38|flute wind bamboo
+harmonica|slide|*r 10 30 80 40 b 8;*r 10 41 80 18 y;*l M22 43L22 57M36 43L36 57M50 43L50 57M64 43L64 57M78 43L78 57|blues mouth organ
+metronome|sway|p co M40 15L60 15L78 85L22 85Z;p w M49 24L53 24L65 67L36 67Z;*s k 6 M50 70L29 21;*p y M28 42L44 36L49 48L33 54Z;c 50 70 7 dk|tempo timing beat
+tuning-fork|shake|*s k 13 M30 17L30 41Q30 55 50 55Q70 55 70 41L70 17M50 55L50 83;*s gr 6 M30 17L30 41Q30 55 50 55Q70 55 70 41L70 17M50 55L50 83;+rays 50 31 19|pitch tune frequency
+boombox|hop|*r 28 16 44 21 gr;*r 9 29 82 48 b 8;*c 29 54 14 dk;*c 71 54 14 dk;*c 29 54 7 y;*c 71 54 7 y;*r 42 35 16 8 w|stereo radio bass speaker
+cassette-tape|spin|r 12 20 76 60 co 7;r 19 28 62 31 w;*gear 34 44 12 dk;*gear 66 44 12 dk;p gr M26 79L32 65L68 65L74 79Z|audio retro recording
+jukebox|pulse|p rd M19 84L19 45C19 1 81 1 81 45L81 84Z;c 50 44 22 y;*c 50 44 13 dk;*c 50 44 5 pk;r 31 61 38 24 gr;l M42 64L42 83M58 64L58 83|retro player song
+music-box|rise|r 18 53 64 30 v;r 42 65 16 8 y;*l M39 45L39 20L65 14L65 39;*e 32 45 8 6 co;*e 58 39 8 6 co;+spark 78 31 9 y|windup melody notes
+guitar-pick|flip|*p pk M19 36C11 4 89 4 81 36Q59 88 50 88Q41 88 19 36Z;*bolt 50 43 1 y|strings plectrum strum
+concert-ticket|wig|*p y M12 28L88 28L88 41Q69 50 88 59L88 72L12 72L12 59Q31 50 12 41Z;*star 42 50 15 co;*l M65 29L65 36M65 46L65 54M65 64L65 71|admission event pass gig
+stage-spotlight|blink|*p y M61 30L80 49L52 86L14 54Z;r 52 14 29 32 dk;p v M58 16L84 42L74 53L47 26Z;*spark 39 59 12 w|concert beam lighting
+conductor-baton|wig|*s k 8 M21 78L80 18;*s w 4 M40 59L80 18;*s co 12 M21 78L36 63;+rays 70 34 14|orchestra baton classical
+@Artists|craft art hobby
+embroidery-hoop|wig|*r 39 10 22 17 gr;*c 50 54 32 br;*c 50 54 25 w;*heart 50 52 .75 pk;*l M64 53L81 24|thread stitch sew
+yarn-ball|slide|l M39 72Q55 88 84 78;*c 47 47 31 pk;*l M18 38Q48 33 67 70M28 25Q60 31 76 56M24 66Q32 53 44 48M34 75Q42 63 54 58|wool knit crochet
+knitting-needles|wig|*s k 7 M23 19L75 81M77 19L25 81;*c 23 19 8 y;*c 77 19 8 y;r 22 45 56 34 t;l M32 48L32 75M44 48L44 75M56 48L56 75M68 48L68 75|wool scarf knit
+thread-spool|spin|*c 50 50 35 o;*c 50 50 26 t;*c 50 50 12 w;*s w 4 M31 49Q30 32 49 31M69 51Q70 68 51 69;*l M73 38L84 26|sewing bobbin reel
+sewing-machine|tap|p t M19 22L82 22L82 76L59 76L59 42L37 42L37 51L19 51Z;r 13 71 74 13 t;c 69 34 8 w;*l M28 50L28 67;*r 22 54 12 7 y;+spark 41 61 8 y|tailor needle stitch
+pin-cushion|sink|e 50 62 35 21 rd;l M38 45Q28 63 38 79M62 45Q72 63 62 79;*l M28 22L43 54M68 18L56 51;*c 28 22 7 y;*c 68 18 7 t|tailor needles sew
+sewing-button|spin|*c 50 50 34 b;*c 50 50 25 lb;*c 41 41 5 dk;*c 59 41 5 dk;*c 41 59 5 dk;*c 59 59 5 dk;*s co 5 M41 41L59 59M41 59L59 41|stitch fasten thread
+safety-pin|ring|*p y M19 64L58 17L81 40L38 83Q14 91 19 64Z;*p w M31 65L59 32L66 39L33 73Z;*c 30 72 8 gr;*p gr M48 24Q69 3 85 25L80 50Z|clasp metal sewing
+patchwork-quilt|wig|*r 17 17 66 66 y;*p co M17 17L50 17L17 50ZM50 83L83 50L83 83Z;*p b M17 50L50 17L83 50L50 83Z;*heart 50 50 .65 pk|fabric sewing pattern
+dress-form|sway|l M50 64L50 85M32 85L68 85;*p pk M40 12L60 12L60 21Q88 27 66 43Q57 51 74 67L26 67Q43 51 34 43Q12 27 40 21Z;*l M37 48L63 48M50 24L50 64|tailor mannequin fashion
+pottery-wheel|pulse|r 20 68 60 17 dk;e 50 68 36 8 gr;*p o M31 19L69 19Q55 35 69 42Q85 61 61 67L39 67Q15 61 31 42Q45 35 31 19Z;*e 50 19 19 6 br;*s y 6 M33 52L68 52|ceramic clay vase
+clay-pot|pop|*p br M34 19L66 19C55 33 100 48 67 82L33 82C0 48 45 33 34 19Z;*r 28 14 44 12 o;*s y 6 M23 51L38 63L50 51L62 63L77 51|ceramic handmade urn
+origami-crane|fly|*p w M9 27L48 47L70 14L64 48L91 31L53 79L27 58Z;*p t M27 58L18 17L53 79Z;*p lb M48 47L64 48L53 79Z;*l M64 48L75 21L87 25|fold paper bird
+paper-fan|sway|*p co M50 81L11 37Q50 2 89 37Z;*l M50 81L28 26M50 81L50 20M50 81L72 26;*c 50 75 7 y|fold hand paper
+inkwell|sink|r 23 47 54 34 v 9;r 30 39 40 13 dk;*p w M48 45Q43 12 80 10Q82 33 48 45Z;*l M43 50L68 22;s w 6 M33 69L33 59|quill pen calligraphy
+fountain-pen|nod|*p b M12 67L40 39L61 60L33 88Z;*p y M38 41L52 22L84 16L78 48L59 62Z;*l M84 16L61 39;*c 61 39 5 k|write nib ink
+charcoal-stick|slide|*p dk M18 58L65 14L85 34L38 78L15 82Z;*l M18 58L38 78;*s gr 5 M34 53L65 24;s k 5 M21 84L70 84|draw black sketch
+chalk-set|hop|*r 20 27 16 48 w;*r 42 17 16 58 pk;*r 64 34 16 41 lb;*l M21 37L35 37M44 27L56 27M65 44L78 44|color drawing classroom
+watercolor-pan|lift|r 13 22 74 56 w;c 28 37 9 y;c 50 37 9 co;c 72 37 9 pk;c 28 62 9 t;c 50 62 9 b;c 72 62 9 v;*s k 6 M26 73L70 29;*e 70 29 6 9 br|paint brush colors
+paint-tube|shake|*p pk M15 31L31 15L79 48L48 79Z;*p w M44 73L74 44L82 52L52 82Z;*p dk M17 32L11 26L26 11L32 17Z;*c 43 43 10 y|color pigment acrylic
+spray-can|tap|*r 40 15 20 14 dk;*r 30 27 40 55 b 7;*star 50 55 15 y;*l M31 37L69 37M31 73L69 73;+s k 4 M64 24L78 17M65 27L83 32|paint aerosol graffiti
+airbrush|slide|*r 15 41 68 17 gr;*p t M44 41L34 20L65 20L55 41Z;*p dk M51 58L72 58L78 78L60 78Z;+l M23 31L12 25M19 66L9 73|spray paint compressor
+craft-knife|lift|*p gr M47 41L84 16L76 46L61 60Z;*p y M16 71L49 38L64 53L31 86Z;*l M36 60L50 46M25 67L36 78|cutter blade trim
+glue-stick|lift|*r 36 12 28 45 w;*r 29 36 42 50 y;*r 29 72 42 14 co;*heart 50 54 .6 co|paste paper adhesive
+tape-dispenser|wig|*p co M11 51Q10 19 40 25Q64 25 64 57L78 57L88 43L88 75L11 75Z;*c 37 48 17 w;*c 37 48 7 b;*l M42 31L87 46|adhesive office roll
+hole-punch|tap|r 14 67 72 14 dk;r 52 42 21 24 gr;*p co M14 25L74 33Q85 38 79 50L13 43Z;*r 26 43 12 13 dk;c 70 41 5 w;+c 30 55 7 w|office paper puncher
+scrapbook|wig|*r 21 15 58 70 t 7;*l M16 32L27 32M16 50L27 50M16 68L27 68;*p w M34 34L67 26L74 59L41 67Z;*heart 54 46 .55 pk|album memories journal
+eraser|slide|*p pk M14 58L57 15L86 44L43 87Z;*p lb M26 46L45 27L74 56L55 75Z;*l M18 57L43 82;s k 5 M51 85L76 85|rubber undo remove
+pencil-sharpener|wig|*r 20 19 60 62 y 7;*r 31 27 38 29 gr;*c 50 42 7 w;*l M47 45L53 39;*e 50 68 13 7 dk|stationery sharp school
+wax-seal|pulse|*gear 50 50 35 rd;*c 50 50 24 co;*heart 50 50 .8 y|stamp letter emboss
+@Makers|tools workshop repair
+handsaw|slide|*p gr M12 60L61 23L80 42L67 54L62 49L53 64L47 59L38 72L32 67L23 80Z;*p o M55 23L67 11L91 35L79 47Z;*l M66 22L80 36|saw wood cut
+circular-saw|spin|*gear 50 50 37 gr;*c 50 50 17 dk;*c 50 50 8 y;*l M30 30L39 35M65 70L70 61|blade cut woodworking
+hand-plane|slide|*r 11 55 78 19 br;*p gr M34 55L50 22L62 28L48 55Z;*c 24 44 11 co;*p y M62 54L62 25Q82 22 73 43L80 54Z|wood shavings carpenter
+wood-chisel|tap|*p gr M37 80L55 39L40 32L15 69Z;*p br M35 31L54 11L85 26L65 46Z;*l M24 60L40 70M48 22L69 32|wood carve bevel
+carpenter-square|wig|*p y M20 15L37 15L37 63L82 63L82 81L20 81Z;*l M22 30L29 30M22 44L29 44M22 58L29 58M49 73L49 80M65 73L65 80|angle ruler measure
+workbench|hop|*r 14 29 72 16 br;*r 22 45 12 38 y;*r 66 45 12 38 y;*r 26 63 48 10 br;*r 28 14 28 15 t|table bench carpenter
+toolbox|lift|*r 34 17 32 22 gr;*r 13 30 74 50 co 8;*l M13 50L87 50;*r 41 42 18 18 y|kit storage mechanic
+pliers|wig|*p gr M31 16L49 32L69 16L61 41L50 53L38 41Z;*s k 14 M46 47L26 80M54 47L74 80;*s co 8 M43 52L26 80M57 52L74 80;*c 50 44 8 y|grip jaws pinch
+bench-vise|slide|r 16 52 68 20 t;r 30 71 40 11 dk;r 16 23 19 39 t;*r 48 23 19 39 t;*r 65 43 23 10 gr;*l M84 32L84 68|clamp grip metal
+c-clamp|tap|p co M72 15L22 15L22 79L72 79L72 65L40 65L40 31L72 31Z;*r 53 42 26 9 gr;*l M66 52L66 90M51 88L81 88|hold wood screw
+cordless-drill|shake|*p y M29 24L76 24L76 50L48 50L43 72L25 72L30 50L19 50L19 24Z;*r 20 69 36 13 dk;*r 72 29 10 16 gr;*l M82 37L94 37M30 33L44 33M30 41L44 41|power bit screw
+drill-bit|spin|*p gr M50 9L62 23L62 66L56 66L56 87L44 87L44 66L38 66L38 23Z;*l M38 35L62 22M38 49L62 36M38 63L62 50|spiral twist hole
+hex-key|wig|*p gr M23 14L39 14L39 66L81 66L81 82L23 82Z;*l M31 19L31 74L77 74|allen wrench bolt
+ratchet|ring|*c 50 31 21 gr;*r 42 49 16 36 co;*r 42 23 16 16 dk;*s k 3 M45 65L55 65M45 73L55 73|socket wrench mechanic
+hex-nut|spin|*p gr M31 18L69 18L88 50L69 82L31 82L12 50Z;*c 50 50 18 dk;*s w 5 M31 33L36 26L64 26|thread metal hardware
+wood-screw|sink|*r 26 13 48 17 gr;*p gr M39 30L61 30L61 68L50 87L39 68Z;*l M32 21L68 21M35 44L65 36M35 56L65 48M35 68L65 60|fastener thread hardware
+metal-spring|rise|*s k 11 M23 17L76 17L24 34L76 34L24 51L76 51L24 68L76 68L24 85;*s t 5 M23 17L76 17L24 34L76 34L24 51L76 51L24 68L76 68L24 85|coil tension bounce
+ball-bearing|spin|*c 50 50 36 dk;*c 50 50 16 w;*c 50 24 8 gr;*c 50 76 8 gr;*c 24 50 8 gr;*c 76 50 8 gr;*c 32 32 8 gr;*c 68 68 8 gr;*c 32 68 8 gr;*c 68 32 8 gr|machine wheel roller
+pulley|lift|c 50 34 22 t;c 50 34 8 gr;l M28 33L28 63M72 33L72 76;*r 16 54 24 24 y;*l M28 54L28 42|hoist rope weight
+anvil|tap|*p dk M9 27L88 27L88 46L70 46Q56 60 79 74L27 74Q50 56 34 46Q16 46 9 27Z;*s gr 6 M24 35L78 35;+spark 64 18 11 y|forge steel smith
+oil-can|nod|*p co M17 42L58 42L87 20L65 59L65 79L17 79Z;*r 27 31 20 11 gr;*l M37 31L37 19L23 19;*c 41 61 10 y|lubricant grease motor
+funnel|sink|*p y M14 25L86 25L57 59L57 82L43 82L43 59Z;*e 50 25 36 10 o;*l M43 59L57 59|pour filter liquid
+extension-ladder|sway|*r 23 12 9 76 o;*r 68 12 9 76 o;*l M32 24L68 24M32 41L68 41M32 58L68 58M32 75L68 75|climb steps height
+wheelbarrow|slide|*p g M13 30L80 30L64 57L31 57Z;*l M13 30L9 22M31 57L25 73L42 73L48 57M61 57L73 68;*c 74 69 13 dk;*c 74 69 6 gr|carry dirt construction
+trowel|nod|*p gr M16 83L27 30L70 73Z;*s k 7 M39 60L67 32;*p o M56 28L72 12L87 27L71 43Z|masonry cement spread
+pickaxe|sway|*s k 15 M50 23L50 84;*s br 8 M50 23L50 84;*p gr M10 46Q50 -13 90 46Q50 23 10 46Z|dig mining rock
+shovel|sink|*r 35 9 30 20 y 8;*s br 11 M50 28L50 63;*p gr M27 52L73 52Q76 78 50 90Q24 78 27 52Z;*l M50 55L50 72|dig spade soil
+rubber-mallet|tap|*r 44 32 12 55 br;*r 15 18 70 30 dk 7;*r 32 18 36 30 y;*l M35 33L65 33|hammer tap strike
+plumb-bob|ring|*l M50 9L50 38;*p y M26 55L37 36L63 36L74 55L50 88Z;*l M27 55L73 55M50 55L50 86|level line vertical
+welding-mask|nod|*p b M16 21Q50 7 84 21L77 67L61 85L39 85L23 67Z;*r 27 28 46 25 dk;*s w 5 M39 44L46 36M52 44L59 36;*l M40 65L60 65M44 74L56 74|welder safety shield
+@Scientists and technicians|science lab technology
+graduated-cylinder|rise|r 37 10 26 70 w;r 25 77 50 10 gr;*r 41 36 18 39 t;l M38 25L47 25M38 40L47 40M38 55L47 55M38 68L47 68|measure chemistry volume
+pipette|sink|*r 40 14 20 46 lb;*p w M40 56L60 56L50 71Z;*r 34 10 32 19 v;*l M40 39L51 39M40 48L51 48;+c 50 82 6 t|chemistry drop sample
+microscope-slide|slide|r 10 29 80 42 lb;r 31 34 38 32 w;*e 49 51 12 9 pk;*c 51 49 4 v;*c 37 42 3 co;*c 63 58 3 co|biology cell sample glass
+bunsen-burner|grow|r 40 44 20 36 gr;r 25 77 50 10 dk;l M58 69L80 69;*p o M51 9C49 25 25 27 44 45L57 45Q72 31 51 9Z;*p y M51 25Q40 43 51 44Q61 44 51 25Z|chemistry gas flame
+test-strip|sink|r 19 43 62 39 w;r 24 57 52 21 lb;*r 41 12 18 58 y;*r 41 42 18 14 g;*r 41 56 18 14 co;l M19 43L81 43|ph liquid acidity chemistry
+centrifuge|spin|r 14 14 72 72 dk 15;*c 50 50 30 lb;*c 50 50 8 gr;*c 50 31 7 co;*c 33 60 7 y;*c 67 60 7 b|sample rotor biology
+bacterium|wig|*s k 5 M25 53L8 65M69 34Q82 12 91 30M29 36L24 23M45 32L42 18M43 69L40 81M65 64L77 78;*r 17 30 66 40 lg 20;*l M30 48Q40 34 49 48Q58 62 68 48;*c 35 59 3 g|microbe bacteria cell biology
+crystal-cluster|grow|*p t M15 42L24 26L45 44L51 81L28 81Z;*p v M36 32L53 8L70 32L62 81L40 81Z;*p pk M59 58L78 36L87 54L74 81L55 81Z;*l M36 32L70 32M53 32L53 79;+spark 78 21 9 y|mineral gemstone geology
+science-journal|lift|*r 21 15 58 70 b 6;*l M33 16L33 84;*p w M49 30L63 30L63 44L73 65L40 65L49 44Z;*s t 6 M50 58L63 58|research notes chemistry
+solar-eclipse|slide|c 50 50 29 y;l M50 9L50 15M50 85L50 91M9 50L15 50M85 50L91 50;*c 41 50 26 dk;+spark 73 32 10 w|astronomy moon sun orbit
+moon-rover|slide|*p y M16 43L84 43L74 66L26 66Z;*l M31 43L31 20L47 20M63 43L63 27;*r 20 14 28 16 gr;*c 39 22 4 k;*c 63 25 6 co;*c 24 68 13 dk;*c 50 68 13 dk;*c 76 68 13 dk;*c 24 68 5 gr;*c 50 68 5 gr;*c 76 68 5 gr|space robot lunar exploration
+constellation|pulse|l M17 54L33 21L55 46L81 27L69 74L39 81L17 54;*star 17 54 11 y;*star 33 21 11 y;*star 55 46 11 w;*star 81 27 11 y;*star 69 74 11 y;*star 39 81 10 w|astronomy stars sky
+radio-telescope|sway|p dk M50 48L72 83L28 83Z;*p b M20 17L80 63Q18 89 20 17Z;*l M43 54L68 21;*c 69 21 8 y;+l M78 27L86 32M55 15L50 9|satellite dish astronomy space
+lunar-lander|sink|*r 30 25 40 32 y;*p lb M39 13L61 13L69 25L31 25Z;*l M33 57L21 78M67 57L79 78M14 78L28 78M72 78L86 78;*c 50 41 10 b;+p o M42 58L58 58L50 85Z|moon space astronaut
+oscilloscope|pulse|r 10 22 80 56 gr;r 16 29 49 42 dk;*s lg 4 M20 51L30 51L35 35L46 65L52 51L60 51;c 77 39 7 y;c 77 62 7 co|waveform signal electronics
+multimeter|wig|r 25 11 50 74 y;r 32 20 36 20 lg;*c 50 60 15 dk;*s w 5 M50 60L59 52;l M35 85L24 92M65 85L76 92|voltage electronics meter
+resistor|wig|*s k 6 M9 50L91 50;*r 21 35 58 30 sk 10;*s rd 6 M32 38L32 62;*s br 6 M44 38L44 62;*s dk 6 M56 38L56 62;*s y 6 M68 38L68 62|electronics ohm circuit
+led-diode|blink|l M41 55L41 87M59 55L59 78;*p g M29 57L29 37Q29 15 50 15Q71 15 71 37L71 57Z;*s w 6 M40 37Q40 28 49 27;r 22 51 56 11 lg;+rays 50 42 33|electronics light indicator
+capacitor|pulse|l M41 60L41 86M59 60L59 77;*r 29 22 42 44 b 7;*e 50 22 21 9 gr;*l M43 22L57 22M50 17L50 27;*s w 6 M59 35L59 57|circuit charge electronics
+radio-tower|blink|p gr M50 26L73 86L27 86Z;l M38 59L66 74M62 59L34 74;*c 50 28 10 co;*l M31 17Q21 27 31 39M69 17Q79 27 69 39M20 10Q3 26 20 46M80 10Q97 26 80 46|antenna broadcast signal
+memory-card|lift|*p dk M25 28L41 12L75 12L75 86L25 86Z;*r 31 43 38 33 w;*s y 5 M40 24L40 34M50 20L50 34M60 20L60 34M69 20L69 34;*l M39 55L61 55M39 64L52 64|storage sd flash
+usb-drive|slide|*r 10 32 57 36 co 12;*r 64 36 25 28 gr;*c 27 50 8 w;*l M77 44L77 46M77 54L77 56|flash stick storage
+computer-fan|spin|r 16 16 68 68 dk 8;*p t M50 50Q18 19 50 21ZM50 50Q81 18 79 50ZM50 50Q82 81 50 79ZM50 50Q19 82 21 50Z;*c 50 50 10 y|cooling pc hardware
+ram-stick|wig|*r 9 30 82 36 g;*r 17 37 17 20 dk;*r 41 37 17 20 dk;*r 65 37 17 20 dk;*s y 5 M16 68L16 73M27 68L27 73M38 68L38 73M62 68L62 73M73 68L73 73M84 68L84 73|memory computer hardware
+trackball|wig|*r 24 12 52 76 gr 21;*l M24 45L76 45M50 12L50 45;*c 50 59 19 co;*s w 5 M40 57Q41 49 50 49|mouse input cursor

@@ -117,12 +117,15 @@ def load(folder=HERE / 'entries'):
     return out
 
 
-TOPICS = ('developer', 'ai', 'design', 'cloud', 'data', 'security', 'marketing', 'sales', 'finance', 'healthcare')
+LATEST = {'10-nature-food.txt', '11-travel-life.txt', '12-tools-play.txt'}
+TOPICS = ('design', 'nature', 'food', 'travel', 'ai', 'developer', 'music', 'sports', 'home', 'tools', 'fashion',
+          'games', 'art', 'science',
+          'cloud', 'data', 'security', 'marketing', 'sales', 'finance', 'healthcare')
 
 
 def topics(entries):
     """The chosen TOPICS first, then words that at least two icons share, most used first; words picking the
-    same icons give one button. At most ten."""
+    same icons give one button. Limit to the size of TOPICS."""
     found = {}
     for x in entries:
         for w in x['words']:
@@ -133,7 +136,7 @@ def topics(entries):
         if len(names) > 1 and names not in seen:
             out.append(word)
             seen.append(names)
-    return out[:10]
+    return out[:len(TOPICS)]
 
 
 def paper(path):
@@ -185,26 +188,32 @@ def page(entries):
     e = html.escape
     cards = []
     drawn = sources()
-    featured = ('bell-hop', 'chatbot', 'headset-cube', 'release-rocket', 'clapper', 'code-review')
+    latest = {x['name'] for x in entries if Path(drawn.get(x['name'], '')).name in LATEST}
+    featured = ('bell-hop', 'kitten', 'game-controller', 'toucan', 'submarine', 'croissant',
+                'headset-cube', 'hot-air-balloon', 'bubble-tea', 'release-rocket', 'tulip', 'soccer-ball',
+                'frog', 'acoustic-guitar', 'chatbot', 'windmill', 'clapper', 'avocado')
     priority = {name: i for i, name in enumerate(featured)}
     for x in sorted(entries, key=lambda x: priority.get(x['name'], len(featured))):
         src = e('../' + x['path'])
+        tags = ' '.join(x['words']) + (' @latest' if x['name'] in latest else '')
         text = e(' '.join([x['name'], x['title'], x['author'], *x['words']]).lower())
-        cards.append(f'<article data-n="{e(x["name"])}" data-t="{text}" data-w="{e(" ".join(x["words"]))}" '
+        cards.append(f'<article data-n="{e(x["name"])}" data-t="{text}" data-w="{e(tags)}" '
                      f'data-f="{e(x["path"])}" data-s="{e(source(x, drawn))}">'
                      f'<button type="button" class="art" style="background:{paper(x["path"])}" disabled '
                      f'aria-label="Play motion: {e(x["title"])}" aria-describedby="d-{e(x["name"])}" aria-pressed="false">'
                      f'<img id="d-{e(x["name"])}" src="../market/stills/{e(x["name"])}.webp" alt="{e(x["about"])}" '
                      f'width="192" height="192" loading="lazy"></button>'
                      f'<h3>{e(x["title"])}</h3>'
-                     f'<a class="button" href="{src}" download aria-label="Download WebP: {e(x["title"])}">Download WebP</a>'
+                     f'<a class="button" href="{src}" download title="Download WebP" aria-label="Download WebP: {e(x["title"])}">Download WebP</a>'
                      f'<button type="button" class="button agent needs-js" title="Copy instructions for your agent to add this icon" aria-label="Copy agent prompt: {e(x["title"])}">'
                      f'Copy agent prompt</button></article>')
     buttons = ''.join(f'<button type="button" data-w="{e(w)}" aria-pressed="false">{e('AI' if w == 'ai' else w.capitalize())}</button>'
                       for w in topics(entries))
-    count = f'{len(entries)} icon' + ('' if len(entries) == 1 else 's')
+    if latest:
+        buttons = '<button type="button" data-w="@latest" aria-pressed="false">Latest</button>' + buttons
+    count = f'{len(entries):,} icon' + ('' if len(entries) == 1 else 's')
     return ((HERE / 'template.html').read_text().replace('<!--TOPICS-->', buttons)
-            .replace('<!--COUNT-->', count).replace('<!--CARDS-->', '\n'.join(cards)))
+            .replace('<!--TOTAL-->', f'{len(entries):,}').replace('<!--COUNT-->', count).replace('<!--CARDS-->', '\n'.join(cards)))
 
 
 if __name__ == '__main__':

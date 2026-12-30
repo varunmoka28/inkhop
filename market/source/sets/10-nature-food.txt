@@ -1,0 +1,184 @@
+@Animal lovers|nature animal wildlife
+kitten|nod|*p o M19 45L17 15L40 28Q50 25 60 28L83 15L81 45Q96 84 50 84Q4 84 19 45Z;*c 37 47 3 k;*c 63 47 3 k;*l M28 56L10 53M28 63L11 66M72 56L90 53M72 63L89 66;*e 50 62 13 10 w;*c 50 58 4 k;*l M50 62L50 65|cat pet meow whiskers
+puppy|wig|*e 50 53 31 32 sk;*p br M35 24Q14 15 10 54Q31 72 35 24Z;*p br M65 24Q86 15 90 54Q69 72 65 24Z;*c 37 47 3 k;*c 63 47 3 k;*e 50 62 13 10 w;*c 50 58 4 k;*l M50 62L50 65|dog pet puppy bark
+bunny|hop|*e 35 34 10 25 w;*e 65 34 10 25 w;*s pk 6 M35 20L35 40M65 20L65 40;*e 50 63 32 23 w;*face 50 60|rabbit hare pet easter
+panda|nod|*c 26 31 12 k;*c 74 31 12 k;*e 50 54 34 29 w;*e 35 51 9 11 dk;*e 65 51 9 11 dk;*c 37 49 3 w;*c 63 49 3 w;*e 50 62 13 10 w;*c 50 58 4 k;*l M50 62L50 65|bear bamboo china
+koala|sway|*c 23 37 15 gr;*c 77 37 15 gr;*c 23 37 8 w;*c 77 37 8 w;*e 50 53 28 29 gr;*c 37 47 3 k;*c 63 47 3 k;*e 50 57 7 11 k|australia eucalyptus marsupial
+lion|shake|*cloud 50 45 1.1 br;*cloud 50 65 1 br;*c 30 35 8 y;*c 70 35 8 y;*c 50 52 24 y;*c 37 47 3 k;*c 63 47 3 k;*e 50 62 13 10 w;*c 50 58 4 k;*l M50 62L50 65|mane roar safari
+tiger|ring|*c 26 31 12 o;*c 74 31 12 o;*e 50 52 34 29 o;*l M50 24L50 35M38 26L40 32M62 26L60 32M17 51L25 53M83 51L75 53;*c 37 47 3 k;*c 63 47 3 k;*e 50 62 13 10 w;*c 50 58 4 k;*l M50 62L50 65|stripes jungle cat
+red-panda|pop|*p co M18 48L20 16L40 29Q50 26 60 29L80 16L82 48Q94 85 50 84Q6 85 18 48Z;*p w M19 58Q31 78 50 56Q69 78 81 58Q75 85 50 84Q25 85 19 58Z;*c 37 47 3 k;*c 63 47 3 k;*s w 5 M31 39L39 37M61 37L69 39;*c 50 60 4 k|forest tail cub
+fox|nod|*p o M15 22L39 31L61 31L85 22L76 60L50 83L24 60Z;*p w M21 50Q39 50 50 72Q61 50 79 50L76 60L50 83L24 60Z;*c 37 47 3 k;*c 63 47 3 k;*c 50 73 5 dk|woodland clever vixen
+wolf|lift|*p gr M17 22L38 32L62 32L83 22L78 45L87 58L50 83L13 58L22 45Z;*l M28 42L40 47M72 42L60 47;*p w M32 66L50 48L68 66L50 79Z;*c 50 63 5 k|howl canine pack
+raccoon|slide|*c 26 31 12 gr;*c 74 31 12 gr;*e 50 54 36 27 gr;*p dk M15 47L33 41L50 49L67 41L85 47L70 63L50 57L30 63Z;*c 34 51 3 w;*c 66 51 3 w;*e 50 65 12 9 w;*c 50 62 4 k|mask forest nocturnal
+hamster|hop|*c 26 31 12 pk;*c 74 31 12 pk;*e 50 54 35 29 y;*e 50 63 31 19 w;*c 37 47 3 k;*c 63 47 3 k;*r 44 61 12 10 w;*c 50 58 4 k|p rodent cheeks
+monkey|wig|*c 20 52 12 sk;*c 80 52 12 sk;*c 50 50 33 br;*p sk M50 40C23 16 15 80 50 78C85 80 77 16 50 40Z;*c 37 47 3 k;*c 63 47 3 k;*l M40 61Q50 72 60 61|jungle primate ape
+frog|hop|*e 50 59 35 23 lg;*c 31 36 14 lg;*c 69 36 14 lg;*c 31 36 6 w;*c 69 36 6 w;*l M33 58Q50 73 67 58|toad pond lily amphibian
+piglet|pulse|*p pk M28 49L15 25L40 27ZM72 49L85 25L60 27Z;*e 50 55 33 28 pk;*c 37 47 3 k;*c 63 47 3 k;*e 50 63 16 11 co;*c 43 63 3 k;*c 57 63 3 k|pig farm snout
+cow|nod|*p y M39 34Q17 35 26 14L46 25ZM61 34Q83 35 74 14L54 25Z;*e 19 43 11 8 dk;*e 81 43 11 8 dk;*r 25 27 50 53 w 18;*c 36 44 10 br;*c 37 45 3 w;*c 63 45 3 k;*r 21 55 58 27 pk 13;*c 38 68 3 k;*c 62 68 3 k|farm dairy cattle
+sheep|sway|*cloud 50 50 1 w;*e 20 53 11 7 dk;*e 80 53 11 7 dk;*e 50 53 22 28 dk;*c 39 52 3 w;*c 61 52 3 w;*cloud 50 34 .68 w|wool lamb farm
+goat|ring|*p br M28 39L25 13L44 36ZM72 39L75 13L56 36Z;*e 23 42 13 7 sk;*e 77 42 13 7 sk;*p w M30 34L70 34L67 63L50 86L33 63Z;*c 37 47 3 k;*c 63 47 3 k;*l M44 58L50 62L56 58|horn farm beard
+horse|sway|*p br M26 39L25 14L50 27L75 14L74 39L66 68L34 68Z;*p dk M37 28Q45 13 67 22L57 38L52 33L47 39Z;*e 50 68 25 16 sk;*c 40 68 3 k;*c 60 68 3 k;*c 36 44 3 k;*c 64 44 3 k|pony mane stable
+giraffe|nod|*s k 6 M40 40L38 16M60 40L62 16;*c 38 16 5 br;*c 62 16 5 br;*e 24 40 12 8 y;*e 76 40 12 8 y;*r 28 30 44 50 y 18;*c 37 47 3 k;*c 63 47 3 k;*c 50 38 4 br;*e 50 68 25 15 sk;*c 40 68 3 k;*c 60 68 3 k|safari spots tall
+elephant|wig|*e 23 49 15 25 lb;*e 77 49 15 25 lb;*c 50 46 25 lb;*c 37 47 3 k;*c 63 47 3 k;*p lb M42 56L42 73Q62 98 72 69L64 65Q57 77 57 56|safari trunk ears
+deer|nod|*l M40 40L26 26L27 12M26 26L14 24M60 40L74 26L73 12M74 26L86 24;*e 23 43 13 7 br;*e 77 43 13 7 br;*e 50 56 24 27 sk;*c 37 47 3 k;*c 63 47 3 k;*e 50 62 13 10 w;*c 50 58 4 k;*l M50 62L50 65|antlers stag woodland
+hippo|sink|*c 26 31 12 v;*c 74 31 12 v;*e 50 52 31 29 v;*c 37 47 3 k;*c 63 47 3 k;*r 14 51 72 28 pk 14;*c 29 62 3 k;*c 71 62 3 k;*r 30 72 10 11 w;*r 60 72 10 11 w|river africa hippopotamus
+seal|lift|*e 50 52 31 31 w;*c 37 47 3 k;*c 63 47 3 k;*l M28 56L10 53M28 63L11 66M72 56L90 53M72 63L89 66;*e 50 62 13 10 w;*c 50 58 4 k;*l M50 62L50 65;+c 46 11 7 b|pup arctic sea
+otter|orbit|*c 26 31 12 br;*c 74 31 12 br;*e 50 51 33 30 br;*e 50 61 23 17 sk;*c 37 47 3 k;*c 63 47 3 k;*l M28 56L10 53M28 63L11 66M72 56L90 53M72 63L89 66;*e 50 62 13 10 w;*c 50 58 4 k;*l M50 62L50 65|river sea mammal
+@Wildlife watchers|nature wildlife animal
+toucan|nod|*e 36 53 21 32 dk;*e 46 58 13 24 w;*p y M44 27Q92 20 89 58L44 46Z;*p co M77 34Q90 41 89 58L75 55Z;*c 33 37 6 w|bird beak tropical
+owl|wig|*p br M21 23L40 32L60 32L79 23L76 60Q50 102 24 60Z;*c 36 48 14 w;*c 64 48 14 w;*c 36 47 5 k;*c 64 47 5 k;*p y M44 59L56 59L50 68Z|bird wisdom night
+penguin|slide|*e 50 48 29 36 dk;*e 50 58 22 24 w;*c 40 36 3 w;*c 60 36 3 w;*p o M42 43L58 43L50 51Z;*e 35 81 11 5 o;*e 65 81 11 5 o|bird ice winter
+chick|hop|*l M45 26L37 15M53 28L56 15;*e 50 53 30 29 y;*c 37 47 3 k;*c 63 47 3 k;*p o M40 53L50 48L60 53L50 60Z;p w M18 61L32 71L45 60L59 71L75 60L82 63Q81 86 50 87Q19 86 18 61Z|bird hatch egg chicken
+rooster|shake|*p rd M31 39Q14 15 39 22Q50 4 57 23Q82 16 70 40Z;*e 48 53 26 26 w;*e 66 66 8 12 rd;*p y M62 45L85 52L62 60Z;*c 52 43 4 k|chicken farm bird
+peacock|grow|*c 50 42 35 g;*c 26 40 7 b;*c 50 21 7 b;*c 74 40 7 b;e 50 62 13 22 b;c 50 43 11 b;p y M58 43L70 48L58 51Z;c 50 41 3 w|feathers tail bird display
+flamingo|sway|*l M42 60L42 87M54 61L72 74L53 79;*p pk M12 44Q46 45 60 52C83 26 50 42 56 24C64 5 97 25 75 54Q46 85 12 44Z;*p dk M57 21L44 33L59 32Z;*c 66 24 3 k|pink bird lake
+hummingbird|fly|*p g M13 62L27 57Q59 62 62 36Q77 12 81 40L93 44L78 45Q68 77 13 73L23 67Z;*p t M53 54Q25 56 19 14Q57 28 53 54Z;*c 73 35 3 k|bird wing nectar
+swan|lift|*p w M12 44Q46 62 66 52C90 32 52 28 58 45C29 20 87 2 84 46Q77 94 12 44Z;*p o M55 33L38 44L55 43Z;*l M28 56Q40 77 58 61|lake bird grace
+bat|ring|*p v M33 44L39 26L50 38L61 26L67 44Q86 26 93 47Q78 48 79 65Q60 57 50 80Q40 57 21 65Q22 48 7 47Q14 26 33 44Z;*face 50 49|wings night cave halloween
+butterfly|wig|*p pk M50 48C-2 -18 1 61 26 57C0 90 53 90 50 48Z;*p co M50 48C102 -18 99 61 74 57C100 90 47 90 50 48Z;*r 45 33 10 39 dk;*l M48 34L40 23M52 34L60 23|insect garden wings
+ladybug|slide|*l M38 29L28 16M62 29L72 16;*c 50 33 15 dk;*e 50 56 29 28 co;*l M50 28L50 84;*c 37 45 5 k;*c 65 53 6 k;*c 34 65 6 k;*c 61 70 4 k|beetle insect garden
+dragonfly|orbit|*e 29 35 19 9 lb;*e 71 35 19 9 lb;*e 31 54 16 8 w;*e 69 54 16 8 w;*r 44 26 12 58 g 6;*c 50 24 10 t|insect wings pond
+snail|slide|*p lg M11 75Q73 80 66 47Q81 32 87 48Q94 92 11 75Z;*l M71 45L64 30M80 44L85 27;*c 64 30 4 k;*c 85 27 4 k;*c 39 51 24 o;*l M46 71Q61 45 42 42Q22 43 35 55L42 53|shell slow garden
+spider|sink|l M50 8L50 46;*l M35 42L33 27L21 23M65 42L67 27L79 23M37 50L23 40L13 47M37 56L20 53L10 63M37 62L24 68L23 78M63 50L77 40L87 47M63 56L80 53L90 63M63 62L76 68L77 78;*c 50 55 21 dk;*c 43 54 4 w;*c 57 54 4 w|web arachnid halloween
+turtle|slide|*e 30 66 8 11 lg;*e 59 66 8 11 lg;*c 76 52 13 lg;*c 79 49 3 k;*p g M12 62Q20 5 57 33Q72 44 70 62Z;*l M29 61L35 42L50 42L56 61M35 42L29 32M50 42L55 33|shell slow reptile
+snake|sway|*e 46 73 32 11 g;*p lg M38 75C76 55 17 26 62 19Q86 18 77 40L58 44Q75 77 38 75Z;*c 65 29 3 k;*s rd 3 M76 39L87 46L90 42M87 46L86 52|reptile hiss cobra
+whale|lift|*p b M12 51Q18 19 53 33Q76 56 76 48L69 31L82 39L93 31Q92 76 49 76Q10 76 12 51Z;*c 30 46 4 k;*l M13 56Q20 63 30 59;+s t 5 M39 21Q42 11 54 14M37 21L28 14|ocean blue spout sea
+clownfish|slide|*p o M70 43L89 29L86 71L70 57Q32 86 10 50Q32 14 70 43Z;*p w M40 30Q54 50 40 70L56 67Q66 51 56 33Z;*c 27 47 4 k|fish tropical reef ocean
+jellyfish|lift|*l M25 54Q39 64 25 79M40 56Q54 68 40 85M54 54Q68 64 54 79M69 56Q83 68 69 85;*p pk M18 54Q18 16 50 16Q82 16 82 54Q71 63 61 54Q50 63 39 54Q29 63 18 54Z;*face 50 39|tentacles ocean sea
+octopus|wig|*s k 13 M16 62Q20 80 36 53M32 77L45 55M51 79L51 58M68 77L60 55M84 62Q80 80 64 53;*s v 6 M16 62Q20 80 36 53M32 77L45 55M51 79L51 58M68 77L60 55M84 62Q80 80 64 53;*c 50 41 26 v;*face 50 41|tentacles sea ocean
+crab|tap|l M40 60L20 71M60 60L80 71M40 62L29 79M60 62L71 79M24 39L40 58M76 39L60 58;e 50 56 26 17 co;face 50 50;*p rd M13 23L22 35L32 22Q41 44 23 46Q6 43 13 23Z;*p rd M87 23L78 35L68 22Q59 44 77 46Q94 43 87 23Z|claws beach ocean
+starfish|spin|*star 50 51 40 o;*face 50 46;*c 50 31 3 rd;*c 31 45 3 rd;*c 69 45 3 rd|marine beach sea
+pufferfish|pop|*p y M14 41L20 26L32 28L40 13L51 22L65 14L71 28L84 30L81 44L92 55L77 61L78 74L64 71L50 86L40 76L22 78L23 64L9 54Z;*c 37 44 4 k;*c 63 44 4 k;*e 50 57 9 6 co|sea fish spines
+seahorse|sway|*p y M71 19L65 32L82 40L79 50L60 44C98 95 9 98 29 61Q47 52 42 70Q63 71 35 43L21 48L31 32L25 20L44 23L51 12L55 25Z;*c 52 34 4 k|coral reef ocean
+@Gardens|nature garden plant
+tulip|sway|*s g 6 M50 46L50 87;*p lg M50 75Q19 81 20 57Q45 57 50 75Z;*p pk M26 18L40 29L50 12L60 29L74 18Q76 56 50 56Q24 56 26 18Z|flower blossom spring
+daisy|spin|s g 6 M50 44L50 88;*c 50 22 12 w;*c 71 34 12 w;*c 71 57 12 w;*c 50 67 12 w;*c 29 57 12 w;*c 29 34 12 w;*c 50 44 14 y|petals flower white
+rose|nod|*s g 6 M50 46L50 87;*p lg M50 75Q19 81 20 57Q45 57 50 75Z;*p co M28 42Q17 12 45 18Q74 7 74 35Q73 56 50 56Q33 56 28 42Z;*l M28 30Q60 33 49 53M44 34Q57 21 73 29|flower love romance red
+lotus|rise|e 50 72 37 10 g;*p pk M50 68Q22 42 50 14Q78 42 50 68Z;*p w M50 68Q12 70 13 32Q44 35 50 68Z;*p w M50 68Q88 70 87 32Q56 35 50 68Z|flower pond zen yoga
+dandelion|shake|*s g 6 M50 46L50 87;*p lg M50 75Q19 81 20 57Q45 57 50 75Z;*c 50 36 20 w;*c 50 36 6 y;*rays 50 36 13;+spark 78 22 8 w|seeds wind flower
+cactus|sway|*p g M40 84L40 62Q13 61 19 34L29 34Q28 52 40 47L40 21Q50 6 60 21L60 50Q74 53 73 38L84 38Q86 68 60 65L60 84Z;*face 50 34|desert succulent
+bonsai|grow|p co M22 70L78 70L70 85L30 85Z;*s k 16 M42 68L58 46L38 32;*s br 9 M42 68L58 46L38 32;*cloud 35 46 .58 g;*cloud 65 34 .68 lg;*cloud 44 25 .59 g|tree japan miniature
+pine-tree|sway|r 44 59 12 30 br;*p g M50 8L73 41L63 41L84 71L16 71L37 41L27 41Z;*l M37 42L53 42|forest evergreen spruce
+oak-tree|grow|r 44 50 12 37 br;*c 32 47 20 g;*c 68 47 20 g;*c 50 34 23 lg;*l M50 66L50 40M50 54L39 49M50 55L63 43|forest woodland tree
+palm-tree|sway|*p br M35 88Q53 58 45 36L57 34Q67 68 51 88Z;*p g M50 36Q30 36 15 53Q13 30 33 26L21 18Q39 9 50 26Q71 7 79 21L66 26Q88 29 87 53Q72 37 50 36Z;*c 54 41 8 br|tropical beach coconut
+bamboo|rise|*r 35 13 14 74 lg;*r 51 36 14 51 g;*l M36 37L48 37M36 64L48 64M51 58L65 58;*p g M35 58Q12 55 15 34Q36 39 35 58ZM49 31Q56 9 76 16Q70 36 49 31Z|cane asia grass
+mushroom|hop|*p w M42 40L30 78Q50 92 70 78L58 40Z;*p rd M13 52Q15 16 50 16Q85 16 87 52Z;*c 36 37 7 w;*c 64 41 5 w;*c 56 26 4 w;*face 50 65|toadstool fungus forest
+acorn|ring|*p o M26 39Q27 75 50 85Q73 75 74 39Z;*l M48 30Q44 12 59 13;*r 19 27 62 19 br 9;*s w 4 M38 55L43 65|oak nut seed autumn
+maple-leaf|wig|*p co M46 70L19 72L25 61L9 45L24 45L28 30L42 44L34 20L44 24L50 9L56 24L66 20L58 44L72 30L76 45L91 45L75 61L81 72L54 70Z;*l M50 51L50 90|autumn fall canada
+clover|spin|*heart 50 32 .85 g;*p lg M49 50Q16 21 14 44Q14 50 22 52Q10 63 22 68Q36 72 49 50Z;*p lg M51 50Q84 21 86 44Q86 50 78 52Q90 63 78 68Q64 72 51 50Z;*p g M50 51Q16 84 41 86L50 79L59 86Q84 84 50 51Z|luck shamrock leaf
+fern|grow|*l M23 84L74 19;*p lg M38 65Q13 56 23 32Q46 39 38 65ZM38 65Q55 50 76 68Q55 84 38 65ZM54 44Q32 37 45 15Q64 23 54 44ZM54 44Q71 30 86 46Q71 61 54 44Z|frond leaf forest
+@Sky watchers|nature sky weather
+rainbow|rise|*s k 34 M24 67C24 10 76 10 76 67;*s co 27 M24 67C24 10 76 10 76 67;*s y 18 M24 67C24 10 76 10 76 67;*s t 8 M24 67C24 10 76 10 76 67;cloud 24 72 .5 w;cloud 76 72 .5 w|colors sky hope
+sunshine|spin|*rays 50 50 31;*c 50 50 24 y;*face 50 46|sun sunny summer light
+thunderstorm|blink|*bolt 48 62 1.3 y;cloud 50 39 .98 gr|storm lightning electric rain
+downpour|sink|*s b 6 M31 55L23 73M54 55L46 73M77 55L69 73;cloud 50 39 1 w|rain drops wet shower
+snowflake|spin|*s k 10 M50 13L50 87M18 31L82 69M18 69L82 31;*s lb 5 M50 13L50 87M18 31L82 69M18 69L82 31;*l M39 18L50 29L61 18M39 82L50 71L61 82M18 44L32 39L31 24M82 44L68 39L69 24M18 56L32 61L31 76M82 56L68 61L69 76|ice winter frost
+tornado|shake|*r 13 20 74 15 gr 7;*r 22 36 58 13 w 6;*r 31 50 44 13 gr 6;*p w M40 64L69 64L54 83Z|wind storm cyclone
+crescent-moon|sway|*p y M67 15C2 4 2 96 79 79Q27 52 67 15Z;*star 71 40 13 w|night sleep lunar
+comet|fly|*p o M37 33L87 12L68 55Q59 85 33 80Z;*c 39 58 24 y;*c 32 48 6 o;*c 47 64 5 o|space meteor shooting star
+sunrise|lift|*c 50 53 23 o;*rays 50 53 29;s k 5 M9 60L91 60;r 18 62 64 12 lb;s b 5 M36 82L64 82|dawn morning horizon
+@Fresh fruit|food fruit produce
+watermelon|wig|*p g M11 34L89 34Q82 84 50 84Q18 84 11 34Z;*p rd M20 34L80 34Q73 74 50 74Q27 74 20 34Z;*c 35 46 3 k;*c 50 57 3 k;*c 65 46 3 k|melon summer slice
+banana|sway|*p y M16 64Q72 70 63 18L76 15Q91 86 23 79Z;*l M65 25L76 23M37 73Q62 71 70 50|yellow tropical
+pear|hop|*l M48 32Q53 18 42 13;*p lg M34 35Q50 11 66 35C62 50 85 48 78 71Q50 99 22 71C15 48 38 50 34 35Z;*p g M50 26Q57 8 77 17Q71 33 50 26Z;*face 50 58|orchard green
+cherries|ring|*l M28 60Q48 36 50 16L69 61;*p g M50 26Q57 8 77 17Q71 33 50 26Z;*c 32 64 18 rd;*c 68 64 18 co;*s w 4 M25 59L28 56M61 59L64 56|cherry pair summer
+strawberry|hop|*p rd M50 85C-5 54 17 10 50 32C83 10 105 54 50 85Z;*p g M50 26L37 12L37 23L25 31L45 31L50 40L55 31L75 31L63 23L63 12Z;*c 34 45 3 y;*c 50 57 3 y;*c 66 45 3 y;*c 50 70 3 y|berry red sweet
+grapes|ring|*l M45 28L57 12;*p g M50 26Q57 8 77 17Q71 33 50 26Z;*c 50 74 11 v;*c 39 55 12 v;*c 61 55 12 v;*c 26 36 11 v;*c 50 36 13 v;*c 74 36 11 v|vine bunch purple
+peach|pulse|*p pk M50 31C8 3 -2 69 50 85C102 69 92 3 50 31Z;*l M50 32Q68 50 52 68;*p g M50 26Q57 8 77 17Q71 33 50 26Z|orchard summer
+lemon|shake|*p y M16 51Q16 22 63 24Q86 11 82 37Q83 68 41 74Q13 89 16 62Z;*s w 5 M29 48Q35 35 50 36;*p g M50 26Q57 8 77 17Q71 33 50 26Z|citrus sour yellow
+orange-slice|spin|*c 50 50 36 o;*c 50 50 28 y;*s w 4 M50 23L50 77M23 50L77 50M31 31L69 69M31 69L69 31;*c 50 50 5 w|citrus juice vitamin
+pineapple|wig|*p g M41 39L23 14L43 24L50 6L57 24L77 14L59 39Z;*r 26 30 48 58 y 21;*l M30 48L61 83M40 34L70 68M70 48L39 83M60 34L30 68|tropical spikes
+kiwi|spin|*e 50 50 36 31 br;*e 50 50 29 25 lg;*e 50 50 11 9 w;*c 32 42 3 k;*c 50 34 3 k;*c 68 42 3 k;*c 32 58 3 k;*c 50 66 3 k;*c 68 58 3 k|green seeds tropical
+avocado|nod|*p g M35 25Q50 3 65 25C68 44 87 49 76 72Q50 97 24 72C13 49 32 44 35 25Z;*e 50 56 21 24 lg;*c 50 60 14 br;*s w 4 M44 54L47 53|pit guacamole green
+coconut|wig|*p br M13 49Q19 89 53 84Q83 81 86 43Z;*e 50 44 36 19 w;*e 50 44 24 10 lb;*s k 4 M45 44L57 17L71 17|tropical shell milk
+mango|slide|*p o M28 51Q12 14 57 17Q91 28 74 62Q54 93 23 76Q34 69 28 51Z;*p g M50 26Q57 8 77 17Q71 33 50 26Z;*s y 7 M63 42Q68 62 48 69|tropical juicy
+blueberries|hop|*c 50 38 22 b;*c 33 63 20 lb;*c 67 63 20 b;*star 50 28 8 dk;*star 30 58 7 dk;*star 71 58 7 dk|berry cluster blue
+pomegranate|pop|*p co M37 29L32 14L46 21L55 11L66 25Q101 54 66 81Q24 96 17 55Q17 36 37 29Z;*e 50 55 26 22 w;*c 40 47 7 rd;*c 59 47 7 rd;*c 49 65 7 rd|red seeds
+dragon-fruit|wig|*p pk M18 38L11 19L36 24L48 7L59 25L83 14L79 37Q99 73 60 82Q12 91 18 38Z;*e 50 54 25 22 w;*c 39 44 2 k;*c 58 48 2 k;*c 46 59 2 k;*c 61 65 2 k|pitaya tropical
+fig|sway|*p v M47 11L57 11C48 39 95 39 74 74Q50 97 26 74C5 39 52 39 47 11Z;*p pk M50 32C34 50 17 69 50 75C83 69 66 50 50 32Z;*c 48 52 3 w;*c 57 61 3 w;*c 42 63 3 w|purple mediterranean
+raspberry|pulse|*p g M50 26Q57 8 77 17Q71 33 50 26Z;*c 50 70 12 co;*c 39 56 13 rd;*c 61 56 13 rd;*c 29 39 12 co;*c 50 39 13 co;*c 71 39 12 co|berry pink
+papaya|ring|*e 50 50 30 38 g;*e 50 50 24 32 o;*e 50 50 12 20 br;*c 45 43 3 k;*c 55 49 3 k;*c 48 57 3 k|orange tropical seeds
+@Vegetable gardens|food vegetable produce
+carrot|nod|*p o M20 80L40 27Q75 16 75 55L20 85Z;*p g M60 31L57 12L68 20L80 12L77 27L91 31L73 42Z;*l M37 40L48 46M30 61L39 65|root orange
+broccoli|grow|*p lg M41 84L38 57L23 40L75 40L62 57L59 84Z;*c 30 41 16 g;*c 70 41 16 g;*c 50 30 18 g;*c 49 47 13 g|greens vegetable stalk
+eggplant|sway|*p v M48 34Q69 12 79 42Q75 78 31 83Q5 73 22 56Q48 58 48 34Z;*p g M48 35L41 29L57 24L65 14L71 25L84 29L74 44L65 34L57 42Z|aubergine purple
+corn|shake|*e 50 46 20 34 y;*l M43 20L43 65M57 20L57 65M34 30L66 30M31 43L69 43M34 56L66 56;*p g M50 88Q20 81 15 38Q48 61 50 88Q53 60 85 38Q80 82 50 88Z|maize cob harvest
+tomato|hop|*e 50 55 35 28 rd;*p g M50 28L44 14L40 27L21 33L42 35L50 45L58 35L79 33L60 27L57 14Z;*s w 5 M28 54L32 47|red salad
+chili|wig|*p rd M12 67Q53 59 52 32Q72 18 81 38Q65 89 12 67Z;*p g M52 34L56 22L74 18L80 11L81 24L85 42L70 32L65 40Z|pepper hot spice
+bell-pepper|pop|*l M50 35L49 17L60 12;*p g M50 30C4 10 14 91 39 79Q50 88 61 79C86 91 96 10 50 30Z;*l M39 79Q31 54 39 41M61 79Q69 54 61 41|capsicum green
+pumpkin|hop|*r 43 15 14 25 g;*e 34 56 23 26 o;*e 66 56 23 26 o;*e 50 55 15 28 y|squash autumn harvest
+garlic|nod|*p w M46 14L54 14Q54 33 74 39Q97 73 58 80L42 80Q3 73 26 39Q46 33 46 14Z;*l M43 36Q21 60 43 80M57 36Q79 60 57 80|bulb clove spice
+onion|ring|*p v M39 14L61 14Q58 27 72 37Q96 78 50 81Q4 78 28 37Q42 27 39 14Z;*s pk 5 M46 30Q22 60 46 74M54 30Q78 60 54 74|purple root
+potato|flip|*p sk M15 50Q17 15 49 26Q91 19 83 63Q81 84 51 74Q13 94 15 50Z;*c 37 42 4 br;*c 65 55 4 br;*c 32 67 3 br;*face 50 52|spud starch root
+radish|lift|*p g M49 38Q12 16 30 14Q43 10 50 26Q69 0 75 21Q73 33 49 38Z;*p co M50 86Q54 74 34 71C-4 38 57 15 75 43Q86 63 50 86Z;*s w 5 M32 52L38 45|root garden pink
+peas|slide|*p g M10 46Q64 65 85 22Q95 76 35 77Z;*c 30 52 10 lg;*c 50 50 10 lg;*c 69 43 10 lg|pod green beans
+cucumber|wig|*r 35 11 30 77 g 15;*s lg 4 M43 25L43 70;*c 56 34 3 lg;*c 57 53 3 lg;*c 55 71 3 lg|pickle salad green
+cabbage|grow|*c 50 49 30 lg;*p g M52 81Q8 87 14 34Q53 37 52 81Z;*p lg M38 79Q43 44 85 33Q91 84 38 79Z;*l M54 70L70 53M40 67L27 50|lettuce salad leaf
+asparagus|sway|*r 43 32 14 57 lg;*p g M50 9Q85 57 50 53Q15 57 50 9Z;*l M38 30L50 40L62 30M44 60L56 68|stem stalk green
+beetroot|sink|*p g M48 42Q7 34 23 13Q48 10 48 42Q48 10 78 13Q90 34 48 42Z;*p v M50 88Q38 72 26 65Q6 35 50 35Q94 35 74 65Z;*s pk 5 M36 47L44 45|beet purple root
+leek|sway|*p g M43 48L22 23L36 15L46 30L45 10L60 10L58 32L68 18L79 28L58 48Z;*r 39 42 22 43 w 8|scallion onion green
+artichoke|rise|r 44 54 12 33 g;*p g M50 69Q18 45 50 11Q82 45 50 69Z;*p lg M50 69Q11 69 19 27Q48 34 50 69Q52 34 81 27Q89 69 50 69Z;*p g M50 69Q32 61 50 42Q68 61 50 69Z|bud heart green
+peanut|shake|*p sk M17 59Q22 46 40 43Q53 10 76 20Q95 44 60 55Q52 88 26 80Q12 74 17 59Z;*l M55 28L70 42M48 37L61 49M29 56L43 70M28 66L35 73|shell nut snack
+@Lunch|food meal lunch
+taco|hop|*p y M12 66Q14 20 47 20Q80 20 85 66Z;*cloud 47 50 .95 g;*c 26 49 9 rd;*c 59 37 8 rd;*p y M14 76Q21 39 54 39Q84 39 89 76Z;*c 43 56 3 o;*c 34 66 3 o;*c 71 65 3 o|mexican tortilla
+burrito|sway|*c 41 29 13 g;*c 62 32 15 co;*c 53 24 11 y;*p sk M23 29L77 46L67 85L36 85Z;*p w M77 35L27 51L36 85L67 85Z;*l M38 72L67 62|wrap mexican tortilla
+hot-dog|slide|*r 10 29 80 38 sk 17;*r 8 38 84 23 co 11;*s y 5 M22 48Q30 38 40 48T58 48T76 48;*r 13 54 74 20 sk 9|sausage mustard bun
+fries|shake|*r 23 22 12 43 y;*r 38 14 12 45 y;*r 53 20 12 43 y;*r 68 27 12 43 y;p co M17 41Q50 55 83 41L74 83L26 83Z;star 50 65 11 y|potato french fast
+sandwich|lift|p sk M10 52L90 52L40 82Z;p g M13 49L84 47L56 66L41 58L27 63Z;p co M15 42L88 43L46 58Z;*p w M12 39L88 39L43 14Z;*l M23 33L72 33|toast cheese deli
+pretzel|wig|*s k 17 M23 70C94 34 68 12 53 36C21 104 3 34 32 29C53 24 40 56 77 70;*s br 10 M23 70C94 34 68 12 53 36C21 104 3 34 32 29C53 24 40 56 77 70;*c 29 30 3 w;*c 58 38 3 w;*c 48 59 3 w|bakery salt bread
+drumstick|ring|*p w M31 60L11 66Q7 80 20 77Q20 91 33 85L41 66Z;*p br M28 54Q31 5 69 20Q101 48 52 72L41 73Z;*s sk 6 M45 38L55 30|roast chicken meat
+steak|pulse|*p rd M16 36Q41 7 76 29Q99 58 70 66L37 79Q4 86 16 36Z;*c 66 45 10 w;*s br 5 M25 43L41 62M37 33L51 51|beef grill meat
+fried-egg|hop|*p w M14 50Q10 24 41 26Q71 5 79 41Q99 80 54 76Q10 93 14 50Z;*c 50 52 18 y;*c 44 45 4 w|breakfast yolk
+omelette|flip|*p y M14 43Q29 19 80 29Q99 65 49 75Q15 81 14 43Z;*l M14 44Q46 60 81 30;*c 43 40 4 g;*c 35 64 4 rd;*c 58 58 4 g|eggs breakfast
+bacon|wig|*p co M13 48Q24 22 49 38Q68 48 81 28L89 53Q77 72 52 65Q37 52 23 73Z;*s sk 6 M21 55Q36 39 50 51Q70 62 82 44|pork breakfast
+cheese|hop|*p y M15 46L65 22L83 43L83 77L15 77Z;*l M15 46L83 43;*c 32 59 7 o;*c 63 65 6 o;*c 60 34 3 o|dairy wedge cheddar
+butter|slide|e 50 68 40 12 w;*r 18 36 64 31 y 6;*p sk M19 38L33 24L77 24L81 38Z;*l M64 38L64 67|dairy spread
+sushi|wig|*r 16 46 68 29 w 14;*r 11 28 78 27 co 12;*s w 4 M31 31L22 48M73 33L64 50;*r 42 27 16 49 dk|salmon rice japan
+onigiri|hop|*p w M12 67Q8 52 41 20Q50 10 59 20Q92 52 88 67Q85 79 50 79Q15 79 12 67Z;*r 36 53 28 26 dk;*face 50 36|rice ball japan seaweed
+dumpling|lift|*p w M10 60Q18 19 50 25Q82 19 90 60Q50 88 10 60Z;*l M25 34L32 46M41 25L44 39M59 25L56 39M75 34L68 46;*face 50 53|gyoza dimsum steam
+noodles|lift|*s y 6 M38 64L38 30M49 64L49 30M60 64L60 30;*l M28 24L86 13M28 34L88 29;p co M11 52L89 52Q82 84 50 84Q18 84 11 52Z;s w 4 M22 62L78 62|ramen chopsticks bowl
+pasta|wig|*p y M36 40L16 25L12 36L17 50L12 63L16 75L43 58L57 58L84 75L88 63L83 50L88 36L84 25L64 40Z;*r 42 36 16 28 o;*l M26 50L40 50M60 50L74 50|bowtie farfalle italian
+bagel|spin|*e 50 50 36 31 sk;*e 50 50 13 10 w;*l M23 48L27 44M40 31L44 33M64 34L68 31M67 64L73 61M40 67L36 65|sesame bakery bread
+croissant|nod|*p o M10 67Q17 29 50 32Q84 29 90 67L61 56L39 56Z;*p y M22 40Q50 13 78 40L64 63L36 63Z;*p sk M35 26Q50 18 65 26L57 62L43 62Z|pastry french bakery
+baguette|sway|*p sk M15 74Q9 55 61 19Q86 5 84 31Q59 79 30 83Q16 84 15 74Z;*l M29 48L37 58M42 35L51 45M57 24L65 34|french bread bakery
+pancakes|sink|e 50 75 40 10 w;*r 19 57 62 14 sk 7;*r 19 42 62 14 y 7;*r 19 27 62 14 sk 7;*p br M24 26Q47 15 74 26L67 38L60 35L56 53L46 53L41 35L30 40Z;*r 40 16 20 11 y|syrup breakfast stack
+waffle|flip|*r 19 19 62 62 y 10;*l M35 23L35 77M50 23L50 77M65 23L65 77M23 35L77 35M23 50L77 50M23 65L77 65;*r 38 29 23 19 w|belgian breakfast
+toast|hop|*p sk M24 78L23 46Q4 39 22 25Q50 11 78 25Q96 39 77 46L76 78Z;*r 32 34 36 35 y 7;*face 50 47|bread breakfast slice
+kebab|tap|*l M14 86L84 16;*r 53 19 25 25 co 7;*r 35 36 25 25 g 7;*r 19 53 25 25 br 7;*l M28 65L34 71M62 30L68 36|grill skewer barbecue
+popcorn|hop|*cloud 50 38 .96 w;*c 33 34 10 y;*c 55 24 11 w;*c 67 36 10 y;p rd M16 43L84 43L73 86L27 86Z;s w 8 M34 49L39 80M50 49L50 80M66 49L61 80|movie cinema snack
+shrimp|wig|*p co M33 67Q-2 28 46 19Q94 11 81 65L61 65Q63 31 39 47Q30 50 43 62L53 79L30 82Z;*l M26 32L39 43M48 20L47 42M67 24L56 44;*c 70 52 3 k|prawn seafood
+salt-shaker|shake|*p w M32 31L68 31L77 80L23 80Z;*r 30 16 40 18 gr 7;*c 42 25 3 k;*c 57 25 3 k;*s lb 6 M35 68L64 68|spice seasoning
+honey-jar|sway|*r 23 28 54 54 y 17;*r 28 16 44 13 br;*p o M26 38L74 38L69 51L58 43L54 61L44 61L40 44L30 50Z|sweet bee syrup
+jam-jar|wig|*r 24 22 52 61 rd 11;*r 19 17 62 15 w;*l M30 19L30 29M44 19L44 29M58 19L58 29M72 19L72 29;*r 29 41 42 32 w;*heart 50 57 .55 pk|preserve berry spread
+@Sweet treats|food sweet dessert
+donut|spin|*c 50 50 35 br;*p pk M17 46Q21 15 50 15Q84 16 84 54Q74 73 66 58Q59 87 44 66Q32 78 28 59Q15 63 17 46Z;*c 50 50 12 w;*s w 4 M31 39L36 35M58 25L60 30M67 47L73 50M38 60L34 56|doughnut icing sprinkles
+cookie|hop|*p sk M79 62Q64 100 24 74Q-5 41 35 18Q51 11 63 20Q49 36 70 40Q56 55 79 62Z;*c 34 39 5 br;*c 45 67 6 br;*c 28 57 4 br;*c 52 50 4 br|biscuit chocolate bite
+chocolate-bar|slide|*r 26 12 48 73 br;*l M50 13L50 62M26 30L74 30M26 47L74 47;*p co M22 40L42 52L77 41L77 85L22 85Z;*star 50 67 12 y|candy cocoa wrapper
+candy|wig|*p pk M13 30L46 50L13 70L19 52ZM87 30L54 50L87 70L81 52Z;*c 50 50 23 v;*s w 5 M35 54L50 35M49 65L63 47|sweet wrapper bonbon
+lollipop|spin|s k 7 M50 42L50 89;*c 50 40 28 co;*s w 6 M50 40Q64 31 63 45Q60 60 42 54Q22 45 40 26Q58 13 73 36|candy swirl
+popsicle|sway|*r 44 59 12 31 sk 6;*r 27 12 46 58 pk 18;*s w 6 M40 29L40 52M58 29L58 52|frozen ice lolly summer
+macaron|pop|*r 20 41 60 19 w 8;*r 16 27 68 20 pk 10;*r 16 55 68 20 pk 10;*s w 4 M31 36L40 36|french almond pastry
+pie|lift|p sk M14 46L86 46L71 76L29 76Z;e 50 45 37 10 co;*p y M12 42Q22 19 50 23Q78 19 88 42Z;*l M38 29L35 35M51 27L48 33M64 29L61 35|crust baked fruit
+pudding|wig|e 50 71 39 10 w;*p y M31 24L69 24L80 68Q50 78 20 68Z;*p br M31 24Q50 17 69 24L72 39L61 36L56 49L45 40L28 38Z|flan caramel custard
+cake-slice|nod|*p y M16 43L84 34L84 73L16 73Z;*s pk 8 M21 58L78 54;*p w M16 43L58 19L84 34L84 44L16 51Z;*c 55 23 10 rd|pastry cherry layer
+muffin|hop|*p sk M20 44L80 44L70 80L30 80Z;*l M40 53L42 72M60 53L58 72;*cloud 50 37 1 br;*c 33 37 4 k;*c 56 24 4 k;*c 65 39 4 k|chocolate pastry bakery
+cinnamon-roll|spin|*c 50 50 35 sk;*s br 6 M48 48Q40 59 56 59Q72 49 56 36Q32 24 27 51Q29 84 66 72Q88 60 71 30|bun pastry spice
+marshmallow|sway|*l M20 84L70 37;*r 28 19 48 49 w 14;*e 52 28 23 9 w;*face 52 47|campfire soft candy
+cotton-candy|wig|*p w M35 45L65 45L50 90Z;*c 35 44 18 pk;*c 65 44 18 pk;*c 50 28 19 pk;*c 50 50 18 pk;*face 50 41|fair carnival fluffy
+fortune-cookie|shake|r 39 50 50 15 w;l M67 57L80 57;*p y M12 56Q24 4 72 26Q91 47 61 76L45 51L25 76Z;*l M46 51Q38 22 17 43|luck message
+@Drinks|food drink beverage
+bubble-tea|shake|*l M54 41L68 10;*p sk M20 32L80 32L71 85L29 85Z;*r 16 26 68 13 pk 6;*c 39 73 5 dk;*c 61 73 5 dk;*c 50 64 5 dk;*c 36 56 5 dk;*c 65 54 5 dk|boba milk tapioca
+lemonade|sway|*l M46 68L64 14L75 14;*p y M20 36L80 36L70 84L30 84Z;*c 28 32 15 y;*l M18 24L38 40M21 42L36 21;*r 46 52 16 14 w|juice summer citrus
+milk-carton|hop|*p w M24 36L36 16L66 16L76 36L76 84L24 84Z;*l M24 36L76 36M61 36L61 84M61 36L66 16;*p lb M43 45Q19 70 43 73Q67 70 43 45Z|dairy breakfast
+espresso|tap|e 50 72 39 9 w;*e 75 47 13 12 sk;*p w M15 33L72 33Q70 69 45 69Q18 69 15 33Z;*e 44 33 29 9 br|coffee shot cup
+matcha|wig|p w M13 45L87 45Q79 80 50 80Q21 80 13 45Z;e 50 45 37 12 lg;*p sk M33 44L53 24L64 30L61 49Z;*r 52 12 14 19 sk;*l M41 46L51 34M52 47L57 36|green tea whisk
+teapot|nod|*e 73 48 17 21 w;*p co M28 35L15 28L8 32L22 59Q38 91 69 70Q83 56 68 35Z;*r 28 25 42 11 w 5;*c 49 19 6 co;*heart 49 53 .57 w|kettle tea pour
+juice-box|shake|*l M48 33L48 14L72 14;*r 24 27 52 57 y;*l M26 37L74 37;*c 50 58 16 o;*p g M50 44Q53 32 65 37Q64 45 50 44Z|orange straw fruit
+water-bottle|sway|*r 36 12 28 14 b;*p lb M36 26L64 26L73 41L73 84L27 84L27 41Z;*r 26 43 48 28 w;*p t M50 48Q36 65 50 66Q64 65 50 48Z|hydration fitness
+soda-can|pulse|*r 25 17 50 66 co 12;*r 26 14 48 10 gr;*r 26 76 48 10 gr;*bolt 50 50 .95 y;+c 65 10 3 lb|energy fizzy pop
+milkshake|wig|*l M54 43L71 12;*p pk M20 35L80 35L63 75L37 75Z;*cloud 50 32 .79 w;*c 46 17 9 rd;*r 34 77 32 8 w|strawberry cream straw
+hot-chocolate|lift|e 76 53 13 14 co;r 17 34 55 45 co 12;e 44 35 27 9 br;heart 44 59 .62 w;*s w 6 M36 30Q45 21 36 12M53 30Q62 21 53 12|cocoa steam mug
+green-tea|sway|*p lg M15 31L85 31Q79 78 50 78Q21 78 15 31Z;*e 50 31 35 10 g;*l M63 32L72 50L75 55;*r 65 52 17 19 y|herbal bag cup
+wine-glass|wig|*l M50 54L50 83M32 84L68 84;*p w M27 17L73 17Q89 61 50 61Q11 61 27 17Z;*p v M24 35L76 35Q75 61 50 61Q25 61 24 35Z|grape red dinner
+beer-mug|shake|*r 53 34 34 34 y 12;*r 18 28 51 54 y 10;*s w 5 M33 45L33 69M52 45L52 69;*cloud 43 28 .8 w|foam brew cheers
+smoothie|pop|*l M44 39L30 13;*p v M19 38L81 38L68 86L32 86Z;*e 50 36 30 10 pk;*c 53 27 9 b;*c 67 31 8 rd;*face 50 55|fruit berry blend

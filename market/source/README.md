@@ -32,7 +32,7 @@ How each market icon is drawn and moved, so anyone can change one and rebuild it
 
 | Icons | Drawing and motion code | Rebuild |
 |---|---|---|
-| 576 set icons | `engine.py`, `sets/*.txt`, `descriptions.txt` | `engine.py build [DIR]` |
+| 1,101 set icons | `engine.py`, `sets/*.txt`, `descriptions.txt` | `engine.py build [DIR]` |
 | 19 letter icons | `letters.py` (uses `icons/_kit.py`) | `letters.py [DIR]` |
 | server-care | `server_care.py`, `server-care.svg` | `server_care.py [DIR]` |
 | 20 other icons | `icons/NAME/` or `samples/NAME/` at the top of the repository | see there |
