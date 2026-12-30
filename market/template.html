@@ -43,6 +43,8 @@ h2{font-size:22px;line-height:1.2;margin:0 0 6px}
 .sticker:nth-child(2){left:29%;top:2%;width:19%;transform:rotate(11deg)}
 .sticker:nth-child(3){left:46%;top:30%;width:26%;transform:rotate(-6deg)}
 .sticker:nth-child(4){left:76%;top:8%;width:21%;transform:rotate(14deg)}
+.demos{display:flex;flex-wrap:wrap;gap:0 20px}
+@media(max-width:610px){.demos{justify-content:center;column-gap:12px}}
 .demo{color:var(--blue);font-size:clamp(13px,1.4vw,16px);margin-top:4px}
 #examples:not(:target){display:none}
 #examples{padding:10px 0 22px;scroll-margin-top:8px}
@@ -282,7 +284,10 @@ html:not(.motion) :is(#topics button,.featured,.search>svg),html:not(.motion) ar
 <div>
 <h1>Icons that <span>hop.<svg viewBox="0 0 180 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13Q85 -3 175 8Q147 7 110 17" fill="none" stroke="#ffca31" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></h1>
 <p><strong><!--TOTAL--> free animated icons</strong> for bots, channels and apps.<br> Find your industry or pick one of <!--MASCOT_COUNT--> unofficial AI mascots.</p>
-<a class="link demo" href="#examples">See the OpenBot notification bar ↓</a>
+<div class="demos">
+<a class="link demo" href="mascots/">Notification mascots ↗</a>
+<a class="link demo" href="#examples">OpenBot examples ↓</a>
+</div>
 </div>
 <div class="stage" aria-hidden="true">
 <img class="sticker" alt="" src="../market/stills/claude-fox.webp">

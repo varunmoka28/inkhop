@@ -7,6 +7,19 @@ A free, open collection of moving icons for OpenBot and any app that shows an an
 - **Industries:** [industries.json](industries.json) maps each icon name to one or more industry keys. For example, `pollinator` belongs to both `farming` and `climate`.
 - **Still avatars:** choose PNG in the gallery and select **GitHub**, or use `avatars/NAME.png`. The build exports the first frame of each icon. See [Grok Bot setup](../docs/GUIDE.md#set-a-grok-bot-avatar).
 
+## Notification mascots
+
+[The notification gallery](mascots/) is separate from the icon catalogue. It previews the [mascots-v1.0.0 artwork release](https://github.com/varunmoka28/inkhop/releases/tag/mascots-v1.0.0). It does not configure OpenBot.
+
+To preview it locally, save `inkhop-mascots.zip` from the release. From the repository root, run:
+
+```sh
+python3 market/mascots/prepare.py /path/to/inkhop-mascots.zip
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Open <http://127.0.0.1:8000/market/mascots/>. The script checks the archive digest before extracting the artwork. Serve `market/mascots/` including the generated `pack/` directory. Do not commit the extracted files.
+
 ## Search and source
 
 The page searches by keyword and by meaning. The meaning search is a ready table of word to icons, [semantic.json](semantic.json), made by `semantic.py` with the free model all-MiniLM-L6-v2 (Apache-2.0). No model runs in the browser. How the icons are drawn and moved: [source/](source/README.md).
