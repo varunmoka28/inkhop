@@ -10,4 +10,6 @@
 - Feed cards show the whole question and its terms. Two questions without a number that differ only in
   their terms get separate cards. A dismissed card without a number that carries terms may show once more.
 - A moving path no longer glues two numbers together when a sign or dot separated them, as in `10-5`.
-- The Mac card window source declares the watcher process number so that it can be built. Not yet built on a Mac.
+- The Mac card window source declares the watcher process number so that it can be built.
+- The Mac cards should no longer take the keyboard when they start, and after a message window that does
+  not open OpenBot the keyboard should go back to the app before. This repair has not been tried on a Mac.

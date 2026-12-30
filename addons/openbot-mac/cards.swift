@@ -22,6 +22,12 @@ func safeURL(_ link: String) -> URL? {
     return URL(string: link)
 }
 
+// A message window takes the keyboard. Hiding hands it to the app before; the cards come back without it.
+func giveKeyboardBack() {
+    NSApp.hide(nil)
+    NSApp.unhideWithoutActivation()
+}
+
 func notice(_ detail: String) {
     DispatchQueue.main.async {
         let alert = NSAlert()
@@ -30,6 +36,7 @@ func notice(_ detail: String) {
         alert.window.level = .floating
         NSApp.activate(ignoringOtherApps: true)
         alert.runModal()
+        giveKeyboardBack()
     }
 }
 
@@ -71,7 +78,7 @@ func follow(_ card: Card) {
     alert.addButton(withTitle: "Cancel")
     alert.window.level = .floating
     NSApp.activate(ignoringOtherApps: true)
-    if alert.runModal() == .alertFirstButtonReturn { open(link, in: openBot) }
+    if alert.runModal() == .alertFirstButtonReturn { open(link, in: openBot) } else { giveKeyboardBack() }
 }
 
 // MARK: - Dismissed reminders
@@ -165,22 +172,8 @@ final class CardView: NSView {
 final class Flipped: NSView { override var isFlipped: Bool { true } }
 
 let app = NSApplication.shared
-app.setActivationPolicy(.accessory)
-let panel = NSPanel(contentRect: NSRect(x: 0, y: 0, width: width, height: height),
-                    styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
-panel.isOpaque = false
-panel.backgroundColor = .clear
-panel.level = .floating
-panel.hidesOnDeactivate = false
-panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
-let scroll = NSScrollView(frame: panel.contentLayoutRect)
-scroll.drawsBackground = false
-scroll.hasVerticalScroller = true
-scroll.scrollerStyle = .overlay
+var panel: NSPanel! // made once the start is over
 let stack = Flipped()
-scroll.documentView = stack
-panel.contentView = scroll
-
 var shown = [Card]()
 
 func refresh() {
@@ -205,8 +198,32 @@ func refresh() {
     panel.orderFrontRegardless()
 }
 
-refresh()
-Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { _ in
-    if NSApp.modalWindow == nil && NSEvent.pressedMouseButtons == 0 { refresh() }
+func start() {
+    app.setActivationPolicy(.accessory)
+    panel = NSPanel(contentRect: NSRect(x: 0, y: 0, width: width, height: height),
+                    styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
+    panel.isOpaque = false
+    panel.backgroundColor = .clear
+    panel.level = .floating
+    panel.hidesOnDeactivate = false
+    panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
+    let scroll = NSScrollView(frame: panel.contentLayoutRect)
+    scroll.drawsBackground = false
+    scroll.hasVerticalScroller = true
+    scroll.scrollerStyle = .overlay
+    scroll.documentView = stack
+    panel.contentView = scroll
+    refresh()
+    Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { _ in
+        if NSApp.modalWindow == nil && NSEvent.pressedMouseButtons == 0 { refresh() }
+    }
 }
+
+// app.run() activates the app while it starts. A bare program may not be activated, so it stays one
+// until the start is over and only then gets its window, so that the cards do not take the keyboard.
+final class Starter: NSObject, NSApplicationDelegate {
+    func applicationDidFinishLaunching(_ notification: Notification) { start() }
+}
+let starter = Starter() // the app holds its delegate weakly
+app.delegate = starter
 app.run()

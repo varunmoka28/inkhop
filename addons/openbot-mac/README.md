@@ -4,7 +4,7 @@ When an agent or channel asks you something, your Mac chimes once, says who is a
 
 A **Completed** card shows a finished job in silence. Completion cards are part of release 0.3.0. The setup below uses `main`.
 
-This add-on is optional. Installing Inkhop does not turn it on, and nothing makes a sound until you start it. It has not yet been checked on a real Mac.
+This add-on is optional. Installing Inkhop does not turn it on, and nothing makes a sound until you start it. The card window has had only a partial, silent try on a real Mac: the cards showed and the cross worked. Sound, clicking a card and the watcher have not been tried there. The later repair that stops the cards from taking the keyboard has not been tried on a Mac at all.
 
 ## What you need
 
