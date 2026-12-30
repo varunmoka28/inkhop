@@ -100,7 +100,7 @@ A question hops on: “May I publish the draft?” Click the card to open the ch
 </tr>
 </table>
 
-> **Preview.** For OpenBot on Mac only. The published add-on has not yet been checked on a real Mac, and an OpenBot update can break it.
+> **Preview.** For OpenBot on Mac only. Only a partial, silent try has been done on a real Mac, the keyboard repair has not been tried on a Mac, and an OpenBot update can break it.
 
 <details>
 <summary><b>Set up the cards</b></summary>

@@ -614,6 +614,18 @@ class Feed(Case):
         self.assertNotEqual(read(by="Writer"), read(by="Editor"))
         self.assertNotEqual(read(), read(number=2))
 
+    def test_long_question_is_whole_on_the_card_and_short_in_speech(self):
+        long = "q" * 400 + "?"
+        found = alerts.FeedSource(self.feed([dict(self.entry, question=long)])).read(NOW)[0]
+        self.assertEqual(found["body"], long)
+        self.assertLessEqual(len(found["question"]), alerts.QUESTION_CHARS)
+
+    def test_terms_stay_out_of_speech_and_keep_their_labels(self):
+        entry = dict(self.entry, question="May I?", yes="go", no="stop")
+        found = alerts.FeedSource(self.feed([entry])).read(NOW)[0]
+        self.assertEqual(found["question"], "May I?")
+        self.assertEqual(found["body"], "May I?\nYes means: go\nNo means: stop")
+
     def test_long_names_places_and_questions_keep_separate_cards(self):
         def key(**changes):
             return alerts.FeedSource(self.feed([dict(self.entry, **changes)])).read(NOW)[0]["key"]
