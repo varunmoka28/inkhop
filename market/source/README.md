@@ -2,14 +2,14 @@
 
 ## Make a new moving icon
 
-One icon is one line in a file in `sets/`, for example a new file `sets/10-mine.txt`:
+One icon is one line in a file in `sets/`, for example a new file `sets/17-mine.txt`:
 
 ```text
 @Developers|developer code software
 my-beacon|pulse|c 50 50 34 lb;*c 50 50 18 co;*c 50 50 6 w
 ```
 
-- Every file starts with an `@` line: a group and its search words. The name must be new.
+- Every file starts with an `@` line: a group and its search words. The name must be new. To include an icon in one or more industry filters, add its name and industry keys to `market/industries.json`. Use the keys in `INDUSTRIES` in `market/build.py`.
 - Then `name|motion|drawing`, with more search words as an optional fourth part.
 - **Motions:** hop, ring, sway, wig, tap, pop, pulse, spin, slide, lift, sink, flip, grow, rise, blink, orbit, shake, fly, nod.
 - **Drawing:** commands split by `;` on a 100 x 100 square. `*` in front marks what moves (at least one), `+` a spark.
@@ -32,7 +32,7 @@ How each market icon is drawn and moved, so anyone can change one and rebuild it
 
 | Icons | Drawing and motion code | Rebuild |
 |---|---|---|
-| 1,101 set icons | `engine.py`, `sets/*.txt`, `descriptions.txt` | `engine.py build [DIR]` |
+| 3,465 set icons | `engine.py`, `sets/*.txt`, `descriptions.txt` | `engine.py build [DIR]` |
 | 19 letter icons | `letters.py` (uses `icons/_kit.py`) | `letters.py [DIR]` |
 | server-care | `server_care.py`, `server-care.svg` | `server_care.py [DIR]` |
 | 20 other icons | `icons/NAME/` or `samples/NAME/` at the top of the repository | see there |

@@ -4,7 +4,7 @@
 
 <p align="center"><a href="#-icons-for-agents-and-agent-channels"><b>Bots and channels</b></a> · <a href="#-notification-cards"><b>Notification bar</b></a> · <a href="#motion-snapshots"><b>Motion snapshots</b></a> · <a href="docs/GUIDE.md"><b>Guide</b></a></p>
 
-[Browse 1,141 free icons](https://icons-that-hop.vercel.app/market/) · [Get a PNG for Grok Bot](docs/GUIDE.md#set-a-grok-bot-avatar) · [See InkHop in OpenBot](https://icons-that-hop.vercel.app/market/#examples)
+[Browse the free icons](https://icons-that-hop.vercel.app/market/) · [Get a PNG for Grok Bot](docs/GUIDE.md#set-a-grok-bot-avatar) · [See InkHop in OpenBot](https://icons-that-hop.vercel.app/market/#examples)
 
 ## 🎨 Icons for agents and agent channels
 
@@ -34,7 +34,7 @@ The BMAD team has its own folder. Manny, Paige and Indie each have a different b
 <tr><td align="center" width="20%"><img src="icons/bell-hop/bell-hop.webp" width="120" alt="A bell ringing"></td><td align="center" width="20%"><img src="icons/card-fan/card-fan.webp" width="120" alt="A fan of cards"></td><td align="center" width="20%"><img src="icons/globe-tap/globe-tap.webp" width="120" alt="A pointer tapping a globe"></td><td align="center" width="20%"><img src="icons/two-bubbles/two-bubbles.webp" width="120" alt="Two chat bubbles bumping"></td><td align="center" width="20%"><img src="icons/puzzle-hands/puzzle-hands.webp" width="120" alt="Hands joining a puzzle"></td></tr>
 </table>
 
-<p align="center"><a href="market/catalogue.json">1,141 free moving icons in the catalogue</a></p>
+<p align="center"><a href="market/catalogue.json">3,505 free moving icons in the catalogue</a></p>
 
 <table>
 <tr>

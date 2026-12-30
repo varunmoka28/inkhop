@@ -82,22 +82,23 @@ html{scroll-padding-top:94px}
 kbd{position:absolute;right:17px;top:50%;transform:translateY(-56%);border:1px solid var(--line);border-radius:7px;line-height:28px;width:28px;text-align:center;color:var(--quiet)}
 #q:not(:placeholder-shown)~kbd{display:none}
 #topics{display:flex;gap:8px;flex-wrap:wrap;padding:3px 0}
+#industry:has(option:checked:not([value=""])){border-color:var(--blue);color:var(--blue);background:#f4f2ff}
 #topics button{flex:none;min-width:44px;border-radius:99px;background:#f3f2ef;font-size:14px;min-height:40px;padding:6px 14px}
-#topics button[data-w="@latest"]:not([aria-pressed=true]){color:#4430bd;background:#ece9ff}
+#topics button[data-w="@mascots"]:not([aria-pressed=true]){color:#4430bd;background:#ece9ff}
 #topics button:hover{border-color:var(--ink)}
 #topics button[aria-pressed=true]{background:var(--ink);color:white}
 .bar{margin:18px 0 12px;gap:16px}
 .hint{font-size:14px;color:var(--quiet);margin:0 auto 0 0}
 #count{font-size:19px;font-weight:750;letter-spacing:-.035em;margin:0}
 #count:focus{outline:none}
-#format{border:1px solid var(--line);border-radius:10px;font:inherit;font-weight:600;font-size:14px;min-height:40px;padding:6px 10px;background:white;color:var(--ink)}
+#format,#industry{height:40px;cursor:pointer;min-width:0;border:1px solid var(--line);border-radius:10px;font:inherit;font-weight:600;font-size:14px;min-height:40px;padding:6px 10px;background:white;color:var(--ink)}
 .grok{background:#eeebff;border-radius:14px;padding:16px 20px;margin-top:22px}
-@media(max-width:610px){#format{grid-column:1/-1;margin-top:8px;width:100%}}
+
 #pause{font-size:14px;padding:6px 8px;min-height:40px}
 #pause:before{content:"";width:4px;height:12px;border-inline:3px solid}
 #pause.resume:before{border:6px solid transparent;border-left:10px solid;width:0;height:0;margin-right:-5px}
 main{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:22px 18px}
-article{min-width:0;display:grid;grid-template-columns:1fr auto auto;grid-template-rows:auto 1fr;align-items:start;row-gap:5px}
+article{content-visibility:auto;overflow-clip-margin:6px;contain-intrinsic-block-size:auto 206px;min-width:0;display:grid;grid-template-columns:1fr auto auto;grid-template-rows:auto 1fr;align-items:start;row-gap:5px}
 .art{position:relative;overflow:hidden;grid-column:1/-1;display:grid;place-items:center;justify-content:stretch;gap:0;padding:0;aspect-ratio:1.24;border:0;border-radius:18px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .art[aria-pressed=true]{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--blue)}
 .art:disabled{cursor:default}
@@ -134,7 +135,19 @@ article .agent.done{position:relative;background:#caf4e7;color:#154535;border-co
   #topics:not(.expanded) [data-w]:nth-child(n+6):not([aria-pressed=true]){display:none}
   #topics{gap:6px}
   #topics button{padding-inline:10px}
+  .bar{gap:8px}
+  #format,#industry{font-size:13px;padding-inline:6px}
   #q:placeholder-shown{padding-right:10px}
+}
+@media(min-width:741px) and (max-width:980px){
+  .hint{display:none}
+  #count{margin-right:auto;font-size:16px}
+  #pause{white-space:nowrap}
+}
+@media(max-width:740px){
+  .bar{display:grid;grid-template-columns:1fr 1fr;gap:0 6px;margin:12px 0}
+  .bar #pause{grid-column:2;grid-row:1/3;justify-self:end}
+  #format,#industry{width:100%;margin-top:8px}
 }
 @media(max-width:610px){
   .brand{font-size:22px;gap:7px}.brand img{width:32px;height:32px}
@@ -143,8 +156,6 @@ article .agent.done{position:relative;background:#caf4e7;color:#154535;border-co
   .stage{width:230px;margin:12px auto 0}
   h1{font-size:clamp(40px,11.5vw,56px)}
   .hero p{margin:16px auto 0;font-size:15px;text-wrap:balance}
-  .bar{display:grid;grid-template-columns:1fr auto;gap:0 6px;margin:12px 0}
-  .bar #pause{grid-column:2;grid-row:1/3}
   #count{font-size:16px}
   #pause{flex:none;font-size:13px}
   #topics button{font-size:13px;padding:6px 8px}
@@ -165,12 +176,16 @@ article .agent.done{position:relative;background:#caf4e7;color:#154535;border-co
   article .agent.done:before{width:12px;height:6px}
   article a.button{grid-column:1}
 }
+@media(max-width:420px){
+  #topics:not(.expanded) [data-w]:nth-child(n+4):not([aria-pressed=true]){display:none}
+}
 @media(max-width:389px){
   .brand{font-size:19px;gap:5px}.brand img{width:27px;height:27px}
   .links,.featured{font-size:12px;gap:6px}
   .featured{padding:6px}
   .hero p{font-size:14px}
-  #topics:not(.expanded) [data-w]:nth-child(n+4):not([aria-pressed=true]){display:none}
+  #format,#industry{font-size:12px;padding-inline:4px}
+  #topics button{padding-inline:6px}
 }
 @media(forced-colors:active){article a:before,.agent:not(.done):before{forced-color-adjust:none;background:ButtonText}}
 dialog{color:var(--ink);background:var(--card);border:2.5px solid var(--ink);border-radius:24px;padding:20px;width:min(560px,calc(100% - 32px))}
@@ -257,14 +272,14 @@ html:not(.motion) :is(#topics button,.featured,.search>svg),html:not(.motion) ar
 <div class="hero">
 <div>
 <h1>Icons that <span>hop.<svg viewBox="0 0 180 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13Q85 -3 175 8Q147 7 110 17" fill="none" stroke="#ffca31" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></h1>
-<p><strong><!--TOTAL--> free animated icons</strong> for bots, channels and apps.<br> Download an animated WebP, or choose a still PNG for Grok Bot.</p>
-<a class="link demo" href="#examples">See the OpenBot sidebar and notification bar ↓</a>
+<p><strong><!--TOTAL--> free animated icons</strong> for bots, channels and apps.<br> Find your industry or pick one of <!--MASCOT_COUNT--> unofficial AI mascots.</p>
+<a class="link demo" href="#examples">See the OpenBot notification bar ↓</a>
 </div>
 <div class="stage" aria-hidden="true">
-<img class="sticker" alt="" src="../market/stills/planet-rings.webp">
-<img class="sticker" alt="" src="../market/stills/coffee-and-code.webp">
-<img class="sticker" alt="" src="../market/stills/rubber-duck.webp">
-<img class="sticker" alt="" src="../market/stills/paper-plane.webp">
+<img class="sticker" alt="" src="../market/stills/claude-fox.webp">
+<img class="sticker" alt="" src="../market/stills/gemini-twins.webp">
+<img class="sticker" alt="" src="../market/stills/codex-terminal.webp">
+<img class="sticker" alt="" src="../market/stills/chatgpt-sprout.webp">
 <svg class="sketch" viewBox="0 0 540 204" fill="none" stroke="#282330" stroke-linecap="round" stroke-linejoin="round">
 <path d="M10 80Q64 3 184 75C302 160 209 227 187 168C167 111 281 183 371 150Q445 118 492 58" stroke-dasharray="6 8" stroke-width="2.5"/>
 <path d="M332 32Q352 30 353 10Q355 30 372 32Q354 33 353 53Q350 33 332 32ZM468 164Q482 162 484 147Q486 162 500 164Q486 166 484 181Q482 166 468 164Z" fill="#ffda50" stroke-width="3"/>
@@ -312,7 +327,7 @@ html:not(.motion) :is(#topics button,.featured,.search>svg),html:not(.motion) ar
 <div id="marker"></div>
 <div id="icons" class="search needs-js">
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-<input id="q" type="search" enterkeyhint="search" placeholder="Search by name or meaning" aria-label="Search icons" autocomplete="off">
+<input id="q" type="search" enterkeyhint="search" placeholder="Search by icon or bot task" aria-label="Search icons" autocomplete="off">
 <button id="clear" type="button" aria-label="Clear search" hidden>×</button>
 <kbd aria-hidden="true">/</kbd>
 </div>
@@ -336,6 +351,10 @@ Show me the preview. My icons: </pre>
 <div class="bar">
 <p id="count" role="status" tabindex="-1"><!--COUNT--></p>
 <p class="hint needs-js"><span>Hover or </span>tap to preview.</p>
+<select class="needs-js" id="industry" aria-label="Filter by industry" autocomplete="off">
+<option value="">All industries</option>
+<!--INDUSTRIES-->
+</select>
 <select id="format" class="needs-js" aria-label="Download format" autocomplete="off">
 <option value="webp">Animated WebP</option>
 <option value="png">PNG avatar · Grok Bot</option>
@@ -366,7 +385,7 @@ Show me the preview. My icons: </pre>
 </footer>
 <script>
 const $ = id => document.getElementById(id);
-const q = $('q'), cards = [...document.querySelectorAll('article')];
+const q = $('q'), industry = $('industry'), cards = [...document.querySelectorAll('article')];
 let word = '';                                   // set by a topic or a word: that exact word only
 // Words of an everyday sentence that name no icon; ignored when another word is left.
 const FILLER = new Set('a an the i im to for of on my me it is am are go going want need love like feel feeling get some something icon icons please show find'.split(' '));
@@ -410,41 +429,46 @@ function show() {
   const named = typed.filter(p => !FILLER.has(p)), parts = named.length ? named : typed;
   const close = word ? new Map() : near(parts);
   const searching = parts.length > 0 && !word;
-  const hits = [];
+  const hits = [], sector = industry.value;
   for (const c of cards) {
     const exact = word ? c.dataset.w.split(' ').includes(word) : parts.every(p => c.dataset.t.includes(p));
     const score = close.get(c.dataset.n) || 0;
-    c.hidden = !(exact || score);
+    c.hidden = (sector !== '' && !c.dataset.i.split(' ').includes(sector)) || !(exact || score);
     if (c.hidden && playing && c.contains(playing.button)) stop();
     if (c.hidden) continue;
     const title = c.querySelector('h3');
+    if (!searching) {
+      delete title.dataset.match;
+      hits.push({c, exact});
+      continue;
+    }
     const name = title.textContent.toLowerCase();
     const inName = parts.every(p => name.includes(p) || name.replaceAll(' ', '-').includes(p));
-    if (!searching) delete title.dataset.match;
-    else if (inName) title.dataset.match = 'Name match';
+    if (inName) title.dataset.match = 'Name match';
     else if (!exact) title.dataset.match = 'Related by meaning';
     else if (parts.every(p => c.dataset.w.split(' ').includes(p))) title.dataset.match = 'Tagged: ' + parts.join(', ');
     else title.dataset.match = 'Keyword match';
     const words = c.dataset.t.split(/[\s-]+/), whole = parts.filter(p => words.includes(p)).length;
     hits.push({c, exact, inName, rank: whole * 1e4 + score});
   }
-  // Keep the keyboard sequence in the same order as the search results.
+  // Replace ranked results in one pass so tab order follows the grid.
   const grid = document.querySelector('main');
   if (searching) {
     hits.sort((a, b) => b.inName - a.inName || b.exact - a.exact || b.rank - a.rank);
-    hits.forEach(({c}, i) => {
-      const current = grid.children[i];
-      if (c !== current) grid.insertBefore(c, current);
-    });
-  } else if (grid.classList.contains('sorted')) grid.append(...cards);
+    const focused = document.activeElement;
+    grid.replaceChildren(...hits.map(h => h.c));
+    // The search index can arrive after a visitor has tabbed to a result.
+    if (grid.contains(focused)) focused.focus({preventScroll: true});
+  } else if (grid.classList.contains('sorted')) grid.replaceChildren(...cards);
   grid.classList.toggle('sorted', searching);
   const n = hits.length, extra = hits.filter(h => !h.exact).length;
   $('count').textContent = n.toLocaleString('en-US') + (n === 1 ? ' icon' : ' icons') + (extra && parts.length ? ', ' + extra + ' by meaning' : '');
   $('none').hidden = n > 0;
+  if (!n) $('none').querySelector('h2').textContent = sector ? 'No match in this industry' : 'No icon for this word yet';
   $('ask').textContent = 'Use the InkHop skill to make a moving icon for "' + q.value.trim() + '". Show me the preview before using it.';
   document.querySelector('[data-copy=ask]').textContent = 'Copy';
   $('clear').hidden = !q.value;
-  for (const b of $('topics').querySelectorAll('[data-w]')) b.setAttribute('aria-pressed', b.dataset.w === word && (word !== '' || !parts.length));
+  for (const b of $('topics').querySelectorAll('[data-w]')) b.setAttribute('aria-pressed', !sector && b.dataset.w === word && (word !== '' || !parts.length));
 }
 // The focus goes to the count, not into the field: a phone would cover the icons with its keyboard.
 const search = q.parentElement;
@@ -492,6 +516,11 @@ document.addEventListener('keydown', e => {
     q.focus();
   }
 });
+industry.addEventListener('change', () => {
+  if (word) q.value = word = '';
+  show();
+  revealIcons();
+});
 q.addEventListener('focus', wantMeaning);
 q.addEventListener('input', () => {
   revealResults();
@@ -503,8 +532,9 @@ q.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) to
 document.addEventListener('click', e => {
   const b = e.target.closest('button[data-w]');
   if (!b) return;
+  industry.value = '';
   word = b.dataset.w;
-  q.value = word === '@latest' ? 'Latest' : word;
+  q.value = word.startsWith('@') ? b.textContent : word;
   show();
   revealIcons();
 });

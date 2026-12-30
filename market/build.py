@@ -117,7 +117,13 @@ def load(folder=HERE / 'entries'):
     return out
 
 
-LATEST = {'10-nature-food.txt', '11-travel-life.txt', '12-tools-play.txt'}
+INDUSTRIES = {
+    'Care and education': 'hospital dental veterinary pharmacy mental-health accessibility fitness education childcare library community',
+    'Digital and business': 'developer ai devops security finance legal hr marketing design production support',
+    'Field operations': 'climate farming manufacturing construction logistics aerospace maritime property hospitality kitchen infrastructure',
+}
+MASCOTS = '16-mascots.txt'
+LATEST = {'13-care.txt', '14-studio.txt', '15-field.txt', MASCOTS}
 TOPICS = ('design', 'nature', 'food', 'travel', 'ai', 'developer', 'music', 'sports', 'home', 'tools', 'fashion',
           'games', 'art', 'science',
           'cloud', 'data', 'security', 'marketing', 'sales', 'finance', 'healthcare')
@@ -192,17 +198,29 @@ def page(entries):
     e = html.escape
     cards = []
     drawn = sources()
+    sectors = json.loads((HERE / 'industries.json').read_text(), object_pairs_hook=once)
+    groups = {key: 0 for group in INDUSTRIES.values() for key in group.split()}
     latest = {x['name'] for x in entries if Path(drawn.get(x['name'], '')).name in LATEST}
-    featured = ('bell-hop', 'kitten', 'game-controller', 'toucan', 'submarine', 'croissant',
-                'headset-cube', 'hot-air-balloon', 'bubble-tea', 'release-rocket', 'tulip', 'soccer-ball',
-                'frog', 'acoustic-guitar', 'chatbot', 'windmill', 'clapper', 'avocado')
+    mascots = {n for n in latest if Path(drawn[n]).name == MASCOTS}
+    featured = ('claude-fox', 'codex-terminal', 'chatgpt-sprout', 'gemini-twins', 'dot-beats', 'grok-racer',
+                'bell-hop', 'pet-playtime', 'orbital-satellite', 'savings-goal', 'pollinator', 'math-tutor',
+                'brush-stroke', 'solar-yield', 'meditation-timer', 'vocal-recording', 'parcel-van', 'tooth-crown',
+                'prompt-coach', 'pizza-delivery', 'key-vault', 'kitten', 'contract-redline', 'release-rocket')
     priority = {name: i for i, name in enumerate(featured)}
     for x in sorted(entries, key=lambda x: priority.get(x['name'], len(featured))):
         src = e('../' + x['path'])
         tags = ' '.join(x['words']) + (' @latest' if x['name'] in latest else '')
+        if x['name'] in mascots:
+            tags += ' @mascots'
+        keys = sectors.get(x['name'], [])
+        for key in keys:
+            if key not in groups or keys.count(key) != 1:
+                raise ValueError(f"{x['name']}: unknown or repeated industry {key}")
+            groups[key] += 1
+        industry = ' '.join(keys)
         text = e(' '.join([x['name'], x['title'], x['author'], *x['words']]).lower())
         cards.append(f'<article data-n="{e(x["name"])}" data-t="{text}" data-w="{e(tags)}" '
-                     f'data-f="{e(x["path"])}" data-s="{e(source(x, drawn))}">'
+                     f'data-i="{e(industry)}" data-f="{e(x["path"])}" data-s="{e(source(x, drawn))}">'
                      f'<button type="button" class="art" style="background:{paper(x["path"])}" disabled '
                      f'aria-label="Play motion: {e(x["title"])}" aria-describedby="d-{e(x["name"])}" aria-pressed="false">'
                      f'<img id="d-{e(x["name"])}" src="../market/stills/{e(x["name"])}.webp" alt="{e(x["about"])}" '
@@ -215,8 +233,24 @@ def page(entries):
                       for w in topics(entries))
     if latest:
         buttons = '<button type="button" data-w="@latest" aria-pressed="false">Latest</button>' + buttons
+    if mascots:
+        buttons = '<button type="button" data-w="@mascots" aria-pressed="false">AI mascots</button>' + buttons
+    labels = {'ai': 'AI', 'hr': 'HR', 'devops': 'DevOps', 'production': 'Media production',
+              'kitchen': 'Restaurants', 'support': 'Customer support', 'property': 'Real estate'}
+    options = []
+    for group, keys in INDUSTRIES.items():
+        words = [key for key in keys.split() if groups[key]]
+        if not words:
+            continue
+        options.append(f'<optgroup label="{e(group)}">')
+        for word in sorted(words, key=lambda w: labels.get(w, w).lower()):
+            label = labels.get(word, word.replace('-', ' ').capitalize())
+            options.append(f'<option value="{e(word)}">{e(label)} ({groups[word]})</option>')
+        options.append('</optgroup>')
     count = f'{len(entries):,} icon' + ('' if len(entries) == 1 else 's')
     return ((HERE / 'template.html').read_text().replace('<!--TOPICS-->', buttons)
+            .replace('<!--INDUSTRIES-->', ''.join(options))
+            .replace('<!--MASCOT_COUNT-->', str(len(mascots)))
             .replace('<!--TOTAL-->', f'{len(entries):,}').replace('<!--COUNT-->', count).replace('<!--CARDS-->', '\n'.join(cards)))
 
 
