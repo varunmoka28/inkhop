@@ -1,0 +1,17 @@
+2D anime animation in the style of an official Genshin Impact character trailer: clean line art, crisp cel shading, fluid hand-drawn motion with strong poses. The first frame is exactly the attached picture of Neuvillette. Keep the same face, hair, costume and weapon in every frame.
+
+One continuous 4-second shot:
+0s to 0.7s: He completes his long step and stops upright. The wave of robe tails and silver hair rolls past him and falls.
+0.7s to 1.2s: The cane taps the ground once in front of him. One flat ring of blue water jumps up around it and hangs in the air.
+1.2s to 1.8s: He raises his palm. Three round water drops fly in and melt into the turning disc, which becomes bright and still.
+1.8s to 2.9s: A thick, straight, solid stream of blue water pours from the disc to the right for a whole second, curling back in a crest before the edge of the picture. His hair and robe tails stream backwards, his arm does not shake.
+2.9s to 3.5s: He closes his hand; the stream stops at once and falls as round drops.
+3.5s to 4s: Both hands rest on the cane. He closes his eyes briefly, then looks up, cold and calm.
+
+Way of moving: He hardly moves; the water does. The calmest body with the longest single attack. Clear wind-up before the attack, fast hit, soft slow-out. Hair and loose cloth follow the body late, tips last.
+
+Camera: locked, never moves, no zoom, no pan, no cuts, chest height. The whole figure from head to shoes, the whole weapon and every effect stay inside the picture with empty space on all four sides, for the entire shot. Neuvillette stays in the middle; the attack goes to the right and ends before the picture edge.
+
+Background: pure flat magenta #FF00FF, one even colour, the same in every frame, no floor, no shadow, no scenery, no light or colour spilling between character and background. Effects are small solid shapes with crisp edges, no mist, no smoke, no dust, no bloom.
+
+Avoid: pink, purple, chibi, 3D render, photo, extra fingers, extra limbs, second character, duplicated weapon, changing costume, camera shake, motion of the background, text, logo, watermark, sound.

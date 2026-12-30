@@ -1,0 +1,17 @@
+2D anime animation in the style of an official Genshin Impact character trailer: clean line art, crisp cel shading, fluid hand-drawn motion with strong poses. The first frame is exactly the attached picture of Nahida. Keep the same face, hair, costume and weapon in every frame.
+
+One continuous 4-second shot:
+0s to 0.7s: She finishes the hop with two tiny bounces, arms out for balance. Scarf tails and ponytail land after her like falling leaves.
+0.7s to 1.4s: She makes a picture frame with thumbs and fingers of both hands and looks through it with one eye closed. A thin green square of solid light appears just in front of her hands.
+1.4s to 2s: She taps the frame. Four small green clover seeds pop up in a loose row to the right, and one thin green line hops from seed to seed.
+2s to 2.6s: She claps once. All seeds light up together and open into bright leaf-green clover flowers.
+2.6s to 3.3s: The flowers turn to small leaves that drift down and vanish. She follows one with her eyes.
+3.3s to 4s: Hands behind her back, she rocks on her heels and tilts her head with a kind, curious smile.
+
+Way of moving: Light hops and wide eyes, playful as a child in a garden. No hitting: she frames, links and lets go. Clear wind-up before the attack, fast hit, soft slow-out. Hair and loose cloth follow the body late, tips last.
+
+Camera: locked, never moves, no zoom, no pan, no cuts, chest height. The whole figure from head to shoes, the whole weapon and every effect stay inside the picture with empty space on all four sides, for the entire shot. Nahida stays in the middle; the attack goes to the right and ends before the picture edge.
+
+Background: pure flat magenta #FF00FF, one even colour, the same in every frame, no floor, no shadow, no scenery, no light or colour spilling between character and background. Effects are small solid shapes with crisp edges, no mist, no smoke, no dust, no bloom.
+
+Avoid: pink, purple, grown-up body, chibi, 3D render, photo, extra fingers, extra limbs, second character, duplicated weapon, changing costume, camera shake, motion of the background, text, logo, watermark, sound.

@@ -1,0 +1,17 @@
+2D anime animation in the style of an official Genshin Impact character trailer: clean line art, crisp cel shading, fluid hand-drawn motion with strong poses. The first frame is exactly the attached picture of Xiao. Keep the same face, hair, costume and weapon in every frame.
+
+One continuous 4-second shot:
+0s to 0.35s: The dive ends in a hard strike: spear tip down, one knee bent, free hand on the ground. The fastest landing of all.
+0.35s to 0.8s: Still crouched, he passes a hand over his face. A dark green and gold demon mask is there for a moment, eyes lit teal, then breaks away in black and teal chips so his face is clear again.
+0.8s to 1.35s: He springs straight up, body tight, both feet well inside the picture. Violet ribbons stretch below him.
+1.35s to 2.1s: At the top he freezes for a blink, then drives down spear first. On impact two crossed teal wind blades with dark edges flash out low to both sides.
+2.1s to 3s: He stays down, head bowed. The ribbons and red-lined cloth sink slowly over him.
+3s to 4s: He stands, spins the spear once behind his back and looks over his shoulder, silent. Only the ribbons move.
+
+Way of moving: Snap and freeze: he moves in two or three frames, then holds. Ribbons are the only soft thing. Clear wind-up before the attack, fast hit, soft slow-out. Hair and loose cloth follow the body late, tips last.
+
+Camera: locked, never moves, no zoom, no pan, no cuts, chest height. The whole figure from head to shoes, the whole weapon and every effect stay inside the picture with empty space on all four sides, for the entire shot. Xiao stays in the middle; the attack goes to the right and ends before the picture edge.
+
+Background: pure flat magenta #FF00FF, one even colour, the same in every frame, no floor, no shadow, no scenery, no light or colour spilling between character and background. Effects are small solid shapes with crisp edges, no mist, no smoke, no dust, no bloom.
+
+Avoid: bright pink, hot pink, chibi, 3D render, photo, extra fingers, extra limbs, second character, duplicated weapon, changing costume, camera shake, motion of the background, text, logo, watermark, sound.
