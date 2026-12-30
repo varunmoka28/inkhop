@@ -185,7 +185,9 @@ def page(entries):
     e = html.escape
     cards = []
     drawn = sources()
-    for x in entries:
+    featured = ('bell-hop', 'chatbot', 'headset-cube', 'release-rocket', 'clapper', 'code-review')
+    priority = {name: i for i, name in enumerate(featured)}
+    for x in sorted(entries, key=lambda x: priority.get(x['name'], len(featured))):
         src = e('../' + x['path'])
         text = e(' '.join([x['name'], x['title'], x['author'], *x['words']]).lower())
         cards.append(f'<article data-n="{e(x["name"])}" data-t="{text}" data-w="{e(" ".join(x["words"]))}" '
@@ -195,9 +197,9 @@ def page(entries):
                      f'<img id="d-{e(x["name"])}" src="../market/stills/{e(x["name"])}.webp" alt="{e(x["about"])}" '
                      f'width="192" height="192" loading="lazy"></button>'
                      f'<h3>{e(x["title"])}</h3>'
-                     f'<a class="button" href="{src}" download aria-label="Download {e(x["title"])}">Download</a>'
-                     f'<button type="button" class="button agent needs-js" aria-label="Copy to agents: {e(x["title"])}">'
-                     f'Copy to agents</button></article>')
+                     f'<a class="button" href="{src}" download aria-label="Download WebP: {e(x["title"])}">Download WebP</a>'
+                     f'<button type="button" class="button agent needs-js" title="Copy instructions for your agent to add this icon" aria-label="Copy agent prompt: {e(x["title"])}">'
+                     f'Copy agent prompt</button></article>')
     buttons = ''.join(f'<button type="button" data-w="{e(w)}" aria-pressed="false">{e('AI' if w == 'ai' else w.capitalize())}</button>'
                       for w in topics(entries))
     count = f'{len(entries)} icon' + ('' if len(entries) == 1 else 's')
