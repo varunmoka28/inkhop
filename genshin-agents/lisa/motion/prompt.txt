@@ -1,0 +1,17 @@
+2D anime animation in the style of an official Genshin Impact character trailer: clean line art, crisp cel shading, fluid hand-drawn motion with strong poses. The first frame is exactly the attached picture of Lisa. Keep the same face, hair, costume and weapon in every frame.
+
+One continuous 4-second shot:
+0s to 0.9s: She steps down out of the air as if from a staircase, one foot then the other, holding her hat brim. The long pale tails sink after her.
+0.9s to 1.5s: The floating book flips three pages by itself. She looks at it, not at the target, and hides a small yawn.
+1.5s to 2.1s: She curls a finger. The small lightning rose at her fingertips floats up, turns once and closes into a bud.
+2.1s to 2.7s: A lazy flick to the right. The bud springs open into a hand-wide violet lightning rose and three thin jagged bolts snap down from it, very fast.
+2.7s to 3.3s: The rose drops petal by petal as violet sparks. Her cape sleeves and side plait sway once.
+3.3s to 4s: The book claps shut into her hand. She tips her hat and gives a slow wink.
+
+Way of moving: The slowest body and the fastest effect. She never hurries, never plants her feet hard. Clear wind-up before the attack, fast hit, soft slow-out. Hair and loose cloth follow the body late, tips last.
+
+Camera: locked, never moves, no zoom, no pan, no cuts, chest height. The whole figure from head to shoes, the whole weapon and every effect stay inside the picture with empty space on all four sides, for the entire shot. Lisa stays in the middle; the attack goes to the right and ends before the picture edge.
+
+Background: pure flat green #00FF00, one even colour, the same in every frame, no floor, no shadow, no scenery, no light or colour spilling between character and background. Effects are small solid shapes with crisp edges, no mist, no smoke, no dust, no bloom.
+
+Avoid: green, chibi, 3D render, photo, extra fingers, extra limbs, second character, duplicated weapon, changing costume, camera shake, motion of the background, text, logo, watermark, sound.

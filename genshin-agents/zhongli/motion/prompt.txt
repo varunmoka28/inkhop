@@ -1,0 +1,17 @@
+2D anime animation in the style of an official Genshin Impact character trailer: clean line art, crisp cel shading, fluid hand-drawn motion with strong poses. The first frame is exactly the attached picture of Zhongli. Keep the same face, hair, costume and weapon in every frame.
+
+One continuous 4-second shot:
+0s to 0.75s: His weight sinks through the front foot. The four small stone blocks jump, hang and drop. Coat tails fall in heavy folds; the thin ponytail lands last.
+0.75s to 1.45s: He turns the polearm upright and presses its foot down. A dark stone pillar, knee-high with glowing gold cracks, pushes up beside him.
+1.45s to 2.3s: He opens his free hand to the sky, without hurry. Above and to the right a dark angular stone the size of his head forms, gold light in its cracks.
+2.3s to 3s: He closes his hand. The stone drops hard on the right side and breaks into square gold-edged blocks. A short amber ring runs out at foot height.
+3s to 3.6s: The blocks and the pillar crumble to small chips and vanish. A slow gust lifts his coat once and shows the amber lining.
+3.6s to 4s: Polearm behind his back, he straightens one glove. A quiet, ancient, amused look.
+
+Way of moving: Heavy and slow with long pauses. Everything has weight: cloth, stone, even the silence. Clear wind-up before the attack, fast hit, soft slow-out. Hair and loose cloth follow the body late, tips last.
+
+Camera: locked, never moves, no zoom, no pan, no cuts, chest height. The whole figure from head to shoes, the whole weapon and every effect stay inside the picture with empty space on all four sides, for the entire shot. Zhongli stays in the middle; the attack goes to the right and ends before the picture edge.
+
+Background: pure flat magenta #FF00FF, one even colour, the same in every frame, no floor, no shadow, no scenery, no light or colour spilling between character and background. Effects are small solid shapes with crisp edges, no mist, no smoke, no dust, no bloom.
+
+Avoid: pink, purple, chibi, 3D render, photo, extra fingers, extra limbs, second character, duplicated weapon, changing costume, camera shake, motion of the background, text, logo, watermark, sound.

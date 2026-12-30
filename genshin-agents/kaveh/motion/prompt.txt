@@ -1,0 +1,17 @@
+2D anime animation in the style of an official Genshin Impact character trailer: clean line art, crisp cel shading, fluid hand-drawn motion with strong poses. The first frame is exactly the attached picture of Kaveh. Keep the same face, hair, costume and weapon in every frame.
+
+One continuous 4-second shot:
+0s to 0.6s: The spin carries him one full step to the right. Mehrak the flying suitcase races round him at arm length, and the red-lined cape wraps and opens.
+0.6s to 1.3s: He makes a drawing gesture with two fingers. The two green corner brackets slide apart and thin solid green plan lines join them into an open cube frame in front of him.
+1.3s to 1.9s: Mehrak opens, shows a small smiling screen face, and a big gold and cream greatsword of simple shape swings out, held by the case and not by his hands. He leans far back with it.
+1.9s to 2.7s: Mehrak brings the greatsword down through the cube in a wide arc to the right. The frame folds flat with a snap of green angular chips. He is pulled forward and hops to keep his feet.
+2.7s to 3.4s: The sword folds back into the case. The cape falls over his arm; he shakes it off.
+3.4s to 4s: Mehrak lands in his open hand. He brushes hair from his face and gives a proud, slightly tired grin.
+
+Way of moving: Huge swings that pull him off balance. The suitcase leads; he is dragged after it. Clear wind-up before the attack, fast hit, soft slow-out. Hair and loose cloth follow the body late, tips last.
+
+Camera: locked, never moves, no zoom, no pan, no cuts, chest height. The whole figure from head to shoes, the whole weapon and every effect stay inside the picture with empty space on all four sides, for the entire shot. Kaveh stays in the middle; the attack goes to the right and ends before the picture edge.
+
+Background: pure flat magenta #FF00FF, one even colour, the same in every frame, no floor, no shadow, no scenery, no light or colour spilling between character and background. Effects are small solid shapes with crisp edges, no mist, no smoke, no dust, no bloom.
+
+Avoid: pink, bright purple, chibi, 3D render, photo, extra fingers, extra limbs, second character, duplicated weapon, changing costume, camera shake, motion of the background, text, logo, watermark, sound.

@@ -1,0 +1,17 @@
+2D anime animation in the style of an official Genshin Impact character trailer: clean line art, crisp cel shading, fluid hand-drawn motion with strong poses. The first frame is exactly the attached picture of Cyno. Keep the same face, hair, costume and weapon in every frame.
+
+One continuous 4-second shot:
+0s to 0.5s: He falls the rest of the way and the spear tip strikes the ground first. White hair and black ribbons whip upward, then crash down over his shoulders.
+0.5s to 1.2s: Crouched over the staff, he slowly raises his head. For a moment a flat violet jackal-head outline, drawn in clean solid lines, stands behind his shoulders.
+1.2s to 1.8s: He rises and whirls the staff once around his body in a full flat circle; short jagged violet bolts chase the tip.
+1.8s to 2.5s: One heavy overhead blow down to the right. A single thick jagged violet bolt drops along the staff at the same moment.
+2.5s to 3.3s: Small sparks run out along the gold bands. The jackal outline breaks up. The hooked ribbon ends swing and slow down.
+3.3s to 4s: He stands the staff upright beside him, one hand on it, headdress shading his eyes, stern and completely still.
+
+Way of moving: All weight goes down, then a long threatening rise. The jackal ears and ribbons react to every hit. Clear wind-up before the attack, fast hit, soft slow-out. Hair and loose cloth follow the body late, tips last.
+
+Camera: locked, never moves, no zoom, no pan, no cuts, chest height. The whole figure from head to shoes, the whole weapon and every effect stay inside the picture with empty space on all four sides, for the entire shot. Cyno stays in the middle; the attack goes to the right and ends before the picture edge.
+
+Background: pure flat green #00FF00, one even colour, the same in every frame, no floor, no shadow, no scenery, no light or colour spilling between character and background. Effects are small solid shapes with crisp edges, no mist, no smoke, no dust, no bloom.
+
+Avoid: green, teal, chibi, 3D render, photo, extra fingers, extra limbs, second character, duplicated weapon, changing costume, camera shake, motion of the background, text, logo, watermark, sound.
