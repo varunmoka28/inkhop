@@ -6,3 +6,4 @@ motion-out/
 *.egg-info/
 dist/
 build/
+/market/mascots/pack/

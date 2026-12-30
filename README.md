@@ -1,27 +1,50 @@
 <p align="center"><img src="docs/mosaic.svg" width="100%" alt="InkHop: a mosaic of moving hand-drawn tiles. Icons for agents and agent channels."></p>
 
-<p align="center"><i>Moving icons for your agents and agent channels. And a tap on the shoulder when one needs you.</i></p>
+<p align="center"><i>Spot the right bot before you read its name.</i></p>
 
-<p align="center"><a href="#-icons-for-agents-and-agent-channels"><b>Agent icons</b></a> · <a href="#-notification-cards"><b>Notification cards</b></a> · <a href="https://icons-that-hop.vercel.app/"><b>Gallery</b></a> · <a href="docs/GUIDE.md"><b>Guide</b></a></p>
+<p align="center"><a href="#-icons-for-agents-and-agent-channels"><b>Bots and channels</b></a> · <a href="#-notification-cards"><b>Notification bar</b></a> · <a href="#motion-snapshots"><b>Motion snapshots</b></a> · <a href="docs/GUIDE.md"><b>Guide</b></a></p>
+
+[Browse 3,505 free icons](https://icons-that-hop.vercel.app/market/) · [Get a PNG for Grok Bot](docs/GUIDE.md#set-a-grok-bot-avatar) · [See InkHop in OpenBot](https://icons-that-hop.vercel.app/market/#examples)
 
 ## 🎨 Icons for agents and agent channels
 
-Give each agent a face and each channel a picture, so you can tell who is who at a glance. Download the WebP and set it as the picture. Some apps show only the still first frame.
+Give a writing bot a [pencil](samples/pencil/out/pencil.webp) and an announcements channel a [paper plane](samples/paper-plane/out/paper-plane.webp). Download the WebP and set it as the bot avatar or channel picture. Apps that do not play animated WebP may show only the first frame.
+
+### AI mascots
+
+<p align="center"><img src="market/entries/claude-fox.webp" width="90" alt="Claude fox"> <img src="market/entries/codex-terminal.webp" width="90" alt="Codex terminal"> <img src="market/entries/chatgpt-sprout.webp" width="90" alt="ChatGPT sprout"> <img src="market/entries/gemini-twins.webp" width="90" alt="Gemini twins"> <img src="market/entries/dot-beats.webp" width="90" alt="Dot beats"> <img src="market/entries/grok-racer.webp" width="90" alt="Grok racer"></p>
+
+Select **AI mascots** in the [gallery](https://icons-that-hop.vercel.app/market/) to see all 21 characters. These are unofficial InkHop drawings. To find an icon by task, choose one of 33 industries and search within it.
+
+### Inside a real OpenBot sidebar
+
+The BMAD team has its own folder. Manny, Paige and Indie each have a different badge. The envelope marks Codex. These are screenshots from a working setup.
+
+<table>
+<tr><th>Pinned agents</th><th>BMAD team</th><th>Channels and teams</th></tr>
+<tr>
+<td align="center"><img src="docs/openbot-agents.jpg" width="170" alt="Two pinned agents"><br><img src="docs/openbot-codex.jpg" width="92" alt="Codex with an envelope avatar"></td>
+<td align="center"><img src="docs/openbot-roles.png" width="115" alt="Manny, Paige and Indie in the BMAD team"></td>
+<td align="center"><img src="docs/openbot-bmad.jpg" width="348" alt="BMAD team and side agents"><br><img src="docs/openbot-channels.jpg" width="348" alt="Departments, task channels and archive folders"></td>
+</tr>
+</table>
+
+### How the icons move
 
 <p align="center"><img src="docs/agents.svg" width="100%" alt="Example: four agents and four channels, each with its own moving icon"></p>
 
-<p align="center"><i>An example with made-up names, in the style of an OpenBot sidebar.</i></p>
+<p align="center"><i>Illustrated OpenBot sidebar. <a href="https://icons-that-hop.vercel.app/market/#examples">See the animated examples</a>.</i></p>
 
 <table>
 <tr><td align="center" width="20%"><img src="samples/gallery/pencil.gif" width="120" alt="A pencil drawing a curl"></td><td align="center" width="20%"><img src="samples/gallery/paper-plane.gif" width="120" alt="A paper plane flying"></td><td align="center" width="20%"><img src="samples/gallery/round-face.gif" width="120" alt="A smiling face"></td><td align="center" width="20%"><img src="samples/gallery/headset-cube.gif" width="120" alt="A cube with headphones"></td><td align="center" width="20%"><img src="samples/gallery/clapper.gif" width="120" alt="A film clapper snapping"></td></tr>
 <tr><td align="center" width="20%"><img src="icons/bell-hop/bell-hop.webp" width="120" alt="A bell ringing"></td><td align="center" width="20%"><img src="icons/card-fan/card-fan.webp" width="120" alt="A fan of cards"></td><td align="center" width="20%"><img src="icons/globe-tap/globe-tap.webp" width="120" alt="A pointer tapping a globe"></td><td align="center" width="20%"><img src="icons/two-bubbles/two-bubbles.webp" width="120" alt="Two chat bubbles bumping"></td><td align="center" width="20%"><img src="icons/puzzle-hands/puzzle-hands.webp" width="120" alt="Hands joining a puzzle"></td></tr>
 </table>
 
-<p align="center"><a href="https://icons-that-hop.vercel.app/"><b>Browse 616 free moving icons →</b></a></p>
+<p align="center"><a href="market/catalogue.json">3,505 free moving icons in the catalogue</a></p>
 
 <table>
 <tr>
-<td width="50%" valign="top"><h3>Pick one</h3><p>Search, preview and download. Free to reuse. <a href="https://icons-that-hop.vercel.app/">Open the gallery</a></p></td>
+<td width="50%" valign="top"><h3>Pick one</h3><p>Preview the motion. Open the file on GitHub or copy its link. <a href="https://icons-that-hop.vercel.app/">Open the gallery</a></p></td>
 <td width="50%" valign="top"><h3>Make your own</h3><p>Draw a picture, say what moves, run one command. <a href="docs/GUIDE.md#make-your-own">See how</a></p></td>
 </tr>
 <tr>
@@ -38,8 +61,8 @@ Give each agent a face and each channel a picture, so you can tell who is who at
 You need Python 3.10 or newer, Git and [uv](https://docs.astral.sh/uv/).
 
 ```sh
-uv tool install git+https://github.com/varunmoka28/inkhop@v0.3.0
-git clone --branch v0.3.0 https://github.com/varunmoka28/inkhop
+uv tool install git+https://github.com/varunmoka28/inkhop@v0.5.0
+git clone --branch v0.5.0 https://github.com/varunmoka28/inkhop
 cd inkhop
 inkhop make samples/pencil/pencil.json --out motion-out/pencil
 ```
@@ -48,13 +71,23 @@ Open `motion-out/pencil/pencil.webp` in a browser.
 
 </details>
 
+## Motion snapshots
+
+The pencil draws a curl, hops and settles. These are frames from the 46 px sidebar preview. The numbers show when each frame appears.
+
+<p align="center"><a href="samples/pencil/out/pencil-46.png"><img src="samples/pencil/out/pencil-46.png" width="700" alt="The pencil at rest, drawing a curl and returning to its starting position"></a></p>
+
+<p align="center"><a href="samples/paper-plane/out/paper-plane-46.png">Paper plane frames</a> · <a href="samples/clapper/out/clapper-46.png">Clapperboard frames</a> · <a href="docs/GUIDE.md">Make your own</a></p>
+
 ## 🔔 Notification cards
 
-**Why they exist:** agents work while you do something else, and a question buried in a busy sidebar stops the work. A card brings that question to the top of your screen and keeps it there until it is closed, so nothing waits on you unnoticed.
+**Notification bar for OpenBot on Mac · Hop on. Hop off.**
+
+A question hops on: “May I publish the draft?” Click the card to open the chat, or dismiss the reminder to make it hop off. Dismissing a reminder never approves the draft. The optional add-on shows completed jobs silently.
 
 <p align="center"><img src="docs/cards.svg" width="420" alt="Example pop-up cards: three questions waiting, grouped into new and already seen"></p>
 
-<p align="center"><i>Example cards with made-up names and icons from the gallery. The public download still draws a simpler card.</i></p>
+<p align="center"><i>Illustration. The Mac add-on uses a simpler layout and five built-in icons.</i></p>
 
 <table>
 <tr>

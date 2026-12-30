@@ -1,0 +1,17 @@
+2D anime animation in the style of an official Genshin Impact character trailer: clean line art, crisp cel shading, fluid hand-drawn motion with strong poses. The first frame is exactly the attached picture of Albedo. Keep the same face, hair, costume and weapon in every frame.
+
+One continuous 4-second shot:
+0s to 0.6s: He finishes the turn he is already in: the rising cut carries him round on the ball of one foot, the coat a half circle, and the other foot touches down softly.
+0.6s to 1.2s: He lowers his open palm. The small golden crystal flower under his foot opens petal by petal into a solid faceted disc and lifts him a hand high.
+1.2s to 1.9s: Standing on the rising disc he draws the sword back low, eyes on the crystal, curious and unhurried.
+1.9s to 2.7s: One smooth cut to the right. Seven sharp golden crystal petals burst up one after another in a short arc in front of him, each a clean solid shape.
+2.7s to 3.4s: The petals crack into gold chips that shrink to nothing. The disc sinks and folds shut; he steps off it as if from a stair.
+3.4s to 4s: Sword down, he turns one last gold shard between two fingers and studies it with a faint smile. Coat tails come to rest.
+
+Way of moving: One slow, unbroken circle. No sudden stop anywhere; the white coat draws the curve. Clear wind-up before the attack, fast hit, soft slow-out. Hair and loose cloth follow the body late, tips last.
+
+Camera: locked, never moves, no zoom, no pan, no cuts, chest height. The whole figure from head to shoes, the whole weapon and every effect stay inside the picture with empty space on all four sides, for the entire shot. Albedo stays in the middle; the attack goes to the right and ends before the picture edge.
+
+Background: pure flat magenta #FF00FF, one even colour, the same in every frame, no floor, no shadow, no scenery, no light or colour spilling between character and background. Effects are small solid shapes with crisp edges, no mist, no smoke, no dust, no bloom.
+
+Avoid: pink, purple, chibi, 3D render, photo, extra fingers, extra limbs, second character, duplicated weapon, changing costume, camera shake, motion of the background, text, logo, watermark, sound.

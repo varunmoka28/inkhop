@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notification mascots | InkHop</title>
+<meta name="description" content="Preview the InkHop notification pack. See 16 unofficial AI mascots ask questions, request approval and report progress.">
+<link rel="icon" href="../../samples/pencil/out/pencil.png">
+<style>
+:root{--ink:#22212b;--blue:#5340df;--line:#e4e3df;--quiet:#615f70;--gold:#ffda50;--paper:#fffefa}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{max-width:1296px;margin:auto;padding:0 clamp(16px,4vw,48px) 36px;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+a{color:inherit;text-underline-offset:3px}
+a,button,select{touch-action:manipulation}
+button,select,.button{font:inherit;font-weight:650;color:inherit;cursor:pointer;background:transparent;border:0;padding:0}
+button,.button,nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:8px;text-decoration:none}
+button:disabled{cursor:default}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+header,nav,.intro,.tools,.filters,footer{display:flex;align-items:center;gap:16px}
+header,.intro,.tools,footer{justify-content:space-between}
+header{padding:18px 0;border-bottom:1px solid var(--line);font-weight:650}
+.brand{display:inline-flex;align-items:center;gap:10px;font-size:28px;letter-spacing:-.04em;font-weight:800;text-decoration:none}
+.brand img{border:2px solid;border-radius:26%;transform:rotate(-9deg);box-shadow:2px 3px var(--ink)}
+nav{gap:26px}
+nav a:hover,footer a:hover,.files a:hover{color:var(--blue)}
+.button{padding:9px 16px;background:var(--ink);color:white;border-radius:12px;font-size:15px}
+.button:hover{background:#413a53;color:white}
+.intro{margin:36px 0 26px;flex-wrap:wrap}
+h1,h2,p{margin:0}
+h1{font-size:clamp(38px,5vw,68px);font-weight:800;line-height:1.04;letter-spacing:-.055em}
+h1 span{display:inline-block;margin-left:.035em;color:var(--blue);position:relative}
+h1 svg{position:absolute;width:60%;height:.3em;right:0;bottom:-.17em;z-index:-1}
+.intro p{color:var(--quiet);font-size:18px;margin-top:18px;letter-spacing:-.02em}
+strong{color:var(--ink)}
+#motion{border:1.8px solid;border-radius:12px;padding:8px 14px;box-shadow:2px 2px var(--ink);background:var(--gold);font-size:15px}
+#motion:hover{background:#ffe897}
+#motion:before{content:"";width:4px;height:13px;border-inline:3px solid}
+#motion.play:before{width:0;height:0;border:7px solid transparent;border-left:11px solid;border-right:0}
+#examples{background:radial-gradient(#d5d0ed .9px,transparent 1px) 0 0/14px 14px,#f1effe;padding:clamp(16px,2.4vw,32px);border:1px solid #e0dcf8;border-radius:26px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:16px}
+h2{font-size:23px;letter-spacing:-.035em;line-height:1.25}
+.top p,footer,.tag,.files{font-size:14px;color:var(--quiet)}
+#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.notice{border-radius:20px;border:1px solid #dedbe9;background:#fff;box-shadow:0 2px 0 #30205910,0 6px 12px #23165008;text-align:left;justify-content:flex-start;gap:16px;padding:14px 18px 14px 14px}
+.notice img{border-radius:16px;width:clamp(68px,6.6vw,88px);height:auto;flex:none}
+.notice strong{font-size:17px}
+.tag{display:inline-block;font-size:12px;line-height:1.5;padding:2px 9px;border-radius:30px;background:var(--tint);margin-left:8px;color:var(--ink);vertical-align:2px}
+.message{display:block;font-weight:500;letter-spacing:-.01em;margin-top:4px}
+.replay{width:32px;height:32px;padding:7px;flex:none;border-radius:50%;background:#f5f4fa;color:var(--quiet);margin-left:auto}
+.notice:enabled:hover,.tile:enabled:hover{box-shadow:0 0 0 2px var(--blue)}
+.notice:enabled:hover .replay,.tile:enabled:hover .replay{background:var(--blue);color:white}
+.tools{margin:32px 0 18px;flex-wrap:wrap}
+#count{color:var(--quiet);font-size:15px;font-weight:500;letter-spacing:0;margin-left:10px;white-space:nowrap}
+.filters{gap:10px}
+select,#reset{height:42px;background:white;border:1px solid var(--line);border-radius:10px;font-size:14px;padding:8px 12px;min-height:42px}
+select:has(option:checked:not([value=""])){border-color:var(--blue);color:var(--blue);background:#f4f2ff}
+#reset{color:var(--blue)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:24px 16px}
+article{min-width:0;text-align:center}
+.tile{display:grid;width:100%;border-radius:18px;position:relative;place-items:center;aspect-ratio:1.29;background:var(--tint)}
+.tile img{width:70%;height:auto}
+.tile .replay{position:absolute;top:8px;right:8px;background:#ffffffb8;width:27px;height:27px;padding:6px;opacity:0}
+.tile:enabled:is(:hover,:focus-visible) .replay{opacity:1}
+h3{margin:8px 0 0;font-size:15px;letter-spacing:-.025em}
+h3 span{color:var(--quiet);font-weight:500}
+.files{display:flex;justify-content:center}
+.files a{font-size:13px;text-decoration:none;min-height:40px;padding:10px 8px;font-weight:600}
+.files a:hover{text-decoration:underline}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:18px 0;flex-wrap:wrap}
+#status{padding:18px 0}
+@media(max-width:850px){
+ .intro{margin:26px 0 22px}.intro p{font-size:16px}.notice{gap:12px;padding:12px;font-size:14px}
+ #cards{gap:12px}.notice img{width:58px}.notice strong{font-size:15px}.notice .replay{display:none}
+}
+@media(max-width:700px){
+ header{padding:12px 0}.brand{font-size:22px;gap:7px}.brand img{width:32px;height:32px}
+ nav{gap:14px;font-size:14px}.button{font-size:13px;padding:7px 10px}
+ .intro{gap:12px}.intro p{margin-top:13px}.top{align-items:flex-start;flex-direction:column;gap:4px;margin-bottom:12px}
+ h2{font-size:21px}#cards{grid-template-columns:1fr;gap:10px}.notice{border-radius:15px;gap:10px;padding:10px}
+ .notice img{border-radius:12px}.notice .replay{display:block;width:26px;height:26px;padding:5px}
+ .tools{margin:24px 0 14px;gap:12px}.filters{width:100%;flex-wrap:wrap;gap:8px}
+ select{min-width:0;flex:1;padding:8px 4px}#reset{padding:8px}
+ #grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ h3{font-size:14px}.files a{padding:10px 6px}
+}
+@media(max-width:410px){
+ header{gap:7px}nav{gap:10px}.brand{font-size:20px}.button{padding-inline:8px}
+ .notice .replay,nav span{display:none}#examples{padding:12px}
+ .notice img{width:52px}.tag{margin-left:5px;padding:2px 6px}
+ .filters select{flex-basis:40%}h3 span{display:block}h3 b{display:none}
+}
+</style>
+<header>
+<a href="../" class="brand"><img src="../stills/pencil.webp" alt="" width="42" height="42">InkHop</a>
+<nav><a href="../">All icons</a><a class="button" href="https://github.com/varunmoka28/inkhop/releases/download/mascots-v1.0.0/inkhop-mascots.zip">Get <span>the pack ·</span> ZIP ↗</a></nav>
+</header>
+<main>
+<div class="intro">
+<div>
+<h1>Notification <span>mascots.<svg viewBox="0 0 180 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13Q85 -3 175 8Q147 7 110 17" fill="none" stroke="#ffca31" stroke-width="7" stroke-linecap="round"/></svg></span></h1>
+<p><strong>16 mascots, 24 actions each.</strong> See what your agent needs before you read the message.</p>
+</div>
+<button id="motion" hidden>Pause motion</button>
+</div>
+<p id="status" role="status" hidden></p>
+<noscript>Turn on JavaScript for motion previews or <a href="https://github.com/varunmoka28/inkhop/releases/tag/mascots-v1.0.0">view the examples on GitHub</a>.</noscript>
+<section id="examples" aria-labelledby="sample-title" hidden>
+<div class="top"><h2 id="sample-title">Sample notifications</h2><p id="hint">Tap a card to replay.</p></div>
+<div id="cards"></div>
+</section>
+<section id="library" aria-labelledby="library-title" hidden>
+<div class="tools">
+<h2 id="library-title">Motion library<span id="count" role="status"></span></h2>
+<div class="filters">
+<select id="sender" aria-label="Filter by mascot"><option value="">All mascots</option></select>
+<select id="action" aria-label="Filter by action"><option value="">All actions</option></select>
+<button id="reset" hidden>Reset</button>
+</div>
+</div>
+<div id="grid"></div>
+</section>
+</main>
+<footer><p>Unofficial InkHop artwork. These examples do not change your OpenBot settings.</p>
+<a href="https://github.com/varunmoka28/inkhop/releases/tag/mascots-v1.0.0">Pack v1.0.0 on GitHub ↗</a></footer>
+<template id="arrow"><svg class="replay" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 1 1 2 9M3 4v6h6"/></svg></template>
+<script>
+const $ = id => document.getElementById(id);
+const examples = [
+  ['claude', 'approval', 'May I publish the release notes?'],
+  ['codex', 'question', 'Which branch should I use?'],
+  ['dot', 'review', 'The draft is ready for your review.'],
+  ['gemini', 'completed', 'All 12 reports are ready.']
+];
+const names = {glm:'GLM', gpt:'GPT', deepseek:'DeepSeek', copilot:'Copilot', local:'Local model'};
+const label = key => names[key] || key[0].toUpperCase() + key.slice(1);
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let paused = calm.matches;
+const playing = new Map();
+
+function stop(button) {
+  const item = playing.get(button);
+  if (!item) return;
+  playing.delete(button);
+  item.abort.abort();
+  clearTimeout(item.timer);
+  item.image.src = item.still;
+  if (item.url) URL.revokeObjectURL(item.url);
+}
+
+async function play(button) {
+  if (paused || document.hidden) return;
+  stop(button);
+  const image = button.querySelector('img');
+  const item = {image, still:image.src, abort:new AbortController()};
+  playing.set(button, item);
+  try {
+    const response = await fetch(button.dataset.clip, {signal:item.abort.signal});
+    if (!response.ok) throw Error();
+    const clip = await response.blob();
+    if (playing.get(button) !== item) return;
+    // A fresh object URL restarts the gesture instead of showing the long rest frame.
+    item.url = URL.createObjectURL(clip);
+    image.src = item.url;
+    await image.decode();
+    if (playing.get(button) === item) {
+      if ($('status').dataset.failed === button.dataset.clip) $('status').hidden = true;
+      item.timer = setTimeout(() => stop(button), 1800);
+    }
+  } catch {
+    if (playing.get(button) !== item) return;
+    stop(button);
+    $('status').dataset.failed = button.dataset.clip;
+    $('status').hidden = false;
+    $('status').textContent = 'This preview could not play. Tap it to retry or open the pack on GitHub.';
+  }
+}
+
+function motion(off) {
+  paused = off;
+  $('motion').classList.toggle('play', paused);
+  $('motion').textContent = paused ? 'Play motion' : 'Pause motion';
+  $('hint').textContent = paused ? 'Motion is paused. Select Play motion to preview.' : 'Tap a card to replay.';
+  for (const button of document.querySelectorAll('button[data-clip]')) button.disabled = paused;
+  if (paused) for (const b of playing.keys()) stop(b);
+  else for (const b of $('cards').children) play(b);
+}
+
+function preview(icon, message) {
+  const b = document.createElement('button');
+  b.className = message ? 'notice' : 'tile';
+  b.dataset.clip = 'pack/' + icon.webp;
+  const what = label(icon.sender) + ' · ' + label(icon.action);
+  b.setAttribute('aria-label', 'Replay ' + what + (message ? ': ' + message : ''));
+  const img = new Image();
+  img.alt = '';
+  img.width = img.height = 192;
+  if (!message) img.loading = 'lazy';
+  img.onload = () => {
+    if (!img.src.startsWith('blob:')) {
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 1;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0);
+      b.style.setProperty('--tint', 'rgb(' + ctx.getImageData(0,0,1,1).data.slice(0,3).join(',') + ')');
+      img.onload = null;
+    }
+  };
+  img.src = 'pack/' + icon.png;
+  b.append(img);
+  if (message) {
+    const text = document.createElement('span');
+    text.innerHTML = '<strong></strong><span class="tag"></span><span class="message"></span>';
+    text.children[0].textContent = label(icon.sender);
+    text.children[1].textContent = label(icon.action);
+    text.children[2].textContent = message;
+    b.append(text);
+  } else {
+    b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') play(b); });
+    b.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') stop(b); });
+  }
+  b.append($('arrow').content.cloneNode(true));
+  b.addEventListener('click', () => play(b));
+  return b;
+}
+
+function tile(item) {
+  const card = document.createElement('article');
+  card.dataset.sender = item.sender;
+  card.dataset.action = item.action;
+  const title = document.createElement('h3');
+  title.innerHTML = '<b> · </b><span></span>';
+  title.prepend(label(item.sender));
+  title.lastChild.textContent = label(item.action);
+  const files = document.createElement('div');
+  files.className = 'files';
+  for (const ext of ['webp','gif','png']) {
+    const a = document.createElement('a');
+    a.href = 'pack/' + item[ext];
+    a.download = item.sender + '-' + item.action + '.' + ext;
+    a.textContent = ext === 'webp' ? 'WebP' : ext.toUpperCase();
+    a.setAttribute('aria-label', 'Save ' + label(item.sender) + ' ' + item.action + ' as ' + a.textContent);
+    files.append(a);
+  }
+  card.append(preview(item), title, files);
+  return card;
+}
+
+function filter() {
+  const sender = $('sender').value, action = $('action').value;
+  let n = 0;
+  for (const c of $('grid').children) {
+    c.hidden = Boolean((sender && c.dataset.sender !== sender) || (action && c.dataset.action !== action));
+    if (c.hidden) stop(c.firstElementChild);
+    else n++;
+  }
+  $('count').textContent = n + (n === 1 ? ' animation' : ' animations');
+  $('reset').hidden = !sender && !action;
+}
+
+async function start() {
+  $('status').textContent = 'Loading the notification pack…';
+  $('status').hidden = false;
+  const response = await fetch('pack/manifest.json');
+  if (!response.ok) throw Error();
+  const {items} = await response.json();
+  const senders = [...new Set(items.map(i => i.sender))];
+  const actions = [...new Set(items.map(i => i.action))];
+  const pairs = new Map(items.map(item => [item.sender + '/' + item.action, item]));
+  if (senders.length !== 16 || actions.length !== 24 || pairs.size !== 384) throw Error();
+  for (const [sender, action, message] of examples) {
+    $('cards').append(preview(pairs.get(sender + '/' + action), message));
+  }
+  for (const [select, keys] of [[$('sender'),senders],[$('action'),actions]]) {
+    for (const key of keys) select.add(new Option(label(key), key));
+    select.addEventListener('change', filter);
+  }
+  $('reset').onclick = () => {
+    $('sender').value = $('action').value = '';
+    $('sender').focus();
+    filter();
+  };
+  // Rotate the starting action so the first row shows a mix of senders and gestures.
+  const grid = document.createDocumentFragment();
+  for (let row = 0; row < actions.length; row++) {
+    senders.forEach((s, j) => grid.append(tile(pairs.get(s + '/' + actions[(row + j) % actions.length]))));
+  }
+  $('grid').append(grid);
+  filter();
+  $('motion').onclick = () => motion(!paused);
+  calm.addEventListener('change', () => motion(calm.matches));
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) for (const b of playing.keys()) stop(b);
+  });
+  $('status').hidden = true;
+  $('examples').hidden = $('library').hidden = $('motion').hidden = false;
+  motion(paused);
+}
+start().catch(() => {
+  $('status').textContent = 'The preview files are unavailable. Open the pack on GitHub to see the examples.';
+});
+</script>
+</html>

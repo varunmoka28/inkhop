@@ -2,80 +2,352 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Free hand-drawn moving icons for AI agents and agent channels.">
-<title>InkHop icon market</title>
+<meta name="description" content="Find free icons for bots, channels and apps. Preview motion, see OpenBot examples and find the WebP or PNG files on GitHub.">
+<title>InkHop | Free animated icons</title>
 <link rel="icon" href="../samples/pencil/out/pencil.png">
 <style>
-:root{--paper:#f5efe1;--card:#fffdf7;--ink:#1d1b20;--quiet:#55505c}
+:root{--paper:#fffefa;--card:#fff;--ink:#22212b;--quiet:#656372;--yellow:#ffda50;--line:#e4e3df;--blue:#5340df}
 *{box-sizing:border-box}
-html{background:var(--paper);color:var(--ink);font-family:ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-serif;line-height:1.45}
-body{margin:0 auto;max-width:1208px;padding:0 16px 32px}
+html{background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+body{margin:0 auto;max-width:1320px;padding:0 clamp(16px,4vw,48px) 32px}
 [hidden]{display:none!important}
 .unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
 html:not(.js) .needs-js{display:none!important}
 a{color:var(--ink);text-underline-offset:3px}
 :focus-visible{outline:3px solid #1d4ed8;outline-offset:3px}
-h1{font-size:clamp(34px,6vw,54px);line-height:1;letter-spacing:-.03em;margin:0 0 12px;font-weight:850}
-h2{font-size:clamp(20px,3vw,24px);line-height:1.2;margin:0 0 6px}
-header{padding:24px 0 16px}
-header p{font-size:clamp(17px,2.4vw,21px);margin:0 0 4px;max-width:40em}
-.links{display:flex;flex-wrap:wrap;column-gap:22px}
-.link{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
-button,.button{font:inherit;font-weight:700;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:999px;min-height:46px;padding:8px 18px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
-button:hover,.button:hover{background:#fff0b8}
-button[aria-pressed=true],button[aria-pressed=true]:hover{background:var(--ink);color:var(--card)}
-#q{width:100%;font:inherit;font-size:20px;color:var(--ink);background:var(--card);border:3px solid var(--ink);border-radius:999px;padding:12px 22px;min-height:56px;scroll-margin-top:12px}
+header,.links,.brand,.bar{display:flex;align-items:center}
+header,.bar{justify-content:space-between}
+header{padding:18px 0;border-bottom:1px solid var(--line)}
+.brand{gap:10px;font-size:28px;letter-spacing:-.04em;font-weight:800;text-decoration:none}
+.brand img{border:2px solid var(--ink);border-radius:26%;transform:rotate(-9deg);box-shadow:2px 3px var(--ink)}
+.links{gap:26px;white-space:nowrap;font-size:15px}
+.link{display:inline-flex;align-items:center;min-height:44px;font-weight:650;text-decoration:none}
+.link:hover{text-decoration:underline}
+button,.button{font:inherit;font-weight:650;color:var(--ink);background:none;border:1px solid transparent;border-radius:12px;min-height:44px;padding:8px 14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none}
+button:hover,.button:hover{background:#f1ede5}
+.featured,[data-copy],dialog button{background:var(--yellow);border:2px solid var(--ink);box-shadow:2px 2px var(--ink);font-weight:700}
+.featured{background:var(--ink);box-shadow:none;color:white;line-height:1.2}
+.featured svg{color:var(--yellow);fill:currentColor}
+.featured:hover{background:#413a53}
+[data-copy]:hover,dialog button:hover{background:#ffe897}
+.hero{position:relative;display:flex;align-items:center;justify-content:space-between;isolation:isolate;padding:32px 0 24px}
+h1{font-size:clamp(46px,5.75vw,78px);font-weight:800;line-height:1.08;letter-spacing:-.035em;margin:0}
+h1 span{color:var(--blue);position:relative;display:inline-block}
+h1 svg{position:absolute;left:0;bottom:-.17em;width:100%;height:.3em;z-index:-1}
+h2{font-size:22px;line-height:1.2;margin:0 0 6px}
+.hero p{font-size:clamp(16px,1.42vw,19px);margin:22px 0 0;color:var(--quiet);line-height:1.55;letter-spacing:-.015em}
+.hero strong{font-weight:700;color:var(--ink)}
+.stage{width:46%;position:relative;aspect-ratio:540/204;flex:none}
+.sketch{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.sticker{position:absolute;width:24%;height:auto;left:4%;top:24%;transform:rotate(-13deg);border:5px solid white;box-shadow:0 2px 6px #21142c1a,0 8px 18px #21142c10;border-radius:26%}
+.sticker:nth-child(2){left:29%;top:2%;width:19%;transform:rotate(11deg)}
+.sticker:nth-child(3){left:46%;top:30%;width:26%;transform:rotate(-6deg)}
+.sticker:nth-child(4){left:76%;top:8%;width:21%;transform:rotate(14deg)}
+.demos{display:flex;flex-wrap:wrap;gap:0 20px}
+@media(max-width:610px){.demos{justify-content:center;column-gap:12px}}
+.demo{color:var(--blue);font-size:clamp(13px,1.4vw,16px);margin-top:4px}
+#examples:not(:target){display:none}
+#examples{padding:10px 0 22px;scroll-margin-top:8px}
+#examples .bar{margin:0 0 14px;flex-wrap:wrap;gap:4px 16px}
+#examples h2{margin:0 auto 0 0}
+.scenes{display:grid;grid-template-columns:2fr 1fr;gap:24px}
+.scenes img{display:block;width:100%;height:auto;border-radius:16px}
+.scenes h3{margin:16px 0 4px;font-size:19px}
+.scenes p{margin:0 0 8px;color:var(--quiet)}
+.scenes a{font-weight:600}
+.proof{margin:28px 0 16px}
+.proof h3{margin:0 0 6px;font-size:20px}
+.proof p{margin:0 0 16px;color:var(--quiet)}
+.sidebar{display:flex;align-items:center;justify-content:space-evenly;flex-wrap:wrap;gap:20px;padding:24px 12px;background:#141414;border-radius:16px}
+.sidebar img{display:block;max-width:100%;height:auto}
+.sidebar div{display:grid;justify-items:center;gap:6px;max-width:100%}
+@media(max-width:610px){.sidebar{gap:16px}.sidebar>img{width:90px}.sidebar>div:first-child{width:130px}}
+.snapshots{margin-top:22px}
+.snapshots summary{cursor:pointer;font-weight:700;padding:10px 0}
+.snapshots img{max-width:100%;height:auto}
+@media(max-width:740px){.scenes{grid-template-columns:1fr}.scenes img{max-width:100%}.scenes>div:last-child img{max-width:412px}}
+#marker{height:1px}
+.search{position:sticky;top:0;z-index:2;margin:0 auto;padding:12px 0 16px}
+.search.docked:before{content:"";position:absolute;inset:0;background:var(--paper);box-shadow:0 0 0 100vw var(--paper);clip-path:inset(0 -100vw);z-index:-1}
+html{scroll-padding-top:94px}
+@media(min-width:1161px){
+  body:has(.docked) header{position:sticky;top:0;z-index:3;border-color:transparent;pointer-events:none}
+  body:has(.docked) header a{pointer-events:auto}
+  .search.docked{width:calc(100% - 562px);transform:translateX(-94px)}
+}
+
+.search svg{position:absolute;top:calc(50% - 2px);left:20px;transform:translateY(-50%);pointer-events:none}
+#q{width:100%;font:inherit;font-size:18px;color:var(--ink);background:var(--card);border:1.5px solid #d5d4db;border-radius:16px;padding:14px 54px 14px 56px;min-height:62px;box-shadow:0 3px 6px #25224508;scroll-margin-top:14px}
+#clear{position:absolute;right:6px;top:calc(50% - 2px);transform:translateY(-50%);width:44px;font:26px/1 system-ui}
+#q::-webkit-search-cancel-button{display:none}
 #q::placeholder{color:var(--quiet)}
-#topics{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-@media(max-width:639px){#topics{flex-wrap:nowrap;overflow-x:auto;margin:8px -16px 0;padding:6px 16px}#topics button{flex:none}}
-@media(pointer:coarse){#topics{scrollbar-width:none}}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;margin:14px 0 12px}
-@media(max-width:639px){.bar{margin:6px 0 12px}}
-#count{font-weight:650;margin:0}
+kbd{position:absolute;right:17px;top:50%;transform:translateY(-56%);border:1px solid var(--line);border-radius:7px;line-height:28px;width:28px;text-align:center;color:var(--quiet)}
+#q:not(:placeholder-shown)~kbd{display:none}
+#topics{display:flex;gap:8px;flex-wrap:wrap;padding:3px 0}
+#industry:has(option:checked:not([value=""])){border-color:var(--blue);color:var(--blue);background:#f4f2ff}
+#topics button{flex:none;min-width:44px;border-radius:99px;background:#f3f2ef;font-size:14px;min-height:40px;padding:6px 14px}
+#topics button[data-w="@mascots"]:not([aria-pressed=true]){color:#4430bd;background:#ece9ff}
+#topics button:hover{border-color:var(--ink)}
+#topics button[aria-pressed=true]{background:var(--ink);color:white}
+.bar{margin:18px 0 12px;gap:16px}
+.hint{font-size:14px;color:var(--quiet);margin:0 auto 0 0}
+#count{font-size:19px;font-weight:750;letter-spacing:-.035em;margin:0}
 #count:focus{outline:none}
-main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(min-width:640px){main{grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:18px}}
-article{display:flex;flex-direction:column;min-width:0;background:var(--card);border:2.5px solid var(--ink);border-radius:20px;overflow:hidden;text-align:center;box-shadow:0 3px 0 var(--ink)}
-article:hover,article:focus-within{box-shadow:0 6px 0 var(--ink)}
-.art,.art:hover,.art[aria-pressed=true]{display:grid;place-items:center;width:100%;min-height:0;padding:8px;border:0;border-bottom:2.5px solid var(--ink);border-radius:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#format,#industry{height:40px;cursor:pointer;min-width:0;border:1px solid var(--line);border-radius:10px;font:inherit;font-weight:600;font-size:14px;min-height:40px;padding:6px 10px;background:white;color:var(--ink)}
+.grok{background:#eeebff;border-radius:14px;padding:16px 20px;margin-top:22px}
+
+#pause{font-size:14px;padding:6px 8px;min-height:40px}
+#pause:before{content:"";width:4px;height:12px;border-inline:3px solid}
+#pause.resume:before{border:6px solid transparent;border-left:10px solid;width:0;height:0;margin-right:-5px}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:22px 18px}
+article{content-visibility:auto;overflow-clip-margin:6px;contain-intrinsic-block-size:auto 206px;min-width:0;display:grid;grid-template-columns:1fr auto auto;grid-template-rows:auto 1fr;align-items:start;row-gap:5px}
+.art{position:relative;overflow:hidden;grid-column:1/-1;display:grid;place-items:center;justify-content:stretch;gap:0;padding:0;aspect-ratio:1.24;border:0;border-radius:18px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.art[aria-pressed=true]{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--blue)}
 .art:disabled{cursor:default}
 .art:focus-visible{outline-offset:-6px}
-.art>img{grid-area:1/1;width:100%;max-width:176px;height:auto;aspect-ratio:1}
+.art>img{grid-area:1/1;width:70%;height:auto;aspect-ratio:1}
 .art>.still-hidden{visibility:hidden}
-h3{flex:1;font-size:17px;line-height:1.2;margin:10px 8px;overflow-wrap:anywhere}
-article .button{margin:0 10px 12px;background:var(--paper)}
-article .button:hover{background:#fff0b8}
-.js article a.button{margin-bottom:8px}
-article .agent{padding:8px 4px}
-@media(max-width:639px){article .agent{font-size:14px;margin-left:6px;margin-right:6px}}
-article .agent.done{background:var(--ink);color:var(--card)}
+h3{min-width:0;font-size:15px;font-weight:650;line-height:1.3;margin:8px 0 0 2px;overflow-wrap:anywhere;letter-spacing:-.025em}
+article .button{font-size:0;gap:0;width:34px;min-height:36px;padding:0;border-radius:10px;color:var(--quiet)}
+article a.button:hover{background:var(--yellow);color:var(--ink)}
+article a:before,.agent:before{content:"";flex:none;width:18px;height:18px;background:currentColor;mask:var(--glyph) center/contain no-repeat}
+article a:before{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4'/%3E%3C/svg%3E")}
+article .agent:hover{color:var(--blue);background:#eeeaff}
+h3[data-match]:after{content:attr(data-match);display:block;color:var(--quiet);font-size:13px;font-weight:500;letter-spacing:0;margin-top:3px}
+.agent:before{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='2' fill='none'%3E%3Crect x='9' y='9' width='12' height='12' rx='2'/%3E%3Cpath d='M15 6V5Q15 3 13 3H5Q3 3 3 5V13Q3 15 5 15H6'/%3E%3C/svg%3E")}
+article .agent.done{position:relative;background:#caf4e7;color:#154535;border-color:#76cfaf}
+.agent.done:before{display:block;mask:none;background:none;width:12px;height:6px;border:solid var(--ink);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+#topics:not(.expanded) [data-w]:nth-child(n+12):not([aria-pressed=true]){display:none}
+@media(max-width:1080px){
+  #topics:not(.expanded) [data-w]:nth-child(n+8):not([aria-pressed=true]){display:none}
+  .links{gap:16px}
+}
+@media(max-width:800px){
+  .stage{width:37%}
+  .sticker{border-width:3px}
+  .guide,kbd,.star-on,.hint span{display:none}
+  .hint{font-size:13px}
+  .hint::first-letter{text-transform:uppercase}
+  .hero{padding:28px 0 16px}
+  .hero p{margin:18px 0 0;max-width:360px;text-wrap:balance}
+  .hero p br{display:none}
+  .links{font-size:14px;gap:12px}
+  header{padding:14px 0}
+  main{grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:16px 12px}
+  #topics:not(.expanded) [data-w]:nth-child(n+6):not([aria-pressed=true]){display:none}
+  #topics{gap:6px}
+  #topics button{padding-inline:10px}
+  .bar{gap:8px}
+  #format,#industry{font-size:13px;padding-inline:6px}
+  #q:placeholder-shown{padding-right:10px}
+}
+@media(min-width:741px) and (max-width:980px){
+  .hint{display:none}
+  #count{margin-right:auto;font-size:16px}
+  #pause{white-space:nowrap}
+}
+@media(max-width:740px){
+  .bar{display:grid;grid-template-columns:1fr 1fr;gap:0 6px;margin:12px 0}
+  .bar #pause{grid-column:2;grid-row:1/3;justify-self:end}
+  #format,#industry{width:100%;margin-top:8px}
+}
+@media(max-width:610px){
+  .brand{font-size:22px;gap:7px}.brand img{width:32px;height:32px}
+  .featured{padding:7px 10px;font-size:13px;gap:5px}
+  .hero{display:block;text-align:center;padding:24px 0 8px}
+  .stage{width:230px;margin:12px auto 0}
+  h1{font-size:clamp(40px,11.5vw,56px)}
+  .hero p{margin:16px auto 0;font-size:15px;text-wrap:balance}
+  #count{font-size:16px}
+  #pause{flex:none;font-size:13px}
+  #topics button{font-size:13px;padding:6px 8px}
+  #topics:not(.expanded) [data-w]:nth-child(n+5):not([aria-pressed=true]){display:none}
+  #q{font-size:16px;min-height:54px;padding-left:44px}
+  .search svg{left:14px;width:20px}
+  main{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .art{aspect-ratio:1.14}
+  h3{grid-column:1/-1;text-align:center;margin:3px 0;font-size:14px}
+  article{row-gap:2px;grid-template-columns:1fr 1fr}
+  article .button{width:100%;min-height:40px}
+  article .button:before{width:15px;height:15px}
+  article .button:after{font-size:12px;margin-left:4px;content:"WebP"}
+  main.png article a.button:after{content:"PNG"}
+  article .agent:not(.done):after{content:"Prompt"}
+  article .agent.done{font-size:12px;gap:4px}
+  article .agent.done:after{content:none}
+  article .agent.done:before{width:12px;height:6px}
+  article a.button{grid-column:1}
+}
+@media(max-width:420px){
+  #topics:not(.expanded) [data-w]:nth-child(n+4):not([aria-pressed=true]){display:none}
+}
+@media(max-width:389px){
+  .brand{font-size:19px;gap:5px}.brand img{width:27px;height:27px}
+  .links,.featured{font-size:12px;gap:6px}
+  .featured{padding:6px}
+  .hero p{font-size:14px}
+  #format,#industry{font-size:12px;padding-inline:4px}
+  #topics button{padding-inline:6px}
+}
+@media(forced-colors:active){article a:before,.agent:not(.done):before{forced-color-adjust:none;background:ButtonText}}
+main.showcase article{grid-template-columns:1fr 1fr;row-gap:2px}
+.showcase h3{grid-column:1/-1;text-align:center;margin:5px 0 0}
+.showcase article .button{width:100%;font-size:0;gap:4px;min-height:40px}
+.showcase article .button:before{width:14px;height:14px}
+.showcase article a.button:before{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 3h8v8M21 3L10 14M9 5H4v15h15v-5'/%3E%3C/svg%3E")}
+.showcase article a.button:after,.showcase.png article a.button:after{content:"GitHub";font-size:12px;margin:0}
+.showcase article .agent:not(.done):after{content:"Copy link";font-size:12px;margin:0}
+.showcase article .agent.done{font-size:12px}
+@media(max-width:370px){.showcase article .button:not(.done):before{display:none}}
 dialog{color:var(--ink);background:var(--card);border:2.5px solid var(--ink);border-radius:24px;padding:20px;width:min(560px,calc(100% - 32px))}
 .panel{background:var(--card);border:2.5px solid var(--ink);border-radius:24px;padding:24px 20px}
 pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);border-radius:12px;padding:14px;margin:0 0 14px;user-select:all}
-#more{margin:0 0 16px;padding:0 20px;scroll-margin-top:12px}
-#more summary{min-height:52px;display:list-item;padding:14px 0;font-weight:750;cursor:pointer}
+#more{margin:0 0 24px;padding:0 20px;scroll-margin-top:12px}
+#more summary{padding:14px 0;font-weight:700;cursor:pointer}
+.js #more:not([open]){display:none}
 #more[open]{padding-bottom:18px}
 #more p{margin:0 0 10px}
 #more pre{padding:10px 14px;font-family:ui-monospace,monospace;font-size:14px}
 .actions{display:flex;flex-wrap:wrap;align-items:center;column-gap:22px;row-gap:8px}
 footer{margin-top:28px;color:var(--quiet)}
 footer p{margin:0 0 4px}
-@media(min-width:640px){body{padding:0 24px 48px}header{padding:36px 0 20px}.panel{padding:32px}#more{padding:0 32px}#more[open]{padding-bottom:24px}}
+/* Draw the underline, land the stickers, then pass the motion to the artwork. */
+@keyframes confirm {
+  from{transform:scale(.94)}
+  60%{transform:scale(1.025)}
+  to{transform:none}
+}
+@keyframes ring {from{opacity:1;transform:scale(.92)}to{opacity:0;transform:scale(1.07,1.26)}}
+@keyframes check {from{transform:translateY(4px) rotate(-80deg) scale(.25)}to{transform:rotate(-45deg)}}
+@keyframes breeze {from{transform:translateY(14px) rotate(-4deg) scale(.94)}}
+@keyframes ink {from{transform:scaleX(0)}}
+@keyframes stamp {
+  from{opacity:.16;scale:.54;translate:0 24px;rotate:-16deg}
+  68%{opacity:1;scale:1.04;translate:0 -4px;rotate:3deg}
+  to{opacity:1;scale:1;translate:0 0;rotate:0deg}
+}
+@keyframes lift {
+  from{transform:translateY(15px) scale(.84) rotate(-5deg);opacity:.85}
+  60%{transform:translateY(-3px) scale(1) rotate(2deg);opacity:1}
+  to{transform:none}
+}
+@keyframes drift {50%{translate:0 -8px;rotate:4deg}}
+@keyframes trace {to{stroke-dashoffset:-28}}
+@keyframes accent {0%,100%{opacity:.35}45%{opacity:1}}
+html:not(.motion) :is(#topics button,.featured,.search>svg),html:not(.motion) article a:before{transition:none}
+@media(prefers-reduced-motion:no-preference){
+  :root{--out:cubic-bezier(.22,1,.36,1)}
+  .intro .brand img{animation:stamp .5s var(--out) backwards}
+  .intro h1 svg{transform-origin:left;animation:ink .7s .08s cubic-bezier(.55,.05,.22,1) backwards}
+  .sticker:nth-child(1){--delay:40ms}
+  .sticker:nth-child(2){--delay:320ms}
+  .sticker:nth-child(3){--delay:180ms}
+  .sticker:nth-child(4){--delay:470ms}
+  .motion .sticker{animation:drift 5s calc(1s + var(--delay)) ease-in-out infinite}
+  .intro.motion .sticker{animation:stamp .56s var(--delay) var(--out) backwards,drift 5s calc(1s + var(--delay)) ease-in-out infinite}
+  .motion .agent.done{animation:confirm .32s var(--out)}
+  .motion .agent.done:before{animation:check .32s var(--out)}
+  .motion .agent.done:after{content:"";font-size:0;margin:0;position:absolute;inset:0;border:2px solid #22a77b;border-radius:inherit;pointer-events:none;animation:ring .46s var(--out) both}
+  .motion #topics button[aria-pressed=true]:focus{animation:confirm .22s var(--out)}
+  .motion .enter .art img:first-child{animation:breeze .44s var(--out)}
+  .motion #more[open] .actions,.motion dialog[open]{animation:confirm .26s var(--out)}
+  .motion #topics button,.motion .featured,.motion article a:before{transition:transform .19s var(--out)}
+  .motion #q:focus + #clear:not([hidden]){animation:stamp .23s var(--out)}
+  .motion #q:focus-visible{outline-offset:4px}
+  .motion .search:focus-within>svg{rotate:-12deg}
+  .motion .search>svg{transition:rotate .2s var(--out)}
+  .motion #topics button:active,.motion .featured:active{transform:translateY(2px) scale(.97)}
+  @media(hover:hover){
+    .motion #topics button:hover,.motion .featured:hover{transform:translateY(-2px)}
+    .motion article a:hover:before{transform:translateY(2px)}
+    .motion .featured:hover svg{animation:stamp .36s var(--out)}
+  }
+  .motion .sketch path:first-child{animation:trace 3s linear infinite}
+  .motion .sketch path:nth-child(2){animation:accent 3.2s ease-in-out infinite}
+  .intro main:not(.sorted) article:nth-child(-n+6) .art>img:first-child{animation:lift .51s calc(.12s + var(--beat,0ms)) var(--out) backwards}
+  article:nth-child(2){--beat:80ms}article:nth-child(3){--beat:160ms}
+  article:nth-child(4){--beat:240ms}article:nth-child(5){--beat:320ms}article:nth-child(6){--beat:400ms}
+}
 </style>
 <script>document.documentElement.classList.add('js');</script>
 <header>
-<h1>InkHop icon market</h1>
-<p>Moving icons for your agents and agent channels. Free to use.</p>
-<p class="needs-js">Point at an icon, or tap it, to see it move.</p>
-<div class="links">
-<a class="link" href="#icons">Browse icons</a>
-<a class="link" href="#more">Make more</a>
-<a class="link" href="https://github.com/varunmoka28/inkhop">GitHub</a>
-</div>
+<a class="brand" href="./"><img src="../market/stills/pencil.webp" alt="" width="42" height="42">InkHop</a>
+<nav class="links">
+<a class="link" href="#more"><span>Make an icon</span></a>
+<a class="link guide" href="https://github.com/varunmoka28/inkhop/blob/main/docs/GUIDE.md">Guide ↗</a>
+<a class="button featured" aria-label="Star on GitHub" href="https://github.com/varunmoka28/inkhop">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3 6.5 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1Z"/></svg>
+<span><span class="star-on">Star on </span>GitHub</span></a>
+</nav>
 </header>
+<div class="hero">
+<div>
+<h1>Icons that <span>hop.<svg viewBox="0 0 180 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13Q85 -3 175 8Q147 7 110 17" fill="none" stroke="#ffca31" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></h1>
+<p><strong><!--TOTAL--> free animated icons</strong> for bots, channels and apps.<br> Find your industry or pick one of <!--MASCOT_COUNT--> unofficial AI mascots.</p>
+<div class="demos">
+<a class="link demo" href="mascots/">Notification mascots ↗</a>
+<a class="link demo" href="#examples">OpenBot examples ↓</a>
+</div>
+</div>
+<div class="stage" aria-hidden="true">
+<img class="sticker" alt="" src="../market/stills/claude-fox.webp">
+<img class="sticker" alt="" src="../market/stills/gemini-twins.webp">
+<img class="sticker" alt="" src="../market/stills/codex-terminal.webp">
+<img class="sticker" alt="" src="../market/stills/chatgpt-sprout.webp">
+<svg class="sketch" viewBox="0 0 540 204" fill="none" stroke="#282330" stroke-linecap="round" stroke-linejoin="round">
+<path d="M10 80Q64 3 184 75C302 160 209 227 187 168C167 111 281 183 371 150Q445 118 492 58" stroke-dasharray="6 8" stroke-width="2.5"/>
+<path d="M332 32Q352 30 353 10Q355 30 372 32Q354 33 353 53Q350 33 332 32ZM468 164Q482 162 484 147Q486 162 500 164Q486 166 484 181Q482 166 468 164Z" fill="#ffda50" stroke-width="3"/>
+<path d="M32 36l-9 -14M18 45l-13 -6M406 26l-8 -13M396 39l-15 -4" stroke-width="4"/>
+</svg>
+</div>
+</div>
+<section id="examples" aria-labelledby="example-title" tabindex="-1">
+<div class="bar">
+<h2 id="example-title">Spot the right bot at a glance</h2>
+<button class="needs-js" id="demo-pause" type="button">Pause motion</button>
+<a class="link" href="#icons">Browse icons ↓</a>
+</div>
+<div class="scenes">
+<div>
+<img src="../docs/agents.svg" width="760" height="440" alt="Illustrated sidebar with moving icons for four agents and four channels">
+<h3>One glance at the sidebar</h3>
+<p>Give your writing bot a pencil or an announcements channel a paper plane. Set the WebP as its picture. Some apps show only the first frame.</p>
+</div>
+<div>
+<img src="../docs/cards.svg" width="412" height="478" alt="Example notification cards for a release check, the Design channel and a writing bot">
+<h3>Notification bar · Hop on. Hop off.</h3>
+<p>A question hops on. Dismiss the reminder and it hops off without answering. This animation illustrates the <a href="https://github.com/varunmoka28/inkhop/tree/main/addons/openbot-mac">OpenBot add-on for Mac</a>. The add-on uses a simpler layout and five built-in icons.</p>
+</div>
+</div>
+<div class="proof">
+<h3>Inside a real OpenBot workspace</h3>
+<p>These sidebar screenshots show the BMAD team, pinned agents and channel folders. The animations above are illustrations.</p>
+<div class="sidebar">
+<div><img src="../docs/openbot-agents.jpg" width="170" alt="Two pinned agents with illustrated avatars">
+<img src="../docs/openbot-codex.jpg" width="92" alt="Codex with an envelope avatar"></div>
+<img src="../docs/openbot-roles.png" width="115" alt="BMAD agents Manny, Paige and Indie with individual initials">
+<div><img src="../docs/openbot-bmad.jpg" width="348" alt="BMAD team and side agents in the sidebar">
+<img src="../docs/openbot-channels.jpg" width="348" alt="Departments, task channels and archived channels"></div>
+</div>
+</div>
+<p class="grok"><strong>Using Grok Bot?</strong> Choose <b>PNG avatar</b> below. Use the PNG file for your bot. In your Bot’s details, click its picture, choose Upload, adjust the crop and select Set avatar. <a href="https://docs.grok.com/grok-bot/bots">Grok Bot guide ↗</a></p>
+<details class="snapshots">
+<summary>Motion snapshots at 46 px</summary>
+<p>Follow the pencil as it draws a curl, frame by frame. Select the sheet for a closer look.</p>
+<a href="../samples/pencil/out/pencil-46.png"><img src="../samples/pencil/out/pencil-46.png" width="700" height="304" alt="Timed frames of the pencil drawing a curl, hopping and settling"></a>
+<p><a href="../samples/paper-plane/out/paper-plane-46.png">Paper plane frames</a> · <a href="../samples/clapper/out/clapper-46.png">Clapperboard frames</a></p>
+</details>
+</section>
+<div id="marker"></div>
+<div id="icons" class="search needs-js">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input id="q" type="search" enterkeyhint="search" placeholder="Search by icon or bot task" aria-label="Search icons" autocomplete="off">
+<button id="clear" type="button" aria-label="Clear search" hidden>×</button>
+<kbd aria-hidden="true">/</kbd>
+</div>
 <details id="more" class="panel">
-<summary>Want more? Your agent makes them</summary>
-<p>Give it this. It gets the code and the script for new moving icons.</p>
+<summary>Make an icon with your agent</summary>
+<p>Copy the prompt and tell your agent what you want to animate.</p>
 <pre id="prompt">Make me new moving icons with the InkHop scripts.
 Code and instructions: https://github.com/varunmoka28/inkhop/tree/main/market/source
 Skill: npx skills add varunmoka28/inkhop --skill inkhop
@@ -85,15 +357,22 @@ Show me the preview. My icons: </pre>
 <a class="link" href="https://github.com/varunmoka28/inkhop/tree/main/market/source">See the code and scripts</a>
 </div>
 </details>
-<div id="icons" class="needs-js">
-<input id="q" type="search" enterkeyhint="search" placeholder="Search: video, chat, team..." aria-label="Search icons" autocomplete="off">
-<div id="topics" role="group" aria-label="Topics">
-<button type="button" data-w="" aria-pressed="true">All</button>
+<div id="topics" class="needs-js" role="group" aria-label="Topics">
+<button type="button" data-w="" aria-pressed="true">All icons</button>
 <!--TOPICS-->
-</div>
+<button type="button" id="expand" aria-label="More categories" aria-expanded="false">More ▾</button>
 </div>
 <div class="bar">
 <p id="count" role="status" tabindex="-1"><!--COUNT--></p>
+<p class="hint needs-js"><span>Hover or </span>tap to preview.</p>
+<select class="needs-js" id="industry" aria-label="Filter by industry" autocomplete="off">
+<option value="">All industries</option>
+<!--INDUSTRIES-->
+</select>
+<select id="format" class="needs-js" aria-label="Icon file format" autocomplete="off">
+<option value="webp">Animated WebP</option>
+<option value="png">PNG avatar · Grok Bot</option>
+</select>
 <button id="pause" class="needs-js" type="button">Pause motion</button>
 </div>
 <div id="none" class="panel" hidden>
@@ -103,16 +382,16 @@ Show me the preview. My icons: </pre>
 <button type="button" data-copy="ask">Copy</button>
 </div>
 <p id="said" class="unseen" role="status"></p>
-<main>
+<main class="<!--MODE-->">
 <!--CARDS-->
 </main>
-<dialog id="byhand" aria-label="Text for your agent">
-<p>Copy this and paste it to your agent:</p>
+<dialog id="byhand" aria-label="Copy manually">
+<p>Select and copy this text:</p>
 <pre id="agent"></pre>
 <form method="dialog"><button>Close</button></form>
 </dialog>
 <footer>
-<p>Every icon here is free to reuse for anything, no credit needed (CC0).</p>
+<p>All icons are available under CC0. No credit needed.</p>
 <nav class="links">
 <a class="link" href="catalogue.json">Catalogue for apps</a>
 <a class="link" href="https://github.com/varunmoka28/inkhop">GitHub</a>
@@ -120,7 +399,7 @@ Show me the preview. My icons: </pre>
 </footer>
 <script>
 const $ = id => document.getElementById(id);
-const q = $('q'), cards = [...document.querySelectorAll('article')];
+const q = $('q'), industry = $('industry'), cards = [...document.querySelectorAll('article')];
 let word = '';                                   // set by a topic or a word: that exact word only
 // Words of an everyday sentence that name no icon; ignored when another word is left.
 const FILLER = new Set('a an the i im to for of on my me it is am are go going want need love like feel feeling get some something icon icons please show find'.split(' '));
@@ -153,40 +432,125 @@ function near(parts) {
   return found;
 }
 
+let wave = [];
+function stopWave() {
+  wave.forEach(a => a.cancel());
+  wave = [];
+}
 function show() {
+  stopWave();
   const typed = q.value.toLowerCase().replace(/['’]/g, '').split(/[^\p{L}\p{N}-]+/u).filter(Boolean);
   const named = typed.filter(p => !FILLER.has(p)), parts = named.length ? named : typed;
   const close = word ? new Map() : near(parts);
-  const hits = [];
+  const searching = parts.length > 0 && !word;
+  const hits = [], sector = industry.value;
   for (const c of cards) {
     const exact = word ? c.dataset.w.split(' ').includes(word) : parts.every(p => c.dataset.t.includes(p));
     const score = close.get(c.dataset.n) || 0;
-    c.hidden = !(exact || score);
+    c.hidden = (sector !== '' && !c.dataset.i.split(' ').includes(sector)) || !(exact || score);
     if (c.hidden && playing && c.contains(playing.button)) stop();
-    c.style.order = '';
     if (c.hidden) continue;
-    // Whole-word matches first, then other keyword matches, then icons found by meaning only.
+    const title = c.querySelector('h3');
+    if (!searching) {
+      delete title.dataset.match;
+      hits.push({c, exact});
+      continue;
+    }
+    const name = title.textContent.toLowerCase();
+    const inName = parts.every(p => name.includes(p) || name.replaceAll(' ', '-').includes(p));
+    if (inName) title.dataset.match = 'Name match';
+    else if (!exact) title.dataset.match = 'Related by meaning';
+    else if (parts.every(p => c.dataset.w.split(' ').includes(p))) title.dataset.match = 'Tagged: ' + parts.join(', ');
+    else title.dataset.match = 'Keyword match';
     const words = c.dataset.t.split(/[\s-]+/), whole = parts.filter(p => words.includes(p)).length;
-    hits.push({c, exact, rank: (exact ? 1e6 + whole * 1e4 : 0) + score});
+    hits.push({c, exact, inName, rank: whole * 1e4 + score});
   }
-  if (parts.length && !word) hits.sort((a, b) => b.rank - a.rank).forEach((h, i) => { h.c.style.order = i; });
+  // Replace ranked results in one pass so tab order follows the grid.
+  const grid = document.querySelector('main');
+  if (searching) {
+    hits.sort((a, b) => b.inName - a.inName || b.exact - a.exact || b.rank - a.rank);
+    const focused = document.activeElement;
+    grid.replaceChildren(...hits.map(h => h.c));
+    // The search index can arrive after a visitor has tabbed to a result.
+    if (grid.contains(focused)) focused.focus({preventScroll: true});
+  } else if (grid.classList.contains('sorted')) grid.replaceChildren(...cards);
+  grid.classList.toggle('sorted', searching);
   const n = hits.length, extra = hits.filter(h => !h.exact).length;
-  $('count').textContent = n + (n === 1 ? ' icon' : ' icons') + (extra && parts.length ? ', ' + extra + ' by meaning' : '');
+  $('count').textContent = n.toLocaleString('en-US') + (n === 1 ? ' icon' : ' icons') + (extra && parts.length ? ', ' + extra + ' by meaning' : '');
   $('none').hidden = n > 0;
+  if (!n) $('none').querySelector('h2').textContent = sector ? 'No match in this industry' : 'No icon for this word yet';
   $('ask').textContent = 'Use the InkHop skill to make a moving icon for "' + q.value.trim() + '". Show me the preview before using it.';
   document.querySelector('[data-copy=ask]').textContent = 'Copy';
-  for (const b of $('topics').children) b.setAttribute('aria-pressed', b.dataset.w === word && (word !== '' || !parts.length));
+  $('clear').hidden = !q.value;
+  for (const b of $('topics').querySelectorAll('[data-w]')) b.setAttribute('aria-pressed', !sector && b.dataset.w === word && (word !== '' || !parts.length));
 }
 // The focus goes to the count, not into the field: a phone would cover the icons with its keyboard.
-function toIcons() { $('count').focus({preventScroll: true}); q.scrollIntoView({block: 'start'}); }
+const search = q.parentElement;
+const pin = new IntersectionObserver(([entry]) => search.classList.toggle('docked', entry.boundingClientRect.top < 0));
+pin.observe($('marker'));
+function revealResults() {
+  if ($('topics').getBoundingClientRect().top < search.offsetHeight) $('topics').scrollIntoView();
+}
+function revealIcons() {
+  if (paused || calm.matches) return;
+  stopWave();
+  document.documentElement.classList.remove('intro');
+  const first = document.querySelectorAll('main article:not([hidden]) .art img:first-child');
+  // Only the leading cards move, even when the filter returns the whole catalogue.
+  const limit = Math.min(first.length, innerWidth < 640 ? 4 : 6);
+  for (let i = 0; i < limit; i++) {
+    wave.push(first[i].animate([
+      {transform:'translateY(16px) rotate(-9deg) scale(.68)', opacity:.68},
+      {transform:'translateY(-3px) rotate(2deg) scale(1)', opacity:1, offset:.7},
+      {transform:'none',opacity:1}
+    ], {duration:360, delay:i*44, fill:'backwards', easing:'cubic-bezier(.25,.8,.35,1)'}));
+  }
+  wave.push($('count').animate([{transform:'translateX(-10px)',opacity:.5},{transform:'none',opacity:1}], {duration:240}));
+}
+function toIcons() {
+  $('count').focus({preventScroll: true});
+  $('topics').scrollIntoView();
+  revealIcons();
+}
+$('clear').addEventListener('click', () => {
+  q.value = word = '';
+  revealResults();
+  show();
+  q.focus();
+});
+$('expand').addEventListener('click', () => {
+  const open = $('topics').classList.toggle('expanded');
+  $('expand').setAttribute('aria-expanded', open);
+  $('expand').setAttribute('aria-label', open ? 'Less: collapse categories' : 'More categories');
+  $('expand').textContent = open ? 'Less ▴' : 'More ▾';
+});
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && !e.metaKey && !e.altKey && !e.ctrlKey && e.target !== q && !$('byhand').open) {
+    e.preventDefault();
+    q.focus();
+  }
+});
+industry.addEventListener('change', () => {
+  if (word) q.value = word = '';
+  show();
+  revealIcons();
+});
 q.addEventListener('focus', wantMeaning);
-q.addEventListener('input', () => { word = ''; wantMeaning(); show(); });
+q.addEventListener('input', () => {
+  revealResults();
+  word = '';
+  wantMeaning();
+  show();
+});
 q.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) toIcons(); });
 document.addEventListener('click', e => {
   const b = e.target.closest('button[data-w]');
   if (!b) return;
-  q.value = word = b.dataset.w;
+  industry.value = '';
+  word = b.dataset.w;
+  q.value = word.startsWith('@') ? b.textContent : word;
   show();
+  revealIcons();
 });
 const openMore = () => { if (location.hash === '#more') $('more').open = true; };
 document.querySelector('a[href="#more"]').addEventListener('click', () => { $('more').open = true; });
@@ -202,14 +566,32 @@ for (const button of document.querySelectorAll('[data-copy]'))
     if (navigator.clipboard) navigator.clipboard.writeText(text.textContent).then(done, byHand); else byHand();
   });
 
-// "Copy to agents": plain text any agent can follow, with a command that fetches this icon and the place of its source code.
+// "Copy agent prompt": plain text any agent can follow, with a command that fetches this icon and the place of its source code.
 const REPO = 'https://github.com/varunmoka28/inkhop';
+const showcase = document.querySelector('main').classList.contains('showcase');
 const RAW = 'https://raw.githubusercontent.com/varunmoka28/inkhop/main/';
+function downloadPath(card) {
+  return $('format').value === 'png' ? 'market/avatars/' + card.dataset.n + '.png' : card.dataset.f;
+}
+function updateFileLinks() {
+  const png = $('format').value === 'png';
+  document.querySelector('main').classList.toggle('png', png);
+  for (const card of cards) {
+    const link = card.querySelector('a.button');
+    link.href = (showcase ? REPO + '/blob/main/' : '../') + downloadPath(card);
+    const format = png ? 'PNG' : 'WebP';
+    link.title = link.textContent = showcase ? 'Open ' + format + ' on GitHub' : 'Download ' + format;
+    link.setAttribute('aria-label', link.title + ': ' + card.querySelector('h3').textContent);
+  }
+}
+$('format').addEventListener('change', updateFileLinks);
+if ($('format').value === 'png') updateFileLinks();
 function forAgent(card) {
   const name = card.dataset.n, from = card.dataset.s;
-  const lines = ['Add the InkHop icon "' + card.querySelector('h3').textContent + '" to my project. It is a moving WebP, free to use (CC0).',
+  const png = $('format').value === 'png';
+  const lines = ['Add the InkHop icon "' + card.querySelector('h3').textContent + '" to my project. It is a ' + (png ? 'still PNG' : 'moving WebP') + ', free to use (CC0).',
     'Download it with this command, or fetch the address any other way:',
-    'curl -fsSLo ' + name + '.webp ' + RAW + card.dataset.f];
+    'curl -fsSLo ' + name + (png ? '.png ' : '.webp ') + RAW + downloadPath(card)];
   if (from) {
     const folder = !from.includes('.');
     lines.push('Its source code: ' + REPO + (folder ? '/tree/main/' : '/blob/main/') + from
@@ -222,12 +604,13 @@ const copied = new Map();                        // button -> timer that gives i
 document.addEventListener('click', e => {
   const b = e.target.closest('button.agent');
   if (!b) return;
-  const text = forAgent(b.closest('article'));
+  const card = b.closest('article');
+  const text = showcase ? card.querySelector('a.button').href : forAgent(card);
   const done = () => {
     clearTimeout(copied.get(b));
     b.textContent = 'Copied!'; b.classList.add('done');
-    $('said').textContent = 'Copied. Now paste it into your agent.';
-    copied.set(b, setTimeout(() => { b.textContent = 'Copy to agents'; b.classList.remove('done'); $('said').textContent = ''; }, 2500));
+    $('said').textContent = showcase ? 'GitHub link copied.' : 'Copied. Now paste it into your agent.';
+    copied.set(b, setTimeout(() => { b.textContent = b.title; b.classList.remove('done'); $('said').textContent = ''; }, 2500));
   };
   const byHand = () => {                         // no clipboard access: show the text, selected
     $('agent').textContent = text;
@@ -312,13 +695,40 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') stop(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
 function setPaused(on) {
   paused = on;
-  if (on) stop();
-  $('pause').textContent = on ? 'Play motion' : 'Pause motion';
+  document.documentElement.classList.toggle('motion', !on);
+  if (on) document.documentElement.classList.remove('intro');
+  $('pause').classList.toggle('resume', on);
+  document.querySelector('main').classList.toggle('paused', on);
+  if (on) { stopWave(); stop(); }
+  for (const img of document.querySelectorAll('.scenes img')) {
+    const src = img.getAttribute('src').split('#')[0] + (on ? '#still' : '');
+    if (img.getAttribute('src') !== src) img.src = src;
+  }
+  $('demo-pause').textContent = $('pause').textContent = on ? 'Play motion' : 'Pause motion';
 }
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
-$('pause').addEventListener('click', () => setPaused(!paused));
+for (const button of [$('pause'), $('demo-pause')]) button.addEventListener('click', () => setPaused(!paused));
 calm.addEventListener('change', () => setPaused(calm.matches));
 setPaused(calm.matches);
+if (!paused) {
+  document.documentElement.classList.add('intro');
+  setTimeout(() => document.documentElement.classList.remove('intro'), 1500);
+}
 show();
+
+// Reveal each card once. Filtering and typing have their own feedback.
+const arrivals = new IntersectionObserver(entries => {
+  for (const {target, isIntersecting} of entries) {
+    if (!isIntersecting) continue;
+    arrivals.unobserve(target);
+    if (!paused && !calm.matches && !q.value) target.classList.add('enter');
+  }
+}, {threshold:.12});
+for (const card of cards.slice(6)) arrivals.observe(card);
+function finishEntry(event) {
+  if (event.animationName === 'breeze') event.target.closest('article')?.classList.remove('enter');
+}
+document.addEventListener('animationend', finishEntry);
+document.addEventListener('animationcancel', finishEntry);
 </script>
 </html>

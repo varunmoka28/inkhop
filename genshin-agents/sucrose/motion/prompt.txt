@@ -1,0 +1,17 @@
+2D anime animation in the style of an official Genshin Impact character trailer: clean line art, crisp cel shading, fluid hand-drawn motion with strong poses. The first frame is exactly the attached picture of Sucrose. Keep the same face, hair, costume and weapon in every frame.
+
+One continuous 4-second shot:
+0s to 0.55s: The throw is still in the air: she lands on one foot, wobbles, waves both arms and catches her balance. The thin ponytail loops over her shoulder.
+0.55s to 1.05s: The flask hangs spinning in its teal ribbon. She pushes up her glasses with both hands and counts on her fingers.
+1.05s to 1.55s: The flask tips over and falls just in front of her. She turns away and covers her face with her cape.
+1.55s to 2.45s: The flask bursts. A round-bodied little teal wind spirit unfolds, about as high as her waist, spins once on the spot and blows a clean swirl to the right. Her cape and ears are blown back.
+2.45s to 3.15s: The spirit shrinks into a few mint butterflies. She peeks out between her fingers.
+3.15s to 4s: Glasses crooked, eyes shining, she writes a quick note in the air with one finger and gives a tiny happy jump.
+
+Way of moving: Nervous and jumpy: three small moves for every big one. She is surprised by her own attack. Clear wind-up before the attack, fast hit, soft slow-out. Hair and loose cloth follow the body late, tips last.
+
+Camera: locked, never moves, no zoom, no pan, no cuts, chest height. The whole figure from head to shoes, the whole weapon and every effect stay inside the picture with empty space on all four sides, for the entire shot. Sucrose stays in the middle; the attack goes to the right and ends before the picture edge.
+
+Background: pure flat magenta #FF00FF, one even colour, the same in every frame, no floor, no shadow, no scenery, no light or colour spilling between character and background. Effects are small solid shapes with crisp edges, no mist, no smoke, no dust, no bloom.
+
+Avoid: pink, purple, chibi, 3D render, photo, extra fingers, extra limbs, second character, duplicated weapon, changing costume, camera shake, motion of the background, text, logo, watermark, sound.

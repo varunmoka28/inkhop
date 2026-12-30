@@ -1,0 +1,17 @@
+2D anime animation in the style of an official Genshin Impact character trailer: clean line art, crisp cel shading, fluid hand-drawn motion with strong poses. The first frame is exactly the attached picture of Ganyu. Keep the same face, hair, costume and weapon in every frame.
+
+One continuous 4-second shot:
+0s to 0.8s: She floats down backwards, bow still drawn, and lands on one pointed toe. Her long blue hair keeps pouring forward past her; the red tassels swing the other way.
+0.8s to 1.4s: A light half step back. Where her foot was, a palm-sized solid ice lotus unfolds.
+1.4s to 2.2s: A long quiet draw to full stretch. Six small ice shards gather in a ring around the arrow head and lock into one snowflake. Her gold bell trembles.
+2.2s to 2.8s: She lets go softly. The snowflake arrow glides out to the right and opens into a clean six-point ice star; the lotus bursts into sharp petals at the same time.
+2.8s to 3.5s: Tiny ice shards sink slowly and shrink away. Her hair falls back in one wide crescent, tips last.
+3.5s to 4s: She holds the bow in both hands in front of her, bows her head politely and gives a small shy smile.
+
+Way of moving: Weightless and slow, all long curves. Opposite of Faruzan: she shoots while drifting backwards, and looks sorry about it. Clear wind-up before the attack, fast hit, soft slow-out. Hair and loose cloth follow the body late, tips last.
+
+Camera: locked, never moves, no zoom, no pan, no cuts, chest height. The whole figure from head to shoes, the whole weapon and every effect stay inside the picture with empty space on all four sides, for the entire shot. Ganyu stays in the middle; the attack goes to the right and ends before the picture edge.
+
+Background: pure flat green #00FF00, one even colour, the same in every frame, no floor, no shadow, no scenery, no light or colour spilling between character and background. Effects are small solid shapes with crisp edges, no mist, no smoke, no dust, no bloom.
+
+Avoid: green, chibi, 3D render, photo, extra fingers, extra limbs, second character, duplicated weapon, changing costume, camera shake, motion of the background, text, logo, watermark, sound.

@@ -1,0 +1,17 @@
+2D anime animation in the style of an official Genshin Impact character trailer: clean line art, crisp cel shading, fluid hand-drawn motion with strong poses. The first frame is exactly the attached picture of Furina. Keep the same face, hair, costume and weapon in every frame.
+
+One continuous 4-second shot:
+0s to 0.65s: She lands from the lunge on her toes, skips once, and the coat tails open like a curtain. One hand holds her top hat on.
+0.65s to 1.3s: She sweeps the sword in a big circle. Three small solid blue water friends hop out of the ribbon: a round octopus in a hat, a seahorse and a crab. They bob beside her knee.
+1.3s to 2.05s: One quick full spin on one toe, sword arm out; the ribbon of water winds around her like a skirt.
+2.05s to 2.7s: She stops dead in a deep lunge to the right. The water ribbon shoots off the blade tip as one curling wave, and the three friends jump at once.
+2.7s to 3.4s: The friends pop into round droplets. The curl on top of her head bounces twice.
+3.4s to 4s: A grand stage bow with hat in hand, then she peeks up with one eye to see if anybody is clapping.
+
+Way of moving: Bouncy theatre timing: big pose, pause for applause, bigger pose. Always on her toes. Clear wind-up before the attack, fast hit, soft slow-out. Hair and loose cloth follow the body late, tips last.
+
+Camera: locked, never moves, no zoom, no pan, no cuts, chest height. The whole figure from head to shoes, the whole weapon and every effect stay inside the picture with empty space on all four sides, for the entire shot. Furina stays in the middle; the attack goes to the right and ends before the picture edge.
+
+Background: pure flat green #00FF00, one even colour, the same in every frame, no floor, no shadow, no scenery, no light or colour spilling between character and background. Effects are small solid shapes with crisp edges, no mist, no smoke, no dust, no bloom.
+
+Avoid: green, chibi, 3D render, photo, extra fingers, extra limbs, second character, duplicated weapon, changing costume, camera shake, motion of the background, text, logo, watermark, sound.

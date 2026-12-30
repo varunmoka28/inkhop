@@ -1,0 +1,17 @@
+2D anime animation in the style of an official Genshin Impact character trailer: clean line art, crisp cel shading, fluid hand-drawn motion with strong poses. The first frame is exactly the attached picture of Faruzan. Keep the same face, hair, costume and weapon in every frame.
+
+One continuous 4-second shot:
+0s to 0.7s: She drops from the top of the jump, still aiming. Front foot lands first, then the back foot; both knees bend. The two long twin tails and the navy cape-tails float up as she falls, then swing down and past her.
+0.7s to 1.25s: She straightens, plants her feet and draws the string the last few centimetres to her cheek. The three thin teal triangles snap one after another into a straight row in front of the arrow, like sights. The teal polyhedron spins up by the bow.
+1.25s to 1.65s: Total stillness. One eyebrow lifts, a small proud smile. Only the ends of her hair drift. The arrow tip brightens to white-teal.
+1.65s to 2.5s: She lets go. The arrow shoots through the three triangles to the right; each one rings and breaks into sharp teal slivers. The bowstring shakes, her bow arm kicks up, and a tight ribbon of teal wind spirals once around her from feet to shoulder. Both twin tails are blown straight back.
+2.5s to 3.3s: The wind ribbon thins to nothing. The twin tails fall in two heavy matching S-curves, the left a little before the right. She lowers the bow.
+3.3s to 4s: She rests the bow at her side, puts her free hand on her hip and lifts her chin: of course it worked. Gentle breathing, hair ends still swaying.
+
+Way of moving: Exact and quick, like a teacher pointing at a board. The body stops dead; only the two long twin tails keep moving, half a beat late. Clear wind-up before the attack, fast hit, soft slow-out. Hair and loose cloth follow the body late, tips last.
+
+Camera: locked, never moves, no zoom, no pan, no cuts, chest height. The whole figure from head to shoes, the whole weapon and every effect stay inside the picture with empty space on all four sides, for the entire shot. Faruzan stays in the middle; the attack goes to the right and ends before the picture edge.
+
+Background: pure flat magenta #FF00FF, one even colour, the same in every frame, no floor, no shadow, no scenery, no light or colour spilling between character and background. Effects are small solid shapes with crisp edges, no mist, no smoke, no dust, no bloom.
+
+Avoid: pink, purple, chibi, 3D render, photo, extra fingers, extra limbs, second character, duplicated weapon, changing costume, camera shake, motion of the background, text, logo, watermark, sound.

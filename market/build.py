@@ -1,6 +1,7 @@
 """The icon market: one small file per icon in market/entries/, so two people's additions never clash.
 
     python3 -B market/build.py --check   check every entry (contributors run this)
+    python3 -B market/build.py --showcase   write the hosted page with GitHub file links to stdout
     python3 -B market/build.py           write catalogue.json (the database) and index.html (the page)
 """
 import html
@@ -117,12 +118,21 @@ def load(folder=HERE / 'entries'):
     return out
 
 
-TOPICS = ('developer', 'ai', 'design', 'cloud', 'data', 'security', 'marketing', 'sales', 'finance', 'healthcare')
+INDUSTRIES = {
+    'Care and education': 'hospital dental veterinary pharmacy mental-health accessibility fitness education childcare library community',
+    'Digital and business': 'developer ai devops security finance legal hr marketing design production support',
+    'Field operations': 'climate farming manufacturing construction logistics aerospace maritime property hospitality kitchen infrastructure',
+}
+MASCOTS = '16-mascots.txt'
+LATEST = {'13-care.txt', '14-studio.txt', '15-field.txt', MASCOTS}
+TOPICS = ('design', 'nature', 'food', 'travel', 'ai', 'developer', 'music', 'sports', 'home', 'tools', 'fashion',
+          'games', 'art', 'science',
+          'cloud', 'data', 'security', 'marketing', 'sales', 'finance', 'healthcare')
 
 
 def topics(entries):
     """The chosen TOPICS first, then words that at least two icons share, most used first; words picking the
-    same icons give one button. At most ten."""
+    same icons give one button. Limit to the size of TOPICS."""
     found = {}
     for x in entries:
         for w in x['words']:
@@ -133,7 +143,7 @@ def topics(entries):
         if len(names) > 1 and names not in seen:
             out.append(word)
             seen.append(names)
-    return out[:10]
+    return out[:len(TOPICS)]
 
 
 def paper(path):
@@ -147,16 +157,20 @@ def paper(path):
 
 
 def stills(entries):
-    """The first frame of every icon as a small still in market/stills; the page plays only the one asked for."""
+    """Export the first frame as a PNG avatar and a compact WebP preview."""
+    avatars = HERE / 'avatars'
+    avatars.mkdir(exist_ok=True)
     folder = HERE / 'stills'
     folder.mkdir(exist_ok=True)
     for x in entries:
         with Image.open(ROOT / x['path']) as image:
             first = image.convert('RGBA')
+        first.save(avatars / f'{x["name"]}.png')
         first.thumbnail((384, 384))
         first.save(folder / f'{x["name"]}.webp', quality=90, method=6)
-    for old in folder.glob('*.webp'):
-        if old.stem not in {x['name'] for x in entries}:
+    current = {x['name'] for x in entries}
+    for old in [*folder.glob('*.webp'), *avatars.glob('*.png')]:
+        if old.stem not in current:
             old.unlink()
 
 
@@ -181,32 +195,76 @@ def source(x, drawn):
     return ''
 
 
-def page(entries):
+def page(entries, *, showcase=False):
     e = html.escape
     cards = []
     drawn = sources()
-    for x in entries:
-        src = e('../' + x['path'])
+    sectors = json.loads((HERE / 'industries.json').read_text(), object_pairs_hook=once)
+    groups = {key: 0 for group in INDUSTRIES.values() for key in group.split()}
+    latest = {x['name'] for x in entries if Path(drawn.get(x['name'], '')).name in LATEST}
+    mascots = {n for n in latest if Path(drawn[n]).name == MASCOTS}
+    featured = ('claude-fox', 'codex-terminal', 'chatgpt-sprout', 'gemini-twins', 'dot-beats', 'grok-racer',
+                'bell-hop', 'pet-playtime', 'orbital-satellite', 'savings-goal', 'pollinator', 'math-tutor',
+                'brush-stroke', 'solar-yield', 'meditation-timer', 'vocal-recording', 'parcel-van', 'tooth-crown',
+                'prompt-coach', 'pizza-delivery', 'key-vault', 'kitten', 'contract-redline', 'release-rocket')
+    priority = {name: i for i, name in enumerate(featured)}
+    prefix = 'https://github.com/varunmoka28/inkhop/blob/main/' if showcase else '../'
+    action = 'Open WebP on GitHub' if showcase else 'Download WebP'
+    attrs = 'target="_blank" rel="noopener"' if showcase else 'download'
+    copy = 'Copy link' if showcase else 'Copy agent prompt'
+    for x in sorted(entries, key=lambda x: priority.get(x['name'], len(featured))):
+        src = e(prefix + x['path'])
+        tags = ' '.join(x['words']) + (' @latest' if x['name'] in latest else '')
+        if x['name'] in mascots:
+            tags += ' @mascots'
+        keys = sectors.get(x['name'], [])
+        for key in keys:
+            if key not in groups or keys.count(key) != 1:
+                raise ValueError(f"{x['name']}: unknown or repeated industry {key}")
+            groups[key] += 1
+        industry = ' '.join(keys)
         text = e(' '.join([x['name'], x['title'], x['author'], *x['words']]).lower())
-        cards.append(f'<article data-n="{e(x["name"])}" data-t="{text}" data-w="{e(" ".join(x["words"]))}" '
-                     f'data-f="{e(x["path"])}" data-s="{e(source(x, drawn))}">'
+        cards.append(f'<article data-n="{e(x["name"])}" data-t="{text}" data-w="{e(tags)}" '
+                     f'data-i="{e(industry)}" data-f="{e(x["path"])}" data-s="{e(source(x, drawn))}">'
                      f'<button type="button" class="art" style="background:{paper(x["path"])}" disabled '
                      f'aria-label="Play motion: {e(x["title"])}" aria-describedby="d-{e(x["name"])}" aria-pressed="false">'
                      f'<img id="d-{e(x["name"])}" src="../market/stills/{e(x["name"])}.webp" alt="{e(x["about"])}" '
                      f'width="192" height="192" loading="lazy"></button>'
                      f'<h3>{e(x["title"])}</h3>'
-                     f'<a class="button" href="{src}" download aria-label="Download {e(x["title"])}">Download</a>'
-                     f'<button type="button" class="button agent needs-js" aria-label="Copy to agents: {e(x["title"])}">'
-                     f'Copy to agents</button></article>')
+                     f'<a class="button" href="{src}" {attrs} title="{action}" aria-label="{action}: {e(x["title"])}">{action}</a>'
+                     f'<button type="button" class="button agent needs-js" title="{copy}" aria-label="{copy}: {e(x["title"])}">'
+                     f'{copy}</button></article>')
     buttons = ''.join(f'<button type="button" data-w="{e(w)}" aria-pressed="false">{e('AI' if w == 'ai' else w.capitalize())}</button>'
                       for w in topics(entries))
-    count = f'{len(entries)} icon' + ('' if len(entries) == 1 else 's')
+    if latest:
+        buttons = '<button type="button" data-w="@latest" aria-pressed="false">Latest</button>' + buttons
+    if mascots:
+        buttons = '<button type="button" data-w="@mascots" aria-pressed="false">AI mascots</button>' + buttons
+    labels = {'ai': 'AI', 'hr': 'HR', 'devops': 'DevOps', 'production': 'Media production',
+              'kitchen': 'Restaurants', 'support': 'Customer support', 'property': 'Real estate'}
+    options = []
+    for group, keys in INDUSTRIES.items():
+        words = [key for key in keys.split() if groups[key]]
+        if not words:
+            continue
+        options.append(f'<optgroup label="{e(group)}">')
+        for word in sorted(words, key=lambda w: labels.get(w, w).lower()):
+            label = labels.get(word, word.replace('-', ' ').capitalize())
+            options.append(f'<option value="{e(word)}">{e(label)} ({groups[word]})</option>')
+        options.append('</optgroup>')
+    count = f'{len(entries):,} icon' + ('' if len(entries) == 1 else 's')
     return ((HERE / 'template.html').read_text().replace('<!--TOPICS-->', buttons)
-            .replace('<!--COUNT-->', count).replace('<!--CARDS-->', '\n'.join(cards)))
+            .replace('<!--INDUSTRIES-->', ''.join(options))
+            .replace('<!--MODE-->', 'showcase' if showcase else 'local')
+            .replace('<!--MASCOT_COUNT-->', str(len(mascots)))
+            .replace('<!--TOTAL-->', f'{len(entries):,}').replace('<!--COUNT-->', count).replace('<!--CARDS-->', '\n'.join(cards)))
 
 
 if __name__ == '__main__':
     entries = load()
+    if '--showcase' in sys.argv:
+        print(page(entries, showcase=True), end='')
+        sys.exit()
     if '--check' not in sys.argv:
         (HERE / 'catalogue.json').write_text(json.dumps(entries, indent=1) + '\n')
         stills(entries)

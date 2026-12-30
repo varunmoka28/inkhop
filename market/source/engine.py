@@ -23,7 +23,10 @@ COL = dict(k=INK, co="#ff624a", y="#ffc044", g="#21bd94", w="#fffaf0", b="#4c8df
 BACK = ["#b9eef2", "#caf4e6", "#ffe3c7", "#e6dcff", "#ffdbe6", "#dbeeff", "#fff0b8", "#dff3c9"]
 N, STEP, REST = 28, 40, 10000
 TITLES = {"env-variables": "Environment variables", "rest-request": "REST request", "x-ray": "X-ray",
-          "exam-a-plus": "Exam A+", "coffee-cup-togo": "Takeaway coffee"}
+          "exam-a-plus": "Exam A+", "coffee-cup-togo": "Takeaway coffee",
+          "chatgpt-sprout": "ChatGPT sprout", "deepseek-diver": "DeepSeek diver",
+          "openai-octopus": "OpenAI octopus", "deepmind-turtle": "DeepMind turtle",
+          "xai-cosmonaut": "xAI cosmonaut", "glm-firefly": "GLM firefly"}
 
 
 def shape(kind, a):
