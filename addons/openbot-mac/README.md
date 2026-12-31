@@ -42,7 +42,19 @@ This add-on is optional. Installing Inkhop does not turn it on, and nothing make
 
    For cards without any sound: `python3 inkhop_alerts.py run --silent`.
 
-**Stop:** press Ctrl+C in that window, or run `python3 inkhop_alerts.py stop` from the same folder. Nothing starts again on its own.
+**Stop:** press Ctrl+C in that window, or run `python3 inkhop_alerts.py stop` from the same folder. Nothing starts again on its own unless you turn on the login start below.
+
+## Start at login (optional)
+
+```
+python3 inkhop_alerts.py login on
+python3 inkhop_alerts.py login off
+```
+
+- Stop a running watcher first. `login on` starts the watcher now and at every login. Add the options you use with `run`, for example `login on --silent`.
+- It writes one file, `~/Library/LaunchAgents/io.github.varunmoka28.inkhop.alerts.plist`, which runs this copy of the files. If you move the folder, run `login on` again. A fuller InkHop uses the same name, so this replaces its login start.
+- What the watcher says goes to `alerts.log` in the state folder.
+- Not tried on a Mac.
 
 ## Mascot pictures (optional)
 
@@ -138,6 +150,7 @@ Create `~/Library/Application Support/Inkhop Alerts/settings.json`, readable and
 
 ## Cards
 
+- The card window also starts with the five arguments that a fuller InkHop watcher passes, and then ends with that watcher. It shows no picture for its cards when the samples folder is `-`, and does not remember clicks.
 - **Agent chat or thread:** one click opens it in OpenBot.
 - **Channel:** OpenBot has no direct link to a channel. A click shows the exact channel and thread name. Choose **Open OpenBot**, check that you are on the right server, then select that channel yourself. The button opens the lead agent's chat when that link is known. Nothing is pressed for you.
 - A question stays until closed. A completion stays while its source lists it within the database window or in the current feed. The cross hides that reminder only. It does not answer or approve anything.

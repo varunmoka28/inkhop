@@ -3,6 +3,9 @@
 ## Unreleased
 
 ### Added
+- `inkhop_alerts.py login on` and `login off` start the Mac alerts at login. Not tried on a Mac.
+- The Mac card window also accepts the start arguments of a fuller InkHop watcher instead of ending with
+  exit 2, and saved state tables that this version does not use are kept. Not compiled or tried on a Mac.
 - The Mac watcher can fetch the question list with your own `fetch` command from `settings.json`
   (`fetch`, `fetchEvery`). Not tried on a Mac or against a real server.
 - The Mac cards can show the mascot pictures: the sender from the agent's provider and model, the action from

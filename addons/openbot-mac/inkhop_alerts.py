@@ -2,7 +2,8 @@
 """Inkhop OpenBot alerts for Mac: one call per new question, plus a quiet card until it is handled.
 
 Reads the local OpenBot database (read only) and, if you name one, a local open.json file.
-It opens no network connection of its own; only a `fetch` command that you name in settings.json can. And it never answers, approves or sends anything. The optional Kokoro voice runs
+It opens no network connection of its own; only a `fetch` command that you name in settings.json can.
+It never answers, approves or sends anything. The optional Kokoro voice runs
 model files that you supply, on this Mac. The watcher itself uses only the standard library and runs on the Python that comes with the Mac developer tools (3.9 or newer).
 """
 import argparse
@@ -10,6 +11,7 @@ import ctypes
 import hashlib
 import json
 import os
+import plistlib
 import re
 import secrets
 import signal
@@ -46,6 +48,8 @@ WINDOW = timedelta(days=7)             # how far back the database is read
 FEED_MAX_AGE = 20 * 60                 # seconds; an older feed starts no new call
 FEED_MAX_BYTES = 2 * 1024 * 1024
 SETTINGS_BYTES = 64 * 1024
+LABEL = "io.github.varunmoka28.inkhop.alerts"      # the login item
+AGENTS = os.path.expanduser("~/Library/LaunchAgents")
 FETCH_SECONDS = 25                     # how long your fetch command may run
 KEEP = 7 * 86400                       # how long "already called" and "dismissed" are remembered
 QUESTION_CHARS = 250
@@ -69,6 +73,10 @@ class SourceError(Exception):
 
 class Stop(BaseException):
     """Raised by SIGINT and SIGTERM so that cleanup runs."""
+
+
+class LoginError(Exception):
+    """The login item was not changed."""
 
 
 class SettingsError(ValueError):
@@ -716,10 +724,12 @@ class Watcher:
         self.state_file = os.path.join(state_dir, "state.json")
         self.dismissed_file = os.path.join(state_dir, "dismissed.json")
         self.cards_file = os.path.join(state_dir, "cards.json")
+        self.kept = {}
         try:
             with open(self.state_file, encoding="utf-8") as handle:
                 saved = json.load(handle)
             self.called, self.dismissed = dict(saved["called"]), dict(saved["dismissed"])
+            self.kept = {name: value for name, value in saved.items() if name not in ("called", "dismissed")}
         except FileNotFoundError:
             self.called, self.dismissed = {}, {}
         except (OSError, ValueError, KeyError, TypeError):
@@ -770,7 +780,7 @@ class Watcher:
         next_call = next((i for i in ready if i["key"] not in self.called and i["key"] not in self.dismissed), None)
         if next_call:
             self.called[next_call["key"]] = now     # saved before playing, so it can never ring twice
-        write_private(self.state_file, {"called": self.called, "dismissed": self.dismissed})
+        write_private(self.state_file, dict(self.kept, called=self.called, dismissed=self.dismissed))
         if next_call:
             try:
                 self.call(next_call)
@@ -951,7 +961,8 @@ def stop(state_dir=DEFAULT_STATE, wait=STOP_WAIT):
 
 def parser():
     top = argparse.ArgumentParser(description="Inkhop OpenBot alerts for Mac")
-    top.add_argument("command", choices=("run", "check", "stop"))
+    top.add_argument("command", choices=("run", "check", "stop", "login"))
+    top.add_argument("value", nargs="?", help="login: on or off")
     top.add_argument("--silent", action="store_true", help="cards only, no chime and no speech")
     top.add_argument("--voice", choices=("mac", "kokoro"), default="mac")
     top.add_argument("--chime", choices=CHIMES)
@@ -1002,12 +1013,99 @@ def check(args, fetch=(), every=60):
     return status
 
 
+def login_item(on, words, log, agents=AGENTS, run=subprocess.run, pause=time.sleep):
+    """Start the alerts at login, or no longer. It touches one file with InkHop's own name, nothing else."""
+    path, user = os.path.join(agents, LABEL + ".plist"), "gui/%d" % os.getuid()
+    if os.path.lexists(path):
+        try:
+            with open(path, "rb") as handle:
+                own = not os.path.islink(path) and plistlib.load(handle).get("Label") == LABEL
+        except Exception:                 # damaged: not proven to be InkHop's
+            own = False
+        if not own:
+            raise LoginError("%s is not InkHop's. It is left alone." % path)
+
+    def launchctl(*command):
+        return run(["/bin/launchctl", *command], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                   timeout=30).returncode
+
+    try:
+        launchctl("bootout", "%s/%s" % (user, LABEL))      # fails when it was not loaded, and that is fine
+        if not on:
+            if os.path.lexists(path):
+                os.unlink(path)
+            return
+        os.makedirs(agents, exist_ok=True)
+        handle, temp = tempfile.mkstemp(dir=agents)
+        try:
+            with os.fdopen(handle, "wb") as out:
+                plistlib.dump({"Label": LABEL, "ProgramArguments": list(words), "RunAtLoad": True,
+                               "KeepAlive": {"SuccessfulExit": False}, "ThrottleInterval": 60,
+                               "EnvironmentVariables": {"PYTHONUNBUFFERED": "1"},
+                               "StandardOutPath": log, "StandardErrorPath": log}, out)
+            os.replace(temp, path)
+        finally:
+            if os.path.exists(temp):
+                os.unlink(temp)
+        if launchctl("bootstrap", user, path):
+            pause(2)                      # right after a bootout macOS can need a moment
+            if launchctl("bootstrap", user, path):
+                os.unlink(path)
+                raise LoginError("macOS did not accept the login item. Look under System Settings, General, "
+                                 "Login Items.")
+    except (OSError, subprocess.SubprocessError) as error:
+        raise LoginError("The login item was not changed (%s)." % type(error).__name__)
+
+
+def run_words(args):
+    """`run` with the options that were typed, for the login item. Paths are written out in full."""
+    words = ["run"] + ["--" + name.replace("_", "-") for name in ("silent", "no_db", "no_cards") if getattr(args, name)]
+    for name in ("voice", "chime", "kokoro_dir", "kokoro_python", "db", "feed", "settings"):
+        value = getattr(args, name)
+        if value == parser().get_default(name):
+            continue
+        if name in ("kokoro_dir", "db", "feed", "settings") or (name == "kokoro_python" and os.sep in value):
+            value = os.path.abspath(os.path.expanduser(value))
+        words.append("--%s=%s" % (name.replace("_", "-"), value))
+    return words
+
+
+def login(args):
+    """Start the alerts at login, or no longer."""
+    on = args.value == "on"
+    if on:
+        handle = lock(DEFAULT_STATE)
+        if not handle:
+            print("Stop the alerts first. macOS then starts them itself.", file=sys.stderr)
+            return 1
+        handle.close()
+    try:
+        login_item(on, [sys.executable, os.path.abspath(__file__)] + run_words(args),
+                   os.path.join(DEFAULT_STATE, "alerts.log"))
+    except LoginError as error:
+        print(error, file=sys.stderr)
+        return 1
+    print("Alerts start at login, and they are on now." if on
+          else "Alerts no longer start at login. If that had started them, they have stopped.")
+    return 0
+
+
+def shorten(path, most=1024 * 1024):
+    """The login item only adds to its log. Empty it when it has grown too large."""
+    try:
+        if os.path.getsize(path) > most:
+            os.truncate(path, 0)
+    except OSError:
+        pass
+
+
 def run(args, fetch=(), every=60):
     handle = lock(DEFAULT_STATE)
     if not handle:
         print("Alerts are already running.", file=sys.stderr)
         return 1
     forget_stop(DEFAULT_STATE)
+    shorten(os.path.join(DEFAULT_STATE, "alerts.log"))
     token = secrets.token_hex(16)
     handle.seek(0)
     handle.truncate()
@@ -1054,9 +1152,19 @@ def run(args, fetch=(), every=60):
 
 
 def main(argv=None):
-    args = parser().parse_args(argv)
+    top = parser()
+    args = top.parse_args(argv)
+    if args.command == "login" and args.value not in ("on", "off"):
+        top.error("login takes on or off")
+    if args.command != "login" and args.value:
+        top.error("%s takes no further word" % args.command)
     if args.command == "stop":
         return stop()
+    if args.command == "login" and sys.platform != "darwin":
+        print("Alerts run on macOS only.", file=sys.stderr)
+        return 2
+    if args.command == "login" and args.value == "off":
+        return login(args)      # also when the settings are wrong
     try:
         fetch, every = read_settings(os.path.expanduser(args.settings or os.path.join(DEFAULT_STATE, "settings.json")),
                                      bool(args.settings), lambda text: print(text, file=sys.stderr))
@@ -1071,6 +1179,8 @@ def main(argv=None):
     if sys.platform != "darwin":
         print("Alerts run on macOS only.", file=sys.stderr)
         return 2
+    if args.command == "login":
+        return login(args)
     return run(args, fetch, every)
 
 

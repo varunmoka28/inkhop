@@ -7,6 +7,7 @@ import importlib.util
 import io
 import json
 import os
+import plistlib
 import sqlite3
 import sys
 import tempfile
@@ -915,6 +916,64 @@ class Fetching(Case):
         with mock.patch.object(alerts, "DEFAULT_STATE", self.folder), contextlib.redirect_stdout(out):
             self.assertEqual(alerts.main(["check", "--no-db", "--settings", path]), 0)
         self.assertIn("fetched list: 1 open questions", out.getvalue())
+
+
+class Login(Case):
+    def test_login_item_runs_the_watcher_and_is_removed_again(self):
+        ran, agents = [], os.path.join(self.folder, "agents")
+
+        def fake(command, **kwargs):
+            ran.append(command[1])
+            return mock.Mock(returncode=0)
+
+        alerts.login_item(True, ["/usr/bin/python3", "x.py", "run"], "log", agents=agents, run=fake)
+        with open(os.path.join(agents, alerts.LABEL + ".plist"), "rb") as handle:
+            saved = plistlib.load(handle)
+        self.assertEqual(saved["ProgramArguments"], ["/usr/bin/python3", "x.py", "run"])
+        self.assertTrue(saved["RunAtLoad"])
+        alerts.login_item(False, [], "log", agents=agents, run=fake)
+        self.assertEqual(os.listdir(agents), [])
+        self.assertEqual(ran, ["bootout", "bootstrap", "bootout"])
+
+    def test_a_foreign_login_file_is_left_alone(self):
+        path = os.path.join(self.folder, alerts.LABEL + ".plist")
+        with open(path, "w") as handle:
+            handle.write("not ours")
+        with self.assertRaises(alerts.LoginError):
+            alerts.login_item(False, [], "log", agents=self.folder, run=self.fail)
+        self.assertTrue(os.path.exists(path))
+
+    def test_the_login_item_keeps_the_typed_options(self):
+        args = alerts.parser().parse_args(["login", "on", "--silent", "--settings", "mine.json"])
+        self.assertEqual(alerts.run_words(args), ["run", "--silent", "--settings=" + os.path.abspath("mine.json")])
+
+
+class StartMode(Case):
+    def test_started_like_a_fuller_inkhop_it_runs_instead_of_leaving(self):
+        path = os.path.join(self.folder, "settings.json")
+        with open(path, "w") as handle:
+            json.dump({"fetch": ["/bin/cat"], "quietHours": ["00:00", "07:00"], "volume": 0.3}, handle)
+        os.chmod(path, 0o600)
+        with mock.patch.object(alerts, "DEFAULT_STATE", self.folder), mock.patch.object(alerts.sys, "platform", "darwin"), \
+                mock.patch.object(alerts, "run", return_value=0) as run, contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(alerts.main(["run"]), 0)
+        self.assertEqual(run.call_args[0][1], ("/bin/cat",))
+
+    def test_tables_of_a_fuller_inkhop_stay_in_the_saved_state(self):
+        os.makedirs(self.state)
+        with open(os.path.join(self.state, "state.json"), "w") as handle:
+            json.dump({"called": {}, "dismissed": {}, "opened": {"k": 1}, "private": {"p": 2}}, handle)
+        self.watcher(alerts.FeedSource(self.feed([]))).poll(NOW)
+        with open(os.path.join(self.state, "state.json")) as handle:
+            saved = json.load(handle)
+        self.assertEqual((saved["opened"], saved["private"]), ({"k": 1}, {"p": 2}))
+
+    def test_card_window_takes_both_argument_forms(self):
+        with open(os.path.join(os.path.dirname(ADDON), "cards.swift"), encoding="utf-8") as handle:
+            source = handle.read()
+        for words in ("arguments.count == 5 || arguments.count == 6", '"cards.lock"', "arguments[4]",
+                      "NSApp.unhideWithoutActivation()"):
+            self.assertIn(words, source)
 
 
 class Sound(unittest.TestCase):
