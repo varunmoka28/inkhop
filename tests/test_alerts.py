@@ -931,6 +931,50 @@ class Privacy(Case):
                 with self.assertRaises(alerts.SourceError):
                     alerts.FeedSource(path).read(NOW)
 
+    def test_private_feed_question_with_cost_or_long_text_stays_redacted_when_flag_drops(self):
+        costed = {"where": "#launch", "place": "p1", "question": "Approve the order?",
+                  "by": "Writer", "number": 10, "cost": "42 EUR"}
+        long_q = {"where": "#launch", "place": "p1", "question": "Secret detail " + ("x" * 260) + "?",
+                  "by": "Writer", "number": 11}
+        path = self.feed([dict(costed, private=True), dict(long_q, private=True)])
+        watcher = self.watcher(alerts.FeedSource(path))
+        watcher.poll(NOW)
+        # Re-sent without the privacy flag: must still hide full text, cost, and sender.
+        self.feed([costed, long_q])
+        watcher.poll(NOW + 5)
+        cards = self.cards()
+        self.assertEqual(len(cards), 2)
+        for c in cards:
+            self.assertEqual(c["question"], alerts.GENERIC_PROMPT)
+            self.assertNotIn("42 EUR", c["question"])
+            self.assertNotIn("Secret detail", c["question"])
+            self.assertNotIn("Writer", c["title"])
+            self.assertEqual((c["channel"], c["link"]), ("", ""))
+
+    def test_private_feed_card_does_not_use_saved_asker_face(self):
+        faces_dir = os.path.join(self.state, "faces")
+        os.makedirs(faces_dir)
+        # Invented 1x1 PNG bytes.
+        png = (b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x02\x00\x00\x00\x90wS\xde"
+               b"\x00\x00\x00\x0cIDATx\x9cc\xf8\xcf\xc0\x00\x00\x03\x01\x01\x00\x18\xdd\x8d\xb0\x00\x00\x00\x00IEND\xaeB`\x82")
+        with open(os.path.join(faces_dir, "writer-face.png"), "wb") as handle:
+            handle.write(png)
+        with open(os.path.join(faces_dir, "faces.json"), "w", encoding="utf-8") as handle:
+            json.dump({"channels": {}, "agents": {"writer": "writer-face.png"}}, handle)
+        priv = {"where": "chat with Writer", "place": "p1", "question": "Secret?", "by": "Writer",
+                "number": 20, "private": True}
+        pub = {"where": "chat with Writer", "place": "p2", "question": "Public?", "by": "Writer",
+               "number": 21}
+        watcher = self.watcher(alerts.FeedSource(self.feed([priv, pub])))
+        watcher.poll(NOW)
+        cards = {c["question"]: c for c in self.cards()}
+        priv_art = os.path.join(self.state, "art", cards[alerts.GENERIC_PROMPT]["art"] + ".html")
+        pub_art = os.path.join(self.state, "art", cards["Public?"]["art"] + ".html")
+        with open(priv_art, encoding="utf-8") as handle:
+            self.assertNotIn("data:image/png;base64,", handle.read())
+        with open(pub_art, encoding="utf-8") as handle:
+            self.assertIn("data:image/png;base64,", handle.read())
+
 
 class FullerMarks(Case):
     def test_its_crosses_apply_and_state_tables_stay_valid(self):
