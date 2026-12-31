@@ -11,6 +11,7 @@ import plistlib
 import sqlite3
 import sys
 import tempfile
+import time
 import unittest
 from datetime import datetime, timezone
 from unittest import mock
@@ -854,6 +855,80 @@ class Mascots(Case):
             self.assertEqual(tuple(json.loads("[%s]" % listed)), values)
 
 
+class Privacy(Case):
+    def test_flagged_questions_name_nothing(self):
+        flags = ("private", "isPrivate", "hidden", "isHidden", "sensitive", "isSensitive", "redacted", "isRedacted")
+        for number, flag in enumerate(flags):
+            prompt(self.db, number, question="Secret words %d?" % number, **{flag: True})
+        prompt(self.db, 90, question="Internal copy flagged?", thread=SESSION, visibility="private")
+        post(self.db, message=card(90, question="Internal copy flagged?"))
+        post(self.db, message=card(91, question="Envelope flagged?"), sensitive=True)
+        post(self.db, "INKHOP ASK go: A private line?", hidden=True)
+        found = self.items()
+        self.assertEqual(len(found), len(flags) + 2)
+        for i in found:
+            self.assertEqual((i["question"], i["caller"], i["link"], i["channel"], i["thread"]),
+                             (alerts.GENERIC_PROMPT, "OpenBot", "", "", ""))
+
+    def test_flagged_feed_rows_name_nothing(self):
+        row = {"where": "#launch", "place": "p1", "question": "Secret words?", "by": "Writer", "cost": "9"}
+        done = {"completionId": "job-1", "summary": "Private result.", "by": "Writer", "where": "#launch",
+                "place": "p1", "at": "2027-01-15T09:00:00Z", "private": True}
+        path = self.feed([dict(row, redacted=True)], completions=[done])
+        found = alerts.FeedSource(path).read(NOW)
+        self.assertEqual([(i["question"], i["caller"], i.get("body")) for i in found],
+                         [(alerts.GENERIC_PROMPT, "OpenBot", None)])
+
+    def test_the_saved_private_table_is_applied(self):
+        prompt(self.db, 0, question="Remembered as private?")
+        post(self.db, "INKHOP ASK go: Also private?")
+        row = {"where": "#launch", "place": "p1", "question": "Private in the feed?", "by": "Writer", "number": 2}
+        private = {alerts.local_key("native", ("thread", MAIN), "turn-1", "n0"): NOW,
+                   alerts.local_key("ask", "channel", "channel-1", AGENT, "go"): NOW,
+                   "feed-v2:" + alerts.question_identity('["p1","Writer"]', 2): NOW}
+        os.makedirs(self.state)
+        with open(os.path.join(self.state, "state.json"), "w") as handle:
+            json.dump({"called": {}, "dismissed": {}, "private": private}, handle)
+        watcher = self.watcher(alerts.DatabaseSource(self.path), alerts.FeedSource(self.feed([row])))
+        watcher.poll(NOW)
+        self.assertEqual([i["question"] for i in self.cards()], [alerts.GENERIC_PROMPT] * 3)
+
+
+class FullerMarks(Case):
+    def test_its_crosses_apply_and_its_marks_are_never_pruned(self):
+        prompt(self.db, 0, question="Crossed there?")
+        old = NOW - 30 * 86400
+        dismissed = {alerts.local_key("native", ("thread", MAIN), "turn-1", "n0"): NOW, "native:unmatched": old,
+                     "feed-v2:unmatched": old, "feed:elsewhere::#1": old}
+        os.makedirs(self.state)
+        with open(os.path.join(self.state, "state.json"), "w") as handle:
+            json.dump({"called": {"ask:unmatched": old}, "dismissed": dismissed, "pairs": {}}, handle)
+        self.watcher(alerts.DatabaseSource(self.path)).poll(NOW)
+        self.assertEqual(self.cards(), [])
+        with open(os.path.join(self.state, "state.json")) as handle:
+            saved = json.load(handle)
+        self.assertEqual(set(saved["dismissed"]), set(dismissed) - {"feed:elsewhere::#1"})     # ours ages out
+        self.assertIn("ask:unmatched", saved["called"])
+
+    def test_an_unreadable_state_is_never_overwritten(self):
+        os.makedirs(self.state)
+        path = os.path.join(self.state, "state.json")
+        for damaged in (b"{half", b"[]", b'{"called": {}}', b'{"called": {}, "dismissed": {"a": "x"}}'):
+            with open(path, "wb") as handle:
+                handle.write(damaged)
+            with self.assertRaises(alerts.StateError):
+                self.watcher(alerts.DatabaseSource(self.path))
+            err = io.StringIO()
+            with mock.patch.object(alerts, "DEFAULT_STATE", self.state), contextlib.redirect_stderr(err), \
+                    mock.patch.object(alerts.signal, "signal"):
+                args = alerts.parser().parse_args(["run", "--db", self.path, "--no-cards", "--silent"])
+                self.assertEqual(alerts.run(args), 1)
+                self.assertEqual(alerts.check(args), 1)
+            self.assertIn("state.json", err.getvalue())
+            with open(path, "rb") as handle:
+                self.assertEqual(handle.read(), damaged)
+
+
 class Fetching(Case):
     def listing(self, **more):
         now = datetime.now(timezone.utc).isoformat()
@@ -906,6 +981,44 @@ class Fetching(Case):
                                  os.path.join(self.folder, "fetched.json"), lambda text: None)
         self.assertEqual(fetcher.once(), "the command failed (3)")
 
+    def test_one_invalid_row_refuses_the_whole_list(self):
+        target, now = os.path.join(self.folder, "fetched.json"), datetime.now(timezone.utc).timestamp()
+        self.assertEqual(alerts.keep_list(self.listing(), target, now), "")
+        good = json.loads(self.listing())
+        for bad in ({"items": [{"title": "x"}]}, {"items": good["items"] + [{"title": "x"}]},
+                    {"completions": [{"completionId": "job-1"}]}):
+            raw = json.dumps(dict(good, **bad)).encode()
+            self.assertEqual(alerts.keep_list(raw, target, now), "one of its entries is not valid")
+            self.assertEqual([i["question"] for i in alerts.FeedSource(target).read(now)], ["May it go on?"])
+        said = []
+        fetcher = alerts.Fetcher((sys.executable, "-c", "print(%r)" % raw.decode()), 60, target, said.append)
+        fetcher.once()
+        self.assertIn("not valid", said[0])
+
+    def test_the_first_fetch_obeys_stop_and_ends_what_it_started(self):
+        mark = os.path.join(self.folder, "child")
+        script = ("import subprocess,sys,time; "
+                  "child = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)']); "
+                  "open(sys.argv[1], 'w').write(str(child.pid)); time.sleep(60)")
+        fetcher = alerts.Fetcher((sys.executable, "-c", script, mark), 60,
+                                 os.path.join(self.folder, "fetched.json"), lambda text: None)
+        began = time.monotonic()
+        fetcher.once(lambda: os.path.exists(mark) and os.path.getsize(mark) > 0)
+        self.assertLess(time.monotonic() - began, 10)
+        with open(mark) as handle:
+            child = int(handle.read())
+        for _ in range(50):                  # the orphan is a zombie until init collects it
+            try:
+                with open("/proc/%d/stat" % child) as handle:
+                    if handle.read().rsplit(")", 1)[1].split()[0] == "Z":
+                        break
+            except FileNotFoundError:
+                break
+            time.sleep(0.1)
+        else:
+            os.kill(child, 9)
+            self.fail("the command's own child is still running")
+
     def test_check_uses_fetch_from_settings_as_the_only_source(self):
         source = os.path.join(self.folder, "answer")
         with open(source, "wb") as handle:
@@ -934,6 +1047,50 @@ class Login(Case):
         alerts.login_item(False, [], "log", agents=agents, run=fake)
         self.assertEqual(os.listdir(agents), [])
         self.assertEqual(ran, ["bootout", "bootstrap", "bootout"])
+
+    def test_a_fuller_login_item_is_never_touched(self):
+        ran, agents = [], self.folder
+        self.assertNotEqual(alerts.LABEL, alerts.FULL_LABEL)
+        full = os.path.join(agents, alerts.FULL_LABEL + ".plist")
+        with open(full, "w") as handle:
+            handle.write("theirs")
+
+        def fake(command, **kwargs):
+            ran.append(command[1:])
+            return mock.Mock(returncode=0)
+
+        with self.assertRaisesRegex(alerts.LoginError, "fuller InkHop"):
+            alerts.login_item(True, ["x"], "log", agents=agents, run=fake)
+        self.assertEqual(ran, [])
+        alerts.login_item(False, [], "log", agents=agents, run=fake)
+        self.assertEqual(ran, [["bootout", "gui/%d/%s" % (os.getuid(), alerts.LABEL)]])
+        with open(full) as handle:
+            self.assertEqual(handle.read(), "theirs")
+
+    def test_a_failed_start_leaves_the_earlier_file(self):
+        ran, agents = [], os.path.join(self.folder, "agents")
+
+        def works(command, **kwargs):
+            return mock.Mock(returncode=0)
+
+        def fails(command, **kwargs):
+            ran.append(command[1])
+            return mock.Mock(returncode=1 if command[1] == "bootstrap" else 0)
+
+        with self.assertRaises(alerts.LoginError):
+            alerts.login_item(True, ["new"], "log", agents=agents, run=fails, pause=lambda s: None)
+        self.assertEqual(os.listdir(agents), [])
+        alerts.login_item(True, ["old"], "log", agents=agents, run=works)
+        path = os.path.join(agents, alerts.LABEL + ".plist")
+        with open(path, "rb") as handle:
+            before = handle.read()
+        ran.clear()
+        with self.assertRaises(alerts.LoginError):
+            alerts.login_item(True, ["new"], "log", agents=agents, run=fails, pause=lambda s: None)
+        with open(path, "rb") as handle:
+            self.assertEqual(handle.read(), before)
+        self.assertEqual(os.listdir(agents), [alerts.LABEL + ".plist"])
+        self.assertEqual(ran, ["bootout", "bootstrap", "bootstrap", "bootstrap"])   # the last loads the old one
 
     def test_a_foreign_login_file_is_left_alone(self):
         path = os.path.join(self.folder, alerts.LABEL + ".plist")

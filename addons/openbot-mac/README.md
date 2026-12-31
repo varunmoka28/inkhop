@@ -52,7 +52,9 @@ python3 inkhop_alerts.py login off
 ```
 
 - Stop a running watcher first. `login on` starts the watcher now and at every login. Add the options you use with `run`, for example `login on --silent`.
-- It writes one file, `~/Library/LaunchAgents/io.github.varunmoka28.inkhop.alerts.plist`, which runs this copy of the files. If you move the folder, run `login on` again. A fuller InkHop uses the same name, so this replaces its login start.
+- It writes one file, `~/Library/LaunchAgents/io.github.varunmoka28.inkhop.cards.plist`, which runs this copy of the files. If you move the folder, run `login on` again.
+- A fuller InkHop has its own login file, `io.github.varunmoka28.inkhop.alerts.plist`. `login on` and `off` never change it. While it exists, `login on` refuses, so that two watchers do not run.
+- When macOS refuses the new login item, your earlier file is put back.
 - What the watcher says goes to `alerts.log` in the state folder.
 - Not tried on a Mac.
 
@@ -90,7 +92,7 @@ What happens:
 - A new `ASK` line calls you once and shows a card. Sending the same id again with new words updates the card without a second call.
 - `DONE` with the same id, from the same agent in the same chat or channel, removes the card. Your reply alone does not, so unrelated chat never closes a question. Another agent using the same id does not close it.
 - Only finished, ordinary answers count. Progress notes, plans, unfinished, replaced or deleted messages and archived chats or channels are ignored.
-- A question card from OpenBot also calls you with its question. It leaves when OpenBot records it as answered, cancelled or expired. A card that asks for a secret is never read out: you hear a general line, as you do when the question text is not stored.
+- A question card from OpenBot also calls you with its question. It leaves when OpenBot records it as answered, cancelled or expired. A question marked private, hidden, sensitive or redacted, or one that asks for a secret, is never shown or read out: the card and the voice use a general line and name no caller or place. An `INKHOP ASK` line in a message marked that way is ignored. The same applies to questions that a fuller InkHop saved as private.
 - The database is read back 7 days.
 
 ## Optional feed file
@@ -109,7 +111,7 @@ If another computer keeps a list of open questions and syncs it to your Mac, add
 ]}
 ```
 
-Keep `items` for questions (use `[]` when empty). The separate `completions` list is optional. The same job id and result rules apply to `completionId` and `summary`. Invalid entries are ignored. Each job requires both fields, a stable `place` and `by`, display name `where` and an ISO date and time in `at` (for example `2027-01-15T10:58:00.125+01:00`). Give each thread its own place. The last valid entry for the same place, author and id wins. Use the same optional routing fields as questions. Remove finished jobs from the feed when their cards should disappear.
+Keep `items` for questions (use `[]` when empty). The separate `completions` list is optional. The same job id and result rules apply to `completionId` and `summary`. In a `--feed` file, invalid entries are ignored. Each job requires both fields, a stable `place` and `by`, display name `where` and an ISO date and time in `at` (for example `2027-01-15T10:58:00.125+01:00`). Give each thread its own place. The last valid entry for the same place, author and id wins. Use the same optional routing fields as questions. Remove finished jobs from the feed when their cards should disappear.
 
 For feeds covering multiple servers, include a stable server ID in every `place`, for example `server-a/channel-1/thread-2` and `server-b/channel-1/thread-2`. Otherwise dismissing one job can permanently hide another with the same author and job ID. Changing a display name or link does not reset a dismissal.
 
@@ -131,7 +133,7 @@ Create `~/Library/Application Support/Inkhop Alerts/settings.json`, readable and
 
 - `fetch` is a program with its full path, then its words. It runs without a shell and prints the list in the form above. It has 25 seconds and 2 MiB.
 - `fetchEvery` is the pause in seconds between starts, 15 to 900. Without it, 60.
-- A list that is broken, incomplete or more than 20 minutes old is not kept. The last good one stays, and its cards are marked `(not refreshed)` once it is too old.
+- A list that is broken, incomplete, has even one invalid entry in `items` or `completions`, or is more than 20 minutes old is not kept. The last good one stays, and its cards are marked `(not refreshed)` once it is too old.
 - The list is saved as `fetched.json` beside the settings. Do not name the same file with `--feed`, or you hear each question twice.
 - Other entries in the file are ignored and named once when the watcher starts. `--settings /path` reads another file.
 
@@ -164,6 +166,7 @@ Create `~/Library/Application Support/Inkhop Alerts/settings.json`, readable and
 | `Alerts are already running.` | Only one watcher runs at a time. Stop it first. |
 | `OpenBot database not found` | Pass `--db /path/to/openbot.db`, or use `--feed` with `--no-db`. |
 | `Could not read the OpenBot database` | It may be busy, or an OpenBot update changed it. The last cards stay. |
+| `Cannot read .../state.json` | The saved state is damaged. It is left as it is and nothing starts. Keep a copy, then move it away. |
 | `The feed is more than 20 minutes old.` | The syncing stopped. No new calls from the feed until it is fresh. |
 | `No cards: build cards.swift first` | Do step 2. |
 | `Kokoro did not work` | Check the two paths. The Mac voice is used meanwhile. |
@@ -176,7 +179,22 @@ Create `~/Library/Application Support/Inkhop Alerts/settings.json`, readable and
 - The database is opened read only. The add-on opens no network connection of its own and sends nothing; a `fetch` command that you name does what you wrote there. With the Kokoro voice, your own model files run on your Mac.
 - It reads agent messages, channel and agent names and question cards from the last 7 days, and each agent's provider and model to choose its mascot. It uses only the marker lines and card questions, never your answers.
 - Completion summaries appear on screen and in `check` output, up to 120 characters. Keep secrets out of them. The question is read aloud and shown on screen. Use `--silent` when others can hear, and remember screen sharing.
-- State is in `~/Library/Application Support/Inkhop Alerts/`, readable by your account only. The folder is fixed. `state.json` and `dismissed.json` retain dismissed job identifiers as hashes indefinitely so corrections stay hidden across restarts. They also hold question ids (they include chat ids), not the question text. `cards.json` holds visible questions and completion summaries and is removed when you stop normally.
+- State is in `~/Library/Application Support/Inkhop Alerts/`, readable by your account only. The folder is fixed. Crosses and private marks that a fuller InkHop saved there are applied where the question can be matched; its other marks are never deleted. `state.json` and `dismissed.json` retain dismissed job identifiers as hashes indefinitely so corrections stay hidden across restarts. They also hold question ids (they include chat ids), not the question text. `cards.json` holds visible questions and completion summaries and is removed when you stop normally.
+
+## Not in this version
+
+A fuller InkHop does these; this add-on does not:
+
+- Mascot pictures in a window that a fuller InkHop drives: it starts its own app and names no mascot.
+- A feed's `historical` (stay quiet) and `opened` flags.
+- The identity and row checks of the version 1 feed (`schemaVersion`).
+- Retiring a message that was edited after it asked.
+- Pairing the duplicate copies of one question, and holding back ambiguous ones. A cross or private mark that depends on this may not match, so a crossed card can return.
+- Sound retries, a final check before speaking, volume, voice command and speech rate.
+- Quiet hours, per place settings, pause and skip.
+- Opening the exact channel or thread from a card, and Clear for seen cards.
+- Places, teams, drawn pictures and agent facts on cards, counts of hidden or unreviewed questions.
+- Refusing a list older than the last one, a signed app, folding and moving cards, restarting a stalled card window.
 
 ## Limits
 

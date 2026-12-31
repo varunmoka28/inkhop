@@ -10,6 +10,7 @@ import argparse
 import ctypes
 import hashlib
 import json
+import math
 import os
 import plistlib
 import re
@@ -48,11 +49,13 @@ WINDOW = timedelta(days=7)             # how far back the database is read
 FEED_MAX_AGE = 20 * 60                 # seconds; an older feed starts no new call
 FEED_MAX_BYTES = 2 * 1024 * 1024
 SETTINGS_BYTES = 64 * 1024
-LABEL = "io.github.varunmoka28.inkhop.alerts"      # the login item
+LABEL = "io.github.varunmoka28.inkhop.cards"       # this add-on's login item
+FULL_LABEL = "io.github.varunmoka28.inkhop.alerts"     # a fuller InkHop's login item, never touched
 AGENTS = os.path.expanduser("~/Library/LaunchAgents")
 FETCH_SECONDS = 25                     # how long your fetch command may run
 KEEP = 7 * 86400                       # how long "already called" and "dismissed" are remembered
 QUESTION_CHARS = 250
+OWN_KEYS = ("local:", "prompt:", "feed:", "feed2:")   # question keys made here
 SOUND_LIMIT = 29.0                     # seconds; macOS system sounds are meant to be 30 seconds or shorter
 STOP_WAIT = 30                         # seconds that `stop` waits for the watcher to leave
 ANSWER_TYPES = (None, "agentMessage", "final_answer")   # OpenBot's plain agent answers
@@ -77,6 +80,10 @@ class Stop(BaseException):
 
 class LoginError(Exception):
     """The login item was not changed."""
+
+
+class StateError(Exception):
+    """state.json cannot be read. It stays as it is and nothing starts."""
 
 
 class SettingsError(ValueError):
@@ -205,9 +212,51 @@ def request_tag(request):
     return ""
 
 
+def protected(value):
+    """Privacy can be flagged on the envelope, the message, the prompt, a single question or a feed row."""
+    pending = [value]
+    while pending:
+        part = pending.pop()
+        if isinstance(part, dict):
+            if any(part.get(flag) for flag in ("private", "isPrivate", "secret", "isSecret", "hidden", "isHidden",
+                                               "sensitive", "isSensitive", "redacted", "isRedacted")):
+                return True
+            if part.get("visibility") in ("private", "secret", "hidden"):
+                return True
+            pending.extend(part.values())
+        elif isinstance(part, list):
+            pending.extend(part)
+    return False
+
+
+def redact(i):
+    """Leave a card that names nothing: not the question, the caller or the place."""
+    i.update(question=GENERIC_PROMPT, caller="OpenBot", link="", channel="", thread="")
+    i.pop("body", None)
+    i.pop("sender", None)
+    return i
+
+
+def question_identity(place, number=None, text="", at=None, local=False):
+    """The key a fuller InkHop gives a question. Its saved crosses and private marks use it."""
+    def field(value):
+        if isinstance(value, str):
+            return value.strip()
+        return str(value) if type(value) is int or (type(value) is float and math.isfinite(value)) else ""
+
+    request = field(number) if type(number) in (str, int) else ""
+    event = ["request", request] if request else ["event", field(at), text.strip() if isinstance(text, str) else ""]
+    encoded = json.dumps(["local" if local else "feed", field(place), event], separators=(",", ":"))
+    return hashlib.sha256(encoded.encode("ascii")).hexdigest()
+
+
+def local_key(kind, *parts):
+    return kind + ":" + question_identity(json.dumps(parts, separators=(",", ":")), "native", local=True)
+
+
 def question_text(questions):
-    """The words of a prompt card. A secret prompt is never shown or spoken."""
-    if not isinstance(questions, list) or any(_dict(q).get("isSecret") for q in questions):
+    """The words of a prompt card. A private prompt is never shown or spoken."""
+    if not isinstance(questions, list) or protected(questions):
         return GENERIC_PROMPT
     words = " ".join(filter(None, (clean(_dict(q).get("question")) for q in questions)))
     return words or GENERIC_PROMPT
@@ -218,7 +267,7 @@ def removed(message):
 
 
 def normal_answer(message):
-    return (message.get("status") == "completed" and message.get("itemType") in ANSWER_TYPES
+    return (not protected(message) and message.get("status") == "completed" and message.get("itemType") in ANSWER_TYPES
             and not message.get("questionPrompt") and not message.get("subagents") and not message.get("plan"))
 
 
@@ -284,13 +333,16 @@ def _read_db(db, since):
 
     # A removed copy is not an answer: a live replacement with the same request still asks.
     removed_prompts, shown_in_channel, removed_in_channel = set(), set(), set()
+    private_prompts = set()     # one flagged copy hides every copy
 
-    def card(tid, turn, message, details, gone, in_channel=False):
+    def card(tid, turn, message, details, gone, in_channel=False, envelope=None):
         prompt = _dict(message.get("questionPrompt"))
         tag = request_tag(prompt.get("requestId"))
         if not (tag and isinstance(turn, str) and turn):
             return
         key = (tid, turn, tag)
+        if protected(message) or protected(envelope):
+            private_prompts.add(key)
         if gone:
             removed_prompts.add(key)
             if in_channel:
@@ -321,8 +373,8 @@ def _read_db(db, since):
         if message.get("questionPrompt"):
             tid = sessions.get((cid, agent)) or "channel:%s:%s" % (cid, agent)
             if tid not in archived:
-                card(tid, message.get("turnId"), message, details, gone, in_channel=True)
-        elif not gone and normal_answer(message):
+                card(tid, message.get("turnId"), message, details, gone, in_channel=True, envelope=data)
+        elif not gone and not protected(data) and normal_answer(message):
             note(cid, agent, message.get("text"), details, "channel",
                  sessions.get((cid, agent)) not in archived)
 
@@ -363,6 +415,8 @@ def _read_db(db, since):
         if not (tag and isinstance(turn, str) and turn):
             continue
         key = (tid, turn, tag)
+        if protected(payload):
+            private_prompts.add(key)
         if kind == "prompt.resolved":
             done.add(key)
         else:
@@ -370,16 +424,29 @@ def _read_db(db, since):
             if details:
                 pending[key] = (GENERIC_PROMPT, details)
 
-    result = [item("local:%s:%s:%s" % (place, author, qid), details[0], needs, question, *details[1:])
-              for (place, author, qid), (needs, question, details) in asked.items()]
+    result = []
+    for (place, author, qid), (needs, question, details) in asked.items():
+        row = item("local:%s:%s:%s" % (place, author, qid), details[0], needs, question, *details[1:])
+        row["aliases"] = [local_key("ask", source, place, author, qid) for source in ("channel", "thread")]
+        result.append(row)
     # A removed prompt silences its stale activity, and its thread copy unless the channel still shows one.
     for key in removed_prompts:
         pending.pop(key, None)
     for key in removed_in_channel - shown_in_channel:
         found.pop(key, None)
     for key, (question, details) in {**pending, **found}.items():
-        if key not in done:
-            result.append(item("prompt:%s:%s:%s" % key, details[0], "answer", question, *details[1:]))
+        if key in done:
+            continue
+        tid, turn, tag = key
+        row = item("prompt:%s:%s:%s" % key, details[0], "answer", question, *details[1:])
+        if tid.startswith("channel:"):
+            scopes = [tuple(tid.split(":", 2))]
+        else:
+            scopes = [("channel", *contexts[tid])] if tid in contexts else []
+            scopes.append(("thread", tid))
+        row["aliases"] = [local_key("native", scope, turn, tag) for scope in scopes]
+        row["probe"] = local_key("privacy", "any", turn, tag)     # a private copy a fuller InkHop saw elsewhere
+        result.append(redact(row) if key in private_prompts else row)
     result.extend(completed.values())
     return result
 
@@ -486,7 +553,21 @@ def _feed_item(entry):
     lines = [clean(question, FEED_MAX_BYTES)] + terms
     if lines != [result["question"]]:
         result["body"] = "\n".join(lines)
-    return result
+    result["aliases"] = _feed_aliases(entry)
+    return redact(result) if protected(entry) else result
+
+
+def _feed_aliases(entry):
+    """The keys a fuller InkHop saves for this feed row."""
+    found = []
+    identity = entry.get("identity")
+    if isinstance(identity, str) and re.fullmatch(r"request-v1:[0-9a-f]{64}", identity):
+        found.append("feed-v2:" + identity)
+    author, number = entry.get("by"), entry.get("number")
+    if (author is None or isinstance(author, str)) and (number is None or type(number) in (int, str)):
+        scope = json.dumps([entry["place"].strip(), (author or "").strip()], separators=(",", ":"))
+        found.append("feed-v2:" + question_identity(scope, number, entry["question"], entry.get("at")))
+    return found
 
 
 def _feed_completion(entry):
@@ -531,7 +612,7 @@ class FeedSource:
         if isinstance(completions, list):
             jobs = {}
             for entry in completions:
-                job = _feed_completion(entry)
+                job = None if protected(entry) else _feed_completion(entry)
                 if job:
                     jobs[job["key"]] = job
             result.extend(jobs.values())
@@ -598,6 +679,8 @@ def keep_list(raw, path, now):
             raise ValueError("lists")
         if data.get("partial") or data.get("count", len(entries)) != len(entries):
             return "part of the list is missing"
+        if not (all(map(_feed_item, entries)) and all(map(_feed_completion, jobs))):
+            return "one of its entries is not valid"
         age = now - _feed_time(data["updated"])
     except (ValueError, KeyError, TypeError, AttributeError, RecursionError, OverflowError):
         return "it is not a valid list"
@@ -637,7 +720,7 @@ class Fetcher:
                 try:
                     self.output = tempfile.TemporaryFile()
                     self.process = self.start(self.command, stdin=subprocess.DEVNULL, stdout=self.output,
-                                              stderr=subprocess.DEVNULL)
+                                              stderr=subprocess.DEVNULL, start_new_session=True)
                 except (OSError, ValueError) as error:
                     self.close()
                     self._say("the command did not start (%s)" % type(error).__name__)
@@ -665,17 +748,23 @@ class Fetcher:
             self.log("Your list can be fetched again.")
         self.trouble = trouble
 
-    def once(self):
-        """One fetch, waited for. Returns what was wrong with it, or nothing."""
+    def once(self, stopped=lambda: False):
+        """One fetch, waited for unless `stopped` says to leave. Returns what was wrong with it, or nothing."""
         self.tick()
         while self.process is not None:
+            if stopped():
+                self.close()
+                break
             time.sleep(0.2)
             self.tick()
         return self.trouble
 
     def close(self):
         if self.process is not None and self.process.poll() is None:
-            self.process.kill()
+            try:
+                os.killpg(self.process.pid, signal.SIGKILL)      # also what the command started
+            except OSError:
+                self.process.kill()
             try:
                 self.process.wait(timeout=5)
             except subprocess.TimeoutExpired:
@@ -714,6 +803,38 @@ def read_times(path):
     return {k: v for k, v in data.items() if isinstance(v, (int, float))}
 
 
+def read_state(path):
+    """state.json: our two tables, plus whatever a fuller InkHop keeps in it."""
+    try:
+        with open(path, encoding="utf-8") as handle:
+            saved = json.load(handle)
+    except FileNotFoundError:
+        return {"called": {}, "dismissed": {}}
+    except (OSError, ValueError, RecursionError):
+        saved = None
+    try:
+        tables = [saved["called"], saved["dismissed"], saved.get("private", {})]
+        if all(isinstance(t, dict) and all(type(v) in (int, float) for v in t.values()) for t in tables):
+            return saved
+    except (KeyError, TypeError, AttributeError):
+        pass
+    raise StateError("Cannot read %s. It is left as it is, and alerts do not start. Keep a copy, then move it away."
+                     % path)
+
+
+def marked(table, i):
+    return any(key in table for key in (i["key"], *i.get("aliases", ())))
+
+
+def keep_private(items, private):
+    """Apply the private marks a fuller InkHop saved."""
+    for i in items:
+        keys = (i["key"], *i.get("aliases", ()), i.get("probe"))
+        if "needs" in i and any(k and (k in private or "shadow:%s" % k in private) for k in keys):
+            redact(i)
+    return items
+
+
 class Watcher:
     """Decides what gets called and what stays on a card. `call` and `log` are passed in."""
 
@@ -724,17 +845,9 @@ class Watcher:
         self.state_file = os.path.join(state_dir, "state.json")
         self.dismissed_file = os.path.join(state_dir, "dismissed.json")
         self.cards_file = os.path.join(state_dir, "cards.json")
-        self.kept = {}
-        try:
-            with open(self.state_file, encoding="utf-8") as handle:
-                saved = json.load(handle)
-            self.called, self.dismissed = dict(saved["called"]), dict(saved["dismissed"])
-            self.kept = {name: value for name, value in saved.items() if name not in ("called", "dismissed")}
-        except FileNotFoundError:
-            self.called, self.dismissed = {}, {}
-        except (OSError, ValueError, KeyError, TypeError):
-            self.log("The saved state was unreadable. Open questions are shown without a new call.")
-            self.called, self.dismissed = {}, {}
+        saved = read_state(self.state_file)
+        self.called, self.dismissed = dict(saved["called"]), dict(saved["dismissed"])
+        self.kept = {name: value for name, value in saved.items() if name not in ("called", "dismissed")}
         self.good, self.previous, self.errors = {}, {}, {}
         self.cards = None
 
@@ -755,6 +868,7 @@ class Watcher:
             if self.errors.pop(name, None):
                 self.log("The %s can be read again." % name)
             items = list({i["key"]: i for i in items}.values())      # ring and show the same record
+            keep_private(items, self.kept.get("private", {}))
             questions = [i for i in items if "needs" in i]
             if name not in self.good:            # first good read in this run: show, never call
                 for i in questions:
@@ -769,15 +883,16 @@ class Watcher:
             self.dismissed.setdefault(key, at)
         for i in shown:                          # still open: keep remembering it
             for table in (self.called, self.dismissed):
-                if i["key"] in table:
-                    table[i["key"]] = now
-        self.called = {k: v for k, v in self.called.items() if now - v < KEEP}
-        self.dismissed = {k: v for k, v in self.dismissed.items()
-                          if k.startswith("complete:") or now - v < KEEP}
+                for key in (i["key"], *i.get("aliases", ())):
+                    if key in table:
+                        table[key] = now
+        # Only our own kinds of key age out. Any other mark, such as a fuller InkHop's, is never deleted.
+        self.called, self.dismissed = ({k: v for k, v in table.items() if not k.startswith(OWN_KEYS) or now - v < KEEP}
+                                       for table in (self.called, self.dismissed))
 
-        visible = [i for i in shown if i["key"] not in self.dismissed]
+        visible = [i for i in shown if not marked(self.dismissed, i)]
         self._write_cards(visible)
-        next_call = next((i for i in ready if i["key"] not in self.called and i["key"] not in self.dismissed), None)
+        next_call = next((i for i in ready if not marked(self.called, i) and not marked(self.dismissed, i)), None)
         if next_call:
             self.called[next_call["key"]] = now     # saved before playing, so it can never ring twice
         write_private(self.state_file, dict(self.kept, called=self.called, dismissed=self.dismissed))
@@ -996,12 +1111,17 @@ def list_fetcher(fetch, every):
 
 def check(args, fetch=(), every=60):
     status = 0
+    try:
+        private = read_state(os.path.join(DEFAULT_STATE, "state.json")).get("private", {})
+    except StateError as error:
+        print(error, file=sys.stderr)
+        return 1
     fetcher = list_fetcher(fetch, every)
     if fetcher and fetcher.once():
         status = 1
     for source in sources(args, fetch):
         try:
-            items = source.read(time.time())
+            items = keep_private(source.read(time.time()), private)
         except SourceError as error:
             print(error, file=sys.stderr)
             status = 1
@@ -1014,13 +1134,19 @@ def check(args, fetch=(), every=60):
 
 
 def login_item(on, words, log, agents=AGENTS, run=subprocess.run, pause=time.sleep):
-    """Start the alerts at login, or no longer. It touches one file with InkHop's own name, nothing else."""
+    """Start the alerts at login, or no longer. It touches one file with this add-on's own name, nothing else."""
     path, user = os.path.join(agents, LABEL + ".plist"), "gui/%d" % os.getuid()
+    full = os.path.join(agents, FULL_LABEL + ".plist")
+    if on and os.path.lexists(full):
+        raise LoginError("A fuller InkHop already starts at login (%s). Turn that off first: two watchers must "
+                         "not run. Nothing was changed." % full)
+    before = None
     if os.path.lexists(path):
         try:
             with open(path, "rb") as handle:
-                own = not os.path.islink(path) and plistlib.load(handle).get("Label") == LABEL
-        except Exception:                 # damaged: not proven to be InkHop's
+                before = handle.read()
+            own = not os.path.islink(path) and plistlib.loads(before).get("Label") == LABEL
+        except Exception:                 # damaged: not proven to be ours
             own = False
         if not own:
             raise LoginError("%s is not InkHop's. It is left alone." % path)
@@ -1029,6 +1155,25 @@ def login_item(on, words, log, agents=AGENTS, run=subprocess.run, pause=time.sle
         return run(["/bin/launchctl", *command], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                    timeout=30).returncode
 
+    def save(data):
+        handle, temp = tempfile.mkstemp(dir=agents)
+        try:
+            with os.fdopen(handle, "wb") as out:
+                out.write(data)
+            os.replace(temp, path)
+        finally:
+            if os.path.exists(temp):
+                os.unlink(temp)
+
+    def put_back():
+        """A failed start leaves the file, and what was loaded from it, as before."""
+        if before is None:
+            if os.path.lexists(path):
+                os.unlink(path)
+            return
+        save(before)
+        launchctl("bootstrap", user, path)
+
     try:
         launchctl("bootout", "%s/%s" % (user, LABEL))      # fails when it was not loaded, and that is fine
         if not on:
@@ -1036,23 +1181,19 @@ def login_item(on, words, log, agents=AGENTS, run=subprocess.run, pause=time.sle
                 os.unlink(path)
             return
         os.makedirs(agents, exist_ok=True)
-        handle, temp = tempfile.mkstemp(dir=agents)
         try:
-            with os.fdopen(handle, "wb") as out:
-                plistlib.dump({"Label": LABEL, "ProgramArguments": list(words), "RunAtLoad": True,
-                               "KeepAlive": {"SuccessfulExit": False}, "ThrottleInterval": 60,
-                               "EnvironmentVariables": {"PYTHONUNBUFFERED": "1"},
-                               "StandardOutPath": log, "StandardErrorPath": log}, out)
-            os.replace(temp, path)
-        finally:
-            if os.path.exists(temp):
-                os.unlink(temp)
-        if launchctl("bootstrap", user, path):
-            pause(2)                      # right after a bootout macOS can need a moment
+            save(plistlib.dumps({"Label": LABEL, "ProgramArguments": list(words), "RunAtLoad": True,
+                                 "KeepAlive": {"SuccessfulExit": False}, "ThrottleInterval": 60,
+                                 "EnvironmentVariables": {"PYTHONUNBUFFERED": "1"},
+                                 "StandardOutPath": log, "StandardErrorPath": log}))
             if launchctl("bootstrap", user, path):
-                os.unlink(path)
-                raise LoginError("macOS did not accept the login item. Look under System Settings, General, "
-                                 "Login Items.")
+                pause(2)                  # right after a bootout macOS can need a moment
+                if launchctl("bootstrap", user, path):
+                    raise LoginError("macOS did not accept the login item. Look under System Settings, General, "
+                                     "Login Items.")
+        except (OSError, subprocess.SubprocessError, LoginError):
+            put_back()
+            raise
     except (OSError, subprocess.SubprocessError) as error:
         raise LoginError("The login item was not changed (%s)." % type(error).__name__)
 
@@ -1079,6 +1220,11 @@ def login(args):
             print("Stop the alerts first. macOS then starts them itself.", file=sys.stderr)
             return 1
         handle.close()
+        try:
+            read_state(os.path.join(DEFAULT_STATE, "state.json"))
+        except StateError as error:
+            print(error, file=sys.stderr)
+            return 1
     try:
         login_item(on, [sys.executable, os.path.abspath(__file__)] + run_words(args),
                    os.path.join(DEFAULT_STATE, "alerts.log"))
@@ -1118,13 +1264,19 @@ def run(args, fetch=(), every=60):
     signal.signal(signal.SIGINT, on_signal)
     signal.signal(signal.SIGTERM, on_signal)
     caller = Caller(args.silent, args.voice, args.chime, args.kokoro_dir, args.kokoro_python)
-    watcher = Watcher(sources(args, fetch), DEFAULT_STATE, caller)
+    try:
+        watcher = Watcher(sources(args, fetch), DEFAULT_STATE, caller)
+    except StateError as error:
+        print(error, file=sys.stderr)
+        handle.close()
+        return 1
     fetcher = list_fetcher(fetch, every)
     cards = None if args.no_cards else CardApp(os.path.join(HERE, "inkhop-cards"), watcher, watcher.log)
     print("Alerts are on%s. Press Ctrl+C to stop." % (" (silent)" if args.silent else ""))
     try:
         if fetcher:
-            fetcher.once()      # the list first, so that no start calls it missing
+            # The list first, so that no start calls it missing.
+            fetcher.once(lambda: requested(DEFAULT_STATE, token))
         while not requested(DEFAULT_STATE, token):
             watcher.poll(time.time())
             if cards:

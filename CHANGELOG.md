@@ -13,6 +13,13 @@
   icons stay. Not tried on a Mac.
 
 ### Fixed
+- The Mac login start has its own name, never changes a fuller InkHop's login item, refuses while that item
+  exists, and puts the earlier file back when macOS refuses the new one. Not tried on a Mac.
+- Questions marked private, hidden, sensitive or redacted, or saved as private by a fuller InkHop, are not shown
+  or read out. A fuller InkHop's crosses apply where the question can be matched, and its marks are not deleted.
+- A fetched list with one invalid entry is refused as a whole. The first fetch obeys `stop`, and stopping a fetch
+  also ends what the command started.
+- A damaged `state.json` is left as it is and the alerts do not start.
 - Dismissing one question card no longer hides another whose identifiers contain colons. An older dismissal with such an identifier may show its question once more.
 - Removed, replaced and archived messages no longer raise or close an alert. A question that replaces a
   removed one now shows, and a removed question no longer comes back from its old activity record.
