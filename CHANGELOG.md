@@ -3,6 +3,9 @@
 ## Unreleased
 
 ### Added
+- `inkhop_alerts.py check` names each `INKHOP ASK` card where you wrote after the question, with the `INKHOP DONE` line
+  its agent still has to write. The rule for agents in `addons/openbot-mac/README.md` now asks them to look at their
+  own open ids each time you write. Nothing closes by itself. Not tried on a Mac.
 - Full macOS alert feature parity with 3.0-r2 in `addons/openbot-mac/`:
   - Click opens the exact channel via optional macOS Accessibility permission (and names the thread for you),
     with sidebar folder/pin metadata, server-name verification and safety stops.
