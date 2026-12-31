@@ -480,6 +480,7 @@ def _read_db(db, since, include_closed=False, history=None, now=None, colour="",
                 first = asked.get(key, {}).get("at", message.get("createdAt"))
                 asked[key] = dict(item(local_key("ask", *key), details[0], marker[2], marker[3], *details[1:]),
                                   at=first, legacy="local:%s:%s:%s" % key[1:],
+                                  askId=marker[1], askedLast=message.get("createdAt"),
                                   opened=opened and routed(details), sender=senders.get(author, ""))
             elif marker[0] == "done":
                 asked.pop(key, None)
@@ -588,21 +589,40 @@ def _read_db(db, since, include_closed=False, history=None, now=None, colour="",
             note(tid, thread_agents.get(tid, ""), message, thread_place(tid), "thread",
                  chat_reached(tid, at, ordinal))
 
+    def person_wrote(tid, kind, message):
+        """Messages of teammates and routines also arrive as "user". They answer nothing."""
+        if message.get("source") != "user" or kind not in (None, "channel_resume"):
+            return False
+        if clean(_dict(message.get("senderMember")).get("id")):
+            return True
+        main = tid == "openbot-thread-%s" % thread_agents.get(tid, "")
+        return not main and not str(message.get("text")).startswith("Request from OpenBot teammate")
+
+    def person_in_channel(author):
+        return author.get("kind") in PEOPLE or str(author.get("id")).startswith("local-user:")
+
+    # Only DONE closes an ASK, and agents forget it. Say where a person wrote after the question, for `check`.
+    # It is a hint and closes nothing: people also write there while a question is still open.
+    for (source, place, *_), row in asked.items():
+        if source == "channel":
+            later = (at for at, raw in db.execute(
+                "select json_extract(message_json,'$.message.createdAt'), message_json from projection_channel_messages "
+                "where channel_id=? and json_valid(message_json) "
+                "and coalesce(json_extract(message_json,'$.author.kind'),'') <> 'agent'",
+                (place,)) if person_in_channel(_dict(_object(raw).get("author"))))
+        else:
+            later = (at for at, kind, raw in db.execute(
+                "select created_at, item_type, message_json from projection_thread_messages "
+                "where thread_id=? and author='user' and created_at >= ?", (place, since))
+                if person_wrote(place, kind, _object(raw)))
+        row["wroteSince"] = any(isinstance(at, str) and at > str(row["askedLast"]) for at in later)
+
     # Questions that agents set in the colour named in settings.json. The newest such message of an agent in one
     # place counts, until a person writes there.
     coloured = []
     if colour:
         hint = "textcolor{%s}" % colour.lower()
         written, asking = {}, {}
-
-        def person_wrote(tid, kind, message):
-            """Messages of teammates and routines also arrive as "user". They answer nothing."""
-            if message.get("source") != "user" or kind not in (None, "channel_resume"):
-                return False
-            if clean(_dict(message.get("senderMember")).get("id")):
-                return True
-            main = tid == "openbot-thread-%s" % thread_agents.get(tid, "")
-            return not main and not str(message.get("text")).startswith("Request from OpenBot teammate")
 
         def asks(place, agent, position, at, message, details, opened):
             words = list(dict.fromkeys(coloured_questions(message.get("text"), colour)))
@@ -620,7 +640,7 @@ def _read_db(db, since, include_closed=False, history=None, now=None, colour="",
             message, author = _dict(data.get("message")), _dict(data.get("author"))
             agent, at = author.get("id"), message.get("createdAt")
             if author.get("kind") != "agent":
-                if isinstance(at, str) and (author.get("kind") in PEOPLE or str(agent).startswith("local-user:")):
+                if isinstance(at, str) and person_in_channel(author):
                     written["channel", cid] = position, at
                 continue
             tids = sessions.get((cid, agent), set())
@@ -2848,6 +2868,9 @@ def check(args, settings=Settings()):
             print("%s: %d open questions, %d completed" % (source.name, len(items) - count, count))
         for i in items:
             print("  %s: %s" % (title(i), i.get("summary") or i["question"]))
+            if i.get("wroteSince") and not masked(i):
+                print("    You wrote there since. If this is answered or over, its agent still has to write: INKHOP DONE %s"
+                      % i["askId"])
     return status
 
 

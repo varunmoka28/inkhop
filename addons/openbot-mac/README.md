@@ -118,7 +118,7 @@ Copy this into an agent's instructions:
 
 > When you cannot continue without me, end your message with one line of its own, outside any code block, exactly like this:
 > `INKHOP ASK <id> [approval]: <one short question>`
-> Use `[approval]`, `[review]` or `[answer]`. Use a new short id for every new question, for example `deploy-2`. Keep the same id if you repeat a question. When I have answered it, or it no longer matters, write on its own line `INKHOP DONE <id>` in the same chat or channel. Do not use these lines for progress or status.
+> Use `[approval]`, `[review]` or `[answer]`. Use a new short id for every new question, for example `deploy-2`. Keep the same id if you repeat a question. When I have answered it, or it no longer matters, write on its own line `INKHOP DONE <id>` in the same chat or channel. Each time I write there again, first look at your own open ids: write `DONE` for every one that my words answered or overtook, even if I answered in other words or somewhere else. If one is still open, leave it. Do not use these lines for progress or status.
 
 > When a requested job is finished, end your final answer in the original chat, thread or channel with one unindented line outside quotes and code blocks. Use `INKHOP COMPLETE <id>: <short summary>`. For example, `INKHOP COMPLETE draft-3: The revised draft is ready.` Use a fresh id for each job and reuse it only to correct the summary. Start the job id with an ASCII letter. Use only ASCII letters, digits and hyphens, 1 to 64 characters total. Write a nonblank result on one line using up to 120 printable characters, including spaces and punctuation.
 
@@ -128,6 +128,7 @@ What happens:
 
 - A new `ASK` line calls you once and shows a card. Sending the same id again with new words updates the card without a second call.
 - `DONE` with the same id, from the same agent in the same chat or channel, removes the card. Your reply alone does not, so unrelated chat never closes a question. Another agent using the same id does not close it.
+- An agent can forget `DONE`. `python3 inkhop_alerts.py check` then names each `ASK` card where you wrote after the question, with the line its agent still has to write. It closes nothing itself, because you may have written about something else.
 - Only finished, ordinary agent answers count. Private, edited, unfinished, replaced or deleted messages, plans, progress notes and archived places cannot use text markers to open, update or close a reminder.
 - An OpenBot question normally calls once. A known private question uses a general line and hides the source label and link. A possible private copy stays quiet while the match is uncertain.
 - A matching resolution of `answered`, `cancelled` or `expired`, or a matching `prompt.resolved` event with no contradictory evidence, closes the question. If the only copy of an active question is marked removed, no card is shown for it. If its turn or resolution is unclear, look for a quiet general card. A valid replacement can supply the question again.

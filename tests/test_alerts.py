@@ -384,6 +384,40 @@ class Completions(Case):
         output.assert_any_call("database: 1 open questions, 1 completed")
         output.assert_any_call("  Completed: chat with Writer: Draft ready.")
 
+    def test_check_names_asks_where_a_person_wrote_since(self):
+        def later(minute):
+            return "2027-01-15T09:%02d:00.000Z" % minute
+
+        def typed(text, minute, **fields):
+            store(self.db, dict({"text": text, "createdAt": later(minute), "status": "completed", "source": "user"},
+                                **fields), "user", MAIN)
+
+        def printed():
+            args = mock.Mock(no_db=False, db=self.path, feed=None)
+            with mock.patch.object(alerts.time, "time", return_value=NOW), mock.patch("builtins.print") as output:
+                self.assertEqual(alerts.check(args), 0)
+            return [c.args[0].split("INKHOP DONE ")[1] for c in output.call_args_list if "INKHOP DONE" in c.args[0]]
+
+        typed("Good morning", 0, senderMember={"id": "person"})
+        say(self.db, "INKHOP ASK a: Which colour?", at=later(1))
+        post(self.db, "INKHOP ASK b: Which size?", at=later(1))
+        typed("Report", 2)                                                       # a routine or a teammate
+        post(self.db, "Working on it", at=later(2))                              # an agent
+        self.assertEqual(printed(), [])
+        typed("Fix the door first", 3, senderMember={"id": "person"})
+        self.assertEqual(printed(), ["a"])
+        post(self.db, "Large", kind="user", agent="person", at=later(3))
+        self.assertEqual(sorted(printed()), ["a", "b"])
+        post(self.db, "INKHOP ASK c: Which handle?", at=later(3))
+        post(self.db, "Round", kind=None, agent="local-user:1", at=later(4))      # a person without a kind
+        self.assertEqual(sorted(printed()), ["a", "b", "c"])
+        post(self.db, "INKHOP DONE c", at=later(4))
+        say(self.db, "INKHOP ASK a: Which colour for the door?", at=later(4))     # asked again after those words
+        self.assertEqual(printed(), ["b"])
+        post(self.db, "INKHOP DONE b", at=later(4))
+        self.assertEqual(printed(), [])
+        self.assertEqual([i["question"] for i in self.items()], ["Which colour for the door?"])
+
     def test_unusable_database_channel_keeps_manual_choice_without_lead(self):
         channel(self.db, "blank", name="   ", leadAgentId=AGENT)
         channel(self.db, "hidden", name="[[draft]]", leadAgentId=AGENT)
@@ -1113,7 +1147,7 @@ class Fetching(Case):
                 with open("/proc/%d/stat" % child) as handle:
                     if handle.read().rsplit(")", 1)[1].split()[0] == "Z":
                         break
-            except FileNotFoundError:
+            except (FileNotFoundError, ProcessLookupError):   # it can end between open and read
                 break
             time.sleep(0.1)
         else:
