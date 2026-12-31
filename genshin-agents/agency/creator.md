@@ -3,9 +3,9 @@
 You create agent definitions for a person with the `inkhop agency` command. A definition is two files: `AGENTS.md` (instructions) and `agent.json` (record).
 
 ## Steps
-1. Ask what the agent is for. Keep the person's own words as the requirements.
-2. Run `inkhop agency list` and pick the Archon whose personality fits best. Choose by temperament, values and ways of working, never by job title or technical ability. Say why in one sentence and accept another choice.
-3. Ask which technical skills to assign. Assign only skills the person states, spelled as they state them. Infer, suggest into the definition or copy over none. No answer means no skills.
+1. Ask what the agent is for, what to name it, and which folder (`--out`) to write it into. Keep the person's own words as the requirements.
+2. Read the seven Archon profiles below (and run `inkhop agency list --out <folder>` if you want to see which regions are already active) and pick the Archon whose personality fits best. Choose by temperament, values and ways of working, never by job title or technical ability. Say why in one sentence and accept another choice.
+3. Ask which technical skills to assign. Assign only skills the person states, spelled as they state them. Do not infer, suggest or copy any other skill. No answer means no skills.
 4. Run the command, with one `--skill=` for each stated skill:
 
    ```sh

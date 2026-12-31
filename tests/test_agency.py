@@ -1,5 +1,6 @@
 """Archon agency: only the assigned skills, nothing outside --out, and regions that follow use."""
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -106,8 +107,26 @@ class Agency(unittest.TestCase):
     def test_creator_instructions(self):
         done = run("creator")
         self.assertEqual(done.returncode, 0, done.stderr)
-        for rule in ("Choose by temperament", "Assign only skills the person states", "explicit approval"):
+        for rule in ("Choose by temperament", "Do not infer, suggest or copy any other skill.",
+                     "explicit approval", "what to name it", "## Archon profiles"):
             self.assertIn(rule, done.stdout)
+        for ident in ARCHONS:
+            self.assertIn(f"(`{ident}`", done.stdout)
+
+    def test_unicode_joiners_and_tilde_out(self):
+        # F3: non-breaking spaces and joiners (emoji/Indic) are allowed; control chars and line separators are refused.
+        done = self.create("mavuika", "Team Lead", requirements="Review\u00a0drafts \U0001f469\u200d\U0001f4bb")
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertEqual(self.create("mavuika", "BadCtrl", requirements="ok\x07no").returncode, 1)
+        self.assertEqual(self.create("mavuika", "BadSep", requirements="ok\u2028no").returncode, 1)
+        # F4: leading ~ in --out expands via HOME instead of creating a literal "~" folder.
+        env = dict(os.environ, HOME=str(self.top))
+        res = subprocess.run([sys.executable, "-B", "-m", "inkhop", "agency", "create", "venti",
+                              "--name", "HomeBot", "--requirements", "Help.", "--out=~/agents-home"],
+                             cwd=ROOT, env=env, capture_output=True, text=True, timeout=120)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        self.assertTrue((self.top / "agents-home" / "HomeBot" / "AGENTS.md").is_file())
+        self.assertFalse((ROOT / "~").exists())
 
 
 if __name__ == "__main__":

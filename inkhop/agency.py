@@ -4,6 +4,7 @@ Writes only <out>/<name>/. Never reads or calls a running OpenBot.
 """
 import json
 import re
+import unicodedata
 from pathlib import Path
 
 from .safety import Refused
@@ -22,9 +23,21 @@ def roster():
 
 def _text(value, what, lines=False):
     allowed = "\n\r\t" if lines else ""
-    if not value.strip() or not all(c.isprintable() or c in allowed for c in value):
+    if not value.strip() or any(c not in allowed and unicodedata.category(c) in ("Cc", "Cs", "Zl", "Zp") for c in value):
         raise Refused(f"{what} is empty or holds characters that cannot be written")
     return value
+
+
+def _out_path(out):
+    raw = str(out)
+    _text(raw, "--out")                           # an empty path would mean the current folder
+    try:
+        path = Path(raw).expanduser()
+    except RuntimeError:
+        raise Refused("cannot expand ~ in --out")
+    if str(path).startswith("~"):
+        raise Refused("cannot expand ~ in --out")
+    return path
 
 
 def create(archon, name, requirements, skills, out):
@@ -37,7 +50,7 @@ def create(archon, name, requirements, skills, out):
     _text(requirements, "requirements", lines=True)
     for skill in skills:
         _text(skill, "a skill")
-    _text(str(out), "--out")                           # an empty path would mean the current folder
+    base = _out_path(out)
     manifest = {"name": name, "archon": archon, "region": agent["region"],
                 "requirements": requirements, "skills": list(skills)}
     assigned = "\n".join(f"- {s}" for s in skills) if skills else "No technical skills are assigned."
@@ -47,10 +60,10 @@ def create(archon, name, requirements, skills, out):
                     f"## What you are for\n{quoted}\n\n"
                     f"## Assigned technical skills\n{assigned}\n\n"
                     "Claim no other technical skill. The personality above grants none.\n")
-    folder = Path(out) / name
+    folder = base / name
     written = []
     try:
-        Path(out).mkdir(parents=True, exist_ok=True)
+        base.mkdir(parents=True, exist_ok=True)
         folder.mkdir()                                 # fails on anything already there, links included
         written.append(folder)
         for file, content in (("AGENTS.md", instructions), ("agent.json", json.dumps(manifest, indent=2) + "\n")):
@@ -69,8 +82,9 @@ def create(archon, name, requirements, skills, out):
 def used(out):
     """Ids of the Archons that have an agent in the folder. Links are not followed."""
     found, known = set(), roster()
+    base = _out_path(out)
     try:
-        folders = list(Path(out).iterdir())
+        folders = list(base.iterdir())
     except FileNotFoundError:
         return found
     except (OSError, ValueError) as error:
@@ -96,4 +110,8 @@ def listing(out=None):
 
 
 def creator():
-    return (DATA / "creator.md").read_text(encoding="utf-8")
+    parts = [(DATA / "creator.md").read_text(encoding="utf-8").rstrip(), "## Archon profiles"]
+    for ident, agent in roster().items():
+        profile = (DATA / f"{ident}.md").read_text(encoding="utf-8").strip()
+        parts.append(f"### {agent['name']} (`{ident}`, {agent['region']})\n\n{profile}")
+    return "\n\n".join(parts) + "\n"

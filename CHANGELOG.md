@@ -5,3 +5,4 @@
 ### Added
 - `inkhop agency create`, `list` and `creator`: agent definitions with one of seven Archon personalities.
   An agent holds only the technical skills you assign. A region is active once you have an agent from it.
+- Notification mascot preview gallery using the published artwork pack.
