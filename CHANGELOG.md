@@ -1,5 +1,10 @@
 # Change log
 
+## Unreleased
+
+### Fixed
+- Removed unused helper functions, duplicate definition and unused imports, and fixed a Python 3.10 f-string quote reuse in `market/build.py`.
+
 ## 0.6.0
 
 ### Added

@@ -234,7 +234,7 @@ def page(entries, *, showcase=False):
                      f'<a class="button" href="{src}" {attrs} title="{action}" aria-label="{action}: {e(x["title"])}">{action}</a>'
                      f'<button type="button" class="button agent needs-js" title="{copy}" aria-label="{copy}: {e(x["title"])}">'
                      f'{copy}</button></article>')
-    buttons = ''.join(f'<button type="button" data-w="{e(w)}" aria-pressed="false">{e('AI' if w == 'ai' else w.capitalize())}</button>'
+    buttons = ''.join(f'<button type="button" data-w="{e(w)}" aria-pressed="false">{e("AI" if w == "ai" else w.capitalize())}</button>'
                       for w in topics(entries))
     if latest:
         buttons = '<button type="button" data-w="@latest" aria-pressed="false">Latest</button>' + buttons

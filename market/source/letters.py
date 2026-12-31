@@ -131,11 +131,6 @@ def png(path,data,n):
     ch = lambda k,b: struct.pack('>I',len(b))+k+b+struct.pack('>I',zlib.crc32(k+b))
     path.write_bytes(b'\x89PNG\r\n\x1a\n'+ch(b'IHDR',struct.pack('>IIBBBBB',n,n,8,6,0,0,0))+ch(b'IDAT',zlib.compress(rows,9))+ch(b'IEND',b''))
 
-def slug(n): return n.lower().replace(' ','-')
-
-def svg(inner,view='0 0 100 100'):
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{view}" stroke-linecap="round" stroke-linejoin="round">{inner}</svg>'.encode()
-
 TIMES = [(i, 40 if i<26 else 8100) for i in range(27)]
 if __name__=='__main__':
     out = Path(sys.argv[1]) if len(sys.argv)>1 else HERE.parent/'entries'

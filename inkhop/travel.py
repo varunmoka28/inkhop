@@ -14,7 +14,7 @@ import copy
 import xml.etree.ElementTree as ET
 
 import numpy as np
-from PIL import Image, ImageChops, ImageFilter
+from PIL import ImageChops, ImageFilter
 
 from .marks import LIMITS
 from .render import render
@@ -178,18 +178,3 @@ def travel_at_46(rest_svg, posed_svgs):
         whole = far != float("inf") and (seen >= LIMITS["a6_travel"] or turn and turned >= LIMITS["a6_turn"])
         best = max(best, far if whole else min(far, seen))
     return float(best)
-
-
-def travel_of_pictures(frames):
-    """Distance seen in finished pictures, for a file that has no drawing: ink now against ink at rest."""
-    def ink(frame):
-        return edge((np.abs(frame[:, :, :3].astype(int) - frames[0][0, 0, :3].astype(int)).max(axis=2))
-                    > LIMITS["a5_ink"])
-
-    rest = ink(frames[0])
-    far = 0.0
-    for frame in frames[1:]:
-        now = ink(frame)
-        if len(rest) and len(now) and not np.array_equal(frame, frames[0]):
-            far = max(far, apart(rest, now))
-    return far * 46 / frames[0].shape[1]
