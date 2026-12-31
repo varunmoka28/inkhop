@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Added
+- The Mac watcher can fetch the question list with your own `fetch` command from `settings.json`
+  (`fetch`, `fetchEvery`). Not tried on a Mac or against a real server.
 - The Mac cards can show the mascot pictures: the sender from the agent's provider and model, the action from
   the kind of request. This needs the mascot pack from the `mascots-v1.0.0` release; without it the five moving
   icons stay. Not tried on a Mac.

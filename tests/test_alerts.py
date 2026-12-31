@@ -2,10 +2,13 @@
 
 Run from the repository root: python3 -m unittest tests.test_alerts
 """
+import contextlib
 import importlib.util
+import io
 import json
 import os
 import sqlite3
+import sys
 import tempfile
 import unittest
 from datetime import datetime, timezone
@@ -848,6 +851,70 @@ class Mascots(Case):
         for name, values in (("mascotSenders", alerts.SENDERS), ("mascotActions", alerts.ACTIONS)):
             listed = source.split("let %s = [" % name)[1].split("]")[0]
             self.assertEqual(tuple(json.loads("[%s]" % listed)), values)
+
+
+class Fetching(Case):
+    def listing(self, **more):
+        now = datetime.now(timezone.utc).isoformat()
+        row = {"where": "a channel", "place": "p1", "question": "May it go on?", "by": "Helper", "number": 1}
+        return json.dumps(dict({"updated": now, "items": [row]}, **more)).encode()
+
+    def settings(self, data, mode=0o600):
+        path = os.path.join(self.folder, "settings.json")
+        with open(path, "w", encoding="utf-8") as handle:
+            json.dump(data, handle)
+        os.chmod(path, mode)
+        return path
+
+    def test_settings_fetch_is_read_and_other_entries_are_ignored(self):
+        said = []
+        found = alerts.read_settings(self.settings({"fetch": ["/bin/cat", "x"], "fetchEvery": 30, "teams": {}}),
+                                     log=said.append)
+        self.assertEqual(found, (("/bin/cat", "x"), 30))
+        self.assertIn("teams", said[0])
+        self.assertEqual(alerts.read_settings(os.path.join(self.folder, "none.json")), ((), 60))
+
+    def test_unsafe_or_wrong_settings_are_refused(self):
+        for data, mode in (({"fetch": ["cat"]}, 0o600), ({"fetch": "/bin/cat"}, 0o600),
+                           ({"fetch": ["/bin/cat"], "fetchEvery": 1}, 0o600), ({"fetch": ["/bin/cat"]}, 0o622)):
+            with self.assertRaises(alerts.SettingsError):
+                alerts.read_settings(self.settings(data, mode))
+
+    def test_a_fetched_list_becomes_cards_and_a_bad_one_keeps_the_last(self):
+        source, target = os.path.join(self.folder, "answer"), os.path.join(self.folder, "fetched.json")
+        with open(source, "wb") as handle:
+            handle.write(self.listing())
+        said = []
+        fetcher = alerts.Fetcher((sys.executable, "-c", "import sys; sys.stdout.write(open(sys.argv[1]).read())",
+                                  source), 60, target, said.append)
+        self.assertEqual(fetcher.once(), "")
+        self.assertEqual(os.stat(target).st_mode & 0o777, 0o600)
+        items = alerts.FeedSource(target).read(datetime.now(timezone.utc).timestamp())
+        self.assertEqual([i["question"] for i in items], ["May it go on?"])
+        for bad in (b"not json", self.listing(partial=True), self.listing(count=2),
+                    self.listing(updated="2000-01-01T00:00:00Z")):
+            with open(source, "wb") as handle:
+                handle.write(bad)
+            fetcher._next = 0
+            self.assertTrue(fetcher.once())
+            self.assertEqual(len(alerts.FeedSource(target).read(datetime.now(timezone.utc).timestamp())), 1)
+        self.assertTrue(said)
+
+    def test_a_command_that_fails_is_reported(self):
+        fetcher = alerts.Fetcher((sys.executable, "-c", "raise SystemExit(3)"), 60,
+                                 os.path.join(self.folder, "fetched.json"), lambda text: None)
+        self.assertEqual(fetcher.once(), "the command failed (3)")
+
+    def test_check_uses_fetch_from_settings_as_the_only_source(self):
+        source = os.path.join(self.folder, "answer")
+        with open(source, "wb") as handle:
+            handle.write(self.listing())
+        path = self.settings({"fetch": [sys.executable, "-c",
+                                        "import sys; sys.stdout.write(open(sys.argv[1]).read())", source]})
+        out = io.StringIO()
+        with mock.patch.object(alerts, "DEFAULT_STATE", self.folder), contextlib.redirect_stdout(out):
+            self.assertEqual(alerts.main(["check", "--no-db", "--settings", path]), 0)
+        self.assertIn("fetched list: 1 open questions", out.getvalue())
 
 
 class Sound(unittest.TestCase):

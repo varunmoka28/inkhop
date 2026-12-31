@@ -2,7 +2,7 @@
 """Inkhop OpenBot alerts for Mac: one call per new question, plus a quiet card until it is handled.
 
 Reads the local OpenBot database (read only) and, if you name one, a local open.json file.
-It uses no network, and it never answers, approves or sends anything. The optional Kokoro voice runs
+It opens no network connection of its own; only a `fetch` command that you name in settings.json can. And it never answers, approves or sends anything. The optional Kokoro voice runs
 model files that you supply, on this Mac. The watcher itself uses only the standard library and runs on the Python that comes with the Mac developer tools (3.9 or newer).
 """
 import argparse
@@ -14,6 +14,7 @@ import re
 import secrets
 import signal
 import sqlite3
+import stat
 import subprocess
 import sys
 import tempfile
@@ -43,7 +44,9 @@ GENERIC_PROMPT = "A question card waits for you. Open that chat to read it."
 
 WINDOW = timedelta(days=7)             # how far back the database is read
 FEED_MAX_AGE = 20 * 60                 # seconds; an older feed starts no new call
-FEED_MAX_BYTES = 1024 * 1024
+FEED_MAX_BYTES = 2 * 1024 * 1024
+SETTINGS_BYTES = 64 * 1024
+FETCH_SECONDS = 25                     # how long your fetch command may run
 KEEP = 7 * 86400                       # how long "already called" and "dismissed" are remembered
 QUESTION_CHARS = 250
 SOUND_LIMIT = 29.0                     # seconds; macOS system sounds are meant to be 30 seconds or shorter
@@ -66,6 +69,10 @@ class SourceError(Exception):
 
 class Stop(BaseException):
     """Raised by SIGINT and SIGTERM so that cleanup runs."""
+
+
+class SettingsError(ValueError):
+    """settings.json is wrong. Nothing starts with only half of it."""
 
 
 def digest(text):
@@ -492,15 +499,13 @@ def _feed_completion(entry):
 
 
 class FeedSource:
-    name = "feed"
-
-    def __init__(self, path):
-        self.path = path
+    def __init__(self, path, name="feed"):
+        self.path, self.name = path, name
 
     def read(self, now):
         try:
             if not os.path.isfile(self.path) or os.path.getsize(self.path) > FEED_MAX_BYTES:
-                raise SourceError("The feed file is missing, not a normal file, or larger than 1 MB.")
+                raise SourceError("The feed file is missing, not a normal file, or larger than 2 MiB.")
             with open(self.path, encoding="utf-8") as handle:
                 data = json.load(handle)
             age = now - _feed_time(data["updated"])
@@ -523,6 +528,153 @@ class FeedSource:
                     jobs[job["key"]] = job
             result.extend(jobs.values())
         return result
+
+
+def _unique(pairs):
+    found = dict(pairs)
+    if len(found) != len(pairs):
+        raise ValueError("an entry is there twice")
+    return found
+
+
+def read_settings(path, needed=False, log=None):
+    """`fetch` (a program and its words) and `fetchEvery` (seconds) from your settings.json.
+    Other entries are named once and ignored. Without the file there are no settings.
+    """
+    none = ((), 60)
+    if not needed and not os.path.lexists(path):
+        return none
+    if not os.path.isfile(path):
+        raise SettingsError("%s is missing or not a normal file." % path)
+    try:
+        with open(path, "rb") as handle:
+            about = os.fstat(handle.fileno())
+            raw = handle.read(SETTINGS_BYTES + 1)
+    except OSError as error:
+        raise SettingsError("Cannot read %s (%s)." % (path, type(error).__name__))
+    if about.st_uid != os.getuid() or stat.S_IMODE(about.st_mode) & 0o022:
+        raise SettingsError("%s can name programs that run as you. Make it yours alone: chmod 600." % path)
+    if len(raw) > SETTINGS_BYTES:
+        raise SettingsError("%s is larger than 64 KiB." % path)
+    try:
+        data = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique)
+    except (ValueError, RecursionError):
+        raise SettingsError("%s is not valid JSON with each entry once." % path)
+    if not isinstance(data, dict):
+        raise SettingsError("%s has to be one JSON object." % path)
+    fetch, every = data.get("fetch"), data.get("fetchEvery", 60)
+    if "fetch" in data:
+        if (not isinstance(fetch, list) or not 1 <= len(fetch) <= 64
+                or any(not isinstance(word, str) or not word or "\0" in word for word in fetch)):
+            raise SettingsError("settings.json: fetch has to be a list of words, the program first.")
+        program = os.path.expanduser(fetch[0])
+        if not os.path.isabs(program):
+            raise SettingsError("settings.json: fetch has to name its program with the full path.")
+        fetch = [program] + fetch[1:]
+    if type(every) is not int or not 15 <= every <= 900:
+        raise SettingsError("settings.json: fetchEvery has to be a number from 15 to 900.")
+    unused = sorted(clean(name, 40) for name in data if name not in ("fetch", "fetchEvery"))
+    if unused and log:
+        log("settings.json: this version does not use %s." % ", ".join(unused))
+    return tuple(fetch or ()), every
+
+
+def keep_list(raw, path, now):
+    """Keep a fetched list when it is whole and recent. Returns what is wrong with it, or nothing."""
+    if len(raw) > FEED_MAX_BYTES:
+        return "it is larger than 2 MiB"
+    try:
+        data = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique)
+        entries, jobs = data["items"], data.get("completions", [])
+        if not isinstance(entries, list) or not isinstance(jobs, list):
+            raise ValueError("lists")
+        if data.get("partial") or data.get("count", len(entries)) != len(entries):
+            return "part of the list is missing"
+        age = now - _feed_time(data["updated"])
+    except (ValueError, KeyError, TypeError, AttributeError, RecursionError, OverflowError):
+        return "it is not a valid list"
+    if not -300 <= age <= FEED_MAX_AGE:
+        return "its time is more than 20 minutes old or in the future"
+    try:
+        private_dir(os.path.dirname(path))
+        handle, temp = tempfile.mkstemp(dir=os.path.dirname(path))      # mode 0600
+        try:
+            with os.fdopen(handle, "wb") as out:
+                out.write(raw)
+            os.replace(temp, path)
+        finally:
+            if os.path.exists(temp):
+                os.unlink(temp)
+    except OSError as error:
+        return "it could not be saved (%s)" % type(error).__name__
+    return ""
+
+
+class Fetcher:
+    """Runs your fetch command now and then, without a shell and without waiting for it."""
+
+    def __init__(self, command, every, target, log, start=subprocess.Popen, clock=time.monotonic):
+        self.command, self.every, self.target, self.log = list(command), every, target, log
+        self.start, self.clock = start, clock
+        self.process = self.output = None
+        self.trouble = ""
+        self._next = self._until = 0
+
+    def tick(self):
+        """Call this about once a second."""
+        now = self.clock()
+        if self.process is None:
+            if now >= self._next:
+                self._next, self._until = now + self.every, now + FETCH_SECONDS
+                try:
+                    self.output = tempfile.TemporaryFile()
+                    self.process = self.start(self.command, stdin=subprocess.DEVNULL, stdout=self.output,
+                                              stderr=subprocess.DEVNULL)
+                except (OSError, ValueError) as error:
+                    self.close()
+                    self._say("the command did not start (%s)" % type(error).__name__)
+            return
+        code = self.process.poll()
+        if code is None:
+            if now >= self._until:
+                trouble = "it took longer than %d seconds" % FETCH_SECONDS
+            elif os.fstat(self.output.fileno()).st_size > FEED_MAX_BYTES:
+                trouble = "it is larger than 2 MiB"
+            else:
+                return
+        elif code:
+            trouble = "the command failed (%d)" % code
+        else:
+            self.output.seek(0)
+            trouble = keep_list(self.output.read(FEED_MAX_BYTES + 1), self.target, time.time())
+        self.close()
+        self._say(trouble)
+
+    def _say(self, trouble):
+        if trouble and trouble != self.trouble:
+            self.log("Your list could not be fetched: %s. The last good one stays." % trouble)
+        elif self.trouble and not trouble:
+            self.log("Your list can be fetched again.")
+        self.trouble = trouble
+
+    def once(self):
+        """One fetch, waited for. Returns what was wrong with it, or nothing."""
+        self.tick()
+        while self.process is not None:
+            time.sleep(0.2)
+            self.tick()
+        return self.trouble
+
+    def close(self):
+        if self.process is not None and self.process.poll() is None:
+            self.process.kill()
+            try:
+                self.process.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                pass
+        if self.output is not None:
+            self.output.close()
+        self.process = self.output = None
 
 
 def private_dir(path):
@@ -809,19 +961,34 @@ def parser():
     top.add_argument("--no-db", action="store_true")
     top.add_argument("--feed", help="path to a local open.json")
     top.add_argument("--no-cards", action="store_true")
+    top.add_argument("--settings", help="your own settings.json; without it the one beside the saved state")
     return top
 
 
-def sources(args):
+def fetched_file():
+    return os.path.join(DEFAULT_STATE, "fetched.json")
+
+
+def sources(args, fetch=()):
     found = [] if args.no_db else [DatabaseSource(args.db)]
     if args.feed:
         found.append(FeedSource(os.path.expanduser(args.feed)))
+    if fetch:
+        found.append(FeedSource(fetched_file(), "fetched list"))
     return found
 
 
-def check(args):
+def list_fetcher(fetch, every):
+    """Fetches your list with the command from settings.json, if you named one."""
+    return Fetcher(fetch, every, fetched_file(), lambda text: print(text, file=sys.stderr)) if fetch else None
+
+
+def check(args, fetch=(), every=60):
     status = 0
-    for source in sources(args):
+    fetcher = list_fetcher(fetch, every)
+    if fetcher and fetcher.once():
+        status = 1
+    for source in sources(args, fetch):
         try:
             items = source.read(time.time())
         except SourceError as error:
@@ -835,7 +1002,7 @@ def check(args):
     return status
 
 
-def run(args):
+def run(args, fetch=(), every=60):
     handle = lock(DEFAULT_STATE)
     if not handle:
         print("Alerts are already running.", file=sys.stderr)
@@ -853,10 +1020,13 @@ def run(args):
     signal.signal(signal.SIGINT, on_signal)
     signal.signal(signal.SIGTERM, on_signal)
     caller = Caller(args.silent, args.voice, args.chime, args.kokoro_dir, args.kokoro_python)
-    watcher = Watcher(sources(args), DEFAULT_STATE, caller)
+    watcher = Watcher(sources(args, fetch), DEFAULT_STATE, caller)
+    fetcher = list_fetcher(fetch, every)
     cards = None if args.no_cards else CardApp(os.path.join(HERE, "inkhop-cards"), watcher, watcher.log)
     print("Alerts are on%s. Press Ctrl+C to stop." % (" (silent)" if args.silent else ""))
     try:
+        if fetcher:
+            fetcher.once()      # the list first, so that no start calls it missing
         while not requested(DEFAULT_STATE, token):
             watcher.poll(time.time())
             if cards:
@@ -865,10 +1035,14 @@ def run(args):
                 if requested(DEFAULT_STATE, token):
                     break
                 time.sleep(1)
+                if fetcher:
+                    fetcher.tick()
         return 0
     except Stop:
         return 0
     finally:
+        if fetcher:
+            fetcher.close()
         if cards:
             cards.close()
         try:
@@ -883,15 +1057,21 @@ def main(argv=None):
     args = parser().parse_args(argv)
     if args.command == "stop":
         return stop()
-    if not sources(args):
-        print("Nothing to watch: remove --no-db or add --feed.", file=sys.stderr)
+    try:
+        fetch, every = read_settings(os.path.expanduser(args.settings or os.path.join(DEFAULT_STATE, "settings.json")),
+                                     bool(args.settings), lambda text: print(text, file=sys.stderr))
+    except SettingsError as error:
+        print(error, file=sys.stderr)
+        return 2
+    if not sources(args, fetch):
+        print("Nothing to watch: remove --no-db, add --feed, or name fetch in settings.json.", file=sys.stderr)
         return 2
     if args.command == "check":
-        return check(args)
+        return check(args, fetch, every)
     if sys.platform != "darwin":
         print("Alerts run on macOS only.", file=sys.stderr)
         return 2
-    return run(args)
+    return run(args, fetch, every)
 
 
 if __name__ == "__main__":

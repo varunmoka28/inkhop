@@ -83,7 +83,7 @@ What happens:
 
 ## Optional feed file
 
-If another computer keeps a list of open questions and syncs it to your Mac, add `--feed /path/to/open.json`. Use `--no-db` to watch only that file. The add-on does not do the syncing.
+If another computer keeps a list of open questions and syncs it to your Mac, add `--feed /path/to/open.json`. Use `--no-db` to watch only that file. The add-on can also fetch the list itself, see below.
 
 ```json
 {"updated": "2027-01-15T10:00:00Z", "count": 1, "items": [
@@ -108,6 +108,20 @@ For questions, `summary` metadata is ignored. Reserve `completionId` for jobs. E
 A question may also carry `for`, `purpose`, `cost`, `advice`, `options`, `option`, `yes` and `no`. They are added to the card text and are not read aloud. The card window shows four lines, so long text is cut on screen.
 
 Only the text fields are used. A link must be an `openbot://chat/...` address; anything else is ignored. The feed cannot choose sounds, pictures, files or commands. Use only a file from a writer you trust, because questions are read aloud. If the feed and the local database list the same question, you hear it twice.
+
+## Fetch the list from your own server (optional)
+
+Create `~/Library/Application Support/Inkhop Alerts/settings.json`, readable and writable by you only (`chmod 600`):
+
+```json
+{"fetch": ["/usr/bin/ssh", "-o", "BatchMode=yes", "my-server", "cat /path/to/open.json"], "fetchEvery": 60}
+```
+
+- `fetch` is a program with its full path, then its words. It runs without a shell and prints the list in the form above. It has 25 seconds and 2 MiB.
+- `fetchEvery` is the pause in seconds between starts, 15 to 900. Without it, 60.
+- A list that is broken, incomplete or more than 20 minutes old is not kept. The last good one stays, and its cards are marked `(not refreshed)` once it is too old.
+- The list is saved as `fetched.json` beside the settings. Do not name the same file with `--feed`, or you hear each question twice.
+- Other entries in the file are ignored and named once when the watcher starts. `--settings /path` reads another file.
 
 ## Sound
 
@@ -146,7 +160,7 @@ Only the text fields are used. A link must be an `openbot://chat/...` address; a
 
 ## Privacy
 
-- The database is opened read only. The add-on uses no network and sends nothing. With the Kokoro voice, your own model files run on your Mac.
+- The database is opened read only. The add-on opens no network connection of its own and sends nothing; a `fetch` command that you name does what you wrote there. With the Kokoro voice, your own model files run on your Mac.
 - It reads agent messages, channel and agent names and question cards from the last 7 days, and each agent's provider and model to choose its mascot. It uses only the marker lines and card questions, never your answers.
 - Completion summaries appear on screen and in `check` output, up to 120 characters. Keep secrets out of them. The question is read aloud and shown on screen. Use `--silent` when others can hear, and remember screen sharing.
 - State is in `~/Library/Application Support/Inkhop Alerts/`, readable by your account only. The folder is fixed. `state.json` and `dismissed.json` retain dismissed job identifiers as hashes indefinitely so corrections stay hidden across restarts. They also hold question ids (they include chat ids), not the question text. `cards.json` holds visible questions and completion summaries and is removed when you stop normally.
