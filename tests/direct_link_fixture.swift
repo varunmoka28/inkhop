@@ -39,7 +39,7 @@ func card(_ key: String, _ revision: String, opened: Bool = false, channel: Stri
     Card(key: key, title: key, question: revision, link: channel.isEmpty ? url.absoluteString : "",
          channel: channel, thread: "", recovery: key, icon: "", serverName: "local", mark: key + revision,
          stale: false, completion: false, opened: opened, own: true, threadUnique: true, channelUnique: true,
-         folders: [], pinned: false, art: nil, agentName: nil, agentFacts: nil)
+         folders: [], pinned: false, art: nil, mascot: nil, agentName: nil, agentFacts: nil)
 }
 func click(_ card: Card) -> Trip {
     let current = Trip(card)

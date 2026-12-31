@@ -33,6 +33,7 @@
   to local drawings/pictures or the five moving icons. Mascot and sample GIFs pause when macOS Reduce Motion is on. Not tried on a Mac.
 
 ### Fixed
+- A coloured statement without a question mark makes no card.
 - Card clicks on the Mac. Not compiled or tried on a Mac in this version:
   - A chat card moves to the menu bar's ↗ list once OpenBot has taken the link. A channel card leaves only when the
     channel is seen to be open. An exact, unique thread that is already selected counts as open.

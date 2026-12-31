@@ -184,8 +184,8 @@ An example with invented names:
 
 If your agents already write what they need from you in one colour, name that colour. They then need no `INKHOP ASK` line. InkHop looks in this Mac's OpenBot for formulas such as `$\textcolor{#AA3300}{\textsf{May I publish it?}}$` in finished messages of agents. Keep that colour for questions.
 
-- Pieces with only spaces between them are one question. A new line or a word between them starts the next. Code examples are left out.
-- In each chat, thread and channel, the newest coloured message of each agent counts. A later message of a person there closes it. Messages of other agents and routines do not.
+- Pieces with only spaces between them are one question. A new line or a word between them starts the next. Only a passage with a `?` in it is a question: a statement in your colour makes no card. Code examples are left out.
+- In each chat, thread and channel, the newest coloured question of each agent counts. A later message of a person there closes it. Messages of other agents and routines do not.
 - The same words in several places are one card. An answer in one place closes the older copies elsewhere.
 - "May", "approve", "approval", "permission", "allow" or "go ahead" make it an approval, "review" makes it a review, anything else an answer.
 - The words take the place of an id. The same words in the same place do not call again until seven days after they were last open.
