@@ -24,8 +24,8 @@ Start from a [sample](../samples/) with its drawing, recipe and quieter sidebar 
 You need Python 3.10 or newer, Git, and [uv](https://docs.astral.sh/uv/) or [pipx](https://pipx.pypa.io/). Choose one installer.
 
 ```sh
-uv tool install git+https://github.com/varunmoka28/inkhop@v0.6.0
-pipx install git+https://github.com/varunmoka28/inkhop@v0.6.0
+uv tool install git+https://github.com/varunmoka28/inkhop@v0.6.1
+pipx install git+https://github.com/varunmoka28/inkhop@v0.6.1
 ```
 
 If your terminal then does not find `inkhop`, run `uv tool update-shell` or `pipx ensurepath` and open a new terminal.
@@ -33,7 +33,7 @@ If your terminal then does not find `inkhop`, run `uv tool update-shell` or `pip
 Try the pencil first.
 
 ```sh
-git clone --branch v0.6.0 https://github.com/varunmoka28/inkhop
+git clone --branch v0.6.1 https://github.com/varunmoka28/inkhop
 cd inkhop
 inkhop make samples/pencil/pencil.json --out motion-out/pencil
 ```
@@ -181,6 +181,18 @@ InkHop exports a still first frame below the 25 MB upload limit. A live Grok Bot
 ## Set an icon with your main agent
 
 Inkhop makes the image files. Your main agent needs permission to use your chat app’s setup tools to apply them. It can reuse a finished sample or use the [Inkhop skill](../skills/inkhop/SKILL.md) to make a new picture.
+
+### Channel pictures are the main agent’s job
+
+In OpenBot, only the main agent makes and installs the InkHop picture of a channel. It does this by default, without being asked, in the turn that opens the channel. It does the same for any channel it finds without a picture.
+
+- Other agents, channel leads and media teams do not draw, request, review or set a channel picture. They may still make their own agent icon.
+- A picture the owner chose stays.
+- Work in the channel never waits for the picture.
+
+This is an instruction in the [Inkhop skill](../skills/inkhop/SKILL.md), so your main agent needs that skill. The `inkhop` command itself does not watch or change channels.
+
+### Requests to try
 
 Try one of these requests in your main chat.
 

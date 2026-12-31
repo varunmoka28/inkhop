@@ -10,6 +10,8 @@
 
 Give a writing bot a [pencil](samples/pencil/out/pencil.webp) and an announcements channel a [paper plane](samples/paper-plane/out/paper-plane.webp). Download the WebP and set it as the bot avatar or channel picture. Apps that do not play animated WebP may show only the first frame.
 
+In OpenBot, your main agent makes and installs the picture of every new channel by default. [How it works](docs/GUIDE.md#channel-pictures-are-the-main-agents-job).
+
 ### AI mascots
 
 <p align="center"><img src="market/entries/claude-fox.webp" width="90" alt="Claude fox"> <img src="market/entries/codex-terminal.webp" width="90" alt="Codex terminal"> <img src="market/entries/chatgpt-sprout.webp" width="90" alt="ChatGPT sprout"> <img src="market/entries/gemini-twins.webp" width="90" alt="Gemini twins"> <img src="market/entries/dot-beats.webp" width="90" alt="Dot beats"> <img src="market/entries/grok-racer.webp" width="90" alt="Grok racer"></p>
@@ -61,8 +63,8 @@ The BMAD team has its own folder. Manny, Paige and Indie each have a different b
 You need Python 3.10 or newer, Git and [uv](https://docs.astral.sh/uv/).
 
 ```sh
-uv tool install git+https://github.com/varunmoka28/inkhop@v0.6.0
-git clone --branch v0.6.0 https://github.com/varunmoka28/inkhop
+uv tool install git+https://github.com/varunmoka28/inkhop@v0.6.1
+git clone --branch v0.6.1 https://github.com/varunmoka28/inkhop
 cd inkhop
 inkhop make samples/pencil/pencil.json --out motion-out/pencil
 ```
@@ -126,7 +128,7 @@ Then give your agents [the two-line rule](addons/openbot-mac/README.md#the-rule-
 Seven personality profiles (Venti, Zhongli, Raiden Shogun, Nahida, Furina, Mavuika, the Tsaritsa). A profile sets temperament, values and ways of working, and no technical skill: your agent gets only the skills you name. A region turns active once you have an agent from it.
 
 ```sh
-uv tool install git+https://github.com/varunmoka28/inkhop@v0.6.0
+uv tool install git+https://github.com/varunmoka28/inkhop@v0.6.1
 inkhop agency create zhongli --name Ledger --requirements "Keep our release checklist and say what is still open." --skill spreadsheets --out my-agents
 inkhop agency create zhongli --name Archivist --requirements "File our decisions so anyone can find them." --out my-agents
 inkhop agency list --out my-agents

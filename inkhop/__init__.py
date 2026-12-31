@@ -1,2 +1,2 @@
 """Inkhop: one drawing and one recipe in, one checked moving icon out."""
-__version__ = "0.6.0"
+__version__ = "0.6.1"

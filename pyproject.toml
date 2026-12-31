@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "inkhop"
-version = "0.6.0"
+version = "0.6.1"
 description = "Turn one hand-drawn SVG and a small recipe into a looping, checked motion icon."
 readme = "README.md"
 requires-python = ">=3.10"
