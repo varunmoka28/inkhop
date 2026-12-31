@@ -26246,6 +26246,31 @@
   "path": "market/entries/git-review.webp"
  },
  {
+  "name": "glacier-crystal",
+  "title": "Glacier crystal",
+  "about": "A faceted sapphire four-point crystal tilts and hovers over a soft blue shadow.",
+  "words": [
+   "blue",
+   "crystal",
+   "diamond",
+   "facet",
+   "frost",
+   "gem",
+   "glacier",
+   "glass",
+   "ice",
+   "jewel",
+   "prism",
+   "sapphire",
+   "sparkle",
+   "star"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "glacier-crystal.webp",
+  "path": "market/entries/glacier-crystal.webp"
+ },
+ {
   "name": "glacier-melt",
   "title": "Glacier melt",
   "about": "Glacier melt for climate teams: it rises.",

@@ -1290,6 +1290,7 @@
   "git-commit": ["developer"],
   "git-merge": ["developer"],
   "git-review": ["developer"],
+  "glacier-crystal": ["design", "climate"],
   "glacier-melt": ["climate", "maritime"],
   "glass-repair": ["property", "construction"],
   "glider": ["aerospace"],
