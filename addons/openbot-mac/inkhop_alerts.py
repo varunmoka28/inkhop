@@ -28,6 +28,16 @@ SAMPLES = os.path.normpath(os.path.join(HERE, "..", "..", "samples"))
 
 CHIMES = ("Ping", "Glass", "Tink")
 ICONS = ("pencil", "clapper", "paper-plane", "headset-cube", "round-face")
+PACK = os.path.normpath(os.path.join(HERE, "..", "..", "market", "mascots", "pack"))     # optional, see README
+# The mascot names a card may use. cards.swift holds the same lists.
+SENDERS = ("claude", "codex", "copilot", "deepseek", "dot", "gemini", "gemma", "glm", "gpt", "grok", "kimi",
+           "llama", "local", "mistral", "perplexity", "qwen")
+ACTIONS = ("approval", "question", "review", "completed")
+# Words in a model name, and the mascot each one stands for.
+FAMILIES = (("codex", "codex"), ("claude", "claude"), ("gemma", "gemma"), ("gemini", "gemini"), ("glm", "glm"),
+            ("gpt", "gpt"), ("grok", "grok"), ("kimi", "kimi"), ("llama", "llama"), ("mistral", "mistral"),
+            ("mixtral", "mistral"), ("deepseek", "deepseek"), ("qwen", "qwen"), ("perplexity", "perplexity"),
+            ("sonar", "perplexity"))
 NEEDS = ("approval", "review", "answer")
 GENERIC_PROMPT = "A question card waits for you. Open that chat to read it."
 
@@ -114,19 +124,43 @@ def markers(text):
                     yield ("complete", complete.group(1), summary)
 
 
-def item(key, caller, needs, question, link="", channel="", thread=""):
-    return {"key": key, "caller": clean(caller, 80) or "OpenBot", "needs": needs if needs in NEEDS else "answer",
-            "question": clean(question), "link": safe_link(link), "channel": clean(channel, 120),
-            "thread": clean(thread, 120)}
+def model_sender(agent):
+    """The mascot for an agent's provider and model as OpenBot records them, or "" when neither says."""
+    provider, model = (str(agent.get(field) or "").lower() for field in ("provider", "model"))
+    if provider in ("codex", "copilot"):        # these apps have their own mascot, whatever model they run
+        return provider
+    for word, sender in FAMILIES:
+        if word in model:
+            return sender
+    return provider if provider in SENDERS else ""
+
+
+def mascot(i):
+    """"sender/action" from the fixed lists for one card, or "" when the pack has no such picture."""
+    sender = i.get("sender") or SENDERS[int(digest(i["caller"]), 16) % len(SENDERS)]
+    action = "completed" if "summary" in i else {"approval": "approval", "review": "review"}.get(i["needs"], "question")
+    return "%s/%s" % (sender, action) if os.path.isfile(os.path.join(PACK, sender, action + ".gif")) else ""
+
+
+def item(key, caller, needs, question, link="", channel="", thread="", sender=""):
+    result = {"key": key, "caller": clean(caller, 80) or "OpenBot", "needs": needs if needs in NEEDS else "answer",
+              "question": clean(question), "link": safe_link(link), "channel": clean(channel, 120),
+              "thread": clean(thread, 120)}
+    if sender:
+        result["sender"] = sender
+    return result
 
 
 def completion(source, place, author, job, summary, details):
     # Keep the Swift card body field. Only questions have a "needs" value.
     identity = json.dumps([source, place, author, job], separators=(",", ":"))
     key = "complete:" + hashlib.sha256(identity.encode()).hexdigest()
-    caller, link, channel, thread = details
-    return {"key": key, "caller": clean(caller, 80) or "OpenBot", "summary": summary,
-            "link": safe_link(link), "channel": clean(channel, 120), "thread": clean(thread, 120)}
+    caller, link, channel, thread, *sender = details
+    result = {"key": key, "caller": clean(caller, 80) or "OpenBot", "summary": summary,
+              "link": safe_link(link), "channel": clean(channel, 120), "thread": clean(thread, 120)}
+    if sender and sender[0]:
+        result["sender"] = sender[0]
+    return result
 
 
 def title(i):
@@ -175,7 +209,9 @@ def normal_answer(message):
 
 def _read_db(db, since):
     channels = {c: _object(j) for c, j in db.execute("select channel_id, channel_json from projection_channels")}
-    names = {a: _object(j).get("name") for a, j in db.execute("select agent_id, agent_json from projection_agents")}
+    agents = {a: _object(j) for a, j in db.execute("select agent_id, agent_json from projection_agents")}
+    names = {a: record.get("name") for a, record in agents.items()}
+    senders = {a: model_sender(record) for a, record in agents.items()}
     titles = {t: (a, n) for t, a, n in db.execute("select thread_id, agent_id, title from projection_threads")}
     sidebar, archived = {}, set()
     for t, title, archived_at in db.execute("select thread_id, title, archived_at from projection_agent_threads"):
@@ -195,7 +231,7 @@ def _read_db(db, since):
         return cid not in channels or bool(channels[cid].get("archived") or (root(cid) or {}).get("archived"))
 
     def channel_place(cid, agent):
-        """Caller name, link, channel name and channel sub-thread."""
+        """Caller name, link, channel name, channel sub-thread and mascot sender."""
         channel, parent = channels[cid], root(cid)
         top = parent or channel
         name = top.get("name")
@@ -204,7 +240,7 @@ def _read_db(db, since):
         if not clean(name):
             name, lead = "unnamed channel", None
         caller = "%s in #%s%s" % (names.get(agent) or "an agent", name, " > " + sub if sub else "")
-        return (caller, "openbot://chat/local/%s" % lead if lead else "", name, sub)
+        return (caller, "openbot://chat/local/%s" % lead if lead else "", name, sub, senders.get(agent, ""))
 
     def thread_place(tid):
         agent = titles.get(tid, ("", ""))[0]
@@ -213,7 +249,7 @@ def _read_db(db, since):
         caller = "chat with %s" % bot if main else "%s (%s)" % (sidebar.get(tid) or titles.get(tid, ("", ""))[1]
                                                                  or "a thread", bot)
         link = "openbot://chat/local/%s%s" % (agent, "" if main else "?thread=" + tid) if agent else ""
-        return (caller, link, "", "")
+        return (caller, link, "", "", senders.get(agent, ""))
 
     asked = {}          # (place, author, question id) -> (needs, question, place details); only DONE closes one
     found, done, pending = {}, set(), {}    # prompt cards, by (thread, turn, request)
@@ -594,7 +630,7 @@ class Watcher:
         cards = [{"key": i["key"], "title": title(i) + (" (not refreshed)" if i.get("stale") else ""),
                   "question": i.get("summary") or i.get("body") or i["question"],
                   "link": i["link"], "channel": i["channel"], "thread": i["thread"],
-                  "icon": ICONS[int(digest(i["caller"]), 16) % len(ICONS)]} for i in visible]
+                  "icon": ICONS[int(digest(i["caller"]), 16) % len(ICONS)], "mascot": mascot(i)} for i in visible]
         if cards != self.cards:
             write_private(self.cards_file, {"cards": cards})
             self.cards = cards

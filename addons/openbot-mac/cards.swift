@@ -4,7 +4,10 @@
 // The cross hides that reminder. Nothing presses, types, answers or approves inside OpenBot.
 import Cocoa
 
-struct Card: Codable, Equatable { let key, title, question, link, channel, thread, icon: String }
+struct Card: Codable, Equatable {
+    let key, title, question, link, channel, thread, icon: String
+    let mascot: String?
+}
 struct CardList: Codable { let cards: [Card] }
 
 let arguments = CommandLine.arguments
@@ -14,6 +17,11 @@ let cardsFile = URL(fileURLWithPath: arguments[1])
 let dismissedFile = URL(fileURLWithPath: arguments[2])
 let samplesFolder = URL(fileURLWithPath: arguments[3], isDirectory: true)
 let icons = ["pencil", "clapper", "paper-plane", "headset-cube", "round-face"]
+// The optional mascot pack sits beside the samples folder. inkhop_alerts.py holds the same two lists.
+let packFolder = samplesFolder.deletingLastPathComponent().appendingPathComponent("market/mascots/pack", isDirectory: true)
+let mascotSenders = ["claude", "codex", "copilot", "deepseek", "dot", "gemini", "gemma", "glm", "gpt", "grok", "kimi",
+                     "llama", "local", "mistral", "perplexity", "qwen"]
+let mascotActions = ["approval", "question", "review", "completed"]
 let openBotID = "app.openbot.desktop"
 let linkPattern = #"^openbot://chat/(local|[A-Za-z0-9-]{1,64})/[A-Za-z0-9][A-Za-z0-9_-]{0,126}(\?thread=[A-Za-z0-9_-]{1,200})?$"#
 
@@ -124,7 +132,12 @@ final class CardView: NSView {
         setAccessibilityLabel(card.title + ". " + card.question)
 
         let picture = NSImageView(frame: NSRect(x: 8, y: 13, width: 72, height: 72))
-        if icons.contains(card.icon) { // fixed names only; the feed never chooses a path
+        let names = (card.mascot ?? "").split(separator: "/").map(String.init) // fixed names only, as below
+        if names.count == 2 && mascotSenders.contains(names[0]) && mascotActions.contains(names[1]) {
+            picture.image = NSImage(contentsOf: packFolder.appendingPathComponent(names[0])
+                .appendingPathComponent(names[1] + ".gif"))
+        }
+        if picture.image == nil && icons.contains(card.icon) { // fixed names only; the feed never chooses a path
             let file = samplesFolder.appendingPathComponent(card.icon).appendingPathComponent("out")
                 .appendingPathComponent(card.icon + ".gif")
             picture.image = NSImage(contentsOf: file)

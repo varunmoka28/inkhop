@@ -44,6 +44,23 @@ This add-on is optional. Installing Inkhop does not turn it on, and nothing make
 
 **Stop:** press Ctrl+C in that window, or run `python3 inkhop_alerts.py stop` from the same folder. Nothing starts again on its own.
 
+## Mascot pictures (optional)
+
+Without this step, cards show one of five moving icons. With it, a card shows a mascot that fits the sender and the kind of request. Build the card window (step 2) from the same version of the files.
+
+1. Save `inkhop-mascots.zip` from the [mascots-v1.0.0 release](https://github.com/varunmoka28/inkhop/releases/tag/mascots-v1.0.0).
+2. From the `inkhop` folder, not `addons/openbot-mac`, run:
+
+   ```
+   python3 market/mascots/prepare.py /path/to/inkhop-mascots.zip
+   ```
+
+   It checks the file against a fixed fingerprint before it unpacks into `market/mascots/pack`.
+
+- **Who:** for alerts from the OpenBot database, the agent's provider and model choose the mascot. When they name none of the mascots, and for feed entries, each caller gets a fixed one.
+- **What:** `approval`, `review`, `question` (for `answer`) or `completed`.
+- The mascot pictures have not been tried on a Mac.
+
 ## The rule for your agents
 
 Copy this into an agent's instructions:
@@ -130,7 +147,7 @@ Only the text fields are used. A link must be an `openbot://chat/...` address; a
 ## Privacy
 
 - The database is opened read only. The add-on uses no network and sends nothing. With the Kokoro voice, your own model files run on your Mac.
-- It reads agent messages, channel and agent names and question cards from the last 7 days. It uses only the marker lines and card questions, never your answers.
+- It reads agent messages, channel and agent names and question cards from the last 7 days, and each agent's provider and model to choose its mascot. It uses only the marker lines and card questions, never your answers.
 - Completion summaries appear on screen and in `check` output, up to 120 characters. Keep secrets out of them. The question is read aloud and shown on screen. Use `--silent` when others can hear, and remember screen sharing.
 - State is in `~/Library/Application Support/Inkhop Alerts/`, readable by your account only. The folder is fixed. `state.json` and `dismissed.json` retain dismissed job identifiers as hashes indefinitely so corrections stay hidden across restarts. They also hold question ids (they include chat ids), not the question text. `cards.json` holds visible questions and completion summaries and is removed when you stop normally.
 

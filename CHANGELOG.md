@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Added
+- The Mac cards can show the mascot pictures: the sender from the agent's provider and model, the action from
+  the kind of request. This needs the mascot pack from the `mascots-v1.0.0` release; without it the five moving
+  icons stay. Not tried on a Mac.
+
 ### Fixed
 - Dismissing one question card no longer hides another whose identifiers contain colons. An older dismissal with such an identifier may show its question once more.
 - Removed, replaced and archived messages no longer raise or close an alert. A question that replaces a

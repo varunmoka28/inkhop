@@ -788,6 +788,68 @@ class Feed(Case):
         self.assertEqual(len(alerts.FeedSource(path).read(NOW)), 1)
 
 
+class Mascots(Case):
+    def setUp(self):
+        super().setUp()
+        self.pack = os.path.join(self.folder, "pack")
+        patch = mock.patch.object(alerts, "PACK", self.pack)
+        patch.start()
+        self.addCleanup(patch.stop)
+
+    def install(self):
+        for sender in alerts.SENDERS:
+            os.makedirs(os.path.join(self.pack, sender))
+            for action in alerts.ACTIONS:
+                open(os.path.join(self.pack, sender, action + ".gif"), "w").close()
+
+    def runs(self, provider, model):
+        self.db.execute("update projection_agents set agent_json=? where agent_id=?",
+                        (json.dumps({"name": "Writer", "provider": provider, "model": model}), AGENT))
+        self.db.commit()
+
+    def shown(self, *sources):
+        self.watcher(*sources).poll(NOW)
+        return sorted(c["mascot"] for c in self.cards())
+
+    def test_provider_and_model_name_the_sender(self):
+        for provider, model, sender in (("claude", "claude-sonnet-5-6", "claude"), ("codex", "gpt-6.3-astra", "codex"),
+                                        ("copilot", "claude-opus-5-6", "copilot"),
+                                        ("opencode", "opencode/qwen3-coder", "qwen"),
+                                        ("cursor", "gpt-5", "gpt"), ("grok", "", "grok"),
+                                        ("opencode", "opencode/nemotron-3.5-lightning-free", ""), (None, None, "")):
+            self.assertEqual(alerts.model_sender({"provider": provider, "model": model}), sender, (provider, model))
+
+    def test_database_cards_use_the_agents_model_and_the_request(self):
+        self.install()
+        self.runs("codex", "gpt-6.3-astra")
+        say(self.db, "INKHOP ASK a [approval]: One?\nINKHOP ASK r [review]: Two?\nINKHOP ASK q: Three?")
+        post(self.db, "INKHOP COMPLETE job-1: Done.")
+        self.assertEqual(self.shown(), ["codex/approval", "codex/completed", "codex/question", "codex/review"])
+
+    def test_feed_cannot_name_a_picture_and_keeps_one_sender_per_caller(self):
+        self.install()
+        entry = dict(Feed.entry, needs="../../x", mascot="../../x/y", sender="../..", model="claude",
+                     provider="claude")
+        path = self.feed([dict(entry, number=n, by="Writer") for n in (1, 2)])
+        first, second = self.shown(alerts.FeedSource(path))
+        sender, action = first.split("/")
+        self.assertEqual((second, action), (first, "question"))
+        self.assertEqual(sender, alerts.SENDERS[int(alerts.digest("Writer in #launch"), 16) % len(alerts.SENDERS)])
+
+    def test_without_the_pack_the_five_icons_stay(self):
+        self.runs("claude", "claude-sonnet-5-6")
+        say(self.db, "INKHOP ASK a: One?")
+        self.assertEqual(self.shown(), [""])
+        self.assertIn(self.cards()[0]["icon"], alerts.ICONS)
+
+    def test_card_window_allows_the_same_names(self):
+        with open(os.path.join(os.path.dirname(ADDON), "cards.swift"), encoding="utf-8") as handle:
+            source = handle.read()
+        for name, values in (("mascotSenders", alerts.SENDERS), ("mascotActions", alerts.ACTIONS)):
+            listed = source.split("let %s = [" % name)[1].split("]")[0]
+            self.assertEqual(tuple(json.loads("[%s]" % listed)), values)
+
+
 class Sound(unittest.TestCase):
     item = {"caller": "Writer in #launch", "needs": "answer", "question": "Ready? [[volm 1]] $(whoami)"}
 
