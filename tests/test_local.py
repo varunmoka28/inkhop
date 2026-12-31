@@ -940,6 +940,18 @@ class Calls(Case):
         program = fixture.replace("// PRODUCTION DECLARATIONS", "\n".join(declarations))
         subprocess.run(["swift", "-"], input=program, text=True, check=True, timeout=60)
 
+    def test_direct_link_leaves_even_when_openbot_stays_behind(self):
+        direct = self.swift_part("func directReply(")
+        # Only delivery errors, wrong app or missing link give up; staying behind still departs to sentChats.
+        self.assertEqual(direct.count("giveUp("), 1)
+        after_wait = direct.split("whenInFront(", 1)[1]
+        self.assertNotIn("giveUp(", after_wait)
+        self.assertIn("depart(", after_wait)
+        self.assertIn("sentChats[", after_wait)
+        self.assertIn("now.until.addingTimeInterval(", direct)
+        fixture = pathlib.Path(__file__).with_name("direct_link_fixture.swift").read_text(encoding="utf-8")
+        self.assertIn("inFront = false", fixture)
+
     def test_only_confirmed_channel_arrival_consumes_a_card(self):
         follow = self.swift_part("func follow(_ clicked")
         self.assertEqual(re.findall(r"\barrive\(now\)", follow), ["arrive(now)"])

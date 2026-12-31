@@ -41,8 +41,9 @@
 ### Fixed
 - A coloured statement without a question mark makes no card.
 - Card clicks on the Mac. Not compiled or tried on a Mac in this version:
-  - A chat card moves to the menu bar's ↗ list once OpenBot has taken the link. A channel card leaves only when the
-    channel is seen to be open. An exact, unique thread that is already selected counts as open.
+  - A chat card moves to the menu bar's ↗ list once macOS hands the link to OpenBot, also when OpenBot is on another
+    Space. A channel card leaves only when the channel is seen to be open. An exact, unique thread that is already
+    selected counts as open.
   - ↶ brings hidden questions back without a sound.
   - Click receipts are kept in `consumed.json`, so an old click cannot hide a newer question.
   - A cross belongs to the words on the card. A question whose words or terms change shows a fresh card. A question

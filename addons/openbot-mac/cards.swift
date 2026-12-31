@@ -1110,9 +1110,11 @@ func directReply(_ now: Trip, link: URL?, process: NSRunningApplication?, error:
         giveUp(now, failure, way: "Open it in OpenBot")
         return
     }
-    whenInFront(now, process, until: min(now.until, Date().addingTimeInterval(cold ? 20 : 5))) { front in
+    // Wait briefly for OpenBot to come forward, stopping before the overall trip deadline.
+    // Being in front shortens the wait; staying on another Space still moves the card to sentChats.
+    let waitUntil = min(now.until.addingTimeInterval(-1), Date().addingTimeInterval(cold ? 20 : 5))
+    whenInFront(now, process, until: waitUntil) { _ in
         guard trip === now else { return }
-        guard front else { giveUp(now, failure, way: "Open it in OpenBot"); return }
         now.end()
         trip = nil
         depart(now.card, "Sent to OpenBot", front: !(now.card.opened || visited.contains(now.card.mark))) { card in

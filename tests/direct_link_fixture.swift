@@ -31,8 +31,9 @@ func outdated(_ card: Card) { notes[card.key] = Note(way: "Changed") }
     writes[file, default: []].append(mark)
     return true
 }
+var inFront = true
 func whenInFront(_ now: Trip, _ process: NSRunningApplication, until: Date, then next: (Bool) -> Void) {
-    next(true) // Same OS observation when the renderer accepts or rejects the destination.
+    next(inFront) // Same OS observation when the renderer accepts or rejects the destination.
 }
 func settle() { RunLoop.main.run(until: Date().addingTimeInterval(1.0)) }
 func card(_ key: String, _ revision: String, opened: Bool = false, channel: String = "") -> Card {
@@ -62,6 +63,15 @@ precondition(writes == [dismissedFile: [manual.mark], openedFile: [channel.mark]
 showSentChats()
 precondition(stackCards(list.cards) == [chat] && showsSeen && !folded)
 precondition(hidden == Set([manual.mark]))
+
+inFront = false
+directReply(click(chat), link: url, process: app, error: nil, cold: false)
+settle()
+precondition(stackCards(list.cards).isEmpty && sentChats[chat.key] == chat)
+precondition(writes == [dismissedFile: [manual.mark], openedFile: [channel.mark], consumedFile: [channel.mark]])
+showSentChats()
+precondition(stackCards(list.cards) == [chat] && showsSeen && !folded)
+inFront = true
 
 let obsolete = click(chat)
 let newer = click(channel)
