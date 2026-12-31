@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Genshin moving icons | InkHop</title>
+<meta name="description" content="Unofficial Genshin Impact fan art: 25 moving agent icons with 75 variations. Not part of the free CC0 icon library.">
+<link rel="icon" href="../../samples/pencil/out/pencil.png">
+<style>
+:root{--ink:#22212b;--blue:#5340df;--line:#e4e3df;--quiet:#615f70;--gold:#ffda50;--paper:#fffefa}
+*{box-sizing:border-box}
+body{max-width:1296px;margin:auto;padding:0 clamp(16px,4vw,48px) 36px;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+a{color:inherit;text-underline-offset:3px}
+a,button{touch-action:manipulation}
+button{font:inherit;font-weight:650;color:inherit;cursor:pointer;background:transparent;border:0;padding:0}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+header,nav,footer{display:flex;align-items:center;gap:16px;justify-content:space-between}
+header{padding:18px 0;border-bottom:1px solid var(--line);font-weight:650}
+nav{gap:26px}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+nav a:hover,footer a:hover{color:var(--blue)}
+.brand{display:inline-flex;align-items:center;gap:10px;font-size:28px;letter-spacing:-.04em;font-weight:800;text-decoration:none}
+.brand img{border:2px solid;border-radius:26%;transform:rotate(-9deg);box-shadow:2px 3px var(--ink)}
+h1,h2,h3,p{margin:0}
+.intro{margin:36px 0 26px}
+h1{font-size:clamp(38px,5vw,68px);font-weight:800;line-height:1.04;letter-spacing:-.055em}
+h1 span{color:var(--blue)}
+.intro p{color:var(--quiet);font-size:18px;margin-top:18px;max-width:720px}
+.intro strong{color:var(--ink)}
+.intro .rights{font-size:15px;margin-top:12px}
+h2{font-size:23px;letter-spacing:-.035em;margin:0 0 16px}
+#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:36px}
+.notice,.tile{border:2.5px solid var(--ink);background:var(--tint)}
+.notice{display:flex;align-items:center;gap:16px;text-align:left;border-radius:20px;padding:14px 18px}
+.notice img{width:84px;height:84px;flex:none}
+.notice strong{font-size:18px;display:block}
+.notice span span{display:block;font-weight:500}
+.notice small{color:var(--quiet);font-weight:500}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:28px 18px}
+article{min-width:0}
+.tile{display:grid;width:100%;place-items:center;border-radius:20px;padding:18px}
+.tile img{width:100%;max-width:176px;height:auto;aspect-ratio:1}
+:is(.tile,.notice):hover{box-shadow:3px 4px var(--ink)}
+.name{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+h3{font-size:18px;letter-spacing:-.025em}
+.pick{display:flex}
+.pick button{min-width:36px;height:44px;font-size:14px;color:var(--quiet)}
+.pick button[aria-pressed=true]{color:var(--blue);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+article ul{list-style:none;margin:0;padding:0;font-size:14px;color:var(--quiet)}
+#status{color:#a3261c;font-weight:600;min-height:1.5em;margin-bottom:8px}
+footer{border-top:1px solid var(--line);margin-top:36px;padding:18px 0;font-size:14px;color:var(--quiet);flex-wrap:wrap}
+@media(max-width:700px){
+ .brand{font-size:22px}.brand img{width:32px;height:32px}nav{gap:14px;font-size:14px}
+ .intro{margin:26px 0 22px}.intro p{font-size:16px}
+ #cards{grid-template-columns:1fr;gap:10px}.notice img{width:64px;height:64px}
+ #grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
+ .tile{padding:10px}.name{display:block}.pick button{min-width:40px}
+}
+</style>
+<header>
+<a href="../" class="brand"><img src="../stills/pencil.webp" alt="" width="42" height="42">InkHop</a>
+<nav><a href="../">All icons</a><a href="https://github.com/varunmoka28/inkhop/tree/main/genshin-agents">Files on GitHub ↗</a></nav>
+</header>
+<main>
+<div class="intro">
+<h1>Genshin <span>moving icons.</span></h1>
+<p><strong>25 characters, three variations each.</strong> Every motion comes from the character's own skills, stories or habits. Point at a picture or tap it to see it move.</p>
+<p class="rights">Unofficial fan art. The characters belong to HoYoverse, and InkHop is not connected with them. These pictures are not CC0 and not part of the free icon library.</p>
+</div>
+<p id="status" role="status"></p>
+<h2>Sample notification cards</h2>
+<div id="cards"></div>
+<h2>All characters</h2>
+<div id="grid"></div>
+<noscript>Turn on JavaScript to see the icons, or open the files on GitHub.</noscript>
+</main>
+<footer><p>Unofficial fan art, not free to reuse. The cards are examples, not real messages.</p>
+<a href="https://github.com/varunmoka28/inkhop/tree/main/genshin-agents">Files on GitHub ↗</a></footer>
+<script>
+const FILES = 'https://raw.githubusercontent.com/varunmoka28/inkhop/main/genshin-agents/';
+const ICONS = [{"name":"Albedo","folder":"albedo","tint":"#ebe2d3","variants":[{"file":"icon.webp","actions":["solar isotoma","crystal lift","quick sketch"]},{"file":"motion/variant-2.webp","actions":["crystal lift","quick sketch","fatal blossoms"]},{"file":"motion/variant-3.webp","actions":["geo motes","fatal blossoms","solar isotoma"]}]},{"name":"Alhaitham","folder":"alhaitham","tint":"#d8e2db","variants":[{"file":"icon.webp","actions":["particular field","shuts out the noise","chisel light mirrors"]},{"file":"motion/variant-2.webp","actions":["quiet reading","chisel light mirrors","particular field"]},{"file":"motion/variant-3.webp","actions":["shuts out the noise","not my key","quiet reading"]}]},{"name":"Anastasya","folder":"anastasya","tint":"#d9dfed","variants":[{"file":"icon.webp","actions":["ice scepter","frost bloom","ice ring"]},{"file":"motion/variant-2.webp","actions":["frost bloom","ice scepter","crown glint"]},{"file":"motion/variant-3.webp","actions":["ice ring","crown glint","snowfall"]}]},{"name":"Charlotte","folder":"charlotte","tint":"#d4e2e8","variants":[{"file":"icon.webp","actions":["asks for an interview","the scoop","photo shower"]},{"file":"motion/variant-2.webp","actions":["newsflash field","asks for an interview","snapshot"]},{"file":"motion/variant-3.webp","actions":["snapshot","newsflash field","the scoop"]}]},{"name":"Chiori","folder":"chiori","tint":"#e8d9d4","variants":[{"file":"icon.webp","actions":["silk dash","master tailor","twin blades"]},{"file":"motion/variant-2.webp","actions":["master tailor","next season","twin blades"]},{"file":"motion/variant-3.webp","actions":["next season","tamoto appears","silk dash"]}]},{"name":"Cyno","folder":"cyno","tint":"#ded9e7","variants":[{"file":"icon.webp","actions":["judging stare","pactsworn eye","mortuary rite"]},{"file":"motion/variant-2.webp","actions":["mortuary rite","card duel","swift thrust"]},{"file":"motion/variant-3.webp","actions":["pactsworn eye","swift thrust","card duel"]}]},{"name":"Faruzan","folder":"faruzan","tint":"#d4e3e4","variants":[{"file":"icon.webp","actions":["call me senior","polyhedron triangle","hurricane arrow"]},{"file":"motion/variant-2.webp","actions":["hurricane arrow","polyhedron triangle","old mechanism"]},{"file":"motion/variant-3.webp","actions":["whirlwind pulse","call me senior","old mechanism"]}]},{"name":"Furina","folder":"furina","tint":"#d5ddec","variants":[{"file":"icon.webp","actions":["salon members","singer of many waters","stage of foam"]},{"file":"motion/variant-2.webp","actions":["seahorse and bubbles","stage of foam","the people rejoice"]},{"file":"motion/variant-3.webp","actions":["singer of many waters","the people rejoice","seahorse and bubbles"]}]},{"name":"Ganyu","folder":"ganyu","tint":"#d8e0eb","variants":[{"file":"icon.webp","actions":["mountain of papers","ice lotus","sacred cryo pearl"]},{"file":"motion/variant-2.webp","actions":["ice lotus","mountain of papers","celestial shower"]},{"file":"motion/variant-3.webp","actions":["sacred cryo pearl","celestial shower","startled awake"]}]},{"name":"Heizou","folder":"heizou","tint":"#d8e4e0","variants":[{"file":"icon.webp","actions":["heartstopper strike","on the case","windmuster kick"]},{"file":"motion/variant-2.webp","actions":["declension","on the case","heartstopper strike"]},{"file":"motion/variant-3.webp","actions":["windmuster kick","declension","got it"]}]},{"name":"Hu Tao","folder":"hu","tint":"#edd7d4","variants":[{"file":"icon.webp","actions":["blood blossom","vanish and peek","butterfly trance"]},{"file":"motion/variant-2.webp","actions":["blazing spirit","ghost on her palm","blood blossom"]},{"file":"motion/variant-3.webp","actions":["butterfly trance","ghost on her palm","blazing spirit"]}]},{"name":"Kaveh","folder":"kaveh","tint":"#dce2d7","variants":[{"file":"icon.webp","actions":["mehrak hovers","radial scan","where is my key"]},{"file":"motion/variant-2.webp","actions":["painted dome","where is my key","draws the plan"]},{"file":"motion/variant-3.webp","actions":["draws the plan","mehrak hovers","painted dome"]}]},{"name":"Lisa","folder":"lisa","tint":"#ddd8e5","variants":[{"file":"icon.webp","actions":["violet arc","library book","a rose without thorns"]},{"file":"motion/variant-2.webp","actions":["a rose without thorns","brews a potion","violet arc"]},{"file":"motion/variant-3.webp","actions":["lightning rose","brews a potion","library book"]}]},{"name":"Mona","folder":"mona","tint":"#d7d7e8","variants":[{"file":"icon.webp","actions":["star reading","illusory bubble","phantom of fate"]},{"file":"motion/variant-2.webp","actions":["phantom of fate","all spent","reflected stars"]},{"file":"motion/variant-3.webp","actions":["all spent","reflected stars","star reading"]}]},{"name":"Nahida","folder":"nahida","tint":"#d8e4d5","variants":[{"file":"icon.webp","actions":["shrine of maya","aims for seeds","seeds linked"]},{"file":"motion/variant-2.webp","actions":["seeds linked","court of dreams","shrine of maya"]},{"file":"motion/variant-3.webp","actions":["dendro swing","aims for seeds","court of dreams"]}]},{"name":"Neuvillette","folder":"neuvillette","tint":"#d1dde8","variants":[{"file":"icon.webp","actions":["twin waterfalls","sourcewater droplets","seal of arbitration"]},{"file":"motion/variant-2.webp","actions":["hydro dragon","twin waterfalls","tastes the water"]},{"file":"motion/variant-3.webp","actions":["seal of arbitration","tastes the water","hydro dragon"]}]},{"name":"Nilou","folder":"nilou","tint":"#cfe1e5","variants":[{"file":"icon.webp","actions":["sword dance","a sweet treat","whirling steps"]},{"file":"motion/variant-2.webp","actions":["after the show","sword dance","whirling steps"]},{"file":"motion/variant-3.webp","actions":["dance of the lotus","after the show","a sweet treat"]}]},{"name":"Ningguang","folder":"ningguang","tint":"#e7dccf","variants":[{"file":"icon.webp","actions":["starshatter","star jade","smoking pipe"]},{"file":"motion/variant-2.webp","actions":["smoking pipe","star jade","paper snow"]},{"file":"motion/variant-3.webp","actions":["paper snow","jade screen","starshatter"]}]},{"name":"Sucrose","folder":"sucrose","tint":"#d5e5df","variants":[{"file":"icon.webp","actions":["notes the result","flask hurl","absorbs an element"]},{"file":"motion/variant-2.webp","actions":["flask hurl","wind spirit","sweet flower strain"]},{"file":"motion/variant-3.webp","actions":["sweet flower strain","notes the result","absorbs an element"]}]},{"name":"Xianyun","folder":"xianyun","tint":"#d5e3e2","variants":[{"file":"icon.webp","actions":["tinkering","white clouds at dawn","starwicker"]},{"file":"motion/variant-2.webp","actions":["crane form","clean glasses","white clouds at dawn"]},{"file":"motion/variant-3.webp","actions":["starwicker","clean glasses","tinkering"]}]},{"name":"Xiao","folder":"xiao","tint":"#d1e0dc","variants":[{"file":"icon.webp","actions":["yaksha mask","keeps away","almond tofu"]},{"file":"motion/variant-2.webp","actions":["almond tofu","plunge","wind cycling"]},{"file":"motion/variant-3.webp","actions":["wind cycling","yaksha mask","plunge"]}]},{"name":"Xilonen","folder":"xilonen","tint":"#e8dfcf","variants":[{"file":"icon.webp","actions":["leisure time","portable dj set","blading rush"]},{"file":"motion/variant-2.webp","actions":["blading rush","ebullient rhythm","name forging"]},{"file":"motion/variant-3.webp","actions":["name forging","leisure time","portable dj set"]}]},{"name":"Yanfei","folder":"yanfei","tint":"#ebd8d5","variants":[{"file":"icon.webp","actions":["checks the code","law by heart","done deal"]},{"file":"motion/variant-2.webp","actions":["scarlet seals","case closed","done deal"]},{"file":"motion/variant-3.webp","actions":["law by heart","checks the code","case closed"]}]},{"name":"Yelan","folder":"yelan","tint":"#d2dbe7","variants":[{"file":"icon.webp","actions":["no trace","depth clarion dice","lifeline"]},{"file":"motion/variant-2.webp","actions":["lifeline","drawn bow","no trace"]},{"file":"motion/variant-3.webp","actions":["jade bracelet","depth clarion dice","drawn bow"]}]},{"name":"Zhongli","folder":"zhongli","tint":"#e6dfd4","variants":[{"file":"icon.webp","actions":["planet befall","land of geo","osmanthus wine"]},{"file":"motion/variant-2.webp","actions":["stone stele","osmanthus wine","jade shield"]},{"file":"motion/variant-3.webp","actions":["jade shield","land of geo","stone stele"]}]}];
+const SAMPLES = [['Hu Tao','May I publish the release notes?'],['Zhongli','The contract is ready for your review.'],
+  ['Furina','Which title should I use?'],['Ganyu','All 12 reports are ready.']];
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const el = (tag, set, ...kids) => { const e = Object.assign(document.createElement(tag), set); e.append(...kids); return e; };
+
+let stopLast = () => {};          // only one picture moves at a time
+
+function player(icon, className, ...text) {
+  const still = 'stills/' + icon.folder + '.webp';
+  const img = el('img', {src: still, alt: '', width: 176, height: 176, loading: 'lazy'});
+  const button = el('button', {type: 'button', className}, img, ...text);
+  button.style.setProperty('--tint', icon.tint);
+  button.setAttribute('aria-label', 'Play ' + icon.name);
+  let variant = Math.floor(Math.random() * icon.variants.length), wanted = 0, playing = false;
+  const stop = () => { wanted++; playing = false; img.src = still; };
+  const play = () => {
+    stopLast();
+    stopLast = stop;
+    const turn = ++wanted, clip = new Image();
+    playing = true;
+    clip.onload = () => {
+      if (turn !== wanted) return;
+      img.src = clip.src;
+      document.getElementById('status').textContent = '';
+    };
+    clip.onerror = () => {
+      if (turn !== wanted) return;
+      stop();
+      document.getElementById('status').textContent = icon.name + ' could not load. Tap to try again.';
+    };
+    clip.src = FILES + icon.folder + '/' + icon.variants[variant].file;
+  };
+  button.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !calm.matches) play(); });
+  button.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') stop(); });
+  button.addEventListener('click', e => {
+    // A mouse already started it by pointing; a tap or the keyboard switches it on and off.
+    if (e.detail && e.pointerType === 'mouse' && !calm.matches) return;
+    playing ? stop() : play();
+  });
+  return {button, get variant() { return variant; }, choose(n) { variant = n; play(); }};
+}
+
+for (const [name, message] of SAMPLES) {
+  const icon = ICONS.find(i => i.name === name);
+  if (icon) document.getElementById('cards').append(player(icon, 'notice',
+    el('span', {}, el('strong', {textContent: name}), el('span', {textContent: message}), el('small', {textContent: 'Sample card'}))).button);
+}
+for (const icon of ICONS) {
+  const p = player(icon, 'tile'), list = el('ul'), pick = el('div', {className: 'pick'});
+  const show = () => {
+    list.replaceChildren(...icon.variants[p.variant].actions.map(a => el('li', {textContent: a})));
+    [...pick.children].forEach((b, n) => b.setAttribute('aria-pressed', n === p.variant));
+  };
+  icon.variants.forEach((v, n) => {
+    const b = el('button', {type: 'button', textContent: n + 1, onclick() { p.choose(n); show(); }});
+    b.setAttribute('aria-label', icon.name + ', variation ' + (n + 1));
+    pick.append(b);
+  });
+  show();
+  document.getElementById('grid').append(el('article', {}, p.button, el('div', {className: 'name'}, el('h3', {textContent: icon.name}), pick), list));
+}
+</script>
+</html>

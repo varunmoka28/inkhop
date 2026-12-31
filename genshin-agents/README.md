@@ -1,9 +1,10 @@
-# Genshin agent icons and motion files (local collection)
+# Genshin agent icons
 
-Collected from `/var/lib/openbot/OpenBot/Shared/genshin-avatars` for reference inside InkHop.
+Moving round icons for 25 Genshin Impact characters, 256 px WebP, each under 512 KB. Preview them in the [gallery](../market/genshin/).
 
-- One folder per Genshin agent: `icon.webp` (or `icon.png` for still-only portraits) and `motion/` with the animated avatar variants, skill/alive motion animations where they exist, and motion prompts where they exist.
+- `NAME/icon.webp` is variation 1. `NAME/motion/variant-2.webp` and `variant-3.webp` are the other two. Each variation plays three motions from the character's own skills, stories or habits, in its own order.
+- Some folders also keep an older motion (`alive-v1-*.webp`) or an older motion prompt (`prompt.txt`).
 - `agency/` holds the original personality profiles that `inkhop agency` uses. It has no artwork.
-- `index.json` lists every agent, its source icon, SHA-256 and motion files.
+- `index.json` lists every agent, its icon, SHA-256 and motion files.
 
-**Licence / publishing:** Genshin character artwork belongs to HoYoverse and is NOT CC0. This folder is kept separate from `icons/` and `market/` (the CC0 public icon library) on purpose; its contents are not licensed under CC0.
+**Licence:** unofficial fan art. Genshin character artwork belongs to HoYoverse and is NOT CC0. This folder is kept separate from `icons/` and the icon catalogue in `market/` (the CC0 public library) on purpose.

@@ -4,382 +4,379 @@
     "agent_id": "agent-0b0d8e09-67b8-4edc-8d60-cb9af2f6c860",
     "folder": "albedo",
     "icon": "icon.webp",
-    "icon_sha256": "7bf412285a92761f649fd5d4fb17580b386ed6a84e90fe806fe2f21e0a5ec8a6",
+    "icon_sha256": "538ca7e7e6b16793c105153f59276d9960bdb0a230ab40612cb9f17bfb556ce6",
     "state": "animated",
     "motion_files": [
-      "motion/avatar-animated.webp",
-      "motion/avatar-avatar.webp",
-      "motion/avatar-live.webp",
-      "motion/avatar-sidebar.webp"
+      "motion/variant-2.webp",
+      "motion/variant-3.webp"
     ],
     "prompt_files": [
       "motion/prompt.txt"
     ],
-    "source_icon": "/var/lib/openbot/OpenBot/Shared/genshin-avatars/design/characters/icon-market/icons/genshin/albedo.webp"
+    "source_icon": "InkHop Genshin moving icons, variation 1"
   },
   {
     "name": "Alhaitham",
     "agent_id": "agent-b6e49867-09bd-433a-9f39-e8c7049b4773",
     "folder": "alhaitham",
     "icon": "icon.webp",
-    "icon_sha256": "347a017d01dbaf74d6aad5d520e5226aa8203cbad083ab176777b63b455a0a89",
+    "icon_sha256": "83fee5bbcd214aa96fe284b87c55a10f156f0d1f1869db6b0d2aa1f1d27c82de",
     "state": "animated",
     "motion_files": [
-      "motion/avatar-animated.webp",
-      "motion/avatar-avatar.webp",
-      "motion/avatar-live.webp",
-      "motion/avatar-sidebar.webp"
+      "motion/variant-2.webp",
+      "motion/variant-3.webp"
     ],
     "prompt_files": [
       "motion/prompt.txt"
     ],
-    "source_icon": "/var/lib/openbot/OpenBot/Shared/genshin-avatars/design/characters/icon-market/icons/genshin/alhaitham.webp"
+    "source_icon": "InkHop Genshin moving icons, variation 1"
   },
   {
     "name": "Anastasya Feodorovna Snezhnaya",
     "agent_id": "agent-87f3cd2c-9a3d-4c48-8bcd-dc7b7e32fb53",
     "folder": "anastasya",
-    "icon": "icon.png",
-    "icon_sha256": "9be54f685976d33732170d57104c023f416b64e4866ee23fe01ba27d4eb145f8",
-    "state": "still",
-    "motion_files": [],
+    "icon": "icon.webp",
+    "icon_sha256": "1c4e264fc2a8085248f82b6527d7c85cba463fa85d336df4d395c197aa6973a3",
+    "state": "animated",
+    "motion_files": [
+      "motion/variant-2.webp",
+      "motion/variant-3.webp"
+    ],
     "prompt_files": [],
-    "source_icon": "/var/lib/openbot/OpenBot/Shared/genshin-avatars/design/characters/icon-market/icons/genshin/anastasya.png"
+    "source_icon": "InkHop Genshin moving icons, variation 1"
   },
   {
     "name": "Charlotte",
     "agent_id": "agent-5b90bbad-077a-4844-a60c-3a3b13351449",
     "folder": "charlotte",
-    "icon": "icon.png",
-    "icon_sha256": "fc438a7a84fb1d9673bfab823a1cb7c0a80b1e2a53994a0daf2030b9db63691b",
-    "state": "still",
-    "motion_files": [],
+    "icon": "icon.webp",
+    "icon_sha256": "7219205911e1fd5bdb6e02b9bf57f29e3668b435ab6ad4f15ff413a0585c33ec",
+    "state": "animated",
+    "motion_files": [
+      "motion/variant-2.webp",
+      "motion/variant-3.webp"
+    ],
     "prompt_files": [],
-    "source_icon": "/var/lib/openbot/OpenBot/Shared/genshin-avatars/design/characters/icon-market/icons/genshin/charlotte.png"
+    "source_icon": "InkHop Genshin moving icons, variation 1"
   },
   {
     "name": "Chiori",
     "agent_id": "agent-d02cd1dc-d0ab-4464-9bae-758cdd18d5d4",
     "folder": "chiori",
     "icon": "icon.webp",
-    "icon_sha256": "5afc6f723aa40db79faf4fc88438cc9a5f6a74ab825fdb87862b0dc5c11de909",
+    "icon_sha256": "711512ce84fd7e332ddc44f253adec61115171e3f3bfffaf4b653f07147fd3be",
     "state": "animated",
     "motion_files": [
-      "motion/avatar-animated.webp"
+      "motion/variant-2.webp",
+      "motion/variant-3.webp"
     ],
     "prompt_files": [],
-    "source_icon": "/var/lib/openbot/OpenBot/Shared/genshin-avatars/design/characters/icon-market/icons/genshin/chiori.webp"
+    "source_icon": "InkHop Genshin moving icons, variation 1"
   },
   {
     "name": "Cyno",
     "agent_id": "agent-eb9f319e-bc73-4b3c-bc12-ffa2fdda9dfa",
     "folder": "cyno",
     "icon": "icon.webp",
-    "icon_sha256": "a79ae439ad4c7d97fd1f00b103fc95380ddcbb6bf3c1b2faa19e288c892f6656",
+    "icon_sha256": "46774cb7f5e83742b05cbd9fb7afb54b3a42e4ca3839f41343479c0b8aadb3d3",
     "state": "animated",
     "motion_files": [
-      "motion/avatar-animated.webp",
-      "motion/avatar-avatar.webp",
-      "motion/avatar-live.webp",
-      "motion/avatar-sidebar.webp"
+      "motion/variant-2.webp",
+      "motion/variant-3.webp"
     ],
     "prompt_files": [
       "motion/prompt.txt"
     ],
-    "source_icon": "/var/lib/openbot/OpenBot/Shared/genshin-avatars/design/characters/icon-market/icons/genshin/cyno.webp"
+    "source_icon": "InkHop Genshin moving icons, variation 1"
   },
   {
     "name": "Faruzan",
     "agent_id": "agent-48866b91-605f-4215-b2d5-7e8d2772bde1",
     "folder": "faruzan",
     "icon": "icon.webp",
-    "icon_sha256": "3ce0ec262b36d6d8519a7c63c917086ee782b097de7d3502f26523e5b74b5a36",
+    "icon_sha256": "90dfcbd911beeacd025dba70ae9855cc5b0427a61ae3b2119da181032fbb7709",
     "state": "animated",
     "motion_files": [
-      "motion/avatar-animated.webp",
-      "motion/avatar-avatar.webp",
-      "motion/avatar-live.webp",
-      "motion/avatar-sidebar.webp"
+      "motion/variant-2.webp",
+      "motion/variant-3.webp"
     ],
     "prompt_files": [
       "motion/prompt.txt"
     ],
-    "source_icon": "/var/lib/openbot/OpenBot/Shared/genshin-avatars/design/characters/icon-market/icons/genshin/faruzan.webp"
+    "source_icon": "InkHop Genshin moving icons, variation 1"
   },
   {
     "name": "Furina",
     "agent_id": "agent-2720ee72-e5cf-47d8-a761-4aca4e07b780",
     "folder": "furina",
     "icon": "icon.webp",
-    "icon_sha256": "d6d3805a0ab3fc9ea9e3b9add637a67e8ef7172428a04fcafbb8fb5dcb877478",
+    "icon_sha256": "89d704e94dcbf2e1a034ed5eeb2b719ed16bdf902e70e9c387cb652f01d00eb7",
     "state": "animated",
     "motion_files": [
       "motion/alive-v1-furina-alive.webp",
-      "motion/avatar-animated.webp",
-      "motion/avatar-avatar.webp",
-      "motion/avatar-live.webp",
-      "motion/avatar-sidebar.webp"
+      "motion/variant-2.webp",
+      "motion/variant-3.webp"
     ],
     "prompt_files": [
       "motion/prompt.txt"
     ],
-    "source_icon": "/var/lib/openbot/OpenBot/Shared/genshin-avatars/design/characters/icon-market/icons/genshin/furina.webp"
+    "source_icon": "InkHop Genshin moving icons, variation 1"
   },
   {
     "name": "Ganyu",
     "agent_id": "agent-68e71325-6f4c-484a-8d7f-99c3766e3f68",
     "folder": "ganyu",
     "icon": "icon.webp",
-    "icon_sha256": "86a40fbdf93408a4b49bf9f20eb4f64c7ea8e6c590b0f956b95075d51bb4103a",
+    "icon_sha256": "038e49ffdc824c19ea33f9cbba9fbf0910871b3702462756b33be5fd199af865",
     "state": "animated",
     "motion_files": [
-      "motion/avatar-animated.webp",
-      "motion/avatar-avatar.webp",
-      "motion/avatar-live.webp",
-      "motion/avatar-sidebar.webp"
+      "motion/variant-2.webp",
+      "motion/variant-3.webp"
     ],
     "prompt_files": [
       "motion/prompt.txt"
     ],
-    "source_icon": "/var/lib/openbot/OpenBot/Shared/genshin-avatars/design/characters/icon-market/icons/genshin/ganyu.webp"
+    "source_icon": "InkHop Genshin moving icons, variation 1"
   },
   {
     "name": "Heizou",
     "agent_id": "agent-fe08c0b2-646f-4e59-aee1-783a96297c95",
     "folder": "heizou",
-    "icon": "icon.png",
-    "icon_sha256": "251c556e1a29ec80c8e0ae706e81efd3acbbdc93e309f265a94ec7a208522db3",
-    "state": "still",
-    "motion_files": [],
+    "icon": "icon.webp",
+    "icon_sha256": "c914a92dbd62722e7def26e22a5a480371e31ba5ee11e8649109c1f20ee31d5c",
+    "state": "animated",
+    "motion_files": [
+      "motion/variant-2.webp",
+      "motion/variant-3.webp"
+    ],
     "prompt_files": [],
-    "source_icon": "/var/lib/openbot/OpenBot/Shared/genshin-avatars/standard/design/guide/intake-20261228-reviewers/Heizou.png"
+    "source_icon": "InkHop Genshin moving icons, variation 1"
   },
   {
     "name": "Hu Tao",
     "agent_id": "agent-036e766d-ea3e-456a-93cd-bc9e4f54a529",
     "folder": "hu",
     "icon": "icon.webp",
-    "icon_sha256": "8fdd8736f53cace226c810998e8006a214ccefab9f706f20dd633b0906ff6850",
+    "icon_sha256": "9d387081533149257d62a54d978a943364dae236f08587b1d811bb20adf4888c",
     "state": "animated",
     "motion_files": [
-      "motion/avatar-animated.webp"
+      "motion/variant-2.webp",
+      "motion/variant-3.webp"
     ],
     "prompt_files": [],
-    "source_icon": "/var/lib/openbot/OpenBot/Agents/agent-7e27bd34-013b-4fc6-a1f0-7403c37c9d0d/Design-847/hutao.webp"
+    "source_icon": "InkHop Genshin moving icons, variation 1"
   },
   {
     "name": "Kaveh",
     "agent_id": "agent-3c338144-9a25-4dde-a7b6-d3d738867693",
     "folder": "kaveh",
     "icon": "icon.webp",
-    "icon_sha256": "d3c6640992b5f649ea02976f76fd576b51e3ca4f0ec37db946a252bf4823c050",
+    "icon_sha256": "18a765cbb27b3ab5edc1779713402b024d637218b3fae673f859474c63d4d18a",
     "state": "animated",
     "motion_files": [
-      "motion/avatar-animated.webp",
-      "motion/avatar-avatar.webp",
-      "motion/avatar-live.webp",
-      "motion/avatar-sidebar.webp"
+      "motion/variant-2.webp",
+      "motion/variant-3.webp"
     ],
     "prompt_files": [
       "motion/prompt.txt"
     ],
-    "source_icon": "/var/lib/openbot/OpenBot/Shared/genshin-avatars/design/characters/icon-market/icons/genshin/kaveh.webp"
+    "source_icon": "InkHop Genshin moving icons, variation 1"
   },
   {
     "name": "Lisa",
     "agent_id": "agent-ec029d28-7389-40f5-8a53-d27cff7306eb",
     "folder": "lisa",
     "icon": "icon.webp",
-    "icon_sha256": "5092d8b7a5ccf5af28d62ed90953ff6c7e2bbeded741f0c93501abf337d4f427",
+    "icon_sha256": "a62d9920693a7f95e39f5e889effbd602d659a8f3a28ccda51aa756abc5a2e60",
     "state": "animated",
     "motion_files": [
-      "motion/avatar-animated.webp",
-      "motion/avatar-avatar.webp",
-      "motion/avatar-live.webp",
-      "motion/avatar-sidebar.webp"
+      "motion/variant-2.webp",
+      "motion/variant-3.webp"
     ],
     "prompt_files": [
       "motion/prompt.txt"
     ],
-    "source_icon": "/var/lib/openbot/OpenBot/Shared/genshin-avatars/design/characters/icon-market/icons/genshin/lisa.webp"
+    "source_icon": "InkHop Genshin moving icons, variation 1"
   },
   {
     "name": "Mona",
     "agent_id": "agent-38eaf071-9bfd-4496-802d-f9864b1629cf",
     "folder": "mona",
-    "icon": "icon.png",
-    "icon_sha256": "7e9459972adcbb0e5719eac2cf201ebc9fd8810e8893e7c2454803aa7ace6851",
-    "state": "still",
-    "motion_files": [],
+    "icon": "icon.webp",
+    "icon_sha256": "bfc6ecdae327884040a22f4568f388f906944b48e6f97365252c661daae90297",
+    "state": "animated",
+    "motion_files": [
+      "motion/variant-2.webp",
+      "motion/variant-3.webp"
+    ],
     "prompt_files": [],
-    "source_icon": "/var/lib/openbot/OpenBot/Shared/genshin-avatars/design/characters/icon-market/icons/genshin/mona.png"
+    "source_icon": "InkHop Genshin moving icons, variation 1"
   },
   {
     "name": "Nahida",
     "agent_id": "agent-329154df-6c50-4137-adaa-45cea6ff44db",
     "folder": "nahida",
     "icon": "icon.webp",
-    "icon_sha256": "16359ef2c12b72701da880fc990e58495aaec28b886303a08c9f66f85880a8f7",
+    "icon_sha256": "bdaa585fd4e870bb71283c61940a82f23373a3a8622f102c8532ffa32bb7ec57",
     "state": "animated",
     "motion_files": [
-      "motion/avatar-animated.webp",
-      "motion/avatar-avatar.webp",
-      "motion/avatar-live.webp",
-      "motion/avatar-sidebar.webp"
+      "motion/variant-2.webp",
+      "motion/variant-3.webp"
     ],
     "prompt_files": [
       "motion/prompt.txt"
     ],
-    "source_icon": "/var/lib/openbot/OpenBot/Shared/genshin-avatars/design/characters/icon-market/icons/genshin/nahida.webp"
+    "source_icon": "InkHop Genshin moving icons, variation 1"
   },
   {
     "name": "Neuvillette",
     "agent_id": "agent-179abf2e-f610-4ced-b475-378614988c83",
     "folder": "neuvillette",
     "icon": "icon.webp",
-    "icon_sha256": "9c99e9398f914297d97c3fd77471462a6fe0f5912ad06e93d88c5baf1929bbda",
+    "icon_sha256": "64459cdadd76eb6b962470dc4be6b8264c94fc4916d6eb41ce91e5b24abbceee",
     "state": "animated",
     "motion_files": [
-      "motion/avatar-animated.webp",
-      "motion/avatar-avatar.webp",
-      "motion/avatar-live.webp",
-      "motion/avatar-sidebar.webp"
+      "motion/variant-2.webp",
+      "motion/variant-3.webp"
     ],
     "prompt_files": [
       "motion/prompt.txt"
     ],
-    "source_icon": "/var/lib/openbot/OpenBot/Shared/genshin-avatars/design/characters/icon-market/icons/genshin/neuvillette.webp"
+    "source_icon": "InkHop Genshin moving icons, variation 1"
   },
   {
     "name": "Nilou",
     "agent_id": "agent-92ade2c4-dea4-4678-aa09-d6786e8d3881",
     "folder": "nilou",
     "icon": "icon.webp",
-    "icon_sha256": "94f280e402bf1b2c0cf7001eecc8cda6e371602d1c37b601990e5642fa28f7e7",
+    "icon_sha256": "2b33c87fc043fe0931398bc2f454f998e405741e518f5beddfaaa1479906aed9",
     "state": "animated",
     "motion_files": [
       "motion/alive-v1-nilou-alive.webp",
-      "motion/avatar-animated.webp"
+      "motion/variant-2.webp",
+      "motion/variant-3.webp"
     ],
     "prompt_files": [],
-    "source_icon": "/var/lib/openbot/OpenBot/Shared/genshin-avatars/design/characters/icon-market/icons/genshin/nilou.webp"
+    "source_icon": "InkHop Genshin moving icons, variation 1"
   },
   {
     "name": "Ningguang",
     "agent_id": "agent-07acba91-e792-4c7c-9bdd-f0b9fddec10b",
     "folder": "ningguang",
-    "icon": "icon.png",
-    "icon_sha256": "5ab56844add42871825872ee294783598e41d5b79b54d291614235be7871cda3",
-    "state": "still",
-    "motion_files": [],
+    "icon": "icon.webp",
+    "icon_sha256": "df902c4816fab0c40e355dbc95f5ff8873a5292d065389c132d052a75335a095",
+    "state": "animated",
+    "motion_files": [
+      "motion/variant-2.webp",
+      "motion/variant-3.webp"
+    ],
     "prompt_files": [],
-    "source_icon": "/var/lib/openbot/OpenBot/Shared/genshin-avatars/standard/design/guide/intake-20261228-reviewers/Ningguang.png"
+    "source_icon": "InkHop Genshin moving icons, variation 1"
   },
   {
     "name": "Sucrose",
     "agent_id": "agent-5890a261-9e9c-4763-b551-2b876fb15c51",
     "folder": "sucrose",
     "icon": "icon.webp",
-    "icon_sha256": "b379cc2a8ede72a561436baf33fa38f141548dd9c1b0d642b8b5f59b6de1ff5a",
+    "icon_sha256": "3efbafacd16b5ce0aca0b42988c4d1e542c4f8ffae89b3bb81a665dbcddcb016",
     "state": "animated",
     "motion_files": [
-      "motion/avatar-animated.webp",
-      "motion/avatar-avatar.webp",
-      "motion/avatar-live.webp",
-      "motion/avatar-sidebar.webp"
+      "motion/variant-2.webp",
+      "motion/variant-3.webp"
     ],
     "prompt_files": [
       "motion/prompt.txt"
     ],
-    "source_icon": "/var/lib/openbot/OpenBot/Shared/genshin-avatars/design/characters/icon-market/icons/genshin/sucrose.webp"
+    "source_icon": "InkHop Genshin moving icons, variation 1"
   },
   {
     "name": "Xianyun",
     "agent_id": "agent-d89f765c-e913-4513-a203-4c3d684c36e4",
     "folder": "xianyun",
     "icon": "icon.webp",
-    "icon_sha256": "02737522d4f06aeb8254fa10d24ca40cb4e1fc28f71c083dbfb3fb2ce2208135",
+    "icon_sha256": "f12f054b729d259a4f62afcac622d40ee486e1fb0e3ae7e37ca2c426fc24bed4",
     "state": "animated",
     "motion_files": [
-      "motion/avatar-animated.webp"
+      "motion/variant-2.webp",
+      "motion/variant-3.webp"
     ],
     "prompt_files": [],
-    "source_icon": "/var/lib/openbot/OpenBot/Shared/genshin-avatars/design/characters/icon-market/icons/genshin/xianyun.webp"
+    "source_icon": "InkHop Genshin moving icons, variation 1"
   },
   {
     "name": "Xiao",
     "agent_id": "agent-b36c1fc2-71d9-498d-a765-4c00d86559ce",
     "folder": "xiao",
     "icon": "icon.webp",
-    "icon_sha256": "1a34b8e7d301a743bac75b7b5aa162fb1827c06ba271da1a83497906a7ae47e3",
+    "icon_sha256": "0401b9ca4b1c9e6a642e42040f094dde3e7d2fd68ad22c82997de5ba7af0f4c4",
     "state": "animated",
     "motion_files": [
-      "motion/avatar-animated.webp",
-      "motion/avatar-avatar.webp",
-      "motion/avatar-live.webp",
-      "motion/avatar-sidebar.webp"
+      "motion/variant-2.webp",
+      "motion/variant-3.webp"
     ],
     "prompt_files": [
       "motion/prompt.txt"
     ],
-    "source_icon": "/var/lib/openbot/OpenBot/Shared/genshin-avatars/design/characters/icon-market/icons/genshin/xiao.webp"
+    "source_icon": "InkHop Genshin moving icons, variation 1"
   },
   {
     "name": "Xilonen",
     "agent_id": "agent-df724b5f-965b-4b3d-a169-a55aba587672",
     "folder": "xilonen",
-    "icon": "icon.png",
-    "icon_sha256": "ea81782905055905c4c7c95692dc1ca43a7f3ca976f071d41a530727f5edc9d3",
-    "state": "still",
-    "motion_files": [],
+    "icon": "icon.webp",
+    "icon_sha256": "8d0173214f8f0a0932968b29253afd33ff8d5bf7badc9aaff4ff4d8369ec3a31",
+    "state": "animated",
+    "motion_files": [
+      "motion/variant-2.webp",
+      "motion/variant-3.webp"
+    ],
     "prompt_files": [],
-    "source_icon": "/var/lib/openbot/OpenBot/Shared/genshin-avatars/standard/design/guide/intake-20261229-xilonen/Xilonen.png"
+    "source_icon": "InkHop Genshin moving icons, variation 1"
   },
   {
     "name": "Yanfei",
     "agent_id": "agent-560295fa-7a32-43c0-a1c9-6f48b1eb332a",
     "folder": "yanfei",
-    "icon": "icon.png",
-    "icon_sha256": "4661282a6a4419a68363e8b22c7bd563e61d27b3a1995fb123abad741dacb55e",
-    "state": "still",
-    "motion_files": [],
+    "icon": "icon.webp",
+    "icon_sha256": "9d5b24a1efeb62f0bd54eb64aae7c9e2943d91a826d1f6921e53b0a849ea75c6",
+    "state": "animated",
+    "motion_files": [
+      "motion/variant-2.webp",
+      "motion/variant-3.webp"
+    ],
     "prompt_files": [],
-    "source_icon": "/var/lib/openbot/OpenBot/Shared/genshin-avatars/standard/design/guide/intake-20261228-reviewers/Yanfei.png"
+    "source_icon": "InkHop Genshin moving icons, variation 1"
   },
   {
     "name": "Yelan",
     "agent_id": "agent-de84459e-3cee-48e6-b563-c707972adac9",
     "folder": "yelan",
     "icon": "icon.webp",
-    "icon_sha256": "6d02f8e12487b03251e507ba1c4830611806b09ce167c13dcf15562edd3aac3d",
+    "icon_sha256": "4f97f72aa8b841f4dc2c2b476f2fc1118a28c6941a956065b1821418971885ae",
     "state": "animated",
     "motion_files": [
-      "motion/avatar-animated.webp",
-      "motion/avatar-avatar.webp",
-      "motion/avatar-live.webp",
-      "motion/avatar-sidebar.webp"
+      "motion/variant-2.webp",
+      "motion/variant-3.webp"
     ],
     "prompt_files": [
       "motion/prompt.txt"
     ],
-    "source_icon": "/var/lib/openbot/OpenBot/Shared/genshin-avatars/design/characters/icon-market/icons/genshin/yelan.webp"
+    "source_icon": "InkHop Genshin moving icons, variation 1"
   },
   {
     "name": "Zhongli",
     "agent_id": "agent-bd180e5c-e9f5-4bf8-a810-df04f5746b28",
     "folder": "zhongli",
     "icon": "icon.webp",
-    "icon_sha256": "f1848c66f9c477472bf00dc7bb51c6c6d8c8689ff3d532bf59942ebe7f5ea085",
+    "icon_sha256": "ddd0702e7d51695d6e8a50b7482db41ae4765a966d7a6cc24db24ba62e0b21d0",
     "state": "animated",
     "motion_files": [
-      "motion/avatar-animated.webp",
-      "motion/avatar-avatar.webp",
-      "motion/avatar-live.webp",
-      "motion/avatar-sidebar.webp"
+      "motion/variant-2.webp",
+      "motion/variant-3.webp"
     ],
     "prompt_files": [
       "motion/prompt.txt"
     ],
-    "source_icon": "/var/lib/openbot/OpenBot/Shared/genshin-avatars/design/characters/icon-market/icons/genshin/zhongli.webp"
+    "source_icon": "InkHop Genshin moving icons, variation 1"
   }
 ]

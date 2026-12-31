@@ -20,6 +20,10 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Open <http://127.0.0.1:8000/market/mascots/>. The script checks the archive digest before extracting the artwork. Serve `market/mascots/` including the generated `pack/` directory. Do not commit the extracted files.
 
+## Genshin fan art
+
+[The Genshin gallery](genshin/) shows 25 characters with three moving icons each, and sample notification cards. It is unofficial fan art. The characters belong to HoYoverse, so these files are not CC0, not in the icon catalogue and not free to reuse. The files are in [genshin-agents](../genshin-agents/README.md). The gallery loads the motion from GitHub.
+
 ## Search and source
 
 The page searches by keyword and by meaning. The meaning search is a ready table of word to icons, [semantic.json](semantic.json), made by `semantic.py` with the free model all-MiniLM-L6-v2 (Apache-2.0). No model runs in the browser. How the icons are drawn and moved: [source/](source/README.md).
