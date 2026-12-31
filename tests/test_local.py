@@ -932,7 +932,7 @@ class Calls(Case):
         fixture = pathlib.Path(__file__).with_name("direct_link_fixture.swift").read_text()
         declarations = []
         for start in ("struct Card:", "struct Note:", "func sameRoute(", "func currentCard(",
-                      "func giveUp(", "func directReply(", "func depart(", "func leave(", "func arrive(",
+                      "func giveUp(", "func directReply(", "func depart(", "func leave(_ card", "func arrive(",
                       "func putAway(", "func stackCards(", "func showSentChats("):
             begin = source.index(start)
             end = source.index("\n}\n", begin) + 2
