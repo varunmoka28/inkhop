@@ -363,7 +363,18 @@ def spoken(command, words, target):
         return False
 
 
-def login_item(on, words, log, agents=AGENTS, run=subprocess.run, pause=time.sleep):
+def _same_program(existing, expected):
+    if not isinstance(existing, list) or not existing or not all(isinstance(w, str) for w in existing):
+        return False
+    if not expected:
+        return True
+    prefix = existing[:len(expected)]
+    if len(prefix) != len(expected):
+        return False
+    return [os.path.realpath(w) for w in prefix] == [os.path.realpath(w) for w in expected]
+
+
+def login_item(on, words, log, agents=AGENTS, run=subprocess.run, pause=time.sleep, replace=False, program=None):
     """Start the alerts at login, or no longer. It touches one file with InkHop's own name, nothing else."""
     path, user = os.path.join(agents, LABEL + ".plist"), "gui/%d" % os.getuid()
     previous = None
@@ -371,18 +382,43 @@ def login_item(on, words, log, agents=AGENTS, run=subprocess.run, pause=time.sle
         try:
             with open(path, "rb") as handle:
                 raw = handle.read()
-                own = not os.path.islink(path) and plistlib.loads(raw).get("Label") == LABEL
+                parsed = plistlib.loads(raw)
+                own = not os.path.islink(path) and parsed.get("Label") == LABEL
                 if own:
                     previous = raw
         except Exception:                 # damaged: not proven to be InkHop's
             own = False
+            parsed = {}
         if not own:
             raise LoginError("%s is not InkHop's. It is left alone." % path)
+        if not replace and program and not _same_program(parsed.get("ProgramArguments"), list(program)):
+            existing = parsed.get("ProgramArguments") or []
+            shown = " ".join(str(w) for w in existing[:2]) or "another copy"
+            raise LoginError("The existing login item starts another copy of InkHop (%s). "
+                             "Leave it alone, or pass --replace-login to take it over." % shown)
 
     def launchctl(*command):
         return run(["/bin/launchctl", *command], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                    timeout=30).returncode
 
+    def restore_previous():
+        if previous is not None:
+            handle, temp = tempfile.mkstemp(dir=agents)
+            try:
+                with os.fdopen(handle, "wb") as out:
+                    out.write(previous)
+                os.replace(temp, path)
+            finally:
+                if os.path.exists(temp):
+                    os.unlink(temp)
+            try:
+                launchctl("bootstrap", user, path)
+            except (OSError, subprocess.SubprocessError):
+                pass
+        elif os.path.lexists(path):
+            os.unlink(path)
+
+    replaced = False
     try:
         launchctl("bootout", "%s/%s" % (user, LABEL))      # fails when it was not loaded, and that is fine
         if not on:
@@ -398,24 +434,20 @@ def login_item(on, words, log, agents=AGENTS, run=subprocess.run, pause=time.sle
                                "EnvironmentVariables": {"PYTHONUNBUFFERED": "1"},
                                "StandardOutPath": log, "StandardErrorPath": log}, out)
             os.replace(temp, path)
+            replaced = True
         finally:
             if os.path.exists(temp):
                 os.unlink(temp)
         if launchctl("bootstrap", user, path):
             pause(2)                      # right after a bootout macOS can need a moment
             if launchctl("bootstrap", user, path):
-                if previous is not None:
-                    handle, temp = tempfile.mkstemp(dir=agents)
-                    try:
-                        with os.fdopen(handle, "wb") as out:
-                            out.write(previous)
-                        os.replace(temp, path)
-                    finally:
-                        if os.path.exists(temp):
-                            os.unlink(temp)
-                else:
-                    os.unlink(path)
+                restore_previous()
                 raise LoginError("macOS did not accept the login item. Look under System Settings, General, "
                                  "Login Items.")
     except (OSError, subprocess.SubprocessError) as error:
+        if replaced:
+            try:
+                restore_previous()
+            except OSError:
+                pass
         raise LoginError("The login item was not changed (%s)." % type(error).__name__)

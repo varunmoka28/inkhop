@@ -1161,7 +1161,7 @@ func mascotPicture(_ name: String?) -> NSView? {
             let picture = NSImageView()
             picture.image = image
             picture.imageScaling = .scaleProportionallyUpOrDown
-            picture.animates = true
+            picture.animates = !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
             return picture
         }
     }
@@ -1186,7 +1186,7 @@ func sample(_ icon: String) -> NSView? {
     let picture = NSImageView()
     picture.image = image
     picture.imageScaling = .scaleProportionallyUpOrDown
-    picture.animates = true
+    picture.animates = !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
     return picture
 }
 

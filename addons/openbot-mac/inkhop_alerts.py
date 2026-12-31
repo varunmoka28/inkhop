@@ -13,6 +13,7 @@ import argparse
 import ctypes
 import hashlib
 import json
+import math
 import os
 import plistlib
 import re
@@ -304,9 +305,12 @@ def uncertain(row):
 
 
 def redact_prompt(row):
-    # Protected requests also hide their origin and route.
+    # Protected requests also hide their origin, route, full terms, agent facts and face/mascot hints.
     row.update(question=GENERIC_PROMPT, caller="OpenBot", recovery="OpenBot",
-               channel="", thread="", link="", place="", sender="")
+               channel="", thread="", link="", place="", sender="",
+               serverName="", folders=[], pinned=False, channelUnique=False, threadUnique=False, asker="")
+    row.pop("body", None)
+    row.pop("agentAsk", None)
 
 
 def _read_marks(db):
@@ -1170,11 +1174,13 @@ def _feed_rows(entries, *, strict, jobs=False, reject_invalid=False):
                     raise ValueError(flag)
             if "at" in entry:
                 _feed_time(entry["at"], completion=True)
-            if any(entry.get(flag) for flag in ("hidden", "isSecret", "private", "sensitive", "redacted")):
+            if protected(entry):
                 raise ValueError("nonpublic row")
             for value in [*entry.values(), *entry.get("folders", [])]:
                 if isinstance(value, str):
                     value.encode("utf-8")  # reject escaped, unpaired surrogates
+        if not strict and jobs and isinstance(entry, dict) and protected(entry):
+            continue
         row = _feed_completion(entry, strict=strict) if jobs else _feed_item(entry, strict=strict)
         if row is None:
             if strict or reject_invalid:
@@ -1246,10 +1252,18 @@ def _invalid_constant(_):
     raise ValueError("non-JSON number")
 
 
+def _finite_float(text):
+    value = float(text)
+    if not math.isfinite(value):
+        raise ValueError("non-finite JSON number")
+    return value
+
+
 def _feed_data(raw):
     if len(raw) > FEED_MAX_BYTES:
         raise SourceError("Feed exceeds 2 MiB. Feed updates paused. Check OpenBot.")
-    return json.loads(raw.decode("utf-8"), object_pairs_hook=_unique, parse_constant=_invalid_constant)
+    return json.loads(raw.decode("utf-8"), object_pairs_hook=_unique,
+                      parse_constant=_invalid_constant, parse_float=_finite_float)
 
 
 def keep_list(raw, path):
@@ -1553,7 +1567,7 @@ def reconcile(source, now, tables, ui, log=None, *, feed_report=None, feed_statu
             if any(k in table for k in keys) or (name == "private" and row.get(name)):
                 table.update(dict.fromkeys(keys, now))
         if row["key"] in tables["private"]:
-            row["question"] = GENERIC_PROMPT
+            redact_prompt(row)
     return [i for i in items if i.get("live", True) and not i.get("closed")]
 
 
@@ -2612,6 +2626,8 @@ def parser():
     top.add_argument("--feed", help="path to a local open.json")
     top.add_argument("--no-cards", action="store_true")
     top.add_argument("--settings", help="your own settings.json; without it the one beside the saved state")
+    top.add_argument("--replace-login", action="store_true",
+                     help="for login on or off: replace or remove an existing InkHop login item for another copy")
     return top
 
 
@@ -2826,9 +2842,16 @@ def login(args, installed):
         if not handle:
             print("Stop the alerts first. macOS then starts them itself.", file=sys.stderr)
             return 1
-        handle.close()
+        try:
+            read_state(os.path.join(DEFAULT_STATE, "state.json"))
+        except StateError as error:
+            print(error, file=sys.stderr)
+            return 1
+        finally:
+            handle.close()
     try:
-        login_item(on, program + run_words(args), os.path.join(DEFAULT_STATE, "alerts.log"))
+        login_item(on, program + run_words(args), os.path.join(DEFAULT_STATE, "alerts.log"),
+                   replace=getattr(args, "replace_login", False), program=program)
     except LoginError as error:
         print(error, file=sys.stderr)
         return 1
