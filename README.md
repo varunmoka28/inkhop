@@ -110,7 +110,7 @@ You need Apple’s Command Line Tools (`xcode-select --install`).
 ```sh
 git clone --branch main https://github.com/varunmoka28/inkhop
 cd inkhop/addons/openbot-mac
-swiftc cards.swift -o inkhop-cards
+python3 inkhop_alerts.py build-app
 python3 inkhop_alerts.py check
 python3 inkhop_alerts.py run
 ```

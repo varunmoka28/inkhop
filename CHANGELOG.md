@@ -22,24 +22,27 @@
   - Mascot pictures work alongside all of the above (custom `drawing` -> mascot pack in `market/mascots/pack`
     or `<state>/mascots` -> face/generated HTML -> sample GIF -> built-in drawing). Not compiled, signed, or
     tried on a Mac.
-- `inkhop_alerts.py login on` and `login off` start the Mac alerts at login. Not tried on a Mac.
-- The Mac card window also accepts the start arguments of a fuller InkHop watcher instead of ending with
-  exit 2, and saved state tables that this version does not use are kept. Not compiled or tried on a Mac.
+- `inkhop_alerts.py login on` and `login off` manage the Mac login item (`io.github.varunmoka28.inkhop.alerts`),
+  refusing to replace or delete an item that starts another copy unless `--replace-login` is passed. Not tried on a Mac.
+- The Mac card window starts with the 5-argument heartbeat form (`alive.json`, `opened.json`) and uses the full
+  state tables (`opened`, `private`, `partners`, `quarantine`, `resolutions`, `outages`, `feed_v1`). Not compiled or tried on a Mac.
 - The Mac watcher can fetch the question list with your own `fetch` command from `settings.json`
   (`fetch`, `fetchEvery`). Not tried on a Mac or against a real server.
 - The Mac cards can show the mascot pictures: the sender from the agent's provider and model, the action from
-  the kind of request. This needs the mascot pack from the `mascots-v1.0.0` release; without it the five moving
-  icons stay. Not tried on a Mac.
+  the kind of request. This needs the mascot pack from the `mascots-v1.0.0` release; without it, cards fall back
+  to local drawings/pictures or the five moving icons. Mascot and sample GIFs pause when macOS Reduce Motion is on. Not tried on a Mac.
 
 ### Fixed
 - Stopping a manual `check` or closing the terminal during `run` (`SIGHUP`) now closes the fetch command's whole
   process group in a `finally` block.
-- The Mac login start has its own name, never changes a fuller InkHop's login item, refuses while that item
-  exists, and puts the earlier file back when macOS refuses the new one. Not tried on a Mac.
-- Questions marked private, hidden, sensitive or redacted, or saved as private by a fuller InkHop, are not shown
-  or read out. A fuller InkHop's crosses apply where the question can be matched, and its marks are not deleted.
-- A fetched list with one invalid entry is refused as a whole. The first fetch obeys `stop`, and stopping a fetch
-  also ends what the command started.
+- `login on` checks that `state.json` is readable before changing the login item, refuses to overwrite or delete
+  another copy's item without `--replace-login`, and puts back and restarts the earlier file if macOS refuses or
+  times out. Not tried on a Mac.
+- Questions marked private, hidden, sensitive or redacted (including all privacy flags in version 1 feeds) or
+  remembered in `state.json`'s `private` table never show their full text, terms, server/folder metadata or agent
+  face picture. A private completed job in an unversioned fetched list is skipped without blocking the list.
+- A fetched list with one invalid entry or a non-finite JSON number (such as `1e999`) is refused as a whole. The
+  first fetch obeys `stop`, and stopping a fetch also ends what the command started.
 - A damaged `state.json` is left as it is and the alerts do not start.
 - Dismissing one question card no longer hides another whose identifiers contain colons. An older dismissal with such an identifier may show its question once more.
 - Removed, replaced and archived messages no longer raise or close an alert. A question that replaces a

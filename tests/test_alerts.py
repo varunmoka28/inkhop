@@ -250,7 +250,9 @@ class Detection(Case):
             del channel_bare["questionPrompt"]["resolution"]
             post(self.db, message=channel_bare, **{flag: True})
             activity(self.db, "prompt.requested", 10 + number, 10 + number, thread=SESSION)
-        for item in self.items():
+        items = self.items()
+        self.assertEqual(len(items), 6)
+        for item in items:
             self.assertEqual((item["question"], item["caller"], item["link"]), (alerts.GENERIC_PROMPT, "OpenBot", ""))
 
     def test_a_removed_channel_prompt_is_not_revived_by_its_thread_copy(self):
@@ -258,7 +260,9 @@ class Detection(Case):
         post(self.db, message=card(0), superseded=True)
         activity(self.db, "prompt.requested", 1, 0, thread=SESSION)
         items = self.items()
-        self.assertTrue(all(i["question"] == alerts.GENERIC_PROMPT and i["link"] == "" for i in items))
+        self.assertEqual(len(items), 1)
+        self.assertEqual((items[0]["question"], items[0]["caller"], items[0]["link"]),
+                         (alerts.GENERIC_PROMPT, "OpenBot", ""))
 
     def test_a_removed_thread_copy_does_not_hide_the_live_channel_prompt(self):
         prompt(self.db, 0, thread=SESSION, superseded=True)
@@ -880,7 +884,9 @@ class Privacy(Case):
     def test_the_saved_private_table_is_applied(self):
         prompt(self.db, 0, question="Remembered as private?")
         post(self.db, "INKHOP ASK go: Also private?")
-        row = {"where": "#launch", "place": "p1", "question": "Private in the feed?", "by": "Writer", "number": 2}
+        row = {"where": "#launch", "place": "p1", "question": "May I create the agent 2_Review Helper?",
+               "by": "Writer", "number": 2, "cost": "99", "yes": "spends 99", "serverName": "Remote",
+               "channelName": "launch", "folders": ["PrivateFolder"], "pinned": True}
         private = {alerts.local_key("native", ("thread", MAIN), "turn-1", "n0"): NOW,
                    alerts.local_key("ask", "channel", "channel-1", AGENT, "go"): NOW,
                    "feed-v2:" + alerts.question_identity('["p1","Writer"]', 2): NOW}
@@ -889,7 +895,41 @@ class Privacy(Case):
             json.dump({"called": {}, "dismissed": {}, "private": private}, handle)
         watcher = self.watcher(alerts.DatabaseSource(self.path), alerts.FeedSource(self.feed([row])))
         watcher.poll(NOW)
-        self.assertEqual([i["question"] for i in self.cards()], [alerts.GENERIC_PROMPT] * 3)
+        cards = self.cards()
+        self.assertEqual(len(cards), 3)
+        for c in cards:
+            self.assertEqual(c["question"], alerts.GENERIC_PROMPT)
+            self.assertNotIn("99", c["question"])
+            self.assertNotIn("Writer", c["title"])
+            self.assertEqual((c["serverName"], c["folders"], c["pinned"], c["link"]), ("", [], False, ""))
+            self.assertNotIn("agentName", c)
+            self.assertNotIn("agentFacts", c)
+
+    def test_private_feed_card_hides_origin_and_v1_rejects_all_privacy_flags(self):
+        row = {"where": "#launch", "place": "p1", "question": "Secret?", "by": "Writer", "cost": "9",
+               "serverName": "Remote", "channelName": "launch", "folders": ["TeamA"], "pinned": True, "private": True}
+        watcher = self.watcher(alerts.FeedSource(self.feed([row])))
+        watcher.poll(NOW)
+        c = self.cards()[0]
+        self.assertEqual((c["question"], c["serverName"], c["folders"], c["pinned"], c["channel"], c["link"]),
+                         (alerts.GENERIC_PROMPT, "", [], False, "", ""))
+        self.assertNotIn("Writer", c["title"])
+        # Version 1 feeds reject every privacy flag and visibility=private.
+        base = {"where": "#launch", "place": "srv/c1", "at": "2027-01-15T09:59:00Z",
+                "identity": "request-v1:" + ("b" * 64), "question": "Ship?", "needs": "approval",
+                "by": "Writer", "historical": False, "link": "openbot://chat/srv/agent-1",
+                "channelName": "launch", "channelThread": ""}
+        for extra in ({"isPrivate": True}, {"secret": True}, {"isHidden": True}, {"isSensitive": True},
+                      {"isRedacted": True}, {"visibility": "private"}):
+            with self.subTest(extra=extra):
+                payload = {"schemaVersion": 1, "updated": "2027-01-15T10:00:00Z", "partial": False,
+                           "count": 1, "hiddenCount": 0, "openCount": 1, "reviewCount": 0,
+                           "items": [dict(base, **extra)], "completions": []}
+                path = os.path.join(self.folder, "v1priv.json")
+                with open(path, "w", encoding="utf-8") as handle:
+                    json.dump(payload, handle)
+                with self.assertRaises(alerts.SourceError):
+                    alerts.FeedSource(path).read(NOW)
 
 
 class FullerMarks(Case):
@@ -992,6 +1032,19 @@ class Fetching(Case):
                                  lambda data: alerts.keep_list(data, target), said.append)
         fetcher.once()
         self.assertIn("not a valid list", said[0])
+        # One private completed job in an unversioned fetched list is skipped without blocking the list.
+        priv_job = {"completionId": "job-9", "summary": "Secret.", "by": "Writer", "where": "#launch",
+                    "place": "p1", "at": "2027-01-15T09:00:00Z", "private": True}
+        self.assertEqual(alerts.keep_list(json.dumps(dict(good, completions=[priv_job])).encode(), target), "")
+        self.assertEqual([i["question"] for i in alerts.FeedSource(target).read(now)], ["May it go on?"])
+        # Oversized non-finite JSON numbers like 1e999 are rejected cleanly.
+        bad_num = self.listing().replace(b'"number": 1', b'"number": 1e999')
+        self.assertEqual(alerts.keep_list(bad_num, target), "it is not a valid list")
+        bad_path = os.path.join(self.folder, "badnum.json")
+        with open(bad_path, "wb") as handle:
+            handle.write(bad_num)
+        with self.assertRaises(alerts.SourceError):
+            alerts.FeedSource(bad_path).read(now)
 
     def test_the_first_fetch_obeys_stop_and_ends_what_it_started(self):
         mark = os.path.join(self.folder, "child")
@@ -1060,17 +1113,70 @@ class Login(Case):
         with self.assertRaises(alerts.LoginError):
             alerts.login_item(True, ["new"], "log", agents=agents, run=fails, pause=lambda s: None)
         self.assertEqual(os.listdir(agents), [])
-        alerts.login_item(True, ["old"], "log", agents=agents, run=works)
+        alerts.login_item(True, ["/usr/bin/python3", "/tmp/a.py", "run"], "log", agents=agents, run=works,
+                          program=["/usr/bin/python3", "/tmp/a.py"])
         path = os.path.join(agents, inkhop_local.LABEL + ".plist")
         with open(path, "rb") as handle:
             before = handle.read()
         ran.clear()
         with self.assertRaises(alerts.LoginError):
-            alerts.login_item(True, ["new"], "log", agents=agents, run=fails, pause=lambda s: None)
+            alerts.login_item(True, ["/usr/bin/python3", "/tmp/a.py", "run", "--silent"], "log",
+                              agents=agents, run=fails, pause=lambda s: None,
+                              program=["/usr/bin/python3", "/tmp/a.py"])
         with open(path, "rb") as handle:
             self.assertEqual(handle.read(), before)
         self.assertEqual(os.listdir(agents), [inkhop_local.LABEL + ".plist"])
+        # The last bootstrap restarts the restored earlier login item.
+        self.assertEqual(ran, ["bootout", "bootstrap", "bootstrap", "bootstrap"])
+        # A timeout during bootstrap also restores and restarts the earlier file.
+        ran.clear()
+        def times_out(command, **kwargs):
+            ran.append(command[1])
+            if command[1] == "bootstrap" and ran.count("bootstrap") == 1:
+                raise alerts.subprocess.TimeoutExpired(command, 30)
+            return mock.Mock(returncode=0)
+        with self.assertRaises(alerts.LoginError):
+            alerts.login_item(True, ["/usr/bin/python3", "/tmp/a.py", "run", "--silent"], "log",
+                              agents=agents, run=times_out, pause=lambda s: None,
+                              program=["/usr/bin/python3", "/tmp/a.py"])
+        with open(path, "rb") as handle:
+            self.assertEqual(handle.read(), before)
         self.assertEqual(ran, ["bootout", "bootstrap", "bootstrap"])
+
+    def test_login_refuses_another_copy_unless_replace_requested(self):
+        ran, agents = [], os.path.join(self.folder, "agents")
+
+        def works(command, **kwargs):
+            ran.append(command[1])
+            return mock.Mock(returncode=0)
+
+        alerts.login_item(True, ["/other/venv/bin/inkhop-notifications", "run"], "log", agents=agents, run=works,
+                          program=["/other/venv/bin/inkhop-notifications"])
+        ran.clear()
+        with self.assertRaisesRegex(alerts.LoginError, "--replace-login"):
+            alerts.login_item(True, ["/usr/bin/python3", "/mine/inkhop_alerts.py", "run"], "log",
+                              agents=agents, run=works, program=["/usr/bin/python3", "/mine/inkhop_alerts.py"])
+        with self.assertRaisesRegex(alerts.LoginError, "--replace-login"):
+            alerts.login_item(False, [], "log", agents=agents, run=works,
+                              program=["/usr/bin/python3", "/mine/inkhop_alerts.py"])
+        self.assertEqual(ran, [])
+        # With replace=True, takeover succeeds.
+        alerts.login_item(True, ["/usr/bin/python3", "/mine/inkhop_alerts.py", "run"], "log",
+                          agents=agents, run=works, replace=True,
+                          program=["/usr/bin/python3", "/mine/inkhop_alerts.py"])
+        self.assertEqual(ran, ["bootout", "bootstrap"])
+
+    def test_login_on_refuses_damaged_state(self):
+        os.makedirs(self.state)
+        with open(os.path.join(self.state, "state.json"), "wb") as handle:
+            handle.write(b"{broken")
+        err = io.StringIO()
+        args = alerts.parser().parse_args(["login", "on"])
+        with mock.patch.object(alerts, "DEFAULT_STATE", self.state), \
+                mock.patch.object(alerts, "login_item") as li, contextlib.redirect_stderr(err):
+            self.assertEqual(alerts.login(args, False), 1)
+        li.assert_not_called()
+        self.assertTrue(err.getvalue().strip())
 
     def test_a_foreign_login_file_is_left_alone(self):
         path = os.path.join(self.folder, inkhop_local.LABEL + ".plist")
@@ -1377,10 +1483,15 @@ class PackagingBuildAndFixes(Case):
     def test_package_metadata_and_installed_paths(self):
         with open(os.path.join(ADDON_DIR, "pyproject.toml"), encoding="utf-8") as handle:
             pyproject = handle.read()
+        self.assertIn('version = "3.1.0"', pyproject)
+        self.assertIn('license = "MIT"', pyproject)
         self.assertIn('inkhop-notifications = "inkhop_alerts:installed_main"', pyproject)
         self.assertIn('"share/inkhop-notifications" = ["cards.swift"]', pyproject)
         self.assertTrue(alerts.card_source(True).endswith(os.path.join("share", "inkhop-notifications", "cards.swift")))
         self.assertEqual(alerts.card_source(False), os.path.join(ADDON_DIR, "cards.swift"))
+        with open(os.path.join(ADDON_DIR, "cards.swift"), encoding="utf-8") as handle:
+            swift = handle.read()
+        self.assertIn("picture.animates = !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion", swift)
 
     def test_build_app_refuses_while_watcher_runs(self):
         handle = alerts.lock(self.state)
