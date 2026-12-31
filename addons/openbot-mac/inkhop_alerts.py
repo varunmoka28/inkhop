@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Inkhop OpenBot alerts for Mac: one call per new question, plus a quiet card until you have been there.
+"""Inkhop OpenBot alerts for Mac: one call per new question, plus quiet cards for open requests and results.
 
 Reads the local OpenBot database (read only) and, if you name one, a local open.json file. The database
 also records how far you have read: a result leaves once you have read it, and a question that you opened
-but did not answer stays under "Seen, still open".
+in OpenBot can appear under "Seen, still open". A successful card click clears only its notification revision.
 It opens no network connection of its own, and it never answers, approves or sends anything. Only a command that
 you name in settings.json can fetch a list for it. The optional Kokoro voice runs model files that you supply, on
 this Mac. The watcher itself uses only the standard library and runs on the Python that comes with the Mac
@@ -311,6 +311,7 @@ def redact_prompt(row):
                serverName="", folders=[], pinned=False, channelUnique=False, threadUnique=False, asker="")
     row.pop("body", None)
     row.pop("agentAsk", None)
+    row.pop("extraFacts", None)
 
 
 def _read_marks(db):
@@ -865,6 +866,9 @@ def _read_db(db, since, include_closed=False, history=None, now=None, colour="",
             channel["pair"] = channel["key"] + "|" + thread["key"]
             channel["closed_here"] = [r["key"] for r in (channel, thread) if r["closed"]]
             channel["legacy_origins"].extend(thread["legacy_origins"])
+            if channel.get("removed") and not channel["live"]:
+                # An internal projection can outlast the public channel card.
+                thread["live"] = False
             if not channel["live"] and thread["live"]:
                 channel["question"] = thread["question"]
             for field in ("live", "private", "closed", "requested", "removed", "unclear", "shadow", "unconfirmed",
@@ -882,6 +886,8 @@ def _read_db(db, since, include_closed=False, history=None, now=None, colour="",
             uncertain(record)
             record.setdefault("quarantine_keys", [])
         live = record["live"] or record.get("requested")
+        if record.get("removed") and not record["live"]:
+            live = False  # a stale activity alone cannot re-open a removed projection
         if record.get("unclear") or (record.get("removed") and not record["live"]):
             # A missing or retired projection is not a terminal event. Retain
             # confirmed work without quarantining a later valid replacement.
@@ -1051,6 +1057,12 @@ def _feed_visit(row, entry):
         row["agentAsk"] = {"channel": clean(entry.get("channelName")), "by": clean(entry.get("by")),
                            "yes": clean(line, LIST_LINE_CUT),
                            "cut": isinstance(line, str) and len(line) >= LIST_LINE_CUT}
+        # The card says every other term too, and all of a "Yes means" line that was cut above.
+        full = clean(line, FEED_MAX_BYTES)
+        extra = [term for term in _feed_terms(entry) if not term.startswith("Yes means: ")]
+        if len(full) > LIST_LINE_CUT:
+            extra.append("Full Yes means: " + full)
+        row["extraFacts"] = "\n".join(extra)
     return row
 
 
@@ -1373,7 +1385,7 @@ STATE_BYTES = 32 * 1024 * 1024
 STATE_SPARE = 1024 * 1024  # room that visit marks must leave free in the state
 VISIT_KEY_CHARS = 512
 TABLES = ("called", "dismissed", "imported", "pending", "attempting", "closed", "private", "outages",
-          "pairs", "quarantine", "feed_v1", "opened")
+          "pairs", "quarantine", "feed_v1", "opened", "consumed")
 
 
 class StateError(Exception):
@@ -1433,6 +1445,13 @@ def read_state(path):
             or saved.keys() - set(TABLES)):
         raise StateError("Unrecognized state.json. Keep it and check the installed version.")
     tables = {name: _state_table(name, saved.get(name, {})) for name in TABLES}
+    # Older watchers already accept namespaced receipts in opened. Keep click
+    # receipts separate in memory so they never imply arrival or manual dismissal.
+    for key in list(tables["opened"]):
+        if key.startswith(CLICK_PREFIX):
+            mark = key[len(CLICK_PREFIX):]
+            stamp = tables["opened"].pop(key)
+            tables["consumed"][mark] = max(tables["consumed"].get(mark, 0), stamp)
     endpoints = set()
     for pair in tables["pairs"]:
         if not re.fullmatch(r"native:[0-9a-f]{64}\|native:[0-9a-f]{64}", pair):
@@ -1447,14 +1466,62 @@ def identities(i):
     return (i["key"], *i.get("aliases", ()))
 
 
+# A cross or a visit belongs to the words that were on the card: it is kept as "key@revision". The key, which
+# says which question this is and whether it has rung, does not change with the words. A mark with no
+# revision comes from an older version. It goes to the words that are listed when it is first read here.
+REVISED = re.compile(r"(.*)@[0-9a-f]{16}", re.DOTALL)
+
+
+def shown_facts(row):
+    """The facts that the card of an agent question shows, or "". They are part of what the card says."""
+    if "agentAsk" in row and AGENT_QUESTION.fullmatch(row.get("question", "")):
+        return "\n".join(filter(None, (agent_facts(row["agentAsk"]), row.get("extraFacts"))))
+    return row.get("body", "") if not masked(row) else ""
+
+
+def mark_of(row, key=None):
+    """What a cross or a visit on this row's card is saved as. A completed card does not change: its key."""
+    key = key or row["key"]
+    if "summary" in row:
+        return key
+    facts = shown_facts(row)        # other cost or purpose under the same words is another card
+    return "%s@%s" % (key, digest(row["question"] + ("\n" + facts if facts else "")))
+
+
+def marks_of(row):
+    """Every mark that counts for the card as it reads now."""
+    keys = identities(row)
+    return keys if "summary" in row else (*keys, *(mark_of(row, key) for key in keys))
+
+
+def by_key(marks):
+    """The saved marks of each key, whatever the words were."""
+    found = {}
+    for mark in marks:
+        revised = REVISED.fullmatch(mark)
+        found.setdefault(revised.group(1) if revised else mark, []).append(mark)
+    return found
+
+
+def masked(row):
+    """Its words are withheld: that is not a changed question."""
+    return "summary" not in row and row["question"] == GENERIC_PROMPT
+
+
+def has_mark(row, table):
+    if any(mark in table for mark in marks_of(row)):
+        return True
+    return masked(row) and not by_key(table).keys().isdisjoint(identities(row))
+
+
 def is_dismissed(row, dismissed):
     # Only the current row supplies aliases. Historical pairs cannot hide a split request.
-    return any(key in dismissed for key in identities(row))
+    return has_mark(row, dismissed)
 
 
 def is_opened(row, opened):
     """The user has been where this row comes from. This is never an answer to a question."""
-    return bool(row.get("opened")) or any(key in opened for key in identities(row))
+    return bool(row.get("opened")) or has_mark(row, opened)
 
 
 def snapshot(source, now, tables, feed_report=None, feed_status=None):
@@ -1465,13 +1532,47 @@ def snapshot(source, now, tables, feed_report=None, feed_status=None):
     return source.read(now)
 
 
+CLICK_PREFIX = "notification-click:"
+
+
+def disk_tables(tables):
+    saved = {k: v for k, v in tables.items() if k != "consumed"}
+    if tables.get("consumed"):
+        saved["opened"] = dict(saved["opened"])
+        saved["opened"].update((CLICK_PREFIX + k, v) for k, v in tables["consumed"].items())
+    return saved
+
+
+def fits_visits(tables):
+    return (len(tables["opened"]) + len(tables.get("consumed", {})) <= MAX_MARKS
+            and len(json.dumps(disk_tables(tables))) <= STATE_BYTES - STATE_SPARE)
+
+
+def import_consumed(tables, file, now):
+    """Validate the complete receipt batch before replacing the trusted view."""
+    merged = tables["consumed"].copy()
+    for mark, stamp in read_times(file).items():
+        if len(mark) > VISIT_KEY_CHARS or not (mark.startswith("complete:") or REVISED.fullmatch(mark)):
+            raise StateError("Invalid click history. Preserve consumed.json for recovery.")
+        if mark.startswith("complete:") or now - stamp < KEEP:
+            merged[mark] = max(merged.get(mark, 0), stamp)
+    if merged != tables["consumed"]:
+        if not fits_visits(dict(tables, consumed=merged)):
+            raise StateError("Click history does not fit. Preserve consumed.json for recovery.")
+        tables["consumed"] = merged
+
+
+def suppressed(row, tables):
+    return is_dismissed(row, tables["dismissed"]) or has_mark(row, tables["consumed"])
+
+
 def restore_marks(tables, ui, now, visited=None):
     """False: the visits would not fit the saved state, so none of them was taken over."""
     for name, table in tables.items():
         if name == "feed_v1":
             continue  # publisher time and version are not expiring receipts
         for key, stamp in list(table.items()):
-            if name in ("dismissed", "opened") and key.startswith("complete:"):
+            if name in ("dismissed", "opened", "consumed") and key.startswith("complete:"):
                 continue
             if now - stamp >= KEEP:
                 del table[key]
@@ -1480,15 +1581,19 @@ def restore_marks(tables, ui, now, visited=None):
             continue
         if key.startswith("complete:") or now - at < KEEP:
             tables["dismissed"][key] = max(at, tables["dismissed"].get(key, 0))
-    visits = {key: at for key, at in (visited or {}).items() if key.startswith("complete:") or now - at < KEEP}
+    adopted = by_key(tables["opened"])
+    # A visit from an older version that already has its words is not given to later words too.
+    visits = {key: at for key, at in (visited or {}).items()
+              if (key.startswith("complete:") or now - at < KEEP)
+              and tables["opened"].get("old-visit:" + key) != at
+              and not any(mark != key for mark in adopted.get(key, ()))}
     merged = dict(tables["opened"])
     for key, at in visits.items():
         merged[key] = max(at, merged.get(key, 0))
     if merged == tables["opened"]:
         return True
     # Both limits of the state, checked before anything changes. A visit mark is never worth a stopped watcher.
-    if (any(len(key) > VISIT_KEY_CHARS for key in visits) or len(merged) > MAX_MARKS
-            or len(json.dumps(dict(tables, opened=merged))) > STATE_BYTES - STATE_SPARE):
+    if (any(len(key) > VISIT_KEY_CHARS for key in visits) or not fits_visits(dict(tables, opened=merged))):
         return False
     tables["opened"].update(merged)
     return True
@@ -1542,8 +1647,13 @@ def reconcile(source, now, tables, ui, log=None, *, feed_report=None, feed_statu
         if old in ui:
             tables["imported"][old] = ui[old]
 
+    saved = {name: by_key(tables[name]) for name in ("dismissed", "opened")}
+    consumed = by_key(tables["consumed"])
     for row in items:
         keys = identities(row)
+        for k in keys:
+            for mark in consumed.get(k, ()):
+                tables["consumed"][mark] = now
         if row.get("historical"):
             # Use the quiet startup baseline for this ID only. The final sound
             # check also reconciles a fresh snapshot before chime and speech.
@@ -1558,16 +1668,41 @@ def reconcile(source, now, tables, ui, log=None, *, feed_report=None, feed_statu
             if k in closed:
                 closed[k] = now
                 row["closed"] = True
-            # Refresh only the actual cross or visit, never a mark on its current partner.
-            for name in ("dismissed", "opened"):
-                if k in tables[name]:
-                    tables[name][k] = now
         for name in ("called", "pending", "attempting", "private"):
             table = tables[name]
             if any(k in table for k in keys) or (name == "private" and row.get(name)):
                 table.update(dict.fromkeys(keys, now))
         if row["key"] in tables["private"]:
             redact_prompt(row)
+        # Only now are the words final.
+        for k in keys:
+            for name in ("dismissed", "opened"):
+                table = tables[name]
+                marks = saved[name].get(k, [])
+                if k in table and shown_facts(row):
+                    # A bare cross or visit cannot identify the terms that were shown.
+                    stamp = table.pop(k)
+                    marks = saved[name][k] = [mark for mark in marks if mark != k]
+                    if name == "opened":
+                        # Keep the visit within its own size limit. A visit never cancels a call.
+                        table["old-visit:" + k] = stamp
+                        continue
+                    if k in ui:
+                        tables["imported"][k] = ui[k]
+                    for key in keys:
+                        tables["called"][key] = now
+                        tables["pending"].pop(key, None)
+                elif "summary" not in row and not masked(row) and k in table:   # saved by an older version
+                    revised = mark_of(row, k)
+                    table[revised] = table.pop(k)
+                    marks = [revised if mark == k else mark for mark in marks]
+                    saved[name][k] = marks
+                    if name == "dismissed" and k in ui:
+                        tables["imported"][k] = ui[k]
+                # Refresh only the actual cross or visit, never a mark on its current partner.
+                for mark in marks:
+                    if mark in table:
+                        table[mark] = now
     return [i for i in items if i.get("live", True) and not i.get("closed")]
 
 
@@ -1584,6 +1719,7 @@ def inspect_source(source, now, folder, *, feed_report=None, playback_private=No
         merge_private(tables["private"], playback_private)
         before = tables["private"].copy()
     restore_marks(tables, ui, now)
+    import_consumed(tables, os.path.join(folder, "consumed.json"), now)
     rows = reconcile(source, now, tables, ui, feed_report=feed_report)
     if playback_private is not None:
         # Include activity-only and shadow identifiers, even on cancellation.
@@ -1616,9 +1752,10 @@ class Watcher:
         self.state_file = os.path.join(state_dir, "state.json")
         self.dismissed_file = os.path.join(state_dir, "dismissed.json")
         self.opened_file = os.path.join(state_dir, "opened.json")
+        self.consumed_file = os.path.join(state_dir, "consumed.json")
         self.cards_file = os.path.join(state_dir, "cards.json")
-        self.skip_file = os.path.join(state_dir, "skip.request")
-        self.restore_file = os.path.join(state_dir, "restore.json")
+        self.restore_file = os.path.join(state_dir, "restore.json")            # written by the card window
+        self.pending_file = os.path.join(state_dir, "restore.pending.json")    # taken over, not yet done
         self.saved = os.stat(self.state_file) if os.path.lexists(self.state_file) else None
         self.tables = read_state(self.state_file)
         self.called, self.dismissed = self.tables["called"], self.tables["dismissed"]
@@ -1655,7 +1792,9 @@ class Watcher:
                 source.merge_order(self.tables["feed_v1"])
         for name, table in self.tables.items():
             _state_table(name, table)
-        if len(json.dumps(self.tables)) > STATE_BYTES:
+        saved = disk_tables(self.tables)
+        _marks(saved["opened"])
+        if len(json.dumps(saved)) > STATE_BYTES:
             raise StateError("Reminder storage is full. Preserve the files before recovery.")
         if self.saved is None:
             if os.path.lexists(self.state_file):
@@ -1666,7 +1805,7 @@ class Watcher:
                     or current.st_size != self.saved.st_size):
                 raise StateError("state.json changed outside the watcher. Stopping without replacing it.")
         # Do not change the on-disk schema before these tables are needed.
-        saved = {k: v for k, v in self.tables.items() if k not in ("feed_v1", "opened") or v}
+        saved = {k: v for k, v in saved.items() if k not in ("feed_v1", "opened") or v}
         write_private(self.state_file, saved)
         self.saved = os.stat(self.state_file)
         self._late_private.clear()
@@ -1676,6 +1815,7 @@ class Watcher:
         status = dict(feedPartial=False, feedUnavailable=False, databaseUnavailable=False,
                       hiddenCount=0, reviewCount=0, localHiddenCount=0)
         outages = self.tables["outages"]
+        self.all_read = True
         for source in self.sources:
             name = source.name
             reports, counts = [], {}
@@ -1683,6 +1823,7 @@ class Watcher:
                 items = reconcile(source, now, self.tables, ui, self.log,
                                   feed_report=reports.append, feed_status=counts)
             except SourceError as error:
+                self.all_read = False
                 add_counts(status, counts)
                 if name == "database":
                     status["databaseUnavailable"] = True
@@ -1694,7 +1835,7 @@ class Watcher:
                 self.previous.pop(name, None)
                 outages.setdefault(name, now)
                 for i in self.good.get(name, []):
-                    if is_dismissed(i, self.dismissed):
+                    if suppressed(i, self.tables):
                         continue
                     if "privacy_probes" in i:
                         probes = (*identities(i), *i["privacy_probes"])
@@ -1713,6 +1854,7 @@ class Watcher:
                 self.feed_warning[name] = warning
             outage = outages.pop(name, None)
 
+            crossed = by_key(self.dismissed).keys() | by_key(self.tables["consumed"]).keys()
             previous = self.previous.get(name, set())
             seen = set()
             for i in items:
@@ -1721,7 +1863,9 @@ class Watcher:
                     continue
                 keys = identities(i)
                 seen.update(keys)
-                if i.get("ambiguous") or is_dismissed(i, self.dismissed) or key in self.called:
+                if not suppressed(i, self.tables) and any(k in crossed for k in keys):
+                    self.called.update(dict.fromkeys(keys, now))    # crossed with other words: shows, silently
+                if i.get("ambiguous") or suppressed(i, self.tables) or key in self.called:
                     for k in keys:
                         self.pending.pop(k, None)
                     continue
@@ -1742,19 +1886,18 @@ class Watcher:
             self.previous[name] = seen
             fresh[name] = items
             shown.extend(items)
-        if self._skipped():
-            for i in shown:                # as if each card had been closed with its cross
-                self.dismissed[i["key"]] = now
-                for key in identities(i):
-                    self.pending.pop(key, None)
-            ready = []
         self._restore(now, shown, ui)
+        if status["feedPartial"]:
+            self.all_read = False
         for name, items in fresh.items():      # what a failed read may still show later
-            self.good[name] = [i for i in items if not is_dismissed(i, self.dismissed)]
+            self.good[name] = [i for i in items if not suppressed(i, self.tables)]
         # Count only confirmed open questions in this read. No historical
         # receipts, aliases, stale cards or silent jobs contribute a second count.
         status["localHiddenCount"] = len({i["key"] for i in shown if "needs" in i
-                                          and not i.get("stale") and is_dismissed(i, self.dismissed)})
+                                          and not i.get("stale") and is_dismissed(i, self.dismissed)
+                                          and not has_mark(i, self.tables["consumed"])})
+        if not self.all_read and any(not k.startswith("complete:") for k in self.dismissed):
+            status["manualRecoveryPending"] = True
         return shown, ready, current, status
 
     def _defer(self, keys, now, delay):
@@ -1779,39 +1922,49 @@ class Watcher:
         self.attempting.clear()
         self._save()  # a failed next read must not undo a confirmed cancellation
 
-    def _skipped(self):
-        """True once after `skip` was typed."""
+    def _claim_restore(self):
+        """Take over a click on "Show hidden questions". This comes before dismissed.json is read, so every cross
+        that was made before the click is in that read. A click made later waits in restore.json for the next poll."""
         try:
-            os.unlink(self.skip_file)
-        except OSError:
-            return False
-        return True
+            os.replace(self.restore_file, self.pending_file)
+        except FileNotFoundError:
+            pass
+
+    def _drop_restore(self):
+        try:
+            os.unlink(self.pending_file)
+        except FileNotFoundError:
+            pass
 
     def _restore(self, now, shown, ui):
-        """One click on "Show hidden questions": crosses made before it no longer hide an open question.
-        Nothing rings for it again, and nothing is answered. A completed card stays closed."""
+        """Crosses made before the click no longer hide an open question. Nothing rings for it again, and nothing
+        is answered. A completed card stays closed. The request is kept until _refresh has saved the result of a
+        read in which every list was fresh, or until it is seven days old."""
         try:
-            at = read_times(self.restore_file).get("all")
+            at = read_times(self.pending_file).get("all")
         except StateError as error:
             self.log(str(error))
             at = None
-        try:
-            os.unlink(self.restore_file)
-        except OSError:
+        if at is None or now - at >= KEEP:
+            self._drop_restore()
             return
-        if at is None:
-            return
+        kept, written = by_key(self.dismissed), by_key(ui)
         for i in shown:
-            keys = identities(i)
-            if ("needs" not in i or i.get("stale") or i["key"].startswith("complete:")
-                    or not is_dismissed(i, self.dismissed) or any(ui.get(k, 0) > at for k in keys)):
+            if "needs" not in i or i.get("stale") or i["key"].startswith("complete:"):
                 continue
-            for key in keys:
-                self.dismissed.pop(key, None)
-                if key in ui:
-                    self.tables["imported"][key] = ui[key]    # this cross is used up
-                self.pending.pop(key, None)
-                self.called[key] = now
+            keys = identities(i)
+            crosses = [mark for k in keys for mark in written.get(k, ())]
+            if any(ui[mark] > at for mark in crosses):
+                continue
+            hidden = is_dismissed(i, self.dismissed)
+            for mark in [mark for k in keys for mark in kept.get(k, ())]:    # of earlier words too
+                self.dismissed.pop(mark, None)
+            for mark in crosses:
+                self.tables["imported"][mark] = ui[mark]     # this cross is used up
+            if hidden:
+                for key in keys:
+                    self.pending.pop(key, None)
+                    self.called[key] = now
 
     def _visited(self):
         """The cards that were opened with a click. A damaged file costs only these marks, never a call."""
@@ -1825,9 +1978,21 @@ class Watcher:
         self.errors.pop("opened", None)
         return marks
 
+    def _read_clicks(self, now):
+        try:
+            import_consumed(self.tables, self.consumed_file, now)
+        except StateError:
+            if "clicks" not in self.errors:
+                self.errors["clicks"] = "Cannot trust consumed.json. Calls paused; cards continue. Preserve the file."
+                self.log(self.errors["clicks"])
+            return False
+        self.errors.pop("clicks", None)
+        return True
+
     def _refresh(self, now):
         if self.audio and self.audio.playing and self.audio.future.done():
             self._settle_playback(self.audio.finish(), now)
+        self._claim_restore()       # before the crosses are read
         ui = read_times(self.dismissed_file)
         merge_private(self.tables["private"], self._late_private)
         # A long pause cannot settle a still-running attempt. Only its
@@ -1840,6 +2005,7 @@ class Watcher:
         elif "visits" not in self.errors:
             self.errors["visits"] = "Visit history does not fit the saved state. It is ignored and kept as it is."
             self.log(self.errors["visits"])
+        clicks_ok = self._read_clicks(now)
         # Forget expired retry history before a fresh row can reuse the ID.
         for key in self.retry_after.keys() - self.pending.keys():
             del self.retry_after[key]
@@ -1847,13 +2013,15 @@ class Watcher:
                 seen.discard(key)
         shown, ready, current, status = self._read(now, ui)
         self._save()  # even if card presentation fails or the process stops between reads
+        if self.all_read and not any(i.get("stale") for i in shown):
+            self._drop_restore()      # done and saved; until then every poll applies it again
         try:
-            self._write_cards([i for i in shown if not is_dismissed(i, self.dismissed)
+            self._write_cards([i for i in shown if not suppressed(i, self.tables)
                                and not ("summary" in i and is_opened(i, self.opened))], status, now)
         except OSError as error:
             self.log("Could not update cards (%s). Retrying on the next poll." % type(error).__name__)
             self.cards = None
-        return ready, current
+        return ready if clicks_ok else [], current
 
     def poll(self, now):
         with self._privacy_lock:
@@ -1884,7 +2052,10 @@ class Watcher:
         keys = [key for row in (candidate, *candidate.get("more", ())) for key in identities(row)]
         # The UI can dismiss a card during a slow database read.
         recent = read_times(self.dismissed_file)
-        if any(k in recent and now - recent[k] < KEEP for k in keys):
+        group = (candidate, *candidate.get("more", ()))
+        if any(mark in recent and now - recent[mark] < KEEP for row in group for mark in marks_of(row)):
+            return None
+        if not self._read_clicks(now) or any(has_mark(row, self.tables["consumed"]) for row in group):
             return None
         self.attempting.update(dict.fromkeys(keys, now))
         self._save()  # the only transition to attempted, before any audible output
@@ -1922,10 +2093,10 @@ class Watcher:
                 self._save()
 
     def _write_cards(self, visible, status, now):
-        cards = [{"key": i["key"], "title": ("(not refreshed) " if i.get("stale") else "") + title(i),
+        cards = [{"key": i["key"], "mark": mark_of(i), "title": ("(not refreshed) " if i.get("stale") else "") + title(i),
                   "completion": "summary" in i,
                   "recovery": i.get("recovery") or i["caller"],
-                  "question": i.get("summary") or i.get("body") or i["question"],
+                  "question": i.get("summary") or (i.get("body") if not masked(i) and "agentAsk" not in i else "") or i["question"],
                   "opened": is_opened(i, self.opened),
                   "stale": bool(i.get("stale")), "link": i["link"], "channel": i["channel"], "thread": i["thread"],
                   "serverName": i.get("serverName", ""), "own": bool(i.get("own")),
@@ -1939,7 +2110,7 @@ class Watcher:
             # Asked of the question as it is now: a question that was made private has other words, and no facts.
             asked = AGENT_QUESTION.fullmatch(i["question"]) if "agentAsk" in i else None
             if asked:
-                card.update(agentName=asked.group(1), agentFacts=agent_facts(i["agentAsk"]))
+                card.update(agentName=asked.group(1), agentFacts=shown_facts(i))
         faces = None
         for card, i in zip(cards, visible):             # no drawing of your own: one is made for this card
             if not card["art"]:
@@ -2250,16 +2421,17 @@ class AudioSlot:
             for row in rows:
                 if row["key"] != key or row.get("ambiguous"):
                     continue
-                if is_dismissed(row, state["dismissed"]) or key in state["called"]:
+                if suppressed(row, state) or key in state["called"]:
                     return False
                 # The UI may have written either projection's receipt during
                 # the source read. Check again immediately before each sound.
                 try:
-                    recent = read_times(watcher.dismissed_file)
+                    for file in (watcher.dismissed_file, watcher.consumed_file):
+                        recent = read_times(file)
+                        if any(k in recent and now - recent[k] < KEEP
+                               for k in (*marks_of(candidate), *marks_of(row))):
+                            return False
                 except StateError:
-                    return False
-                if any(k in recent and now - recent[k] < KEEP
-                       for k in (*identities(candidate), *identities(row))):
                     return False
                 same = presentation(dict(row, more=candidate.get("more", ()))) == self.prepared
                 return same and not self.stopped and not self.stopping()
@@ -2723,7 +2895,6 @@ def run(args, *, installed=False, settings=Settings()):
             audio = AudioSlot(caller, stop_requested)
         watcher = Watcher(sources(args, settings), DEFAULT_STATE, caller, audio=audio, settings=settings,
                           waits=None if args.silent else lambda now: calls_wait(settings, control_file, now))
-        watcher._skipped()                 # a skip that was typed for an earlier run
         cards = None if args.no_cards else CardApp.for_watcher(watcher, installed)
         print("Alerts are on%s. Press Ctrl+C to stop." % (" (silent)" if args.silent else ""))
         if fetcher:
@@ -2804,18 +2975,25 @@ def control(command, value, state_dir):
 
 
 def skip(state_dir):
-    """The cards that are on the screen now leave, as if you had closed each one."""
+    """The finished-job cards leave, as if you had closed each one. A question card never leaves here: the list
+    also holds cards that were not seen (folded, or not drawn yet), so only its own cross or a click closes it."""
     handle = lock(state_dir)
     if handle:
         handle.close()
         print("Alerts are not running.", file=sys.stderr)
         return 1
     try:
-        write_private(os.path.join(state_dir, "skip.request"), {})
-    except OSError as error:
+        now = time.time()
+        shown = _load(os.path.join(state_dir, "cards.json"), {"cards": []})["cards"]
+        path = os.path.join(state_dir, "dismissed.json")
+        crosses = {mark: at for mark, at in read_times(path).items() if mark.startswith("complete:") or now - at < KEEP}
+        crosses.update({card["mark"]: now for card in shown if card["completion"]})
+        write_private(path, _marks(crosses))
+    except (OSError, StateError, KeyError, TypeError) as error:
         print("Nothing was changed (%s)." % type(error).__name__, file=sys.stderr)
         return 1
-    print("The cards that are there now leave in a few seconds. Nothing is answered.")
+    print("Finished-job cards leave in a few seconds. Question cards stay until you close each with its cross. "
+          "Nothing is answered.")
     return 0
 
 

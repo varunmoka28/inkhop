@@ -33,6 +33,16 @@
   to local drawings/pictures or the five moving icons. Mascot and sample GIFs pause when macOS Reduce Motion is on. Not tried on a Mac.
 
 ### Fixed
+- Card clicks on the Mac. Not compiled or tried on a Mac in this version:
+  - A chat card moves to the menu bar's ↗ list once OpenBot has taken the link. A channel card leaves only when the
+    channel is seen to be open. An exact, unique thread that is already selected counts as open.
+  - ↶ brings hidden questions back without a sound.
+  - Click receipts are kept in `consumed.json`, so an old click cannot hide a newer question.
+  - A cross belongs to the words on the card. A question whose words or terms change shows a fresh card. A question
+    with terms that was closed in an older version may show once more.
+  - `skip` closes finished-job cards only. Question cards stay until you close or open each one.
+  - A question that OpenBot removed no longer comes back as a card from an old activity line.
+  - A new-agent card shows every term, and all of a long "Yes means" line.
 - Removed unused helper functions, duplicate definition and unused imports, and fixed a Python 3.10 f-string quote reuse in `market/build.py`.
 - Stopping a manual `check` or closing the terminal during `run` (`SIGHUP`) now closes the fetch command's whole
   process group in a `finally` block.

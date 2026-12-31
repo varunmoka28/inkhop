@@ -2,9 +2,8 @@
 // macOS starts it for inkhop_alerts.py, and it leaves when that watcher stops showing a sign of life.
 // Arguments: cards.json dismissed.json samples-folder alive.json opened.json
 //
-// A click takes you to the chat, channel or thread that the card comes from. Then the card leaves.
-// OpenBot has no link to a channel. If you allow it, the card presses that channel and thread in OpenBot,
-// found by name. If not, the card says where to go. The cross hides a card without going there.
+// A click takes you to the chat, channel or thread that the card comes from. A confirmed arrival clears that revision. A handed-off chat remains available from the menu bar.
+// OpenBot has no link to a channel. If you allow it, the card selects the channel by name and checks its selected thread. If not, the card says where to go. The cross hides a card without going there.
 // A card counts as opened only with proof of arrival. A card that changed or stopped updating presses nothing.
 // Nothing here types, answers or approves anything in OpenBot.
 //
@@ -17,6 +16,7 @@ import WebKit
 
 struct Card: Codable, Equatable {
     let key, title, question, link, channel, thread, recovery, icon, serverName: String
+    let mark: String          // what a cross or a visit is saved as: the key and these words
     let stale, completion, opened: Bool
     let own: Bool             // from this Mac's own OpenBot database
     let threadUnique: Bool    // one thread of the channel has this title, open, closed and archived ones counted
@@ -31,6 +31,7 @@ let missingCards = "Some cards may be missing. Check OpenBot."
 struct PanelStatus: Decodable {
     let feedPartial, feedUnavailable, databaseUnavailable: Bool
     let hiddenCount, reviewCount, localHiddenCount: Int
+    let manualRecoveryPending: Bool?
 
     func lines() -> [String] {
         var result = [String]()
@@ -150,15 +151,37 @@ struct Note: Equatable {
     var more = ""         // the long form of that line: shown on hover and read out
     var asks = false      // that line asks macOS for the permission
     var about: Card?      // the note goes when the card no longer says this
+    var click = 0         // tells the note of one click from the same words of a later one
 }
+var clicks = 0
 var notes = [String: Note]()
 var hidden = Set<String>()     // closed with the cross, until the watcher has taken them off the list
+let consumedFile = dismissedFile.deletingLastPathComponent().appendingPathComponent("consumed.json")
+var consumed = Set<String>()   // successful clicks awaiting a watcher refresh
 var visited = Set<String>()    // opened with a click, until the watcher knows it
 var unsaved = [String: [String: Double]]()     // marks not stored yet, by file: they hold only while this program runs
 
+// JSONDecoder can coalesce duplicate keys. Count the fields in this flat
+// receipt object before allowing a read-modify-write of the original file.
+func clickFieldCount(_ data: Data) -> Int {
+    var quoted = false, escaped = false, count = 0
+    for byte in data {
+        if escaped { escaped = false }
+        else if quoted && byte == 92 { escaped = true }
+        else if byte == 34 { quoted.toggle() }
+        else if !quoted && byte == 58 { count += 1 }
+    }
+    return count
+}
+
+func validClickMark(_ key: String) -> Bool {
+    return key.unicodeScalars.count <= 512 && (key.hasPrefix("complete:") ||
+        key.range(of: #"@[0-9a-f]{16}\z"#, options: .regularExpression) != nil)
+}
+
 @discardableResult func save(_ key: String, in file: URL) -> Bool {
     let now = Date().timeIntervalSince1970
-    guard !key.isEmpty else { return false }
+    guard !key.isEmpty, file != consumedFile || validClickMark(key) else { return false }
     unsaved[file.path, default: [:]][key] = now      // waits here until a write to this file succeeds
     do {
         var all = [String: Double]()
@@ -166,6 +189,10 @@ var unsaved = [String: [String: Double]]()     // marks not stored yet, by file:
             let data = try Data(contentsOf: file, options: .mappedIfSafe)
             guard data.count <= 32 * 1024 * 1024 else { return false }
             all = try JSONDecoder().decode([String: Double].self, from: data)
+            if file == consumedFile {
+                guard all.count <= 50000, clickFieldCount(data) == all.count,
+                      all.keys.allSatisfy(validClickMark) else { return false }
+            }
         } catch let error as CocoaError where error.code == .fileReadNoSuchFile {
             all = [:]
         }
@@ -192,7 +219,8 @@ func sameRoute(_ one: Card, _ other: Card) -> Bool {
     return one.link == other.link && one.channel == other.channel && one.thread == other.thread
         && one.serverName == other.serverName && one.own == other.own && one.threadUnique == other.threadUnique
         && one.channelUnique == other.channelUnique && one.recovery == other.recovery && one.question == other.question
-        && bare(one.title) == bare(other.title) && one.completion == other.completion
+        && bare(one.title) == bare(other.title) && one.completion == other.completion && one.mark == other.mark
+        && one.agentName == other.agentName && one.agentFacts == other.agentFacts    // changed terms: another card
 }
 
 // The card as the watcher lists it now. nil: not listed once, not up to date, or it says something else.
@@ -332,7 +360,10 @@ func sidebar(_ window: AXUIElement, _ stop: () -> Bool) -> AXUIElement? {
 // is visited here, so no message is read.
 struct Places {
     var menus = [String]()            // labels of server menu buttons
+    var drawnNames = [String]()       // the server name that each of them draws, "" when it shows none
     var rail = [String]()             // labels of the pressed buttons of a server rail
+    var servers = [String]()          // labels of all server buttons of that rail, pressed or not
+    var folded = false                // the rail keeps some servers in a folder, out of view
     var panels = [AXUIElement]()      // main conversation areas
     var whole = false
 }
@@ -344,14 +375,22 @@ func survey(_ window: AXUIElement, _ stop: () -> Bool) -> Places {
         for (element, pages, rail) in level where left > 0 {
             if stop() { break }
             left -= 1
-            let style = styles(element)
+            // Classes that could not be read may be those of a server button: the survey is then not complete.
+            let style = answer(element, "AXDOMClassList", &unread) as? [String] ?? []
             if style.contains("conversation-panel") {
                 found.panels.append(element)
                 continue
             }
             if text(element, "AXSubrole") == "AXLandmarkMain" { continue }
             if rail && style.contains("server-rail-button") {
-                if isOn(element) { found.rail.append(label(element, &unread)) }
+                if style.contains("server-rail-folder") {
+                    found.folded = true
+                } else if !style.contains("server-rail-action") {
+                    let name = label(element, &unread)
+                    if name.isEmpty { unread = true }      // a server without a name could be any server
+                    found.servers.append(name)
+                    if isOn(element) { found.rail.append(name) }
+                }
                 continue
             }
             guard let part = roleAndChildren(element) else {
@@ -359,12 +398,22 @@ func survey(_ window: AXUIElement, _ stop: () -> Bool) -> Places {
                 continue
             }
             let role = part.role
+            // Every button of a server rail is marked as one. One that is not could be a server too.
+            if rail && ["AXButton", "AXPopUpButton", "AXMenuButton", "AXCheckBox", "AXRadioButton", "AXLink"]
+                .contains(role) {
+                unread = true
+                continue
+            }
             if role == "AXButton" || role == "AXPopUpButton" || role == "AXMenuButton" {
                 // A thread in the sidebar may carry any title, so the words alone make no server button.
                 let name = label(element, &unread)
                 if name.hasPrefix("Open server menu for ")
                     && (pages || style.contains("sidebar-server-name") || style.contains("window-rail-server")) {
+                    let inner = find(element, stop, { styles($0).contains("sidebar-server-name-label") })
+                    let shown = pieces(inner ?? element)
+                    if shown == nil { unread = true }
                     found.menus.append(name)
+                    found.drawnNames.append(drawn((shown ?? []).joined(separator: " ")))
                 }
                 continue
             }
@@ -380,16 +429,40 @@ func survey(_ window: AXUIElement, _ stop: () -> Bool) -> Places {
 }
 
 // Does this window show the server of the card? Only one server button proves it: the server menu button, or the
-// pressed button of the server rail. No name, no button, two buttons or other words prove nothing.
+// pressed button of the server rail. No name, no button, two buttons or other words prove nothing. The words must
+// also fit one server only: "Open server menu for Work, West" is not proof of "Work".
 func showsServer(_ card: Card, _ places: Places) -> Bool {
     let name = plain(card.serverName)
     // Every computer calls its own server "Local", so a list from elsewhere cannot mean this Mac's by that name.
     guard places.whole, !name.isEmpty, card.own || name != "Local",
           places.menus.count + places.rail.count == 1 else { return false }
-    func says(_ label: String, _ start: String) -> Bool { label == start || label.hasPrefix(start + ", ") }
-    if let menu = places.menus.first { return says(menu, "Open server menu for " + name) }
-    let pressed = places.rail[0]
-    return says(pressed, name + " server") || (card.own && pressed.contains(" server, on this computer"))
+    if let label = places.menus.first, let drawnName = places.drawnNames.first {
+        let start = "Open server menu for " + name
+        // A drawn name decides. Without one, only the whole label counts, and no name that holds a comma.
+        if drawnName.isEmpty { return label == start && !name.contains(",") }
+        return drawnName == name && (label == start || label.hasPrefix(start + ", "))
+    }
+    // A rail button reads "<name> server", then OpenBot's own notes. Only those notes are taken off its end.
+    let notes = ["on this computer", "notifications muted", "asleep", "waking",
+                 "connecting", "offline", "error", "incompatible"]
+    var rest = places.rail[0], taken = [String]()
+    while let note = notes.first(where: { rest.hasSuffix(", " + $0) }) {
+        rest = String(rest.dropLast(note.count + 2))
+        taken.append(note)
+    }
+    return rest == name + " server" || (card.own && taken.contains("on this computer") && rest.hasSuffix(" server"))
+}
+
+// Can the shown server be told apart from every other one? Names may repeat: a server calls itself what it likes,
+// and many keep "OpenBot". The server menu button names only the open server, so it never proves this. A server
+// rail does: this Mac's button says "on this computer", and another server's name must be on one button only,
+// with none folded away.
+func toldApart(_ card: Card, _ places: Places) -> Bool {
+    guard showsServer(card, places), let pressed = places.rail.first else { return false }
+    let here = ", on this computer"
+    if card.own { return pressed.contains(here) && places.servers.filter { $0.contains(here) }.count == 1 }
+    let start = plain(card.serverName) + " server"
+    return !places.folded && places.servers.filter { $0 == start || $0.hasPrefix(start + ", ") }.count == 1
 }
 
 // The text pieces of an element, in reading order, as OpenBot draws them. nil: one of them could not be read.
@@ -420,17 +493,48 @@ struct Control {
     let chosen: Bool         // the row, thread or tab that OpenBot shows now
     let folder: Bool         // the head of a folder
     var list = ""            // the thread list around it, by its label
+    var threadName: String? = nil
+    var leaf = false
     var unread = false       // a row whose choice could not be read: not the same as not chosen
 }
 
-func isCurrent(_ element: AXUIElement) -> Bool {
-    let current = text(element, "AXARIACurrent")
-    return (!current.isEmpty && current != "false") || isOn(element)
+// Read only the title subtree. Status, unread counts and timestamps are siblings.
+func threadTitle(_ control: AXUIElement, _ titleClass: String, _ stop: () -> Bool, _ failed: inout Bool) -> String? {
+    var titles = [String](), budget = 100
+    func visit(_ node: AXUIElement, inside: Bool, parts: inout [String]) -> Bool {
+        guard budget > 0, !stop(), let part = roleAndChildren(node) else { return false }
+        budget -= 1
+        var failed = false
+        let classes = answer(node, "AXDOMClassList", &failed) as? [String] ?? []
+        guard !failed else { return false }
+        let starts = classes.contains(titleClass)
+        var words = [String]()
+        if (inside || starts) && part.role == "AXStaticText" {
+            let word = label(node, &failed)
+            guard !failed, !word.isEmpty else { return false }
+            words.append(word)
+        } else {
+            for child in part.children {
+                guard visit(child, inside: inside || starts, parts: &words) else { return false }
+            }
+        }
+        if starts {
+            guard !inside, !words.isEmpty else { return false }
+            guard let title = exactTitle(words, numbered: classes.contains("agent-threads-title-numbered")) else {
+                return false
+            }
+            titles.append(title)
+        } else if inside { parts += words }
+        return true
+    }
+    var unused = [String]()
+    guard visit(control, inside: false, parts: &unused), titles.count <= 1 else { failed = true; return nil }
+    return titles.first
 }
 
 // Everything in the sidebar that can be pressed, in reading order. Not whole: cut short, filtered by a search, or
 // a part of it could not be read.
-func controls(_ bar: AXUIElement, _ stop: () -> Bool) -> (list: [Control], whole: Bool) {
+func controls(_ bar: AXUIElement, _ stop: () -> Bool, threadList: String? = nil) -> (list: [Control], whole: Bool) {
     var found = [Control](), left = 6000, head = false, whole = true
     func visit(_ element: AXUIElement, _ threads: String) {
         guard left > 0, !stop() else { whole = false; return }
@@ -448,8 +552,13 @@ func controls(_ bar: AXUIElement, _ stop: () -> Bool) -> (list: [Control], whole
             let expanded = answer(element, "AXExpanded", &failed) as? Bool
             let folder = head && expanded != nil      // the first control of a section folds it
             if folder { head = false }
+            let current = answer(element, "AXARIACurrent", &failed) as? String ?? ""
+            let state = answer(element, "AXValue", &failed) as? NSNumber
+            let chosen = (!current.isEmpty && current != "false") || state?.boolValue == true
             found.append(Control(element: element, kind: .button, label: label(element, &failed), expanded: expanded,
-                                 chosen: isCurrent(element), folder: folder, list: threads))
+                                 chosen: chosen, folder: folder, list: threads,
+                                 threadName: threads == threadList ? threadTitle(element, "sidebar-thread-title", stop, &failed) : nil,
+                                 leaf: part.children.isEmpty))
         case "AXRadioButton":
             found.append(Control(element: element, kind: .tab, label: label(element, &failed), expanded: nil,
                                  chosen: isOn(element), folder: false))
@@ -485,26 +594,109 @@ struct Heading {
 func openHeading(_ window: AXUIElement, _ stop: () -> Bool) -> Heading? {
     let places = survey(window, stop)
     guard places.whole, places.panels.count == 1 else { return nil }
-    let headers = children(places.panels[0]).filter { styles($0).contains("conversation-header") }
-    guard headers.count == 1 else { return nil }
+    guard let panel = roleAndChildren(places.panels[0]) else { return nil }
     var found = Heading(), left = 1500, unread = false
+    let headers = panel.children.filter {
+        (answer($0, "AXDOMClassList", &unread) as? [String])?.contains("conversation-header") == true
+    }
+    guard !unread, headers.count == 1 else { return nil }
     func visit(_ element: AXUIElement) {
         guard left > 0, !stop() else { return }
         left -= 1
-        let style = styles(element), tab = style.contains("agent-threads-tab")
+        guard let part = roleAndChildren(element) else { unread = true; return }
+        let style = answer(element, "AXDOMClassList", &unread) as? [String] ?? []
+        let tab = style.contains("agent-threads-tab")
         if tab || style.contains("agent-threads-switcher") {
             let name = label(element, &unread)
+            let selected: Bool
+            let title: String?
+            if tab {
+                let marked = answer(element, "AXSelected", &unread) as? NSNumber
+                let state = answer(element, "AXValue", &unread) as? NSNumber
+                if marked == nil && state == nil { unread = true }
+                if let marked = marked, let state = state, marked.boolValue != state.boolValue { unread = true }
+                selected = (marked ?? state)?.boolValue == true
+                let child = threadTitle(element, "agent-threads-tab-title", stop, &unread)
+                let help = answer(element, "AXHelp", &unread) as? String ?? ""
+                title = tabTitle(child, help: help, label: name, leaf: part.children.isEmpty)
+            } else {
+                selected = name.hasPrefix("Thread: ")
+                let compact = compactTitle(name)
+                let child = threadTitle(element, "agent-threads-tab-title", stop, &unread)
+                title = child == nil || child == compact ? compact : nil
+            }
             found.threads.append(Control(element: element, kind: tab ? .tab : .button, label: name, expanded: nil,
-                                         chosen: tab ? isOn(element) : name.hasPrefix("Thread: "), folder: false))
+                                         chosen: selected, folder: false, threadName: title))
         } else if style.contains("conversation-title") && style.contains("channel-title") {
             found.titles.append(Control(element: element, kind: .button, label: label(element, &unread), expanded: nil,
                                         chosen: false, folder: false))
         } else {
-            for child in children(element) { visit(child) }
+            for child in part.children { visit(child) }
         }
     }
     visit(headers[0])
     return left > 0 && !stop() && !unread ? found : nil
+}
+
+// Pure selection rule shared with the offline fixture.
+func exactTitle(_ words: [String], numbered: Bool) -> String? {
+    guard !words.isEmpty, !words[0].isEmpty else { return nil }
+    if !numbered { return words.count == 1 ? words[0] : nil }
+    if words.count == 1 { return words[0].range(of: #"\S #[0-9]+$"#, options: .regularExpression) == nil ? nil : words[0] }
+    guard words.count == 2, words[1].range(of: #"^ ?#[0-9]+$"#, options: .regularExpression) != nil else { return nil }
+    return words[0] + " " + words[1].trimmingCharacters(in: .whitespaces)
+}
+func compactTitle(_ label: String) -> String? {
+    guard label.hasPrefix("Thread: "), label.count > "Thread: ".count else { return nil }
+    return String(label.dropFirst("Thread: ".count))
+}
+
+func tabTitle(_ child: String?, help: String, label: String, leaf: Bool) -> String? {
+    if let child = child { return help.isEmpty || help == child ? child : nil }
+    guard leaf, !label.isEmpty else { return nil }
+    if !help.isEmpty { return threadLabel(label, corroborates: help, sidebar: false) ? help : nil }
+    // A no-help leaf can identify an idle tab. A possible status suffix is ambiguous.
+    let decoration = #" (Thinking|Working|Waiting( for .+)?|Failed|[0-9]+ (new repl(y|ies)|unread.*))$"#
+    return label.range(of: decoration, options: .regularExpression) == nil ? label : nil
+}
+
+func sidebarLabel(_ label: String, corroborates title: String) -> Bool {
+    return threadLabel(label, corroborates: title, sidebar: true)
+}
+
+func threadLabel(_ label: String, corroborates title: String, sidebar: Bool) -> Bool {
+    // A time belongs only to a sidebar row corroborating a separately named tab.
+    let status = #"(?: (?:Thinking|Working|Waiting(?: for (?:your answer|your approval|you in the browser|replies))?|Failed))?"#
+    let replies = #"(?: (?:1 new reply|[0-9]+ new replies))?"#
+    let month = #"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)"#
+    let day = #"(?:[1-9]|[12][0-9]|3[01])"#
+    let clock = #"(?:(?:0?[1-9]|1[0-2]):[0-5][0-9][ \u00A0\u202F][AP]M|(?:[01]?[0-9]|2[0-3]):[0-5][0-9])"#
+    let time = sidebar ? "(?: (?:" + clock + "|" + month + " " + day + "|" + day + " " + month + "))?" : ""
+    let pattern = #"\A"# + NSRegularExpression.escapedPattern(for: title) + status + replies + time + #"\z"#
+    return !title.isEmpty && label.range(of: pattern, options: .regularExpression) != nil
+}
+
+typealias ThreadChoice = (title: String?, chosen: Bool)
+func selectedThread(_ wanted: String, _ header: [ThreadChoice], _ sidebar: [ThreadChoice]) -> Bool {
+    guard !wanted.isEmpty, header.allSatisfy({ $0.title?.isEmpty == false }),
+          header.filter({ $0.title == wanted }).count == 1,
+          sidebar.filter({ $0.title == wanted }).count <= 1 else { return false }
+    let active = header.filter { $0.chosen }, marked = sidebar.filter { $0.chosen }
+    return active.count == 1 && active[0].title == wanted &&
+        (marked.isEmpty || (marked.count == 1 && marked[0].title == wanted))
+}
+
+func sidebarChoices(_ rows: [Control], header: [Control]) -> [ThreadChoice] {
+    rows.map { row in
+        if let title = row.threadName { return (title, row.chosen) }
+        guard row.leaf else { return (nil, row.chosen) }
+        let candidates = header.compactMap { $0.threadName }.filter { sidebarLabel(row.label, corroborates: $0) }
+        return (candidates.count == 1 ? candidates[0] : nil, row.chosen)
+    }
+}
+
+func choices(_ controls: [Control]) -> [ThreadChoice] {
+    controls.map { ($0.threadName, $0.chosen) }
 }
 
 enum Match { case yes, no, unclear }
@@ -573,7 +765,7 @@ func entry(_ list: [Control], _ at: Int, _ channel: String) -> Entry {
         && $0.label.range(of: "^Show [0-9]+ more$", options: .regularExpression) == nil })
 }
 
-enum Arrival { case there, channel, twice, maybeTwice, unsure, nowhere, closed, server, changed, left }
+enum Arrival { case there, channel, twice, maybeTwice, unsure, nowhere, closed, server, sameName, changed, left }
 
 // How a click went, to find out what is slow. A line holds the seconds since the click and one of the fixed
 // reasons written in this program: a StaticString cannot carry words from the screen.
@@ -706,7 +898,8 @@ func choose(_ trip: Trip, _ process: NSRunningApplication) -> Arrival {
         if window == nil { window = front }
         guard let here = window, CFEqual(here, front) else { return leave(.left, "left: another window") }
         guard let bar = sidebar(here, stop) else { continue }
-        let read = controls(bar, stop), list = read.list
+        let threadList = thread.isEmpty ? nil : "Threads of " + channel
+        let read = controls(bar, stop, threadList: threadList), list = read.list
         if !read.whole {
             if Date() < patience { continue }
             return leave(.unsure, "unsure: sidebar not read to the end")
@@ -802,6 +995,16 @@ func choose(_ trip: Trip, _ process: NSRunningApplication) -> Arrival {
         chosenBefore = true
         // Read again after the heading: a switch to another channel in between must not count for this one.
         func held() -> Bool { !stop() && isOn(target.row.element) }
+        // The sidebar read once more, to the end: the wanted row is the one chosen row. Two chosen rows prove nothing.
+        func selectedEntry() -> Entry? {
+            guard !stop(), let bar = sidebar(here, stop) else { return nil }
+            let again = controls(bar, stop, threadList: threadList)
+            guard again.whole, !again.list.contains(where: { $0.unread }) else { return nil }
+            let on = again.list.indices.filter { again.list[$0].kind == .row && again.list[$0].chosen }
+            guard on.count == 1, CFEqual(again.list[on[0]].element, target.row.element),
+                  channelRow(again.list[on[0]], channel) == .yes else { return nil }
+            return entry(again.list, on[0], channel)
+        }
         // The row is chosen. From here on the heading must name the channel before anything is pressed or claimed.
         guard let heading = proven() else {
             if !rowHeld || Date() < patience { continue }
@@ -815,11 +1018,33 @@ func choose(_ trip: Trip, _ process: NSRunningApplication) -> Arrival {
             if Date() < patience && quiet() { continue }
             return leave(.unsure, "unsure: channel changed")
         }
-        // A thread is never pressed and never called open: the card stays and names it.
-        if !thread.isEmpty { return leave(.channel, "channel only: pick the thread") }
-        // The channel itself. The words of the heading's button say whether the channel or one of its threads is
-        // open. Other words prove nothing and are never pressed.
-        if title.label == "Channel settings" && !marked { return leave(.there, "there: heading") }
+        let main = title.label == "Channel settings" && !marked
+        if !thread.isEmpty || main {
+            guard let latest = proven(), let currentEntry = selectedEntry() else {
+                if Date() < patience { continue }
+                return leave(.unsure, "unsure: selection changed")
+            }
+            if !thread.isEmpty {
+                guard trip.card.threadUnique else { return leave(.channel, "channel only: ambiguous thread") }
+                guard title.label == "Open main chat", latest.titles[0].label == "Open main chat",
+                      selectedThread(thread, choices(heading.threads), sidebarChoices(target.threads, header: heading.threads)),
+                      selectedThread(thread, choices(latest.threads), sidebarChoices(currentEntry.threads, header: latest.threads)) else {
+                    if Date() < patience && quiet() { continue }
+                    return leave(.channel, "channel only: pick the thread")
+                }
+            } else if latest.titles[0].label != "Channel settings" ||
+                        (latest.threads + currentEntry.threads).contains(where: { $0.chosen }) {
+                if Date() < patience { continue }
+                return leave(.unsure, "unsure: channel changed")
+            }
+            guard toldApart(trip.card, survey(here, stop)) else {
+                if Date() < patience { continue }
+                return leave(.sameName, "server not checked")
+            }
+            guard let current = activeWindow(openBot), CFEqual(current, here), !stop(), held(),
+                  currentCard(trip.card) != nil else { return .unsure }
+            return leave(.there, "there: heading")
+        }
         // tap reads the words again right before the press: on an open channel this button opens its settings.
         if title.label == "Open main chat" && tapped < 2 && Date() >= again {
             tapped += 1
@@ -840,7 +1065,7 @@ func choose(_ trip: Trip, _ process: NSRunningApplication) -> Arrival {
 
 let road = DispatchQueue(label: "inkhop.cards.openbot", qos: .userInitiated)
 var trip: Trip?
-var leaving: (key: String, front: Bool)?      // this card says "Opened" for a moment
+var leaving: (key: String, front: Bool, click: Int)?      // this card says how it got there, then leaves
 
 var describedCards = Set<String>(), describedProcess: pid_t = 0
 
@@ -876,19 +1101,60 @@ func giveUp(_ now: Trip, _ words: String, way: String, asks: Bool = false) {
     refresh()
 }
 
-// Nothing confirms where the link landed: the card was read before the click, or no read mark has come yet.
-// The line under the card says only that it was sent, and goes by itself.
-func sent(_ now: Trip) {
+// The system reports delivery to the app, with no selected chat identifier.
+var sentChats = [String: Card]()
+func directReply(_ now: Trip, link: URL?, process: NSRunningApplication?, error: Error?, cold: Bool) {
     guard trip === now else { return }
-    now.end()
-    trip = nil
-    let key = now.card.key, note = Note(way: "Sent to OpenBot", about: now.card)
+    let failure = "Open it in OpenBot: " + place(now.card)
+    guard error == nil, link != nil, let process = process, process.bundleIdentifier == openBotID else {
+        giveUp(now, failure, way: "Open it in OpenBot")
+        return
+    }
+    whenInFront(now, process, until: min(now.until, Date().addingTimeInterval(cold ? 20 : 5))) { front in
+        guard trip === now else { return }
+        guard front else { giveUp(now, failure, way: "Open it in OpenBot"); return }
+        now.end()
+        trip = nil
+        depart(now.card, "Sent to OpenBot", front: !(now.card.opened || visited.contains(now.card.mark))) { card in
+            guard let current = currentCard(card) else { outdated(card); showsSeen = true; return }
+            sentChats[current.key] = current
+            undoUntil = .distantPast
+            notes[current.key] = nil
+        }
+    }
+}
+
+// A click that reached its place: the card says so for a moment, then leaves.
+func depart(_ card: Card, _ way: String, front: Bool, finish: @escaping (Card) -> Void = leave) {
+    let key = card.key
+    clicks += 1
+    let note = Note(way: way, about: card, click: clicks)
     notes[key] = note
+    leaving = (key, front, note.click)
     refresh()
-    DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
-        guard trip?.card.key != key, notes[key] == note else { return }
-        notes[key] = nil
+    // Longer than a double click, so that its second half never lands on the next card.
+    DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
+        if notes[key] == note { finish(card) }
+        if leaving?.click == note.click { leaving = nil }
         refresh()
+    }
+}
+
+// The end of a click's short note. The list may have been rewritten since the last refresh, so it is read again
+// here. A card that now says something else, or is not up to date, stays and says so, also in the seen pile.
+func leave(_ card: Card) {
+    if currentCard(card) != nil {
+        undoUntil = .distantPast
+        if save(card.mark, in: consumedFile) {
+            consumed.insert(card.mark)
+            notes[card.key] = nil
+        } else {
+            unsaved[consumedFile.path]?.removeValue(forKey: card.mark)
+            notes[card.key] = Note(way: "Could not save. Try again", about: card)
+        }
+    } else {
+        outdated(card)
+        if readList()?.cards.contains(where: { $0.key == card.key }) == true { showsSeen = true }
     }
 }
 
@@ -908,35 +1174,20 @@ func arrive(_ now: Trip) {
     guard trip === now else { return }
     now.end()
     trip = nil
-    let key = now.card.key
+    let front = !(now.card.opened || visited.contains(now.card.mark))
     guard currentCard(now.card) != nil else {
         outdated(now.card)
         refresh()
         return
     }
-    let front = !(now.card.opened || visited.contains(key))
-    save(key, in: openedFile)
-    visited.insert(key)
-    notes[key] = Note(way: "Opened \u{2713}")
-    leaving = (key, front)
-    refresh()
-    // Longer than a double click, so that its second half never lands on the next card.
-    DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
-        notes[key] = nil
-        if leaving?.key == key { leaving = nil }
-        refresh()
-    }
-}
-
-// A link gets no answer. The watcher marks the card once OpenBot has recorded that it was read.
-func awaitRead(_ now: Trip) {
-    guard trip === now else { return }
-    if currentCard(now.card)?.opened == true { arrive(now); return }
-    DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { awaitRead(now) }
+    save(now.card.mark, in: openedFile)      // only a proven arrival counts as a visit
+    visited.insert(now.card.mark)
+    // `depart` reads the visit, so what the card was before the click is passed on.
+    depart(now.card, "Opened \u{2713}", front: front)
 }
 
 func follow(_ clicked: Card) {
-    if leaving?.key == clicked.key { return }              // this card already says "Opened"
+    if leaving?.key == clicked.key { return }              // this card is already leaving
     if let running = trip {
         if running.card.key == clicked.key { return }      // this card already says "Opening"
         running.end()                                      // the newest click wins
@@ -965,30 +1216,20 @@ func follow(_ clicked: Card) {
     let link: URL? = card.channel.isEmpty ? safeURL(card.link) : nil
     let options = NSWorkspace.OpenConfiguration()
     options.activates = true
-    let answered: (NSRunningApplication?, Error?) -> Void = { process, _ in
+    let answered: (NSRunningApplication?, Error?) -> Void = { process, error in
         DispatchQueue.main.async {
             guard trip === now else { return }
-            guard let process = process else {
+            if card.channel.isEmpty {
+                directReply(now, link: link, process: process, error: error, cold: cold)
+                return
+            }
+            guard error == nil, let process = process else {
                 giveUp(now, "Open it in OpenBot: " + there, way: "Open it in OpenBot")
                 return
             }
             whenInFront(now, process, until: min(now.until, Date().addingTimeInterval(cold ? 20 : 5))) { front in
                 guard front else {
                     giveUp(now, "Open it in OpenBot: " + there, way: "Open it in OpenBot")
-                    return
-                }
-                if card.channel.isEmpty {
-                    if link == nil {
-                        giveUp(now, "Open it in OpenBot: " + there, way: "Open it in OpenBot")
-                        return
-                    }
-                    if !card.opened {
-                        awaitRead(now)
-                        // The read mark often comes minutes later. Then the card only says that it was sent.
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 3) { sent(now) }
-                    } else {
-                        sent(now)      // read before the click: a read mark proves nothing now
-                    }
                     return
                 }
                 guard AXIsProcessTrusted() else {
@@ -1023,6 +1264,9 @@ func follow(_ clicked: Card) {
                             let server = plain(card.serverName)
                             let named = server.isEmpty || server == "Local" ? "the right server" : "the server " + server
                             giveUp(now, "Find " + there + " in OpenBot, on " + named + ".", way: "Check the server")
+                        case .sameName:
+                            giveUp(now, "Could not check which server this is, so the card stays. Look for " + there
+                                       + ", then close it with the cross.", way: "Check the server")
                         case .changed:
                             guard trip === now else { return }
                             now.end()
@@ -1059,17 +1303,33 @@ func askPermission(_ card: Card) {
     refresh()
 }
 
+var undoUntil = Date.distantPast       // until then "Show hidden questions" may stand alone, as an undo
+
+func offerUndo() {
+    undoUntil = Date().addingTimeInterval(10)
+    // The refresh timer rests while a mouse button is down, so the end of the undo has a timer of its own.
+    let end = Timer(timeInterval: 10.1, repeats: false) { _ in endUndo() }
+    RunLoop.main.add(end, forMode: .common)
+}
+
 func putAway(_ card: Card) {
     if let running = trip, running.card.key == card.key {
         running.end()
         trip = nil
     }
-    save(card.key, in: dismissedFile)
-    hidden.insert(card.key)
+    save(card.mark, in: dismissedFile)
+    hidden.insert(card.mark)
     notes[card.key] = nil
 }
 
+// Takes "Show hidden questions" off a panel with no card, at the latest deadline, mouse button down or not.
+func endUndo() {
+    guard Date() >= undoUntil else { return }
+    refresh()
+}
+
 func dismiss(_ card: Card) {
+    if !card.completion && !card.stale { offerUndo() }
     putAway(card)
     refresh()
 }
@@ -1077,7 +1337,9 @@ func dismiss(_ card: Card) {
 // "Clear" beside "Seen, still open": the cross for every card of that pile, shown or folded. It answers nothing,
 // and "Show N hidden questions" brings them back.
 func clearSeen() {
-    for card in look?.seen ?? [] { putAway(card) }
+    let cards = look?.seen ?? []
+    if cards.contains(where: { !$0.completion && !$0.stale }) { offerUndo() }
+    for card in cards { putAway(card) }
     refresh()
 }
 
@@ -1454,7 +1716,7 @@ final class CardView: Handle {
         let name = (card.completion ? "\u{2713} Completed \u{00B7} " : "") + place(card)
         let opens = card.channel.isEmpty
             ? (card.link.contains("?thread=") ? "Open thread" : "Open chat")
-            : "Open channel"                        // a thread of a channel is never opened
+            : "Open channel"                        // only the parent channel may be pressed
         let asked = card.agentName.map { "New agent: " + $0 }
         title.attributedStringValue = styled(note.title.isEmpty ? asked ?? name : note.title, 13, .heavy)
         kind.attributedStringValue = styled(opens, 13, .medium, ink.withAlphaComponent(0.65))
@@ -1625,7 +1887,8 @@ let restoreFile = dismissedFile.deletingLastPathComponent().appendingPathCompone
 let back = FoldView(frame: .zero)
 back.act = {
     if save("all", in: restoreFile) {
-        let done = Set((last?.cards ?? []).filter { $0.completion }.map { $0.key })
+        undoUntil = .distantPast
+        let done = Set((last?.cards ?? []).filter { $0.completion }.map { $0.mark })
         hidden.formIntersection(done)        // a closed completed card stays closed
         // A cross that still waits to be saved is undone too: written later, it would hide its card again.
         let kept = unsaved[dismissedFile.path]?.filter { $0.key.hasPrefix("complete:") } ?? [:]
@@ -1637,6 +1900,65 @@ back.act = {
 }
 container.addSubview(back)
 
+// The panel goes when no card is left, so the same offer also sits in the menu bar while there is something to
+// bring back.
+final class Restorer: NSObject {
+    @objc func restore(_ sender: Any?) { back.act() }
+}
+let restorer = Restorer()
+var menuItem: NSStatusItem?
+func offerInMenuBar(_ words: String) {
+    if words.isEmpty {
+        if let item = menuItem { NSStatusBar.system.removeStatusItem(item) }
+        menuItem = nil
+        return
+    }
+    let item = menuItem ?? NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+    menuItem = item
+    item.button?.title = "↶"
+    item.button?.toolTip = words
+    item.button?.setAccessibilityLabel(words)
+    item.button?.target = restorer
+    item.button?.action = #selector(Restorer.restore(_:))
+}
+
+func stackCards(_ cards: [Card]) -> [Card] {
+    let available = cards.filter { !hidden.contains($0.mark) && !consumed.contains($0.mark) }
+    var stillSent = [String: Card]()
+    for card in available {
+        if let sent = sentChats[card.key], sameRoute(sent, card) { stillSent[card.key] = card }
+    }
+    sentChats = stillSent
+    return available.filter { sentChats[$0.key] == nil }
+}
+
+// Reveal the current sent cards without opening a link or restoring a cross.
+func showSentChats() {
+    sentChats.removeAll()
+    showsSeen = true
+    folded = false
+    refresh()
+}
+final class SentChatAction: NSObject {
+    @objc func show(_ sender: Any?) { showSentChats() }
+}
+let sentChatAction = SentChatAction()
+var sentChatItem: NSStatusItem?
+func offerSentChats(_ available: Bool) {
+    if available && sentChatItem == nil {
+        let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+        item.button?.title = "↗"
+        item.button?.toolTip = "Show sent chat cards to retry"
+        item.button?.setAccessibilityLabel("Show sent chat cards to retry")
+        item.button?.target = sentChatAction
+        item.button?.action = #selector(SentChatAction.show(_:))
+        sentChatItem = item
+    } else if !available, let item = sentChatItem {
+        NSStatusBar.system.removeStatusItem(item)
+        sentChatItem = nil
+    }
+}
+
 func refresh() {
     if let list = readList() { last = list }
     let fresh = last?.fresh == true
@@ -1645,8 +1967,10 @@ func refresh() {
         if card.key.isEmpty || !keys.insert(card.key).inserted { unclear = true } else { cards.append(card) }
     }
     if last != nil {                   // forget what the watcher has taken off the list
-        hidden.formIntersection(keys)
-        visited.formIntersection(keys)
+        let marks = Set(cards.map { $0.mark })     // other words: the card shows again
+        consumed.formIntersection(marks)
+        hidden.formIntersection(marks)
+        visited.formIntersection(marks)
         notes = notes.filter { key, note in
             guard let card = cards.first(where: { $0.key == key }) else { return false }
             return note.about.map { sameRoute($0, card) } ?? true
@@ -1663,8 +1987,9 @@ func refresh() {
             }
         }
     }
-    func been(_ card: Card) -> Bool { card.opened || visited.contains(card.key) }
-    let live = cards.filter { !hidden.contains($0.key) }
+    func been(_ card: Card) -> Bool { card.opened || visited.contains(card.mark) }
+    let live = stackCards(cards)
+    offerSentChats(!sentChats.isEmpty)
     let front = live.filter { card in
         if let now = leaving, now.key == card.key { return now.front }
         return !been(card)
@@ -1673,10 +1998,15 @@ func refresh() {
     describeForCards(front + seen)
 
     // Bridges only the time until the watcher has seen a card being closed here.
-    let justHidden = cards.filter { !$0.completion && hidden.contains($0.key) }.count
+    let justHidden = cards.filter { !$0.stale && !$0.completion && hidden.contains($0.mark) }.count
     var lines = last?.status.lines() ?? []
     let asked = FileManager.default.fileExists(atPath: restoreFile.path)
-    let hiddenWords = last?.status.showHidden(justHidden: justHidden, asked: asked) ?? ""
+    let recovery = last?.status.showHidden(justHidden: justHidden, asked: asked) ?? ""
+    let uncertain = last?.status.manualRecoveryPending == true || (!fresh && !recovery.isEmpty)
+    offerInMenuBar(fresh && !recovery.isEmpty ? recovery : (uncertain ? "Restore manually hidden questions" : ""))
+    // A manual hide briefly offers undo on the desktop.
+    let offer = fresh && Date() < undoUntil
+    let hiddenWords = offer ? last?.status.showHidden(justHidden: justHidden, asked: asked) ?? "" : ""
     if !fresh { lines.insert("Updates paused. Check OpenBot.", at: 0) }
     if unclear && !lines.contains(missingCards) { lines.append(missingCards) }
     if !unsaved.isEmpty { lines.append("Could not save. A closed card may come back later.") }

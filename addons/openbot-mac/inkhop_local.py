@@ -262,7 +262,7 @@ class Fetcher:
 
 
 def coloured_questions(text, colour):
-    """The sentences that a message sets in your question colour, each one whole."""
+    """The questions that a message sets in your question colour, each one whole. A statement is none."""
     if not isinstance(text, str) or not colour:
         return []
     text = re.sub(r"```.*?(?:```|\Z)", " ", text, flags=re.S)       # an example in code asks nothing
@@ -275,7 +275,7 @@ def coloured_questions(text, colour):
         else:
             found.append(words)
         end = piece.end()
-    return [words for words in found if words.strip()]
+    return [words for words in found if "?" in words]        # without one it is a statement
 
 
 def need(words):

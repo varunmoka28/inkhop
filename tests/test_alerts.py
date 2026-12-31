@@ -250,19 +250,13 @@ class Detection(Case):
             del channel_bare["questionPrompt"]["resolution"]
             post(self.db, message=channel_bare, **{flag: True})
             activity(self.db, "prompt.requested", 10 + number, 10 + number, thread=SESSION)
-        items = self.items()
-        self.assertEqual(len(items), 6)
-        for item in items:
-            self.assertEqual((item["question"], item["caller"], item["link"]), (alerts.GENERIC_PROMPT, "OpenBot", ""))
+        self.assertEqual(self.items(), [])
 
     def test_a_removed_channel_prompt_is_not_revived_by_its_thread_copy(self):
         prompt(self.db, 0, thread=SESSION, superseded=True)
         post(self.db, message=card(0), superseded=True)
         activity(self.db, "prompt.requested", 1, 0, thread=SESSION)
-        items = self.items()
-        self.assertEqual(len(items), 1)
-        self.assertEqual((items[0]["question"], items[0]["caller"], items[0]["link"]),
-                         (alerts.GENERIC_PROMPT, "OpenBot", ""))
+        self.assertEqual(self.items(), [])
 
     def test_a_removed_thread_copy_does_not_hide_the_live_channel_prompt(self):
         prompt(self.db, 0, thread=SESSION, superseded=True)
@@ -670,7 +664,7 @@ class Feed(Case):
         self.feed([dict(entry, cost="10")])
         watcher.poll(NOW + 5)
         with open(os.path.join(self.state, "dismissed.json"), "w") as handle:
-            json.dump({self.cards()[0]["key"]: NOW + 6}, handle)
+            json.dump({self.cards()[0]["mark"]: NOW + 6}, handle)
         watcher.poll(NOW + 10)
         self.assertEqual(self.cards(), [])
         self.feed([dict(entry, cost="100")])
@@ -880,6 +874,17 @@ class Privacy(Case):
         found = alerts.FeedSource(path).read(NOW)
         self.assertEqual([(i["question"], i["caller"], i.get("body")) for i in found],
                          [(alerts.GENERIC_PROMPT, "OpenBot", None)])
+
+    def test_an_agent_question_shows_every_term_and_a_private_one_shows_none(self):
+        row = {"where": "#launch", "place": "p1", "question": "May I create the agent 2_Review Helper?",
+               "by": "Writer", "number": 2, "cost": "99", "yes": "It checks. " * 40 + "End.", "channelName": "launch"}
+        shown = alerts.shown_facts(alerts._feed_item(row))
+        self.assertIn("Cost: 99", shown)
+        self.assertIn("Full Yes means: It checks.", shown)
+        self.assertTrue(shown.endswith("End."))
+        hidden = alerts._feed_item(dict(row, private=True))
+        self.assertNotIn("extraFacts", hidden)
+        self.assertNotIn("99", alerts.shown_facts(hidden))
 
     def test_the_saved_private_table_is_applied(self):
         prompt(self.db, 0, question="Remembered as private?")
@@ -1467,12 +1472,16 @@ class SoundAndControls(Case):
             self.assertTrue(inkhop_local.read_control(os.path.join(self.state, "control.json"), time.time())[0])
             self.assertEqual(alerts.control("on", None, self.state), 0)
             self.assertFalse(inkhop_local.read_control(os.path.join(self.state, "control.json"), time.time())[0])
-        # skip writes skip.request only while a watcher holds watch.lock.
+        # skip closes finished-job cards only, and only while a watcher holds watch.lock.
+        with open(os.path.join(self.state, "cards.json"), "w") as handle:
+            json.dump({"cards": [{"mark": "complete:a@" + "0" * 16, "completion": True},
+                                 {"mark": "feed-v2:b@" + "0" * 16, "completion": False}]}, handle)
         lock_handle = alerts.lock(self.state)
         try:
             with contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(alerts.skip(self.state), 0)
-            self.assertTrue(os.path.isfile(os.path.join(self.state, "skip.request")))
+            with open(os.path.join(self.state, "dismissed.json")) as handle:
+                self.assertEqual(list(json.load(handle)), ["complete:a@" + "0" * 16])
         finally:
             lock_handle.close()
 
