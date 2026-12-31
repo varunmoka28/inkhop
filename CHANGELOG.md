@@ -51,3 +51,10 @@
 - The Mac card window source declares the watcher process number so that it can be built.
 - The Mac cards should no longer take the keyboard when they start, and after a message window that does
   not open OpenBot the keyboard should go back to the app before. This repair has not been tried on a Mac.
+
+## 0.6.0
+
+### Added
+- `inkhop agency create`, `list` and `creator`: agent definitions with one of seven Archon personalities.
+  An agent holds only the technical skills you assign. A region is active once you have an agent from it.
+- Notification mascot preview gallery using the published artwork pack.

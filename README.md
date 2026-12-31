@@ -61,8 +61,8 @@ The BMAD team has its own folder. Manny, Paige and Indie each have a different b
 You need Python 3.10 or newer, Git and [uv](https://docs.astral.sh/uv/).
 
 ```sh
-uv tool install git+https://github.com/varunmoka28/inkhop@v0.5.0
-git clone --branch v0.5.0 https://github.com/varunmoka28/inkhop
+uv tool install git+https://github.com/varunmoka28/inkhop@v0.6.0
+git clone --branch v0.6.0 https://github.com/varunmoka28/inkhop
 cd inkhop
 inkhop make samples/pencil/pencil.json --out motion-out/pencil
 ```
@@ -120,6 +120,21 @@ python3 inkhop_alerts.py run
 Then give your agents [the two-line rule](addons/openbot-mac/README.md#the-rule-for-your-agents). Everything else is in the [add-on guide](addons/openbot-mac/README.md).
 
 </details>
+
+## Agents with an Archon personality
+
+Seven personality profiles (Venti, Zhongli, Raiden Shogun, Nahida, Furina, Mavuika, the Tsaritsa). A profile sets temperament, values and ways of working, and no technical skill: your agent gets only the skills you name. A region turns active once you have an agent from it.
+
+```sh
+uv tool install git+https://github.com/varunmoka28/inkhop@v0.6.0
+inkhop agency create zhongli --name Ledger --requirements "Keep our release checklist and say what is still open." --skill spreadsheets --out my-agents
+inkhop agency create zhongli --name Archivist --requirements "File our decisions so anyone can find them." --out my-agents
+inkhop agency list --out my-agents
+```
+
+Each agent is a folder with `AGENTS.md` and `agent.json`. Ledger has one skill, Archivist has none, and only Liyue is active. The command writes these files and starts no agent. To let a bot do this for you, give it the text of `inkhop agency creator`.
+
+These are unofficial fan profiles; the characters belong to HoYoverse.
 
 ## More
 

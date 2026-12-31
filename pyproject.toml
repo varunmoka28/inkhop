@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "inkhop"
-version = "0.5.0"
+version = "0.6.0"
 description = "Turn one hand-drawn SVG and a small recipe into a looping, checked motion icon."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -21,4 +21,8 @@ Releases = "https://github.com/varunmoka28/inkhop/releases"
 inkhop = "inkhop.cli:main"
 
 [tool.setuptools]
-packages = ["inkhop"]
+packages = ["inkhop", "inkhop.agency_data"]
+package-dir = { "inkhop" = "inkhop", "inkhop.agency_data" = "genshin-agents/agency" }
+
+[tool.setuptools.package-data]
+"inkhop.agency_data" = ["*.json", "*.md"]

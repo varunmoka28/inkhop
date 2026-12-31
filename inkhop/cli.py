@@ -1,4 +1,5 @@
 """inkhop make recipe.json [--out DIR]    |    inkhop check file.webp [--recipe r.json]    |    inkhop check file.gif
+inkhop agency create ARCHON --name N --requirements TEXT [--skill S]... --out DIR | list [--out DIR] | creator
 
 Exit codes: 0 all marks pass, 1 a mark fails or the input is refused, 3 not fully checked.
 """
@@ -9,7 +10,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from . import marks
+from . import agency, marks
 from .check import check
 from .extras import check_gif, write_gif, write_still
 from .pose import pose
@@ -60,8 +61,27 @@ def main(argv=None):
     c = commands.add_parser("check", help="check a finished file")
     c.add_argument("file")
     c.add_argument("--recipe")
+    a = commands.add_parser("agency", help="agent definitions with an Archon personality")
+    actions = a.add_subparsers(dest="action", required=True)
+    new = actions.add_parser("create", help="write AGENTS.md and agent.json for a new agent")
+    new.add_argument("archon")
+    new.add_argument("--name", required=True)
+    new.add_argument("--requirements", required=True)
+    new.add_argument("--skill", action="append", default=[], help="repeat for each skill; none by default")
+    new.add_argument("--out", required=True, help="folder that receives the agent's folder")
+    listed = actions.add_parser("list", help="the Archons and the regions in use")
+    listed.add_argument("--out", help="folder that holds your agents")
+    actions.add_parser("creator", help="print the instructions for a creator bot")
     args = parser.parse_args(argv)
     try:
+        if args.command == "agency":
+            if args.action == "create":
+                print(f"created {agency.create(args.archon, args.name, args.requirements, args.skill, args.out)}")
+            elif args.action == "list":
+                print("\n".join(agency.listing(args.out)))
+            else:
+                print(agency.creator(), end="")
+            return 0
         recipe, drawing = load(args.recipe) if args.recipe else (None, None)
         if args.command == "check":
             try:
