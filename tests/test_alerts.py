@@ -408,6 +408,10 @@ class Completions(Case):
         self.assertEqual(printed(), ["a"])
         post(self.db, "Large", kind="user", agent="person", at=later(3))
         self.assertEqual(sorted(printed()), ["a", "b"])
+        post(self.db, "INKHOP ASK c: Which handle?", at=later(3))
+        post(self.db, "Round", kind=None, agent="local-user:1", at=later(4))      # a person without a kind
+        self.assertEqual(sorted(printed()), ["a", "b", "c"])
+        post(self.db, "INKHOP DONE c", at=later(4))
         say(self.db, "INKHOP ASK a: Which colour for the door?", at=later(4))     # asked again after those words
         self.assertEqual(printed(), ["b"])
         post(self.db, "INKHOP DONE b", at=later(4))

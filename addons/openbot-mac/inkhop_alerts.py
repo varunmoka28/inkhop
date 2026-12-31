@@ -607,7 +607,8 @@ def _read_db(db, since, include_closed=False, history=None, now=None, colour="",
         if source == "channel":
             later = (at for at, raw in db.execute(
                 "select json_extract(message_json,'$.message.createdAt'), message_json from projection_channel_messages "
-                "where channel_id=? and json_valid(message_json) and json_extract(message_json,'$.author.kind') <> 'agent'",
+                "where channel_id=? and json_valid(message_json) "
+                "and coalesce(json_extract(message_json,'$.author.kind'),'') <> 'agent'",
                 (place,)) if person_in_channel(_dict(_object(raw).get("author"))))
         else:
             later = (at for at, kind, raw in db.execute(
