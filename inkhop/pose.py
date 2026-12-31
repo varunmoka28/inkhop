@@ -18,7 +18,14 @@ def value(keys, frame):
             u = u * u * (3 - 2 * u)
             if isinstance(x, str):
                 other = iter(re.findall(NUMBER, y))
-                return re.sub(NUMBER, lambda m: fmt(float(m[0]) + (float(next(other)) - float(m[0])) * u), x)
+
+                def move(m):
+                    text = fmt(float(m[0]) + (float(next(other)) - float(m[0])) * u)
+                    # In "10-5" or ".5.5" the sign or dot is also the separator. Keep the numbers apart.
+                    glued = x[:m.start()].endswith(tuple("0123456789.")) and not text.startswith("-")
+                    return " " + text if glued else text
+
+                return re.sub(NUMBER, move, x)
             return x if x == y else x + (y - x) * u
     return keys[-1][1]
 
