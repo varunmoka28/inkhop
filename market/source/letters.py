@@ -1,10 +1,10 @@
 """The 19 letter icons: drawing and motion. python3 -B letters.py [DIR] (Linux librsvg, cairo, libwebp)."""
-import sys, zlib, struct
+import sys
 from math import sin, pi
 from pathlib import Path
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'icons'))
-from _kit import save, render
+from _kit import save
 
 HERE = Path(__file__).resolve().parent
 ink='#28222b'; ivory='#fffaf0'; red='#ff624a'; gold='#ffc044'; blue='#639aff'; mint='#45d5ad'; pink='#ff86a7'; violet='#a58bff'; cream='#ffebc1'
@@ -124,12 +124,6 @@ def body(icon,i):
 
 def svg(inner,view='0 0 100 100'):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{view}" stroke-linecap="round" stroke-linejoin="round">{inner}</svg>'.encode()
-
-def png(path,data,n):
-    px = render(data,n)          # premultiplied BGRA, opaque here
-    rows = b''.join(b'\0'+b''.join(bytes((px[o+2],px[o+1],px[o],px[o+3])) for o in range(y*n*4,(y+1)*n*4,4)) for y in range(n))
-    ch = lambda k,b: struct.pack('>I',len(b))+k+b+struct.pack('>I',zlib.crc32(k+b))
-    path.write_bytes(b'\x89PNG\r\n\x1a\n'+ch(b'IHDR',struct.pack('>IIBBBBB',n,n,8,6,0,0,0))+ch(b'IDAT',zlib.compress(rows,9))+ch(b'IEND',b''))
 
 TIMES = [(i, 40 if i<26 else 8100) for i in range(27)]
 if __name__=='__main__':
