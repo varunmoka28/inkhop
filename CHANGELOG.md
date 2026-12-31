@@ -33,6 +33,7 @@
   to local drawings/pictures or the five moving icons. Mascot and sample GIFs pause when macOS Reduce Motion is on. Not tried on a Mac.
 
 ### Fixed
+- Removed unused helper functions, duplicate definition and unused imports, and fixed a Python 3.10 f-string quote reuse in `market/build.py`.
 - Stopping a manual `check` or closing the terminal during `run` (`SIGHUP`) now closes the fetch command's whole
   process group in a `finally` block.
 - `login on` checks that `state.json` is readable before changing the login item, refuses to overwrite or delete

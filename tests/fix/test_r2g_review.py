@@ -5,7 +5,6 @@ a second part that only shakes, or a flickering dot, does not hide a freeze of t
 also when the main part is very pale (A9 FAIL);
 checking 60 moving parts over 50 frames for A9 stays under 250 MB of memory."""
 import json
-import resource
 import subprocess
 import sys
 

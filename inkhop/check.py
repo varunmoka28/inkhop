@@ -7,7 +7,7 @@ from . import marks
 from .pose import pose
 from .render import render
 from .still import a9_main
-from .svg import SVG, tag
+from .svg import tag
 from .travel import travel_at_46
 
 
