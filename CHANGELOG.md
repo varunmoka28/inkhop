@@ -3,6 +3,25 @@
 ## Unreleased
 
 ### Added
+- Full macOS alert feature parity with 3.0-r2 in `addons/openbot-mac/`:
+  - Click opens the exact channel via optional macOS Accessibility permission (and names the thread for you),
+    with sidebar folder/pin metadata, server-name verification and safety stops.
+  - Read marks and visit tracking (`opened.json`), **Seen, still open** fold, **Clear**, and **Show hidden
+    questions** (`restore.json`).
+  - Version 1 feed schema (`schemaVersion: 1`, `request-v1:` identity, strict row checks, `historical` and
+    `opened` flags, `partial`, `hiddenCount`/`reviewCount`/`openCount`, older-snapshot refusal), retiring edited
+    messages, and pairing/quarantining duplicate channel+thread copies.
+  - Sound settings (`volume`, `voiceCommand`, `speechRate`, `quietHours`, `quietUnlessUsed`, per-place `chime`,
+    `voice` and `drawing`), background audio preparation with final pre-flight checks and retries, and CLI
+    controls (`pause`, `off`, `on`, `voice on|off`, `skip`).
+  - Coloured questions (`questionColour`), up to 8 extra local lists (`lists`), local card pictures and saved
+    faces (`inkhop_pictures.py`, `teams`), new-task-agent cards (`agentName`/`agentFacts`), and panel warnings.
+  - Collapsible, movable multi-column card stack (`position.json`), window heartbeat and auto-restart
+    (`alive.json`, `cards.lock`, `checkedAt`), standalone package metadata (`addons/openbot-mac/pyproject.toml`,
+    `inkhop-notifications` entry point), and `build-app` for `~/Applications/InkHop Cards.app`.
+  - Mascot pictures work alongside all of the above (custom `drawing` -> mascot pack in `market/mascots/pack`
+    or `<state>/mascots` -> face/generated HTML -> sample GIF -> built-in drawing). Not compiled, signed, or
+    tried on a Mac.
 - `inkhop_alerts.py login on` and `login off` start the Mac alerts at login. Not tried on a Mac.
 - The Mac card window also accepts the start arguments of a fuller InkHop watcher instead of ending with
   exit 2, and saved state tables that this version does not use are kept. Not compiled or tried on a Mac.
@@ -13,6 +32,8 @@
   icons stay. Not tried on a Mac.
 
 ### Fixed
+- Stopping a manual `check` or closing the terminal during `run` (`SIGHUP`) now closes the fetch command's whole
+  process group in a `finally` block.
 - The Mac login start has its own name, never changes a fuller InkHop's login item, refuses while that item
   exists, and puts the earlier file back when macOS refuses the new one. Not tried on a Mac.
 - Questions marked private, hidden, sensitive or redacted, or saved as private by a fuller InkHop, are not shown

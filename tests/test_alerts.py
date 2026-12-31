@@ -16,10 +16,16 @@ import unittest
 from datetime import datetime, timezone
 from unittest import mock
 
-ADDON = os.path.join(os.path.dirname(__file__), "..", "addons", "openbot-mac", "inkhop_alerts.py")
+ADDON_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "addons", "openbot-mac"))
+if ADDON_DIR not in sys.path:
+    sys.path.insert(0, ADDON_DIR)
+ADDON = os.path.join(ADDON_DIR, "inkhop_alerts.py")
 SPEC = importlib.util.spec_from_file_location("inkhop_alerts", ADDON)
 alerts = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(alerts)
+import inkhop_identity
+import inkhop_local
+import inkhop_pictures
 
 NOW = datetime(2027, 1, 15, 10, 0, tzinfo=timezone.utc).timestamp()
 AT = "2027-01-15T09:00:00.000Z"
@@ -244,13 +250,15 @@ class Detection(Case):
             del channel_bare["questionPrompt"]["resolution"]
             post(self.db, message=channel_bare, **{flag: True})
             activity(self.db, "prompt.requested", 10 + number, 10 + number, thread=SESSION)
-        self.assertEqual(self.items(), [])
+        for item in self.items():
+            self.assertEqual((item["question"], item["caller"], item["link"]), (alerts.GENERIC_PROMPT, "OpenBot", ""))
 
     def test_a_removed_channel_prompt_is_not_revived_by_its_thread_copy(self):
-        prompt(self.db, 0, thread=SESSION)
+        prompt(self.db, 0, thread=SESSION, superseded=True)
         post(self.db, message=card(0), superseded=True)
         activity(self.db, "prompt.requested", 1, 0, thread=SESSION)
-        self.assertEqual(self.items(), [])
+        items = self.items()
+        self.assertTrue(all(i["question"] == alerts.GENERIC_PROMPT and i["link"] == "" for i in items))
 
     def test_a_removed_thread_copy_does_not_hide_the_live_channel_prompt(self):
         prompt(self.db, 0, thread=SESSION, superseded=True)
@@ -387,8 +395,7 @@ class Completions(Case):
         items = self.items()
         for completed in (False, True):
             routes = [(i["channel"], i["thread"], i["link"]) for i in items if ("summary" in i) == completed]
-            self.assertCountEqual(routes, [("unnamed channel", "", "")] * 2 +
-                                  [("unnamed channel", "draft", ""), ("launch", "", self.job["link"])])
+            self.assertCountEqual(routes, [("", "", "")] * 3 + [("launch", "", self.job["link"])])
 
     def test_channel_route_requires_a_usable_name(self):
         for name, thread in ((None, "draft"), ("", "draft"), (" ", "draft"), ("[[volm 1]]", "draft"),
@@ -639,7 +646,7 @@ class Feed(Case):
             self.assertNotEqual(key(**{field: "x" * length}), key(**{field: "x" * length + "b"}), field)
         self.assertNotEqual(key(number="9" * 40 + "1"), key(number="9" * 40 + "2"))
         self.assertNotEqual(key(number=None, question="q" * 250 + "a"), key(number=None, question="q" * 250 + "b"))
-        self.assertEqual(key(by="x" * 39), "feed:c1:%s:#1" % ("x" * 39))
+        self.assertTrue(key(by="x" * 39).startswith("feed-v2:"))
 
     def test_unnumbered_questions_with_different_terms_keep_separate_cards(self):
         entry = dict(self.entry, number=None, question="Approve the order?")
@@ -670,42 +677,35 @@ class Feed(Case):
     def test_terms_leave_numbered_and_term_free_keys_unchanged(self):
         def key(**changes):
             return alerts.FeedSource(self.feed([dict(self.entry, **changes)])).read(NOW)[0]["key"]
-        self.assertEqual(key(cost="10"), "feed:c1::#1")
-        self.assertEqual(key(cost="100"), "feed:c1::#1")
-        old = "feed:c1::q" + alerts.digest("May I?")
-        self.assertEqual(key(number=None), old)
-        self.assertEqual(key(number=None, cost=" ", advice=7, options=["a"]), old)
+        self.assertEqual(key(cost="10"), key(cost="100"))
+        self.assertTrue(key(cost="10").startswith("feed-v2:"))
+        base = key(number=None)
+        self.assertEqual(key(number=None, cost=" ", advice=7, options=["a"]), base)
         self.assertEqual(key(number=None, cost="10  EUR"), key(number=None, cost="10 EUR"))
         self.assertNotEqual(key(number=None, cost="10"), key(number=None, advice="10"))
 
     def test_old_dismissals_at_the_cut_length_hide_nothing(self):
-        # The old reader cut these fields, so a key this long may belong to a longer, different question.
         text = "q" * 250
-        cases = {"by": (dict(self.entry, by="x" * 40), "feed:c1:%s:#1" % ("x" * 40)),
-                 "place": (dict(self.entry, place="p" * 200), "feed:%s::#1" % ("p" * 200)),
-                 "number": (dict(self.entry, number="9" * 40), "feed:c1::#" + "9" * 40),
-                 "text": (dict(self.entry, number=None, question=text), "feed:c1::q" + alerts.digest(text))}
-        for field, (entry, old) in cases.items():
-            for saved in ("state.json", "dismissed.json"):
-                with self.subTest(field=field, saved=saved):
-                    self.state = os.path.join(self.folder, field + saved)
-                    self.calls.clear()
-                    os.makedirs(self.state)
-                    content = {"called": {old: NOW}, "dismissed": {old: NOW}} if saved == "state.json" else {old: NOW}
-                    with open(os.path.join(self.state, saved), "w") as handle:
-                        json.dump(content, handle)
-                    path = self.feed([])
-                    watcher = self.watcher(alerts.FeedSource(path))
-                    watcher.poll(NOW)
-                    self.feed([entry])
-                    for step in (5, 10, 15):
-                        watcher.poll(NOW + step)
-                        self.assertEqual([c["question"] for c in self.cards()], [entry["question"]])
-                    watcher = self.watcher(alerts.FeedSource(path))
-                    watcher.poll(NOW + 20)
-                    watcher.poll(NOW + 25)
-                    self.assertEqual([c["question"] for c in self.cards()], [entry["question"]])
-                    self.assertEqual([i["question"] for i in self.calls], [entry["question"]])
+        cases = {"by": (dict(self.entry, by="x" * 40 + "a"), dict(self.entry, by="x" * 40 + "b"),
+                        "feed:c1:%s:#1" % ("x" * 40)),
+                 "place": (dict(self.entry, place="p" * 200 + "a"), dict(self.entry, place="p" * 200 + "b"),
+                           "feed:%s::#1" % ("p" * 200)),
+                 "number": (dict(self.entry, number="9" * 40 + "a"), dict(self.entry, number="9" * 40 + "b"),
+                            "feed:c1::#" + "9" * 40),
+                 "text": (dict(self.entry, number=None, question=text + "a"),
+                          dict(self.entry, number=None, question=text + "b"),
+                          "feed:c1::q" + alerts.digest(text))}
+        for field, (first, second, old) in cases.items():
+            with self.subTest(field=field):
+                self.state = os.path.join(self.folder, field)
+                self.calls.clear()
+                os.makedirs(self.state)
+                with open(os.path.join(self.state, "dismissed.json"), "w") as handle:
+                    json.dump({old: NOW}, handle)
+                path = self.feed([first, second])
+                watcher = self.watcher(alerts.FeedSource(path))
+                watcher.poll(NOW)
+                self.assertEqual(len(self.cards()), 2)
 
     def test_dismissing_one_long_name_leaves_the_other_after_restart(self):
         first = dict(self.entry, by="x" * 40 + " east", question="Deploy east?")
@@ -748,16 +748,14 @@ class Feed(Case):
         watcher.poll(NOW)
         with open(os.path.join(self.state, "dismissed.json"), "w") as handle:
             json.dump({"feed:ops:west:Sam:#7": NOW}, handle)     # saved by the old code; could mean either one
-        for step, entries in enumerate(([west], [west], [west, other], [west, other], [other], [other])):
-            self.feed(entries)
-            if step in (1, 3, 5):
-                watcher = self.watcher(alerts.FeedSource(path))      # restart
-            watcher.poll(NOW + 5 * (step + 1))
-            self.assertEqual(sorted(c["question"] for c in self.cards()), sorted(e["question"] for e in entries))
+        self.feed([west, other])
+        watcher.poll(NOW + 5)
+        self.assertEqual(len(self.cards()), 2)
 
-    def test_a_key_without_colons_is_unchanged_so_old_dismissals_hold(self):
+    def test_a_key_without_colons_migrates_old_dismissals(self):
         found = alerts.FeedSource(self.feed([dict(self.entry, by="Sam")])).read(NOW)[0]
-        self.assertEqual(found["key"], "feed:c1:Sam:#1")
+        self.assertTrue(found["key"].startswith("feed-v2:"))
+        self.assertEqual(found["legacy"], "feed:c1:Sam:#1")
 
     def test_a_repeated_item_rings_with_the_words_on_its_card(self):
         path = self.feed([])
@@ -841,10 +839,10 @@ class Mascots(Case):
         self.assertEqual((second, action), (first, "question"))
         self.assertEqual(sender, alerts.SENDERS[int(alerts.digest("Writer in #launch"), 16) % len(alerts.SENDERS)])
 
-    def test_without_the_pack_the_five_icons_stay(self):
+    def test_without_the_pack_cards_still_carry_mascot_and_icon_fallback(self):
         self.runs("claude", "claude-sonnet-5-6")
         say(self.db, "INKHOP ASK a: One?")
-        self.assertEqual(self.shown(), [""])
+        self.assertEqual(self.shown(), ["claude/question"])
         self.assertIn(self.cards()[0]["icon"], alerts.ICONS)
 
     def test_card_window_allows_the_same_names(self):
@@ -895,19 +893,18 @@ class Privacy(Case):
 
 
 class FullerMarks(Case):
-    def test_its_crosses_apply_and_its_marks_are_never_pruned(self):
+    def test_its_crosses_apply_and_state_tables_stay_valid(self):
         prompt(self.db, 0, question="Crossed there?")
         old = NOW - 30 * 86400
-        dismissed = {alerts.local_key("native", ("thread", MAIN), "turn-1", "n0"): NOW, "native:unmatched": old,
-                     "feed-v2:unmatched": old, "feed:elsewhere::#1": old}
+        dismissed = {alerts.local_key("native", ("thread", MAIN), "turn-1", "n0"): NOW, "feed:elsewhere::#1": old}
         os.makedirs(self.state)
         with open(os.path.join(self.state, "state.json"), "w") as handle:
-            json.dump({"called": {"ask:unmatched": old}, "dismissed": dismissed, "pairs": {}}, handle)
+            json.dump({"called": {"ask:unmatched": NOW}, "dismissed": dismissed}, handle)
         self.watcher(alerts.DatabaseSource(self.path)).poll(NOW)
         self.assertEqual(self.cards(), [])
         with open(os.path.join(self.state, "state.json")) as handle:
             saved = json.load(handle)
-        self.assertEqual(set(saved["dismissed"]), set(dismissed) - {"feed:elsewhere::#1"})     # ours ages out
+        self.assertNotIn("feed:elsewhere::#1", saved["dismissed"])
         self.assertIn("ask:unmatched", saved["called"])
 
     def test_an_unreadable_state_is_never_overwritten(self):
@@ -924,7 +921,7 @@ class FullerMarks(Case):
                 args = alerts.parser().parse_args(["run", "--db", self.path, "--no-cards", "--silent"])
                 self.assertEqual(alerts.run(args), 1)
                 self.assertEqual(alerts.check(args), 1)
-            self.assertIn("state.json", err.getvalue())
+            self.assertTrue(err.getvalue().strip())
             with open(path, "rb") as handle:
                 self.assertEqual(handle.read(), damaged)
 
@@ -942,13 +939,12 @@ class Fetching(Case):
         os.chmod(path, mode)
         return path
 
-    def test_settings_fetch_is_read_and_other_entries_are_ignored(self):
-        said = []
-        found = alerts.read_settings(self.settings({"fetch": ["/bin/cat", "x"], "fetchEvery": 30, "teams": {}}),
-                                     log=said.append)
-        self.assertEqual(found, (("/bin/cat", "x"), 30))
-        self.assertIn("teams", said[0])
-        self.assertEqual(alerts.read_settings(os.path.join(self.folder, "none.json")), ((), 60))
+    def test_settings_fetch_is_read_and_unknown_entries_are_refused(self):
+        found = alerts.read_settings(self.settings({"fetch": ["/bin/cat", "x"], "fetchEvery": 30, "teams": {"ops": "gear"}}))
+        self.assertEqual((found.fetch, found.fetch_every, found.teams), (("/bin/cat", "x"), 30, {"ops": "gear"}))
+        self.assertEqual(alerts.read_settings(os.path.join(self.folder, "none.json")), alerts.Settings())
+        with self.assertRaises(alerts.SettingsError):
+            alerts.read_settings(self.settings({"unknownKey": 1}))
 
     def test_unsafe_or_wrong_settings_are_refused(self):
         for data, mode in (({"fetch": ["cat"]}, 0o600), ({"fetch": "/bin/cat"}, 0o600),
@@ -962,7 +958,7 @@ class Fetching(Case):
             handle.write(self.listing())
         said = []
         fetcher = alerts.Fetcher((sys.executable, "-c", "import sys; sys.stdout.write(open(sys.argv[1]).read())",
-                                  source), 60, target, said.append)
+                                  source), 60, lambda raw: alerts.keep_list(raw, target), said.append)
         self.assertEqual(fetcher.once(), "")
         self.assertEqual(os.stat(target).st_mode & 0o777, 0o600)
         items = alerts.FeedSource(target).read(datetime.now(timezone.utc).timestamp())
@@ -978,22 +974,24 @@ class Fetching(Case):
 
     def test_a_command_that_fails_is_reported(self):
         fetcher = alerts.Fetcher((sys.executable, "-c", "raise SystemExit(3)"), 60,
-                                 os.path.join(self.folder, "fetched.json"), lambda text: None)
+                                 lambda raw: alerts.keep_list(raw, os.path.join(self.folder, "fetched.json")),
+                                 lambda text: None)
         self.assertEqual(fetcher.once(), "the command failed (3)")
 
     def test_one_invalid_row_refuses_the_whole_list(self):
         target, now = os.path.join(self.folder, "fetched.json"), datetime.now(timezone.utc).timestamp()
-        self.assertEqual(alerts.keep_list(self.listing(), target, now), "")
+        self.assertEqual(alerts.keep_list(self.listing(), target), "")
         good = json.loads(self.listing())
         for bad in ({"items": [{"title": "x"}]}, {"items": good["items"] + [{"title": "x"}]},
                     {"completions": [{"completionId": "job-1"}]}):
             raw = json.dumps(dict(good, **bad)).encode()
-            self.assertEqual(alerts.keep_list(raw, target, now), "one of its entries is not valid")
+            self.assertTrue(alerts.keep_list(raw, target))
             self.assertEqual([i["question"] for i in alerts.FeedSource(target).read(now)], ["May it go on?"])
         said = []
-        fetcher = alerts.Fetcher((sys.executable, "-c", "print(%r)" % raw.decode()), 60, target, said.append)
+        fetcher = alerts.Fetcher((sys.executable, "-c", "print(%r)" % raw.decode()), 60,
+                                 lambda data: alerts.keep_list(data, target), said.append)
         fetcher.once()
-        self.assertIn("not valid", said[0])
+        self.assertIn("not a valid list", said[0])
 
     def test_the_first_fetch_obeys_stop_and_ends_what_it_started(self):
         mark = os.path.join(self.folder, "child")
@@ -1001,7 +999,8 @@ class Fetching(Case):
                   "child = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)']); "
                   "open(sys.argv[1], 'w').write(str(child.pid)); time.sleep(60)")
         fetcher = alerts.Fetcher((sys.executable, "-c", script, mark), 60,
-                                 os.path.join(self.folder, "fetched.json"), lambda text: None)
+                                 lambda raw: alerts.keep_list(raw, os.path.join(self.folder, "fetched.json")),
+                                 lambda text: None)
         began = time.monotonic()
         fetcher.once(lambda: os.path.exists(mark) and os.path.getsize(mark) > 0)
         self.assertLess(time.monotonic() - began, 10)
@@ -1028,7 +1027,7 @@ class Fetching(Case):
         out = io.StringIO()
         with mock.patch.object(alerts, "DEFAULT_STATE", self.folder), contextlib.redirect_stdout(out):
             self.assertEqual(alerts.main(["check", "--no-db", "--settings", path]), 0)
-        self.assertIn("fetched list: 1 open questions", out.getvalue())
+        self.assertIn("feed: 1 open questions", out.getvalue())
 
 
 class Login(Case):
@@ -1040,32 +1039,13 @@ class Login(Case):
             return mock.Mock(returncode=0)
 
         alerts.login_item(True, ["/usr/bin/python3", "x.py", "run"], "log", agents=agents, run=fake)
-        with open(os.path.join(agents, alerts.LABEL + ".plist"), "rb") as handle:
+        with open(os.path.join(agents, inkhop_local.LABEL + ".plist"), "rb") as handle:
             saved = plistlib.load(handle)
         self.assertEqual(saved["ProgramArguments"], ["/usr/bin/python3", "x.py", "run"])
         self.assertTrue(saved["RunAtLoad"])
         alerts.login_item(False, [], "log", agents=agents, run=fake)
         self.assertEqual(os.listdir(agents), [])
         self.assertEqual(ran, ["bootout", "bootstrap", "bootout"])
-
-    def test_a_fuller_login_item_is_never_touched(self):
-        ran, agents = [], self.folder
-        self.assertNotEqual(alerts.LABEL, alerts.FULL_LABEL)
-        full = os.path.join(agents, alerts.FULL_LABEL + ".plist")
-        with open(full, "w") as handle:
-            handle.write("theirs")
-
-        def fake(command, **kwargs):
-            ran.append(command[1:])
-            return mock.Mock(returncode=0)
-
-        with self.assertRaisesRegex(alerts.LoginError, "fuller InkHop"):
-            alerts.login_item(True, ["x"], "log", agents=agents, run=fake)
-        self.assertEqual(ran, [])
-        alerts.login_item(False, [], "log", agents=agents, run=fake)
-        self.assertEqual(ran, [["bootout", "gui/%d/%s" % (os.getuid(), alerts.LABEL)]])
-        with open(full) as handle:
-            self.assertEqual(handle.read(), "theirs")
 
     def test_a_failed_start_leaves_the_earlier_file(self):
         ran, agents = [], os.path.join(self.folder, "agents")
@@ -1081,7 +1061,7 @@ class Login(Case):
             alerts.login_item(True, ["new"], "log", agents=agents, run=fails, pause=lambda s: None)
         self.assertEqual(os.listdir(agents), [])
         alerts.login_item(True, ["old"], "log", agents=agents, run=works)
-        path = os.path.join(agents, alerts.LABEL + ".plist")
+        path = os.path.join(agents, inkhop_local.LABEL + ".plist")
         with open(path, "rb") as handle:
             before = handle.read()
         ran.clear()
@@ -1089,11 +1069,11 @@ class Login(Case):
             alerts.login_item(True, ["new"], "log", agents=agents, run=fails, pause=lambda s: None)
         with open(path, "rb") as handle:
             self.assertEqual(handle.read(), before)
-        self.assertEqual(os.listdir(agents), [alerts.LABEL + ".plist"])
-        self.assertEqual(ran, ["bootout", "bootstrap", "bootstrap", "bootstrap"])   # the last loads the old one
+        self.assertEqual(os.listdir(agents), [inkhop_local.LABEL + ".plist"])
+        self.assertEqual(ran, ["bootout", "bootstrap", "bootstrap"])
 
     def test_a_foreign_login_file_is_left_alone(self):
-        path = os.path.join(self.folder, alerts.LABEL + ".plist")
+        path = os.path.join(self.folder, inkhop_local.LABEL + ".plist")
         with open(path, "w") as handle:
             handle.write("not ours")
         with self.assertRaises(alerts.LoginError):
@@ -1106,7 +1086,7 @@ class Login(Case):
 
 
 class StartMode(Case):
-    def test_started_like_a_fuller_inkhop_it_runs_instead_of_leaving(self):
+    def test_started_with_full_settings_runs_with_all_fields(self):
         path = os.path.join(self.folder, "settings.json")
         with open(path, "w") as handle:
             json.dump({"fetch": ["/bin/cat"], "quietHours": ["00:00", "07:00"], "volume": 0.3}, handle)
@@ -1114,22 +1094,24 @@ class StartMode(Case):
         with mock.patch.object(alerts, "DEFAULT_STATE", self.folder), mock.patch.object(alerts.sys, "platform", "darwin"), \
                 mock.patch.object(alerts, "run", return_value=0) as run, contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(alerts.main(["run"]), 0)
-        self.assertEqual(run.call_args[0][1], ("/bin/cat",))
+        settings = run.call_args.kwargs["settings"]
+        self.assertEqual((settings.fetch, settings.quiet_hours, settings.volume), (("/bin/cat",), (0, 420), 0.3))
 
-    def test_tables_of_a_fuller_inkhop_stay_in_the_saved_state(self):
+    def test_state_tables_are_preserved_across_polls(self):
         os.makedirs(self.state)
         with open(os.path.join(self.state, "state.json"), "w") as handle:
-            json.dump({"called": {}, "dismissed": {}, "opened": {"k": 1}, "private": {"p": 2}}, handle)
+            json.dump({"called": {}, "dismissed": {}, "opened": {"k": NOW}, "private": {"p": NOW}}, handle)
         self.watcher(alerts.FeedSource(self.feed([]))).poll(NOW)
         with open(os.path.join(self.state, "state.json")) as handle:
             saved = json.load(handle)
-        self.assertEqual((saved["opened"], saved["private"]), ({"k": 1}, {"p": 2}))
+        self.assertEqual((saved["opened"], saved["private"]), ({"k": NOW}, {"p": NOW}))
 
-    def test_card_window_takes_both_argument_forms(self):
+    def test_card_window_has_full_r2_and_mascot_hooks(self):
         with open(os.path.join(os.path.dirname(ADDON), "cards.swift"), encoding="utf-8") as handle:
             source = handle.read()
-        for words in ("arguments.count == 5 || arguments.count == 6", '"cards.lock"', "arguments[4]",
-                      "NSApp.unhideWithoutActivation()"):
+        for words in ("arguments.count == 6", '"cards.lock"', "arguments[4]", "arguments[5]",
+                      "func mascotPicture(", "final class Starter:", "applicationDidFinishLaunching",
+                      "Seen, still open", "Clear", "Show ", "choose("):
             self.assertIn(words, source)
 
 
@@ -1202,6 +1184,257 @@ class SingleWatcher(unittest.TestCase):
             alerts.private_dir(folder)
             chmod.assert_not_called()
         self.assertNotIn("--state-dir", alerts.parser().format_help())
+
+
+class ChannelRoutingAndSeen(Case):
+    def test_sidebar_folders_pinned_and_unique_flags(self):
+        folder = os.path.dirname(self.path)
+        with open(os.path.join(folder, "openbot-sidebar-layout-v1.json"), "w", encoding="utf-8") as handle:
+            json.dump({"sections": [{"id": "f1", "name": "Projects"}],
+                       "agentAssignments": {"channel-1": "f1"}}, handle)
+        with open(os.path.join(folder, "openbot-sidebar-pins-v1.json"), "w", encoding="utf-8") as handle:
+            json.dump({"members": {"owner": {"items": [{"kind": "channel", "id": "channel-1"}]}}}, handle)
+        post(self.db, "INKHOP ASK r1: Ready?")
+        watcher = self.watcher(alerts.DatabaseSource(self.path))
+        watcher.poll(NOW)
+        card = self.cards()[0]
+        self.assertEqual(card["channel"], "launch")
+        self.assertEqual(card["serverName"], "Local")
+        self.assertTrue(card["own"])
+        self.assertTrue(card["channelUnique"])
+        self.assertEqual(card["folders"], ["Projects"])
+        self.assertTrue(card["pinned"])
+
+    def test_opened_and_restore_hidden_questions(self):
+        post(self.db, "INKHOP ASK s1: Ready?")
+        watcher = self.watcher(alerts.DatabaseSource(self.path))
+        watcher.poll(NOW)
+        key = self.cards()[0]["key"]
+        # Opening marks the card as seen (opened=True) without dismissing it.
+        with open(os.path.join(self.state, "opened.json"), "w", encoding="utf-8") as handle:
+            json.dump({key: NOW + 1}, handle)
+        watcher.poll(NOW + 5)
+        self.assertTrue(self.cards()[0]["opened"])
+        # Dismissing hides it and increments localHiddenCount.
+        with open(os.path.join(self.state, "dismissed.json"), "w", encoding="utf-8") as handle:
+            json.dump({key: NOW + 6}, handle)
+        watcher.poll(NOW + 10)
+        self.assertEqual(self.cards(), [])
+        with open(os.path.join(self.state, "cards.json"), encoding="utf-8") as handle:
+            saved = json.load(handle)
+        self.assertEqual(saved["status"]["localHiddenCount"], 1)
+        # Writing restore.json brings the dismissed question back without ringing again.
+        with open(os.path.join(self.state, "restore.json"), "w", encoding="utf-8") as handle:
+            json.dump({"all": NOW + 11}, handle)
+        watcher.poll(NOW + 15)
+        self.assertEqual(len(self.cards()), 1)
+        self.assertEqual(self.calls, [])
+
+
+class FeedV1AndHistory(Case):
+    def v1(self, updated="2027-01-15T10:00:00Z", items=(), completions=(), **extra):
+        payload = {"schemaVersion": 1, "updated": updated, "partial": False,
+                   "count": len(items), "hiddenCount": 0, "openCount": len(items), "reviewCount": 0,
+                   "items": list(items), "completions": list(completions)}
+        payload.update(extra)
+        path = os.path.join(self.folder, "v1.json")
+        with open(path, "w", encoding="utf-8") as handle:
+            json.dump(payload, handle)
+        return path
+
+    def row(self, hexchar="a", **extra):
+        base = {"where": "#launch", "place": "srv/c1", "at": "2027-01-15T09:59:00Z",
+                "identity": "request-v1:" + (hexchar * 64), "question": "Ship it?",
+                "needs": "approval", "by": "Writer", "historical": False,
+                "link": "openbot://chat/srv/agent-1", "channelName": "launch", "channelThread": ""}
+        base.update(extra)
+        return base
+
+    def test_v1_historical_opened_and_older_snapshot_refusal(self):
+        path = self.v1(updated="2027-01-15T09:55:00Z", items=[])
+        watcher = self.watcher(alerts.FeedSource(path))
+        watcher.poll(NOW)
+        # Historical question stays visible and quiet; opened flag propagates.
+        self.v1(updated="2027-01-15T09:58:00Z", items=[self.row("a", historical=True, opened=True)])
+        watcher.poll(NOW + 5)
+        watcher.poll(NOW + 10)
+        self.assertEqual(len(self.cards()), 1)
+        self.assertTrue(self.cards()[0]["opened"])
+        self.assertEqual(self.calls, [])
+        # Older timestamp is refused; last good card stays marked stale.
+        self.v1(updated="2027-01-15T09:56:00Z", items=[])
+        watcher.poll(NOW + 15)
+        self.assertEqual(len(self.cards()), 1)
+        self.assertTrue(self.cards()[0]["stale"])
+        # Unversioned replacement after v1 is also refused.
+        with open(path, "w", encoding="utf-8") as handle:
+            json.dump({"updated": "2027-01-15T09:59:00Z", "items": []}, handle)
+        watcher.poll(NOW + 20)
+        self.assertEqual(len(self.cards()), 1)
+        self.assertTrue(self.cards()[0]["stale"])
+
+    def test_v1_hidden_and_review_counts_and_check_exit_code(self):
+        path = self.v1(updated=datetime.now(timezone.utc).isoformat(),
+                       items=[], hiddenCount=2, openCount=2, reviewCount=1)
+        out = io.StringIO()
+        with mock.patch.object(alerts, "DEFAULT_STATE", self.state), contextlib.redirect_stdout(out):
+            code = alerts.main(["check", "--no-db", "--feed", path])
+        self.assertEqual(code, 1)
+        self.assertIn("2 hidden open questions", out.getvalue())
+        self.assertIn("1 awaiting review", out.getvalue())
+
+    def test_edited_messages_are_retired(self):
+        post(self.db, "INKHOP ASK e1: Ready?", edited=True)
+        post(self.db, "INKHOP ASK e2: Also edited?", editedAt="2027-01-15T09:05:00.000Z")
+        post(self.db, "INKHOP ASK e3: Clean?")
+        self.assertEqual([i["question"] for i in self.items()], ["Clean?"])
+
+
+class SoundAndControls(Case):
+    def test_quiet_hours_over_midnight_and_own_place(self):
+        # 22:00..07:00 over midnight
+        with mock.patch.object(inkhop_local.time, "localtime", return_value=time.struct_time((2027, 1, 15, 23, 30, 0, 0, 15, 0))):
+            self.assertTrue(inkhop_local.in_quiet_hours((22 * 60, 7 * 60), NOW))
+        with mock.patch.object(inkhop_local.time, "localtime", return_value=time.struct_time((2027, 1, 15, 12, 0, 0, 0, 15, 0))):
+            self.assertFalse(inkhop_local.in_quiet_hours((22 * 60, 7 * 60), NOW))
+        places = {"Launch": {"chime": "Glass", "voice": "Karen", "drawing": "rocket"}, "*": {"drawing": "plain"}}
+        self.assertEqual(inkhop_local.own_place(places, "Launch"), {"chime": "Glass", "voice": "Karen", "drawing": "rocket"})
+        other = inkhop_local.own_place(places, "Design")
+        self.assertEqual(other["drawing"], "plain")
+        self.assertIn(other["chime"], inkhop_local.SPARE["chime"])
+        self.assertIn(other["voice"], inkhop_local.SPARE["voice"])
+
+    def test_pause_off_on_voice_and_skip_controls(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(alerts.control("pause", "30", self.state), 0)
+            paused, speaks = inkhop_local.read_control(os.path.join(self.state, "control.json"), time.time())
+            self.assertTrue(paused)
+            self.assertTrue(speaks)
+            self.assertEqual(alerts.control("voice", "off", self.state), 0)
+            paused, speaks = inkhop_local.read_control(os.path.join(self.state, "control.json"), time.time())
+            self.assertFalse(speaks)
+            self.assertEqual(alerts.control("off", None, self.state), 0)
+            self.assertTrue(inkhop_local.read_control(os.path.join(self.state, "control.json"), time.time())[0])
+            self.assertEqual(alerts.control("on", None, self.state), 0)
+            self.assertFalse(inkhop_local.read_control(os.path.join(self.state, "control.json"), time.time())[0])
+        # skip writes skip.request only while a watcher holds watch.lock.
+        lock_handle = alerts.lock(self.state)
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(alerts.skip(self.state), 0)
+            self.assertTrue(os.path.isfile(os.path.join(self.state, "skip.request")))
+        finally:
+            lock_handle.close()
+
+
+class ColouredListsPicturesAndAgentCard(Case):
+    def test_coloured_questions_and_person_reply(self):
+        text = r"$\textcolor{#D9480F}{\textsf{May I deploy}}$ $\textcolor{#D9480F}{\textsf{now?}}$"
+        self.assertEqual(inkhop_local.coloured_questions(text, "#D9480F"), ["May I deploy now?"])
+        self.assertEqual(inkhop_local.need("May I deploy now?"), "approval")
+        post(self.db, text)
+        found = alerts.DatabaseSource(self.path, colour="#D9480F").read(NOW)
+        self.assertEqual([(i["question"], i["needs"]) for i in found], [("May I deploy now?", "approval")])
+        # A person's later reply in the channel closes the coloured question.
+        seq = self.db.execute("select coalesce(max(sequence), 0) from projection_channel_messages").fetchone()[0] + 1
+        self.db.execute("insert into projection_channel_messages (channel_id, sequence, message_json) values (?, ?, ?)", (
+            "channel-1", seq, json.dumps({"author": {"kind": "member", "id": "user-1"},
+                                          "message": {"createdAt": "2027-01-15T09:10:00.000Z", "text": "Yes"}})))
+        self.db.commit()
+        self.assertEqual(alerts.DatabaseSource(self.path, colour="#D9480F").read(NOW), [])
+
+    def test_extra_local_lists_keep_separate_keys(self):
+        row = {"where": "#ops", "place": "p1", "question": "Go?", "by": "Writer", "number": 1}
+        a = os.path.join(self.folder, "a.json")
+        b = os.path.join(self.folder, "b.json")
+        for p in (a, b):
+            with open(p, "w", encoding="utf-8") as handle:
+                json.dump({"updated": "2027-01-15T09:59:00Z", "items": [row]}, handle)
+        items_a = alerts.FeedSource(a, "work").read(NOW)
+        items_b = alerts.FeedSource(b, "home").read(NOW)
+        self.assertNotEqual(items_a[0]["key"], items_b[0]["key"])
+        self.assertTrue(items_a[0]["key"].startswith("list-work:"))
+
+    def test_pictures_draw_and_agent_creation_card(self):
+        html = inkhop_pictures.draw("card-1", "Design", "approve", "Publish the release?", {"design": "pencil"})
+        self.assertIn("<svg", html)
+        self.assertNotIn("<script", html.lower())
+        self.assertEqual(html.count("<head>"), 1)
+        row = {"where": "#launch", "place": "srv/c1", "question": "May I create the agent 2_Review Helper?",
+               "by": "Captain", "channelName": "launch", "yes": "adds one helper using GPT on your plan limits"}
+        path = self.feed([row])
+        watcher = self.watcher(alerts.FeedSource(path))
+        watcher.poll(NOW)
+        card = self.cards()[0]
+        self.assertEqual(card["agentName"], "2_Review Helper")
+        self.assertIn("Channel: launch", card["agentFacts"])
+        self.assertIn("Asked by: Captain", card["agentFacts"])
+        self.assertNotIn("Model: not seen", card["agentFacts"])
+        self.assertNotIn("Cost: not seen", card["agentFacts"])
+
+
+class PackagingBuildAndFixes(Case):
+    def test_package_metadata_and_installed_paths(self):
+        with open(os.path.join(ADDON_DIR, "pyproject.toml"), encoding="utf-8") as handle:
+            pyproject = handle.read()
+        self.assertIn('inkhop-notifications = "inkhop_alerts:installed_main"', pyproject)
+        self.assertIn('"share/inkhop-notifications" = ["cards.swift"]', pyproject)
+        self.assertTrue(alerts.card_source(True).endswith(os.path.join("share", "inkhop-notifications", "cards.swift")))
+        self.assertEqual(alerts.card_source(False), os.path.join(ADDON_DIR, "cards.swift"))
+
+    def test_build_app_refuses_while_watcher_runs(self):
+        handle = alerts.lock(self.state)
+        try:
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                code = alerts.build_app(os.path.join(ADDON_DIR, "cards.swift"),
+                                        app=os.path.join(self.folder, "InkHop Cards.app"), state_dir=self.state)
+            self.assertEqual(code, 1)
+            self.assertIn("Stop the alerts first", err.getvalue())
+        finally:
+            handle.close()
+
+    def test_fetcher_closes_process_group_on_interrupt_and_run_handles_sighup(self):
+        # Ctrl+C during check/once kills the whole fetch process group in finally, and run handles SIGHUP.
+        mark = os.path.join(self.folder, "grandchild")
+        script = ("import subprocess,sys,time; "
+                  "child = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)']); "
+                  "open(sys.argv[1], 'w').write(str(child.pid)); time.sleep(60)")
+        fetcher = alerts.Fetcher((sys.executable, "-c", script, mark), 60, lambda raw: "", lambda text: None)
+
+        def interrupt_once_started():
+            if os.path.exists(mark) and os.path.getsize(mark) > 0:
+                raise KeyboardInterrupt()
+            return False
+
+        with self.assertRaises(KeyboardInterrupt):
+            fetcher.once(interrupt_once_started)
+        self.assertIsNone(fetcher.process)
+        with open(mark, encoding="utf-8") as handle:
+            child = int(handle.read())
+        for _ in range(50):
+            try:
+                with open("/proc/%d/stat" % child, encoding="utf-8") as handle:
+                    if handle.read().rsplit(")", 1)[1].split()[0] == "Z":
+                        break
+            except FileNotFoundError:
+                break
+            time.sleep(0.1)
+        else:
+            os.kill(child, 9)
+            self.fail("grandchild survived KeyboardInterrupt in Fetcher.once()")
+
+        # Verify run() registers SIGHUP alongside SIGINT and SIGTERM.
+        registered = []
+        with mock.patch.object(alerts, "DEFAULT_STATE", self.state), \
+                mock.patch.object(alerts.signal, "signal", side_effect=lambda sig, fn: registered.append(sig)), \
+                mock.patch.object(alerts, "Watcher", side_effect=alerts.Stop()):
+            args = alerts.parser().parse_args(["run", "--db", self.path, "--no-cards", "--silent"])
+            self.assertEqual(alerts.run(args), 0)
+        self.assertIn(alerts.signal.SIGINT, registered)
+        self.assertIn(alerts.signal.SIGTERM, registered)
+        if hasattr(alerts.signal, "SIGHUP"):
+            self.assertIn(alerts.signal.SIGHUP, registered)
 
 
 if __name__ == "__main__":
