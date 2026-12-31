@@ -1,5 +1,7 @@
 // Inkhop alert cards: a silent floating stack with a moving icon. Started and ended by inkhop_alerts.py.
 // Arguments: cards.json dismissed.json samples-folder watcher-pid
+// A fuller InkHop watcher passes five instead: cards.json dismissed.json samples-folder-or-"-" alive.json opened.json.
+// opened.json is not used here.
 // A click opens the chat in OpenBot. For a channel it names the channel and thread for you to choose.
 // The cross hides that reminder. Nothing presses, types, answers or approves inside OpenBot.
 import Cocoa
@@ -11,14 +13,16 @@ struct Card: Codable, Equatable {
 struct CardList: Codable { let cards: [Card] }
 
 let arguments = CommandLine.arguments
-guard arguments.count == 5, let number = Int32(arguments[4]) else { exit(2) }
-let watcherPID = number
+guard arguments.count == 5 || arguments.count == 6 else { exit(2) }
+let watcherPID: Int32? = arguments.count == 5 ? Int32(arguments[4]) : nil
+let aliveFile: URL? = arguments.count == 6 ? URL(fileURLWithPath: arguments[4]) : nil
+if arguments.count == 5 && watcherPID == nil { exit(2) }
 let cardsFile = URL(fileURLWithPath: arguments[1])
 let dismissedFile = URL(fileURLWithPath: arguments[2])
-let samplesFolder = URL(fileURLWithPath: arguments[3], isDirectory: true)
+let samplesFolder: URL? = arguments[3] == "-" ? nil : URL(fileURLWithPath: arguments[3], isDirectory: true)
 let icons = ["pencil", "clapper", "paper-plane", "headset-cube", "round-face"]
 // The optional mascot pack sits beside the samples folder. inkhop_alerts.py holds the same two lists.
-let packFolder = samplesFolder.deletingLastPathComponent().appendingPathComponent("market/mascots/pack", isDirectory: true)
+let packFolder = samplesFolder?.deletingLastPathComponent().appendingPathComponent("market/mascots/pack", isDirectory: true)
 let mascotSenders = ["claude", "codex", "copilot", "deepseek", "dot", "gemini", "gemma", "glm", "gpt", "grok", "kimi",
                      "llama", "local", "mistral", "perplexity", "qwen"]
 let mascotActions = ["approval", "question", "review", "completed"]
@@ -46,6 +50,41 @@ func notice(_ detail: String) {
         alert.runModal()
         giveKeyboardBack()
     }
+}
+
+// MARK: - The watcher that started this window
+
+// With alive.json: the watcher's process number, its start time and a time that it keeps renewing.
+struct Life: Decodable {
+    let pid: Int32
+    let started, at: Double
+}
+func life() -> Life? {
+    guard let file = aliveFile, let data = try? Data(contentsOf: file) else { return nil }
+    return try? JSONDecoder().decode(Life.self, from: data)
+}
+let owner = life()
+
+// Ends this window with its watcher: stopped, killed, replaced or silent for a minute.
+func leaveWithoutWatcher() {
+    if let watcher = watcherPID {
+        if getppid() != watcher { exit(0) }
+        return
+    }
+    guard let first = owner, let now = life(), now.pid == first.pid, now.started == first.started,
+          kill(now.pid, 0) == 0, Date().timeIntervalSince1970 - now.at < 60
+    else { exit(0) }
+}
+
+// That watcher reads cards.lock to see that a window runs, so only one window holds it until it ends.
+if aliveFile != nil {
+    let path = cardsFile.deletingLastPathComponent().appendingPathComponent("cards.lock").path
+    var held = false
+    for _ in 0..<20 where !held {
+        held = Darwin.open(path, O_RDWR | O_CREAT | O_EXLOCK | O_NONBLOCK, 0o600) >= 0
+        if !held { usleep(200_000) }
+    }
+    if !held { exit(0) }
 }
 
 // MARK: - Opening OpenBot
@@ -133,11 +172,11 @@ final class CardView: NSView {
 
         let picture = NSImageView(frame: NSRect(x: 8, y: 13, width: 72, height: 72))
         let names = (card.mascot ?? "").split(separator: "/").map(String.init) // fixed names only, as below
-        if names.count == 2 && mascotSenders.contains(names[0]) && mascotActions.contains(names[1]) {
+        if let packFolder = packFolder, names.count == 2 && mascotSenders.contains(names[0]) && mascotActions.contains(names[1]) {
             picture.image = NSImage(contentsOf: packFolder.appendingPathComponent(names[0])
                 .appendingPathComponent(names[1] + ".gif"))
         }
-        if picture.image == nil && icons.contains(card.icon) { // fixed names only; the feed never chooses a path
+        if let samplesFolder = samplesFolder, picture.image == nil && icons.contains(card.icon) { // fixed names only; the feed never chooses a path
             let file = samplesFolder.appendingPathComponent(card.icon).appendingPathComponent("out")
                 .appendingPathComponent(card.icon + ".gif")
             picture.image = NSImage(contentsOf: file)
@@ -190,7 +229,7 @@ let stack = Flipped()
 var shown = [Card]()
 
 func refresh() {
-    if getppid() != watcherPID { exit(0) } // the watcher is gone
+    leaveWithoutWatcher()
     guard let data = try? Data(contentsOf: cardsFile),
           let list = try? JSONDecoder().decode(CardList.self, from: data) else { return }
     let cards = list.cards.filter { !hidden.contains($0.key) }
