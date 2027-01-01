@@ -22,7 +22,7 @@ Open <http://127.0.0.1:8000/market/mascots/>. The script checks the archive dige
 
 ## Genshin fan art
 
-[The Genshin gallery](genshin/) shows 25 characters with three moving icons each, and sample notification cards. It is unofficial fan art. The characters belong to HoYoverse, so these files are not CC0, not in the icon catalogue and not free to reuse. The files are in [genshin-agents](../genshin-agents/README.md). The gallery loads the motion from GitHub.
+[The Genshin gallery](genshin/) shows 26 characters with three moving icons each, and sample notification cards. It is unofficial fan art. The characters belong to HoYoverse, so these files are not CC0, not in the icon catalogue and not free to reuse. The files are in [genshin-agents](../genshin-agents/README.md). The gallery loads the motion from GitHub.
 
 ## Search and source
 
