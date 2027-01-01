@@ -3,7 +3,7 @@
 ## Unreleased
 
 ### Added
-- New Genshin agent icons in `genshin-agents/`: 25 characters with three moving variations each, drawn from their
+- New Genshin agent icons in `genshin-agents/`: 26 characters with three moving variations each, drawn from their
   skills, stories and habits. They replace the older avatar files. A separate gallery page, `market/genshin/`, shows
   them with sample notification cards. Unofficial fan art of HoYoverse characters: not CC0 and not in the catalogue.
 - `inkhop_alerts.py check` names each `INKHOP ASK` card where you wrote after the question, with the `INKHOP DONE` line

@@ -290,6 +290,19 @@
     "source_icon": "InkHop Genshin moving icons, variation 1"
   },
   {
+    "name": "Tighnari",
+    "folder": "tighnari",
+    "icon": "icon.webp",
+    "icon_sha256": "7aabb19cca8025e94746c28beefc1881a49a0b6d0c0c1de9a7c0ce6f11caaf9a",
+    "state": "animated",
+    "motion_files": [
+      "motion/variant-2.webp",
+      "motion/variant-3.webp"
+    ],
+    "prompt_files": [],
+    "source_icon": "InkHop Genshin moving icons, variation 1"
+  },
+  {
     "name": "Xianyun",
     "agent_id": "agent-d89f765c-e913-4513-a203-4c3d684c36e4",
     "folder": "xianyun",

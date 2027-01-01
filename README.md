@@ -22,7 +22,7 @@ Select **AI mascots** in the [gallery](https://icons-that-hop.vercel.app/market/
 
 <p align="center"><img src="genshin-agents/hu/icon.webp" width="90" alt="Hu Tao"> <img src="genshin-agents/zhongli/icon.webp" width="90" alt="Zhongli"> <img src="genshin-agents/furina/icon.webp" width="90" alt="Furina"> <img src="genshin-agents/nahida/icon.webp" width="90" alt="Nahida"> <img src="genshin-agents/ganyu/icon.webp" width="90" alt="Ganyu"> <img src="genshin-agents/xiao/icon.webp" width="90" alt="Xiao"></p>
 
-25 characters with three variations each, moved by their own skills and stories: [genshin-agents](genshin-agents/README.md). Unofficial fan art. The characters belong to HoYoverse and these files are not CC0.
+26 characters with three variations each, moved by their own skills and stories: [genshin-agents](genshin-agents/README.md). Unofficial fan art. The characters belong to HoYoverse and these files are not CC0.
 
 ### Inside a real OpenBot sidebar
 

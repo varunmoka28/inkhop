@@ -1,6 +1,6 @@
 # Genshin agent icons
 
-Moving round icons for 25 Genshin Impact characters, 256 px WebP, each under 512 KB. Preview them in the [gallery](../market/genshin/).
+Moving round icons for 26 Genshin Impact characters, 256 px WebP, each under 512 KB. Preview them in the [gallery](../market/genshin/).
 
 - `NAME/icon.webp` is variation 1. `NAME/motion/variant-2.webp` and `variant-3.webp` are the other two. Each variation plays three motions from the character's own skills, stories or habits, in its own order.
 - Some folders also keep an older motion (`alive-v1-*.webp`) or an older motion prompt (`prompt.txt`).
