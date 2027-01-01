@@ -20,7 +20,9 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Open <http://127.0.0.1:8000/market/mascots/>. The script checks the archive digest before extracting the artwork. Serve `market/mascots/` including the generated `pack/` directory. Do not commit the extracted files.
 
-## Genshin fan art
+## Games
+
+[Games](games/) lists the game galleries, one link per game. Add the next game there.
 
 [The Genshin gallery](genshin/) shows 26 characters with three moving icons each, and sample notification cards. It is unofficial fan art. The characters belong to HoYoverse, so these files are not CC0, not in the icon catalogue and not free to reuse. The files are in [genshin-agents](../genshin-agents/README.md). The gallery loads the motion from GitHub.
 

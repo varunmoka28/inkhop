@@ -5,7 +5,7 @@
 ### Added
 - New Genshin agent icons in `genshin-agents/`: 26 characters with three moving variations each, drawn from their
   skills, stories and habits. They replace the older avatar files. A separate gallery page, `market/genshin/`, shows
-  them with sample notification cards. Unofficial fan art of HoYoverse characters: not CC0 and not in the catalogue.
+  them with sample notification cards, and a new **Games** page, `market/games/`, leads to it. Unofficial fan art of HoYoverse characters: not CC0 and not in the catalogue.
 - `inkhop_alerts.py check` names each `INKHOP ASK` card where you wrote after the question, with the `INKHOP DONE` line
   its agent still has to write. The rule for agents in `addons/openbot-mac/README.md` now asks them to look at their
   own open ids each time you write. Nothing closes by itself. Not tried on a Mac.

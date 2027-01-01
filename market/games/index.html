@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Games | InkHop</title>
+<meta name="description" content="Moving icons of game characters, sorted by game. Unofficial fan art. Not part of the free CC0 icon library.">
+<link rel="icon" href="../../samples/pencil/out/pencil.png">
+<style>
+:root{--ink:#22212b;--blue:#5340df;--line:#e4e3df;--quiet:#615f70;--gold:#ffda50;--paper:#fffefa}
+*{box-sizing:border-box}
+body{max-width:1296px;margin:auto;padding:0 clamp(16px,4vw,48px) 36px;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+a{color:inherit;text-underline-offset:3px}
+a,button{touch-action:manipulation}
+button{font:inherit;font-weight:650;color:inherit;cursor:pointer;background:transparent;border:0;padding:0}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+header,nav,footer{display:flex;align-items:center;gap:16px;justify-content:space-between}
+header{padding:18px 0;border-bottom:1px solid var(--line);font-weight:650}
+nav{gap:26px}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+nav a:hover,footer a:hover{color:var(--blue)}
+.brand{display:inline-flex;align-items:center;gap:10px;font-size:28px;letter-spacing:-.04em;font-weight:800;text-decoration:none}
+.brand img{border:2px solid;border-radius:26%;transform:rotate(-9deg);box-shadow:2px 3px var(--ink)}
+h1,h2,h3,p{margin:0}
+.intro{margin:36px 0 26px}
+h1{font-size:clamp(38px,5vw,68px);font-weight:800;line-height:1.04;letter-spacing:-.04em;color:var(--blue)}
+.intro p{color:var(--quiet);font-size:18px;margin-top:18px;max-width:720px}
+.game{display:flex;align-items:center;gap:20px 36px;border:2.5px solid var(--ink);border-radius:20px;background:#edd7d4;padding:22px 26px;text-decoration:none}
+.game+.game{margin-top:18px}
+.game:hover{box-shadow:3px 4px var(--ink)}
+.game:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.game div{flex:1 1 260px}
+h2{font-size:28px;line-height:1.15;letter-spacing:-.03em}
+.game:hover h2{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.game p{margin-top:6px}
+.faces{display:flex;flex:none;gap:10px;margin:0}
+.faces img{width:clamp(72px,9vw,112px);height:auto;border:2.5px solid var(--ink);border-radius:26%}
+footer{border-top:1px solid var(--line);margin-top:36px;padding:18px 0;font-size:14px;color:var(--quiet);flex-wrap:wrap}
+@media(max-width:800px){.game{flex-direction:column;align-items:flex-start;padding:18px}.game div{flex:none}}
+@media(max-width:700px){
+ .brand{font-size:22px}.brand img{width:32px;height:32px}nav{font-size:14px}
+ .intro{margin:26px 0 22px}.intro p{font-size:16px}
+ .faces{width:100%;gap:6px}.faces img{flex:1;width:0;min-width:0}
+}
+</style>
+<header>
+<a href="../" class="brand"><img src="../stills/pencil.webp" alt="" width="42" height="42">InkHop</a>
+<nav><a href="../">All icons</a></nav>
+</header>
+<main>
+<div class="intro">
+<h1>Games</h1>
+<p>Moving icons of game characters. Choose a game to see them move.</p>
+</div>
+<!-- One link per game. Add the next game below this one. -->
+<a class="game" href="../genshin/">
+<div><h2>Genshin Impact</h2><p>26 characters, three variations each</p></div>
+<p class="faces"><img src="../genshin/stills/hu.webp" alt="" width="176" height="176"><img src="../genshin/stills/zhongli.webp" alt="" width="176" height="176"><img src="../genshin/stills/furina.webp" alt="" width="176" height="176"><img src="../genshin/stills/nahida.webp" alt="" width="176" height="176"><img src="../genshin/stills/tighnari.webp" alt="" width="176" height="176"></p>
+</a>
+</main>
+<footer><p>Unofficial fan art, not free to reuse and not part of the CC0 icon library. The characters belong to their owners. InkHop is not connected with them.</p></footer>
+</html>
