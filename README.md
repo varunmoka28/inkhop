@@ -4,13 +4,13 @@
 
 <p align="center"><a href="#-icons-for-agents-and-agent-channels"><b>Bots and channels</b></a> · <a href="#-notification-cards"><b>Notification bar</b></a> · <a href="#motion-snapshots"><b>Motion snapshots</b></a> · <a href="docs/GUIDE.md"><b>Guide</b></a></p>
 
-[Browse 3,505 free icons](https://icons-that-hop.vercel.app/market/) · [Get a PNG for Grok Bot](docs/GUIDE.md#set-a-grok-bot-avatar) · [See InkHop in OpenBot](https://icons-that-hop.vercel.app/market/#examples)
+[Browse 3,506 free icons](https://icons-that-hop.vercel.app/market/) · [Get a PNG for Grok Bot](docs/GUIDE.md#set-a-grok-bot-avatar) · [See InkHop in OpenBot](https://icons-that-hop.vercel.app/market/#examples)
 
 ## 🎨 Icons for agents and agent channels
 
 Give a writing bot a [pencil](samples/pencil/out/pencil.webp) and an announcements channel a [paper plane](samples/paper-plane/out/paper-plane.webp). Download the WebP and set it as the bot avatar or channel picture. Apps that do not play animated WebP may show only the first frame.
 
-In OpenBot, your main agent makes and installs the picture of every new channel by default. [How it works](docs/GUIDE.md#channel-pictures-are-the-main-agents-job).
+In OpenBot, a main agent that has the InkHop skill makes and installs the picture of each new channel. [How it works](docs/GUIDE.md#channel-pictures-are-the-main-agents-job).
 
 ### AI mascots
 
@@ -48,11 +48,11 @@ The BMAD team has its own folder. Manny, Paige and Indie each have a different b
 <tr><td align="center" width="20%"><img src="icons/bell-hop/bell-hop.webp" width="120" alt="A bell ringing"></td><td align="center" width="20%"><img src="icons/card-fan/card-fan.webp" width="120" alt="A fan of cards"></td><td align="center" width="20%"><img src="icons/globe-tap/globe-tap.webp" width="120" alt="A pointer tapping a globe"></td><td align="center" width="20%"><img src="icons/two-bubbles/two-bubbles.webp" width="120" alt="Two chat bubbles bumping"></td><td align="center" width="20%"><img src="icons/puzzle-hands/puzzle-hands.webp" width="120" alt="Hands joining a puzzle"></td></tr>
 </table>
 
-<p align="center"><a href="market/catalogue.json">3,505 free moving icons in the catalogue</a></p>
+<p align="center"><a href="market/catalogue.json">3,506 free moving icons in the catalogue</a></p>
 
 <table>
 <tr>
-<td width="50%" valign="top"><h3>Pick one</h3><p>Preview the motion. Open the file on GitHub or copy its link. <a href="https://icons-that-hop.vercel.app/">Open the gallery</a></p></td>
+<td width="50%" valign="top"><h3>Pick one</h3><p>Preview the motion. Download the file or copy a prompt for your agent. <a href="https://icons-that-hop.vercel.app/">Open the gallery</a></p></td>
 <td width="50%" valign="top"><h3>Make your own</h3><p>Draw a picture, say what moves, run one command. <a href="docs/GUIDE.md#make-your-own">See how</a></p></td>
 </tr>
 <tr>
@@ -95,7 +95,7 @@ A question hops on: “May I publish the draft?” Click the card to open the ch
 
 <p align="center"><img src="docs/cards.svg" width="420" alt="Example pop-up cards: three questions waiting, grouped into new and already seen"></p>
 
-<p align="center"><i>Illustration. The Mac add-on uses a simpler layout and five built-in icons.</i></p>
+<p align="center"><i>Illustration, not a screenshot. The real cards look different.</i></p>
 
 <table>
 <tr>
@@ -103,12 +103,12 @@ A question hops on: “May I publish the draft?” Click the card to open the ch
 <td width="50%" valign="top"><h3>Finished jobs stay quiet</h3><p>A <b>Completed</b> card shows up without a sound.</p></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><h3>One click</h3><p>An agent chat opens at once. For a channel, the card names it and you pick it in OpenBot.</p></td>
-<td width="50%" valign="top"><h3>Yours alone</h3><p>Reads OpenBot’s database without changing it and sends nothing over the network.</p></td>
+<td width="50%" valign="top"><h3>One click</h3><p>An agent chat opens in OpenBot. For a channel, the card names it and you pick it, or you allow InkHop to open it.</p></td>
+<td width="50%" valign="top"><h3>Yours alone</h3><p>Reads OpenBot’s database without changing it. It stays offline unless you add a list or voice program that uses the network.</p></td>
 </tr>
 </table>
 
-> **Preview.** For OpenBot on Mac only. Two silent tries with made-up test cards have been done on one real Mac. Clicks on channel cards and sound have not been tried there, and an OpenBot update can break it.
+> **Preview.** For OpenBot on Mac only. Two silent tries with made-up test cards have been done on one real Mac. Those tries did not cover clicks on channel cards or sound, and an OpenBot update can break it.
 
 <details>
 <summary><b>Set up the cards</b></summary>
@@ -125,7 +125,7 @@ python3 inkhop_alerts.py run
 
 `check` looks without sound or cards. `run` turns alerts on; add `--silent` for cards only. Press Ctrl+C to stop.
 
-Then give your agents [the two-line rule](addons/openbot-mac/README.md#the-rule-for-your-agents). Everything else is in the [add-on guide](addons/openbot-mac/README.md).
+Then give your agents [the rule for questions and finished jobs](addons/openbot-mac/README.md#the-rule-for-your-agents). Everything else is in the [add-on guide](addons/openbot-mac/README.md).
 
 </details>
 
@@ -148,4 +148,4 @@ These are unofficial fan profiles; the characters belong to HoYoverse.
 
 [Full guide](docs/GUIDE.md) · [Add your icon](market/README.md#add-your-icon) · [App compatibility](docs/GUIDE.md#app-compatibility) · [Limits](docs/GUIDE.md#limits) · [Report a fault](https://github.com/varunmoka28/inkhop/issues) · [Security](SECURITY.md)
 
-Code: [MIT](LICENSE). Sample art and icons: [CC0](samples/LICENSE.md) ([channel icons](icons/LICENSE.md)).
+Code: [MIT](LICENSE). Sample art and icons, except the Genshin fan art: [CC0](samples/LICENSE.md) ([channel icons](icons/LICENSE.md)).
