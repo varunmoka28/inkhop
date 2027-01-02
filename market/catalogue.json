@@ -1530,6 +1530,26 @@
   "path": "market/entries/air-dispersion.webp"
  },
  {
+  "name": "air-gap",
+  "title": "Air gap",
+  "about": "Only air passes between two computers.",
+  "words": [
+   "air",
+   "cybersecurity",
+   "gap",
+   "infosec",
+   "isolated",
+   "network",
+   "offline",
+   "protection",
+   "security"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "air-gap.webp",
+  "path": "market/entries/air-gap.webp"
+ },
+ {
   "name": "air-pressure",
   "title": "Air pressure",
   "about": "Air pressure for port crews: it wiggles.",
@@ -1678,6 +1698,28 @@
   "license": "CC0-1.0",
   "file": "alarm-clock.webp",
   "path": "market/entries/alarm-clock.webp"
+ },
+ {
+  "name": "alert-fatigue",
+  "title": "Alert fatigue",
+  "about": "A tired bell nods off under 99 alerts.",
+  "words": [
+   "alert",
+   "cloud",
+   "developer",
+   "fatigue",
+   "infrastructure",
+   "noise",
+   "notifications",
+   "pager",
+   "platform",
+   "sre",
+   "tired"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "alert-fatigue.webp",
+  "path": "market/entries/alert-fatigue.webp"
  },
  {
   "name": "alert-silence",
@@ -3841,6 +3883,26 @@
   "path": "market/entries/baby-rocker.webp"
  },
  {
+  "name": "backdoor",
+  "title": "Backdoor",
+  "about": "A secret door opens in a server.",
+  "words": [
+   "access",
+   "backdoor",
+   "cybersecurity",
+   "entrance",
+   "hidden",
+   "infosec",
+   "malware",
+   "protection",
+   "security"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "backdoor.webp",
+  "path": "market/entries/backdoor.webp"
+ },
+ {
   "name": "backend-server",
   "title": "Backend server",
   "about": "A stack of servers pulses.",
@@ -4728,6 +4790,28 @@
   "license": "CC0-1.0",
   "file": "basketball.webp",
   "path": "market/entries/basketball.webp"
+ },
+ {
+  "name": "bastion-host",
+  "title": "Bastion host",
+  "about": "A castle with one guarded gate wiggles.",
+  "words": [
+   "bastion",
+   "castle",
+   "cloud",
+   "developer",
+   "entrance",
+   "host",
+   "infrastructure",
+   "jump-server",
+   "platform",
+   "sre",
+   "ssh"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "bastion-host.webp",
+  "path": "market/entries/bastion-host.webp"
  },
  {
   "name": "bat",
@@ -6784,6 +6868,26 @@
   "path": "market/entries/bot-fleet.webp"
  },
  {
+  "name": "botnet",
+  "title": "Botnet",
+  "about": "Four captured machines obey a red bot.",
+  "words": [
+   "botnet",
+   "computers",
+   "control",
+   "cybersecurity",
+   "ddos",
+   "infosec",
+   "protection",
+   "security",
+   "zombie"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "botnet.webp",
+  "path": "market/entries/botnet.webp"
+ },
+ {
   "name": "bottle-inventory",
   "title": "Bottle inventory",
   "about": "Bottle inventory for pharmacy teams: it lifts up.",
@@ -7841,6 +7945,28 @@
   "path": "market/entries/brushing-timer.webp"
  },
  {
+  "name": "brute-force-login",
+  "title": "Brute force login",
+  "about": "A hammer goes at the lock again and again.",
+  "words": [
+   "attack",
+   "brute",
+   "cybersecurity",
+   "force",
+   "guess",
+   "hammer",
+   "infosec",
+   "login",
+   "password",
+   "protection",
+   "security"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "brute-force-login.webp",
+  "path": "market/entries/brute-force-login.webp"
+ },
+ {
   "name": "bubble-sort",
   "title": "Bubble sort",
   "about": "The biggest bubble hops toward its place.",
@@ -7999,6 +8125,27 @@
   "license": "CC0-1.0",
   "file": "budget-surplus.webp",
   "path": "market/entries/budget-surplus.webp"
+ },
+ {
+  "name": "buffer-overflow",
+  "title": "Buffer overflow",
+  "about": "Bits spill over the edge of a glass.",
+  "words": [
+   "buffer",
+   "c",
+   "cybersecurity",
+   "exploit",
+   "infosec",
+   "memory",
+   "overflow",
+   "protection",
+   "security",
+   "spill"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "buffer-overflow.webp",
+  "path": "market/entries/buffer-overflow.webp"
  },
  {
   "name": "bug-bounty",
@@ -9424,6 +9571,26 @@
   "license": "CC0-1.0",
   "file": "capsule.webp",
   "path": "market/entries/capsule.webp"
+ },
+ {
+  "name": "captcha-check",
+  "title": "Captcha check",
+  "about": "A tick says you are not a robot.",
+  "words": [
+   "captcha",
+   "check",
+   "cybersecurity",
+   "form",
+   "infosec",
+   "protection",
+   "robot",
+   "security",
+   "verify"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "captcha-check.webp",
+  "path": "market/entries/captcha-check.webp"
  },
  {
   "name": "caption-alert",
@@ -12428,6 +12595,27 @@
   "path": "market/entries/cloud-download.webp"
  },
  {
+  "name": "cloud-function",
+  "title": "Cloud function",
+  "about": "A flash of work lights up in a cloud.",
+  "words": [
+   "cloud",
+   "developer",
+   "event",
+   "function",
+   "infrastructure",
+   "lambda",
+   "platform",
+   "serverless",
+   "sre",
+   "trigger"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "cloud-function.webp",
+  "path": "market/entries/cloud-function.webp"
+ },
+ {
   "name": "cloud-inspector",
   "title": "Cloud inspector",
   "about": "Cloud inspector for infrastructure teams: it slides side to side.",
@@ -12448,6 +12636,26 @@
   "path": "market/entries/cloud-inspector.webp"
  },
  {
+  "name": "cloud-migration",
+  "title": "Cloud migration",
+  "about": "A box flies from the server up to the cloud.",
+  "words": [
+   "cloud",
+   "developer",
+   "infrastructure",
+   "migration",
+   "move",
+   "on-premises",
+   "platform",
+   "sre",
+   "transfer"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "cloud-migration.webp",
+  "path": "market/entries/cloud-migration.webp"
+ },
+ {
   "name": "cloud-operator",
   "title": "Cloud operator",
   "about": "Cloud operator for infrastructure teams: it hops.",
@@ -12466,6 +12674,48 @@
   "license": "CC0-1.0",
   "file": "cloud-operator.webp",
   "path": "market/entries/cloud-operator.webp"
+ },
+ {
+  "name": "cloud-region",
+  "title": "Cloud region",
+  "about": "A pin lands on the globe.",
+  "words": [
+   "cloud",
+   "data-center",
+   "developer",
+   "globe",
+   "infrastructure",
+   "location",
+   "pin",
+   "platform",
+   "region",
+   "sre"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "cloud-region.webp",
+  "path": "market/entries/cloud-region.webp"
+ },
+ {
+  "name": "cloud-savings",
+  "title": "Cloud savings",
+  "about": "A cloud drops into a piggy bank.",
+  "words": [
+   "budget",
+   "cloud",
+   "cost",
+   "developer",
+   "finops",
+   "infrastructure",
+   "piggy",
+   "platform",
+   "savings",
+   "sre"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "cloud-savings.webp",
+  "path": "market/entries/cloud-savings.webp"
  },
  {
   "name": "cloud-server",
@@ -12896,6 +13146,27 @@
   "path": "market/entries/code-review.webp"
  },
  {
+  "name": "code-signing",
+  "title": "Code signing",
+  "about": "A seal says who wrote this code.",
+  "words": [
+   "certificate",
+   "code",
+   "cybersecurity",
+   "infosec",
+   "protection",
+   "publisher",
+   "seal",
+   "security",
+   "signing",
+   "trust"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "code-signing.webp",
+  "path": "market/entries/code-signing.webp"
+ },
+ {
   "name": "code-smell",
   "title": "Code smell",
   "about": "Green fumes rise from a file.",
@@ -13236,6 +13507,28 @@
   "license": "CC0-1.0",
   "file": "cold-start.webp",
   "path": "market/entries/cold-start.webp"
+ },
+ {
+  "name": "cold-storage",
+  "title": "Cold storage",
+  "about": "A database rests in a block of ice.",
+  "words": [
+   "archive",
+   "backup",
+   "cheap",
+   "cloud",
+   "cold",
+   "developer",
+   "ice",
+   "infrastructure",
+   "platform",
+   "sre",
+   "storage"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "cold-storage.webp",
+  "path": "market/entries/cold-storage.webp"
  },
  {
   "name": "cold-store",
@@ -14439,6 +14732,27 @@
   "path": "market/entries/container-pod.webp"
  },
  {
+  "name": "container-registry",
+  "title": "Container registry",
+  "about": "A red container hops on its shelf.",
+  "words": [
+   "cloud",
+   "container",
+   "developer",
+   "images",
+   "infrastructure",
+   "platform",
+   "registry",
+   "shelf",
+   "sre",
+   "store"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "container-registry.webp",
+  "path": "market/entries/container-registry.webp"
+ },
+ {
   "name": "container-ship",
   "title": "Container ship",
   "about": "A loaded cargo ship sways on the waves.",
@@ -15032,6 +15346,27 @@
   "path": "market/entries/conveyor-cost.webp"
  },
  {
+  "name": "cookie-theft",
+  "title": "Cookie theft",
+  "about": "A cookie sneaks off in a mask.",
+  "words": [
+   "browser",
+   "cookie",
+   "cybersecurity",
+   "hijack",
+   "infosec",
+   "login",
+   "protection",
+   "security",
+   "session",
+   "theft"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "cookie-theft.webp",
+  "path": "market/entries/cookie-theft.webp"
+ },
+ {
   "name": "cookie",
   "title": "Cookie",
   "about": "Cookie for sweet treats: it hops.",
@@ -15244,6 +15579,27 @@
   "license": "CC0-1.0",
   "file": "corn.webp",
   "path": "market/entries/corn.webp"
+ },
+ {
+  "name": "correlation",
+  "title": "Correlation",
+  "about": "Two lines move in step.",
+  "words": [
+   "analyst",
+   "analytics",
+   "causation",
+   "correlation",
+   "data",
+   "data-engineer",
+   "database",
+   "relation",
+   "statistics",
+   "trend"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "correlation.webp",
+  "path": "market/entries/correlation.webp"
  },
  {
   "name": "cost-per-call",
@@ -15994,6 +16350,27 @@
   "path": "market/entries/creative-assignment.webp"
  },
  {
+  "name": "credential-stuffing",
+  "title": "Credential stuffing",
+  "about": "Stolen keys get stuffed into a login.",
+  "words": [
+   "credential",
+   "cybersecurity",
+   "infosec",
+   "keys",
+   "leaked",
+   "passwords",
+   "protection",
+   "reused",
+   "security",
+   "stuffing"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "credential-stuffing.webp",
+  "path": "market/entries/credential-stuffing.webp"
+ },
+ {
   "name": "credit-approval",
   "title": "Credit approval",
   "about": "Credit approval for finance teams: it pops.",
@@ -16644,6 +17021,28 @@
   "path": "market/entries/customer-call.webp"
  },
  {
+  "name": "customer-churn",
+  "title": "Customer churn",
+  "about": "A customer walks out of the door.",
+  "words": [
+   "analyst",
+   "analytics",
+   "cancel",
+   "churn",
+   "customer",
+   "data",
+   "data-engineer",
+   "database",
+   "leave",
+   "retention",
+   "subscription"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "customer-churn.webp",
+  "path": "market/entries/customer-churn.webp"
+ },
+ {
   "name": "customer-happy",
   "title": "Customer happy",
   "about": "Customer happy for customer service: it hops.",
@@ -16802,6 +17201,26 @@
   "license": "CC0-1.0",
   "file": "cutting-board.webp",
   "path": "market/entries/cutting-board.webp"
+ },
+ {
+  "name": "cve-ticket",
+  "title": "CVE ticket",
+  "about": "A red ticket names a known hole.",
+  "words": [
+   "cve",
+   "cybersecurity",
+   "infosec",
+   "known-issue",
+   "number",
+   "protection",
+   "security",
+   "ticket",
+   "vulnerability"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "cve-ticket.webp",
+  "path": "market/entries/cve-ticket.webp"
  },
  {
   "name": "cycle-training",
@@ -17157,6 +17576,47 @@
   "path": "market/entries/dark-mode.webp"
  },
  {
+  "name": "data-breach",
+  "title": "Data breach",
+  "about": "Data drips from a cracked database.",
+  "words": [
+   "breach",
+   "crack",
+   "cybersecurity",
+   "data",
+   "infosec",
+   "leak",
+   "protection",
+   "security",
+   "stolen"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "data-breach.webp",
+  "path": "market/entries/data-breach.webp"
+ },
+ {
+  "name": "data-catalog",
+  "title": "Data catalog",
+  "about": "A database pops out of a book.",
+  "words": [
+   "analyst",
+   "analytics",
+   "book",
+   "catalog",
+   "data",
+   "data-engineer",
+   "database",
+   "find",
+   "index",
+   "metadata"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "data-catalog.webp",
+  "path": "market/entries/data-catalog.webp"
+ },
+ {
   "name": "data-cleaning",
   "title": "Data cleaning",
   "about": "A broom sways crumbs off the data.",
@@ -17180,6 +17640,27 @@
   "license": "CC0-1.0",
   "file": "data-cleaning.webp",
   "path": "market/entries/data-cleaning.webp"
+ },
+ {
+  "name": "data-contract",
+  "title": "Data contract",
+  "about": "Someone signs for the shape of the data.",
+  "words": [
+   "agreement",
+   "analyst",
+   "analytics",
+   "contract",
+   "data",
+   "data-engineer",
+   "database",
+   "promise",
+   "schema",
+   "sign"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "data-contract.webp",
+  "path": "market/entries/data-contract.webp"
  },
  {
   "name": "data-curator",
@@ -17226,6 +17707,70 @@
   "license": "CC0-1.0",
   "file": "data-dashboard.webp",
   "path": "market/entries/data-dashboard.webp"
+ },
+ {
+  "name": "data-drift",
+  "title": "Data drift",
+  "about": "A chart sails away on a small boat.",
+  "words": [
+   "analyst",
+   "analytics",
+   "change",
+   "data",
+   "data-engineer",
+   "database",
+   "distribution",
+   "drift",
+   "model",
+   "shift"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "data-drift.webp",
+  "path": "market/entries/data-drift.webp"
+ },
+ {
+  "name": "data-egress",
+  "title": "Data egress",
+  "about": "Data leaves the cloud and costs money.",
+  "words": [
+   "bandwidth",
+   "cloud",
+   "cost",
+   "data",
+   "developer",
+   "egress",
+   "infrastructure",
+   "outbound",
+   "platform",
+   "sre",
+   "transfer"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "data-egress.webp",
+  "path": "market/entries/data-egress.webp"
+ },
+ {
+  "name": "data-exfiltration",
+  "title": "Data exfiltration",
+  "about": "A thief slips away with a database.",
+  "words": [
+   "copy",
+   "cybersecurity",
+   "data",
+   "exfiltration",
+   "infosec",
+   "protection",
+   "security",
+   "steal",
+   "theft",
+   "thief"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "data-exfiltration.webp",
+  "path": "market/entries/data-exfiltration.webp"
  },
  {
   "name": "data-export",
@@ -17349,6 +17894,68 @@
   "path": "market/entries/data-lake.webp"
  },
  {
+  "name": "data-lineage",
+  "title": "Data lineage",
+  "about": "Two sources flow into one result.",
+  "words": [
+   "analyst",
+   "analytics",
+   "data",
+   "data-engineer",
+   "database",
+   "flow",
+   "lineage",
+   "origin",
+   "source",
+   "trace"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "data-lineage.webp",
+  "path": "market/entries/data-lineage.webp"
+ },
+ {
+  "name": "data-masking",
+  "title": "Data masking",
+  "about": "A database wears a mask.",
+  "words": [
+   "analyst",
+   "analytics",
+   "anonymize",
+   "data",
+   "data-engineer",
+   "database",
+   "hide",
+   "masking",
+   "pii",
+   "privacy"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "data-masking.webp",
+  "path": "market/entries/data-masking.webp"
+ },
+ {
+  "name": "data-notebook",
+  "title": "Data notebook",
+  "about": "Two cells pop up in a notebook.",
+  "words": [
+   "analysis",
+   "analyst",
+   "analytics",
+   "cells",
+   "data",
+   "data-engineer",
+   "database",
+   "jupyter",
+   "notebook"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "data-notebook.webp",
+  "path": "market/entries/data-notebook.webp"
+ },
+ {
   "name": "data-observation",
   "title": "Data observation",
   "about": "A trend line slides through measured points.",
@@ -17371,6 +17978,27 @@
   "license": "CC0-1.0",
   "file": "data-observation.webp",
   "path": "market/entries/data-observation.webp"
+ },
+ {
+  "name": "data-outlier",
+  "title": "Data outlier",
+  "about": "One red point jumps far from the rest.",
+  "words": [
+   "analyst",
+   "analytics",
+   "anomaly",
+   "data",
+   "data-engineer",
+   "database",
+   "outlier",
+   "point",
+   "scatter",
+   "unusual"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "data-outlier.webp",
+  "path": "market/entries/data-outlier.webp"
  },
  {
   "name": "data-pipeline-for-ai",
@@ -17396,6 +18024,27 @@
   "license": "CC0-1.0",
   "file": "data-pipeline-for-ai.webp",
   "path": "market/entries/data-pipeline-for-ai.webp"
+ },
+ {
+  "name": "data-quality",
+  "title": "Data quality",
+  "about": "A gold star turns on a database.",
+  "words": [
+   "analyst",
+   "analytics",
+   "check",
+   "clean",
+   "data",
+   "data-engineer",
+   "database",
+   "quality",
+   "trust",
+   "validation"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "data-quality.webp",
+  "path": "market/entries/data-quality.webp"
  },
  {
   "name": "data-redaction",
@@ -17464,6 +18113,27 @@
   "path": "market/entries/data-sorting.webp"
  },
  {
+  "name": "data-steward",
+  "title": "Data steward",
+  "about": "Someone looks after this database.",
+  "words": [
+   "analyst",
+   "analytics",
+   "care",
+   "data",
+   "data-engineer",
+   "database",
+   "governance",
+   "owner",
+   "responsible",
+   "steward"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "data-steward.webp",
+  "path": "market/entries/data-steward.webp"
+ },
+ {
   "name": "data-structure-stack",
   "title": "Data structure stack",
   "about": "A block drops onto the top of a stack.",
@@ -17488,6 +18158,26 @@
   "license": "CC0-1.0",
   "file": "data-structure-stack.webp",
   "path": "market/entries/data-structure-stack.webp"
+ },
+ {
+  "name": "data-swamp",
+  "title": "Data swamp",
+  "about": "Reeds sway round a sinking database.",
+  "words": [
+   "analyst",
+   "analytics",
+   "data",
+   "data-engineer",
+   "data-lake",
+   "database",
+   "messy",
+   "swamp",
+   "unmanaged"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "data-swamp.webp",
+  "path": "market/entries/data-swamp.webp"
  },
  {
   "name": "data-warehouse",
@@ -17750,6 +18440,26 @@
   "path": "market/entries/daylight-check.webp"
  },
  {
+  "name": "ddos-attack",
+  "title": "DDoS attack",
+  "about": "Traffic hits a server from every side.",
+  "words": [
+   "attack",
+   "cybersecurity",
+   "ddos",
+   "denial-of-service",
+   "flood",
+   "infosec",
+   "protection",
+   "security",
+   "traffic"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "ddos-attack.webp",
+  "path": "market/entries/ddos-attack.webp"
+ },
+ {
   "name": "dead-letter-queue",
   "title": "Dead letter queue",
   "about": "A letter sinks by its gravestone.",
@@ -17996,6 +18706,27 @@
   "license": "CC0-1.0",
   "file": "deep-breath.webp",
   "path": "market/entries/deep-breath.webp"
+ },
+ {
+  "name": "deepfake-face",
+  "title": "Deepfake face",
+  "about": "Half of this face is a machine.",
+  "words": [
+   "ai",
+   "cybersecurity",
+   "deepfake",
+   "face",
+   "fake",
+   "identity",
+   "infosec",
+   "protection",
+   "security",
+   "video"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "deepfake-face.webp",
+  "path": "market/entries/deepfake-face.webp"
  },
  {
   "name": "deepmind-turtle",
@@ -19400,6 +20131,48 @@
   "license": "CC0-1.0",
   "file": "director-chair.webp",
   "path": "market/entries/director-chair.webp"
+ },
+ {
+  "name": "dirty-data",
+  "title": "Dirty data",
+  "about": "A muddy database shakes itself.",
+  "words": [
+   "analyst",
+   "analytics",
+   "cleaning",
+   "data",
+   "data-engineer",
+   "database",
+   "dirty",
+   "errors",
+   "messy"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "dirty-data.webp",
+  "path": "market/entries/dirty-data.webp"
+ },
+ {
+  "name": "disaster-recovery",
+  "title": "Disaster recovery",
+  "about": "A life ring turns around a small cloud.",
+  "words": [
+   "backup",
+   "cloud",
+   "developer",
+   "disaster",
+   "infrastructure",
+   "lifebuoy",
+   "platform",
+   "recovery",
+   "rescue",
+   "restore",
+   "sre"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "disaster-recovery.webp",
+  "path": "market/entries/disaster-recovery.webp"
  },
  {
   "name": "dishwashing",
@@ -21170,6 +21943,28 @@
   "path": "market/entries/dustpan.webp"
  },
  {
+  "name": "dusty-dashboard",
+  "title": "Dusty dashboard",
+  "about": "A spider lives on a chart nobody opens.",
+  "words": [
+   "analyst",
+   "analytics",
+   "dashboard",
+   "data",
+   "data-engineer",
+   "database",
+   "dusty",
+   "forgotten",
+   "report",
+   "spider",
+   "unused"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "dusty-dashboard.webp",
+  "path": "market/entries/dusty-dashboard.webp"
+ },
+ {
   "name": "duty-doctor",
   "title": "Duty doctor",
   "about": "Duty doctor for hospital teams: it wiggles.",
@@ -22641,6 +23436,26 @@
   "path": "market/entries/event-signup.webp"
  },
  {
+  "name": "evidence-bag",
+  "title": "Evidence bag",
+  "about": "A sealed bag holds a database as proof.",
+  "words": [
+   "bag",
+   "cybersecurity",
+   "evidence",
+   "forensics",
+   "incident",
+   "infosec",
+   "investigation",
+   "protection",
+   "security"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "evidence-bag.webp",
+  "path": "market/entries/evidence-bag.webp"
+ },
+ {
   "name": "evidence-bundle",
   "title": "Evidence bundle",
   "about": "Evidence bundle for legal teams: it nods.",
@@ -22982,6 +23797,28 @@
   "license": "CC0-1.0",
   "file": "experiment-tracking.webp",
   "path": "market/entries/experiment-tracking.webp"
+ },
+ {
+  "name": "expired-certificate",
+  "title": "Expired certificate",
+  "about": "The time on a certificate has run out.",
+  "words": [
+   "certificate",
+   "cloud",
+   "developer",
+   "expired",
+   "https",
+   "infrastructure",
+   "platform",
+   "sre",
+   "ssl",
+   "tls",
+   "warning"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "expired-certificate.webp",
+  "path": "market/entries/expired-certificate.webp"
  },
  {
   "name": "expired-medicine",
@@ -23329,6 +24166,27 @@
   "path": "market/entries/factory.webp"
  },
  {
+  "name": "failover-switch",
+  "title": "Failover switch",
+  "about": "Traffic jumps from the broken server to the good one.",
+  "words": [
+   "backup",
+   "cloud",
+   "developer",
+   "failover",
+   "infrastructure",
+   "outage",
+   "platform",
+   "sre",
+   "standby",
+   "switch"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "failover-switch.webp",
+  "path": "market/entries/failover-switch.webp"
+ },
+ {
   "name": "failure-report",
   "title": "Failure report",
   "about": "Failure report for infrastructure teams: it wiggles.",
@@ -23562,6 +24420,27 @@
   "license": "CC0-1.0",
   "file": "feature-flag.webp",
   "path": "market/entries/feature-flag.webp"
+ },
+ {
+  "name": "feature-store",
+  "title": "Feature store",
+  "about": "A star turns in the shop window.",
+  "words": [
+   "analyst",
+   "analytics",
+   "data",
+   "data-engineer",
+   "database",
+   "feature",
+   "machine-learning",
+   "reuse",
+   "shop",
+   "store"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "feature-store.webp",
+  "path": "market/entries/feature-store.webp"
  },
  {
   "name": "feature-toggle",
@@ -24638,6 +25517,28 @@
   "license": "CC0-1.0",
   "file": "fitness-review.webp",
   "path": "market/entries/fitness-review.webp"
+ },
+ {
+  "name": "five-nines",
+  "title": "Five nines",
+  "about": "A very high uptime number pops.",
+  "words": [
+   "availability",
+   "cloud",
+   "developer",
+   "five",
+   "infrastructure",
+   "nines",
+   "platform",
+   "reliability",
+   "sla",
+   "sre",
+   "uptime"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "five-nines.webp",
+  "path": "market/entries/five-nines.webp"
  },
  {
   "name": "fixture-alignment",
@@ -26521,6 +27422,29 @@
   "path": "market/entries/full-stack.webp"
  },
  {
+  "name": "full-table-scan",
+  "title": "Full table scan",
+  "about": "A yellow bar reads every single row.",
+  "words": [
+   "analyst",
+   "analytics",
+   "data",
+   "data-engineer",
+   "database",
+   "full",
+   "index",
+   "read",
+   "scan",
+   "slow",
+   "sql",
+   "table"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "full-table-scan.webp",
+  "path": "market/entries/full-table-scan.webp"
+ },
+ {
   "name": "function-call",
   "title": "Function call",
   "about": "Curly braces pop after an F in a call box.",
@@ -27221,6 +28145,28 @@
   "path": "market/entries/geometry-lesson.webp"
  },
  {
+  "name": "ghost-server",
+  "title": "Ghost server",
+  "about": "A server nobody owns still haunts the bill.",
+  "words": [
+   "cloud",
+   "developer",
+   "forgotten",
+   "ghost",
+   "infrastructure",
+   "orphaned",
+   "platform",
+   "resource",
+   "server",
+   "sre",
+   "unused"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "ghost-server.webp",
+  "path": "market/entries/ghost-server.webp"
+ },
+ {
   "name": "ghost-text",
   "title": "Ghost text",
   "about": "Grey suggested lines appear behind the cursor.",
@@ -27718,6 +28664,28 @@
   "license": "CC0-1.0",
   "file": "gold-medal.webp",
   "path": "market/entries/gold-medal.webp"
+ },
+ {
+  "name": "golden-record",
+  "title": "Golden record",
+  "about": "A golden record wiggles.",
+  "words": [
+   "analyst",
+   "analytics",
+   "customer",
+   "data",
+   "data-engineer",
+   "database",
+   "golden",
+   "master",
+   "record",
+   "single",
+   "truth"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "golden-record.webp",
+  "path": "market/entries/golden-record.webp"
  },
  {
   "name": "golf-green",
@@ -30301,6 +31269,27 @@
   "path": "market/entries/hiring-window.webp"
  },
  {
+  "name": "histogram",
+  "title": "Histogram",
+  "about": "The tallest bar grows in the middle.",
+  "words": [
+   "analyst",
+   "analytics",
+   "bins",
+   "chart",
+   "data",
+   "data-engineer",
+   "database",
+   "distribution",
+   "frequency",
+   "histogram"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "histogram.webp",
+  "path": "market/entries/histogram.webp"
+ },
+ {
   "name": "history-archive",
   "title": "History archive",
   "about": "History archive for library teams: it slides side to side.",
@@ -30673,6 +31662,26 @@
   "path": "market/entries/honey-jar.webp"
  },
  {
+  "name": "honeypot",
+  "title": "Honeypot",
+  "about": "A bee circles a jar that is really a trap.",
+  "words": [
+   "attacker",
+   "bee",
+   "cybersecurity",
+   "decoy",
+   "honeypot",
+   "infosec",
+   "protection",
+   "security",
+   "trap"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "honeypot.webp",
+  "path": "market/entries/honeypot.webp"
+ },
+ {
   "name": "hope-reminder",
   "title": "Hope reminder",
   "about": "Hope reminder for mental health teams: it rises.",
@@ -30901,6 +31910,28 @@
   "license": "CC0-1.0",
   "file": "hot-reload.webp",
   "path": "market/entries/hot-reload.webp"
+ },
+ {
+  "name": "hot-standby",
+  "title": "Hot standby",
+  "about": "The spare server stays warm.",
+  "words": [
+   "backup",
+   "cloud",
+   "developer",
+   "flame",
+   "hot",
+   "infrastructure",
+   "platform",
+   "ready",
+   "replica",
+   "sre",
+   "standby"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "hot-standby.webp",
+  "path": "market/entries/hot-standby.webp"
  },
  {
   "name": "hot-water",
@@ -31342,6 +32373,27 @@
   "license": "CC0-1.0",
   "file": "hummingbird.webp",
   "path": "market/entries/hummingbird.webp"
+ },
+ {
+  "name": "hybrid-cloud",
+  "title": "Hybrid cloud",
+  "about": "A cloud hops on the server below it.",
+  "words": [
+   "cloud",
+   "developer",
+   "hybrid",
+   "infrastructure",
+   "mix",
+   "on-premises",
+   "platform",
+   "private",
+   "public",
+   "sre"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "hybrid-cloud.webp",
+  "path": "market/entries/hybrid-cloud.webp"
  },
  {
   "name": "hydrant-map",
@@ -31929,6 +32981,27 @@
   "license": "CC0-1.0",
   "file": "image-search.webp",
   "path": "market/entries/image-search.webp"
+ },
+ {
+  "name": "immutable-server",
+  "title": "Immutable server",
+  "about": "A server under glass: look, do not touch.",
+  "words": [
+   "cloud",
+   "developer",
+   "glass",
+   "immutable",
+   "infrastructure",
+   "platform",
+   "read-only",
+   "replace",
+   "server",
+   "sre"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "immutable-server.webp",
+  "path": "market/entries/immutable-server.webp"
  },
  {
   "name": "implant-check",
@@ -32553,6 +33626,27 @@
   "path": "market/entries/input-queue.webp"
  },
  {
+  "name": "insider-threat",
+  "title": "Insider threat",
+  "about": "One of the team has horns.",
+  "words": [
+   "colleague",
+   "cybersecurity",
+   "devil",
+   "employee",
+   "infosec",
+   "insider",
+   "protection",
+   "risk",
+   "security",
+   "threat"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "insider-threat.webp",
+  "path": "market/entries/insider-threat.webp"
+ },
+ {
   "name": "inspection-log",
   "title": "Inspection log",
   "about": "Inspection log for security teams: it slides side to side.",
@@ -32992,6 +34086,29 @@
   "license": "CC0-1.0",
   "file": "issue-reminder.webp",
   "path": "market/entries/issue-reminder.webp"
+ },
+ {
+  "name": "it-was-dns",
+  "title": "It was DNS",
+  "about": "The sign says it was DNS again.",
+  "words": [
+   "always",
+   "cloud",
+   "developer",
+   "dns",
+   "infrastructure",
+   "it",
+   "joke",
+   "name-server",
+   "outage",
+   "platform",
+   "sre",
+   "was"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "it-was-dns.webp",
+  "path": "market/entries/it-was-dns.webp"
  },
  {
   "name": "iv-schedule",
@@ -33599,6 +34716,26 @@
   "path": "market/entries/kettlebell.webp"
  },
  {
+  "name": "key-pair",
+  "title": "Key pair",
+  "about": "A public key and a private key belong together.",
+  "words": [
+   "cryptography",
+   "cybersecurity",
+   "infosec",
+   "key",
+   "pair",
+   "private",
+   "protection",
+   "public",
+   "security"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "key-pair.webp",
+  "path": "market/entries/key-pair.webp"
+ },
+ {
   "name": "key-rotation",
   "title": "Key rotation",
   "about": "Key rotation for security teams: it spins round.",
@@ -33737,6 +34874,26 @@
   "license": "CC0-1.0",
   "file": "keyboard.webp",
   "path": "market/entries/keyboard.webp"
+ },
+ {
+  "name": "keylogger",
+  "title": "Keylogger",
+  "about": "A magnifier follows every key you press.",
+  "words": [
+   "cybersecurity",
+   "infosec",
+   "keyboard",
+   "keylogger",
+   "malware",
+   "protection",
+   "security",
+   "spy",
+   "typing"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "keylogger.webp",
+  "path": "market/entries/keylogger.webp"
  },
  {
   "name": "kidney-screen",
@@ -34267,6 +35424,26 @@
   "path": "market/entries/ladybug.webp"
  },
  {
+  "name": "lakehouse",
+  "title": "Lakehouse",
+  "about": "A house floats on a lake.",
+  "words": [
+   "analyst",
+   "analytics",
+   "data",
+   "data-engineer",
+   "data-lake",
+   "database",
+   "lakehouse",
+   "storage",
+   "warehouse"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "lakehouse.webp",
+  "path": "market/entries/lakehouse.webp"
+ },
+ {
   "name": "lamp-power",
   "title": "Lamp power",
   "about": "Lamp power for public works: it blinks.",
@@ -34617,6 +35794,27 @@
   "license": "CC0-1.0",
   "file": "lasagna-code.webp",
   "path": "market/entries/lasagna-code.webp"
+ },
+ {
+  "name": "late-data",
+  "title": "Late data",
+  "about": "A letter with data arrives too late.",
+  "words": [
+   "analyst",
+   "analytics",
+   "arrival",
+   "data",
+   "data-engineer",
+   "database",
+   "delay",
+   "event-time",
+   "late",
+   "streaming"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "late-data.webp",
+  "path": "market/entries/late-data.webp"
  },
  {
   "name": "late-shift",
@@ -35007,6 +36205,28 @@
   "path": "market/entries/lead-score.webp"
  },
  {
+  "name": "leader-election",
+  "title": "Leader election",
+  "about": "A crown lands on the new leader.",
+  "words": [
+   "cloud",
+   "cluster",
+   "consensus",
+   "crown",
+   "developer",
+   "election",
+   "infrastructure",
+   "leader",
+   "platform",
+   "sre",
+   "vote"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "leader-election.webp",
+  "path": "market/entries/leader-election.webp"
+ },
+ {
   "name": "leaderboard",
   "title": "Leaderboard",
   "about": "A robot champion hops on the winners' podium.",
@@ -35055,6 +36275,27 @@
   "license": "CC0-1.0",
   "file": "leaf-biology.webp",
   "path": "market/entries/leaf-biology.webp"
+ },
+ {
+  "name": "leaked-secret",
+  "title": "Leaked secret",
+  "about": "A key hangs out of a file.",
+  "words": [
+   "commit",
+   "cybersecurity",
+   "infosec",
+   "key",
+   "leaked",
+   "protection",
+   "repository",
+   "secret",
+   "security",
+   "token"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "leaked-secret.webp",
+  "path": "market/entries/leaked-secret.webp"
  },
  {
   "name": "learning-book",
@@ -35162,6 +36403,27 @@
   "license": "CC0-1.0",
   "file": "lease-start.webp",
   "path": "market/entries/lease-start.webp"
+ },
+ {
+  "name": "least-privilege",
+  "title": "Least privilege",
+  "about": "One key hangs on a big ring.",
+  "words": [
+   "access",
+   "cybersecurity",
+   "infosec",
+   "key",
+   "least",
+   "minimal",
+   "permissions",
+   "privilege",
+   "protection",
+   "security"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "least-privilege.webp",
+  "path": "market/entries/least-privilege.webp"
  },
  {
   "name": "leave-request",
@@ -36248,6 +37510,28 @@
   "license": "CC0-1.0",
   "file": "lift-access.webp",
   "path": "market/entries/lift-access.webp"
+ },
+ {
+  "name": "lift-and-shift",
+  "title": "Lift and shift",
+  "about": "A crane lifts a whole server over a cloud.",
+  "words": [
+   "cloud",
+   "crane",
+   "developer",
+   "infrastructure",
+   "lift",
+   "migration",
+   "move",
+   "platform",
+   "rehost",
+   "shift",
+   "sre"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "lift-and-shift.webp",
+  "path": "market/entries/lift-and-shift.webp"
  },
  {
   "name": "light-mode",
@@ -38255,6 +39539,27 @@
   "path": "market/entries/maintenance-window.webp"
  },
  {
+  "name": "malware-quarantine",
+  "title": "Malware quarantine",
+  "about": "A bug rattles in a sealed jar.",
+  "words": [
+   "cybersecurity",
+   "infosec",
+   "isolate",
+   "jar",
+   "malware",
+   "protection",
+   "quarantine",
+   "safe",
+   "security",
+   "virus"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "malware-quarantine.webp",
+  "path": "market/entries/malware-quarantine.webp"
+ },
+ {
   "name": "malware-virus",
   "title": "Malware virus",
   "about": "A grinning virus spins its spikes.",
@@ -38279,6 +39584,29 @@
   "license": "CC0-1.0",
   "file": "malware-virus.webp",
   "path": "market/entries/malware-virus.webp"
+ },
+ {
+  "name": "man-in-the-middle",
+  "title": "Man in the middle",
+  "about": "A masked figure stands between two friends.",
+  "words": [
+   "attack",
+   "cybersecurity",
+   "eavesdrop",
+   "in",
+   "infosec",
+   "intercept",
+   "man",
+   "middle",
+   "network",
+   "protection",
+   "security",
+   "the"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "man-in-the-middle.webp",
+  "path": "market/entries/man-in-the-middle.webp"
  },
  {
   "name": "manager-review",
@@ -38683,6 +40011,27 @@
   "license": "CC0-1.0",
   "file": "matcha.webp",
   "path": "market/entries/matcha.webp"
+ },
+ {
+  "name": "materialized-view",
+  "title": "Materialized view",
+  "about": "A ready-made view pops out of a database.",
+  "words": [
+   "analyst",
+   "analytics",
+   "cached",
+   "data",
+   "data-engineer",
+   "database",
+   "materialized",
+   "precomputed",
+   "sql",
+   "view"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "materialized-view.webp",
+  "path": "market/entries/materialized-view.webp"
  },
  {
   "name": "math-calculator",
@@ -39742,6 +41091,27 @@
   "path": "market/entries/metronome.webp"
  },
  {
+  "name": "mfa-fatigue",
+  "title": "MFA fatigue",
+  "about": "A tired phone gets one login request too many.",
+  "words": [
+   "cybersecurity",
+   "fatigue",
+   "infosec",
+   "mfa",
+   "prompt",
+   "protection",
+   "push",
+   "security",
+   "tired",
+   "two-factor"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "mfa-fatigue.webp",
+  "path": "market/entries/mfa-fatigue.webp"
+ },
+ {
   "name": "mic-level",
   "title": "Mic level",
   "about": "Mic level for media studios: it grows back.",
@@ -40234,6 +41604,28 @@
   "license": "CC0-1.0",
   "file": "missing-semicolon.webp",
   "path": "market/entries/missing-semicolon.webp"
+ },
+ {
+  "name": "missing-value",
+  "title": "Missing value",
+  "about": "A table pulses round its one empty cell.",
+  "words": [
+   "analyst",
+   "analytics",
+   "data",
+   "data-engineer",
+   "database",
+   "empty",
+   "gap",
+   "missing",
+   "null",
+   "table",
+   "value"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "missing-value.webp",
+  "path": "market/entries/missing-value.webp"
  },
  {
   "name": "mission-orbit",
@@ -41611,6 +43003,26 @@
   "path": "market/entries/multi-agent.webp"
  },
  {
+  "name": "multi-cloud",
+  "title": "Multi cloud",
+  "about": "Three clouds pop, each from another provider.",
+  "words": [
+   "cloud",
+   "developer",
+   "infrastructure",
+   "multi",
+   "platform",
+   "providers",
+   "several",
+   "sre",
+   "strategy"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "multi-cloud.webp",
+  "path": "market/entries/multi-cloud.webp"
+ },
+ {
   "name": "multi-stop-route",
   "title": "Multi stop route",
   "about": "Multi stop route for dispatchers: it slides side to side.",
@@ -42775,6 +44187,28 @@
   "path": "market/entries/noise-filter.webp"
  },
  {
+  "name": "noisy-neighbor",
+  "title": "Noisy neighbor",
+  "about": "One loud server keeps the other awake.",
+  "words": [
+   "cloud",
+   "developer",
+   "infrastructure",
+   "loud",
+   "neighbor",
+   "noisy",
+   "performance",
+   "platform",
+   "shared",
+   "sre",
+   "tenant"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "noisy-neighbor.webp",
+  "path": "market/entries/noisy-neighbor.webp"
+ },
+ {
   "name": "noodles",
   "title": "Noodles",
   "about": "Noodles for lunch: it lifts up.",
@@ -43022,6 +44456,28 @@
   "license": "CC0-1.0",
   "file": "object-detection.webp",
   "path": "market/entries/object-detection.webp"
+ },
+ {
+  "name": "object-storage",
+  "title": "Object storage",
+  "about": "Objects drop into a bucket.",
+  "words": [
+   "blob",
+   "bucket",
+   "cloud",
+   "developer",
+   "files",
+   "infrastructure",
+   "object",
+   "platform",
+   "sre",
+   "storage",
+   "upload"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "object-storage.webp",
+  "path": "market/entries/object-storage.webp"
  },
  {
   "name": "observatory",
@@ -44494,6 +45950,27 @@
   "license": "CC0-1.0",
   "file": "oxygen-tank.webp",
   "path": "market/entries/oxygen-tank.webp"
+ },
+ {
+  "name": "p-value",
+  "title": "P-value",
+  "about": "A significant result pulses.",
+  "words": [
+   "analyst",
+   "analytics",
+   "data",
+   "data-engineer",
+   "database",
+   "hypothesis",
+   "p",
+   "significance",
+   "statistics",
+   "value"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "p-value.webp",
+  "path": "market/entries/p-value.webp"
  },
  {
   "name": "pace-tracker",
@@ -46617,6 +48094,27 @@
   "license": "CC0-1.0",
   "file": "pen-pressure.webp",
   "path": "market/entries/pen-pressure.webp"
+ },
+ {
+  "name": "pen-test",
+  "title": "Pen test",
+  "about": "A pen pokes at a shield.",
+  "words": [
+   "assessment",
+   "cybersecurity",
+   "ethical",
+   "hacker",
+   "infosec",
+   "pen",
+   "penetration",
+   "protection",
+   "security",
+   "test"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "pen-test.webp",
+  "path": "market/entries/pen-test.webp"
  },
  {
   "name": "pen-tool",
@@ -50462,6 +51960,27 @@
   "path": "market/entries/private-mode.webp"
  },
  {
+  "name": "privilege-escalation",
+  "title": "Privilege escalation",
+  "about": "Someone climbed the stairs and took the crown.",
+  "words": [
+   "admin",
+   "attack",
+   "cybersecurity",
+   "escalation",
+   "infosec",
+   "privilege",
+   "protection",
+   "root",
+   "security",
+   "stairs"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "privilege-escalation.webp",
+  "path": "market/entries/privilege-escalation.webp"
+ },
+ {
   "name": "process-graph",
   "title": "Process graph",
   "about": "Process graph for intelligent assistants: it pulses.",
@@ -51759,6 +53278,29 @@
   "path": "market/entries/query-graph.webp"
  },
  {
+  "name": "query-plan",
+  "title": "Query plan",
+  "about": "A map shows the route of a query.",
+  "words": [
+   "analyst",
+   "analytics",
+   "data",
+   "data-engineer",
+   "database",
+   "explain",
+   "map",
+   "optimizer",
+   "plan",
+   "query",
+   "route",
+   "sql"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "query-plan.webp",
+  "path": "market/entries/query-plan.webp"
+ },
+ {
   "name": "queue-position",
   "title": "Queue position",
   "about": "Queue position for customer service: it pulses.",
@@ -51923,6 +53465,28 @@
   "license": "CC0-1.0",
   "file": "quiz-question.webp",
   "path": "market/entries/quiz-question.webp"
+ },
+ {
+  "name": "quorum-vote",
+  "title": "Quorum vote",
+  "about": "A yes drops into the ballot box.",
+  "words": [
+   "ballot",
+   "cloud",
+   "cluster",
+   "consensus",
+   "developer",
+   "infrastructure",
+   "majority",
+   "platform",
+   "quorum",
+   "sre",
+   "vote"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "quorum-vote.webp",
+  "path": "market/entries/quorum-vote.webp"
  },
  {
   "name": "quota-alert",
@@ -52487,6 +54051,26 @@
   "license": "CC0-1.0",
   "file": "ram-stick.webp",
   "path": "market/entries/ram-stick.webp"
+ },
+ {
+  "name": "ransomware",
+  "title": "Ransomware",
+  "about": "Your folder is locked and shakes.",
+  "words": [
+   "cybersecurity",
+   "encrypted",
+   "extortion",
+   "files",
+   "infosec",
+   "malware",
+   "protection",
+   "ransomware",
+   "security"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "ransomware.webp",
+  "path": "market/entries/ransomware.webp"
  },
  {
   "name": "rapid-prototype",
@@ -55795,6 +57379,26 @@
   "path": "market/entries/root-exam.webp"
  },
  {
+  "name": "rootkit",
+  "title": "Rootkit",
+  "about": "A skull with deep roots sways.",
+  "words": [
+   "cybersecurity",
+   "deep",
+   "hidden",
+   "infosec",
+   "kernel",
+   "malware",
+   "protection",
+   "rootkit",
+   "security"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "rootkit.webp",
+  "path": "market/entries/rootkit.webp"
+ },
+ {
   "name": "rose",
   "title": "Rose",
   "about": "Rose for gardens: it nods.",
@@ -57015,6 +58619,26 @@
   "path": "market/entries/saxophone.webp"
  },
  {
+  "name": "sbom-list",
+  "title": "SBOM list",
+  "about": "A package with the list of everything in it.",
+  "words": [
+   "components",
+   "cybersecurity",
+   "infosec",
+   "inventory",
+   "list",
+   "protection",
+   "sbom",
+   "security",
+   "software"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "sbom-list.webp",
+  "path": "market/entries/sbom-list.webp"
+ },
+ {
   "name": "scaffold-erection",
   "title": "Scaffold erection",
   "about": "Scaffold erection for site supervisors: it lifts up.",
@@ -57088,6 +58712,28 @@
   "license": "CC0-1.0",
   "file": "scale-calibration.webp",
   "path": "market/entries/scale-calibration.webp"
+ },
+ {
+  "name": "scale-to-zero",
+  "title": "Scale to zero",
+  "about": "A server sleeps until someone calls.",
+  "words": [
+   "cloud",
+   "developer",
+   "idle",
+   "infrastructure",
+   "platform",
+   "saving",
+   "scale",
+   "serverless",
+   "sleep",
+   "sre",
+   "zero"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "scale-to-zero.webp",
+  "path": "market/entries/scale-to-zero.webp"
  },
  {
   "name": "scan-zone",
@@ -57548,6 +59194,27 @@
   "path": "market/entries/screwdriver.webp"
  },
  {
+  "name": "script-injection",
+  "title": "Script injection",
+  "about": "A strange script shakes in the page.",
+  "words": [
+   "attack",
+   "browser",
+   "cybersecurity",
+   "infosec",
+   "injection",
+   "protection",
+   "script",
+   "security",
+   "web",
+   "xss"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "script-injection.webp",
+  "path": "market/entries/script-injection.webp"
+ },
+ {
   "name": "script-pages",
   "title": "Script pages",
   "about": "A scene page wiggles on top of a script.",
@@ -57995,6 +59662,26 @@
   "path": "market/entries/security-camera.webp"
  },
  {
+  "name": "security-champion",
+  "title": "Security champion",
+  "about": "A shield medal swings on its ribbon.",
+  "words": [
+   "advocate",
+   "award",
+   "champion",
+   "cybersecurity",
+   "infosec",
+   "medal",
+   "protection",
+   "security",
+   "team"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "security-champion.webp",
+  "path": "market/entries/security-champion.webp"
+ },
+ {
   "name": "security-key",
   "title": "Security key",
   "about": "A hardware key's button is touched.",
@@ -58017,6 +59704,26 @@
   "license": "CC0-1.0",
   "file": "security-key.webp",
   "path": "market/entries/security-key.webp"
+ },
+ {
+  "name": "security-operations",
+  "title": "Security operations",
+  "about": "An analyst watches two screens.",
+  "words": [
+   "analyst",
+   "cybersecurity",
+   "infosec",
+   "monitor",
+   "operations",
+   "protection",
+   "security",
+   "soc",
+   "watch"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "security-operations.webp",
+  "path": "market/entries/security-operations.webp"
  },
  {
   "name": "security-privacy-request",
@@ -59062,6 +60769,27 @@
   "license": "CC0-1.0",
   "file": "shade-picker.webp",
   "path": "market/entries/shade-picker.webp"
+ },
+ {
+  "name": "shadow-it",
+  "title": "Shadow IT",
+  "about": "A shadow sways behind an employee.",
+  "words": [
+   "cybersecurity",
+   "employee",
+   "hidden",
+   "infosec",
+   "it",
+   "protection",
+   "security",
+   "shadow",
+   "tools",
+   "unapproved"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "shadow-it.webp",
+  "path": "market/entries/shadow-it.webp"
  },
  {
   "name": "shampoo",
@@ -60158,6 +61886,29 @@
   "path": "market/entries/simmer-control.webp"
  },
  {
+  "name": "single-source-of-truth",
+  "title": "Single source of truth",
+  "about": "One trusted database shines.",
+  "words": [
+   "analyst",
+   "analytics",
+   "data",
+   "data-engineer",
+   "database",
+   "master",
+   "one",
+   "reference",
+   "single",
+   "source",
+   "trusted",
+   "truth"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "single-source-of-truth.webp",
+  "path": "market/entries/single-source-of-truth.webp"
+ },
+ {
   "name": "site-architect",
   "title": "Site architect",
   "about": "Site architect for site supervisors: it nods.",
@@ -60614,6 +62365,28 @@
   "license": "CC0-1.0",
   "file": "slow-motion.webp",
   "path": "market/entries/slow-motion.webp"
+ },
+ {
+  "name": "slow-query",
+  "title": "Slow query",
+  "about": "A snail carries a database on its back.",
+  "words": [
+   "analyst",
+   "analytics",
+   "data",
+   "data-engineer",
+   "database",
+   "performance",
+   "query",
+   "slow",
+   "snail",
+   "sql",
+   "wait"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "slow-query.webp",
+  "path": "market/entries/slow-query.webp"
  },
  {
   "name": "smart-grid",
@@ -61923,6 +63696,27 @@
   "path": "market/entries/speaker-sound.webp"
  },
  {
+  "name": "spear-phishing",
+  "title": "Spear phishing",
+  "about": "A spear aims at one chosen fish.",
+  "words": [
+   "attack",
+   "cybersecurity",
+   "email",
+   "infosec",
+   "phishing",
+   "protection",
+   "scam",
+   "security",
+   "spear",
+   "targeted"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "spear-phishing.webp",
+  "path": "market/entries/spear-phishing.webp"
+ },
+ {
   "name": "speech-model",
   "title": "Speech model",
   "about": "Speech model for intelligent assistants: it nods.",
@@ -62090,6 +63884,28 @@
   "path": "market/entries/spirit-level.webp"
  },
  {
+  "name": "split-brain",
+  "title": "Split brain",
+  "about": "The two halves of a brain disagree.",
+  "words": [
+   "brain",
+   "cloud",
+   "cluster",
+   "consensus",
+   "developer",
+   "infrastructure",
+   "network",
+   "partition",
+   "platform",
+   "split",
+   "sre"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "split-brain.webp",
+  "path": "market/entries/split-brain.webp"
+ },
+ {
   "name": "split-branch",
   "title": "Split branch",
   "about": "Split branch for software teams: it rises.",
@@ -62185,6 +64001,28 @@
   "path": "market/entries/sports-watch.webp"
  },
  {
+  "name": "spot-instance",
+  "title": "Spot instance",
+  "about": "A price tag swings on a server.",
+  "words": [
+   "cheap",
+   "cloud",
+   "compute",
+   "developer",
+   "discount",
+   "infrastructure",
+   "instance",
+   "platform",
+   "price",
+   "spot",
+   "sre"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "spot-instance.webp",
+  "path": "market/entries/spot-instance.webp"
+ },
+ {
   "name": "spot-welding",
   "title": "Spot welding",
   "about": "Spot welding for plant operators: it pops.",
@@ -62240,6 +64078,28 @@
   "license": "CC0-1.0",
   "file": "spray-can.webp",
   "path": "market/entries/spray-can.webp"
+ },
+ {
+  "name": "spreadsheet-hell",
+  "title": "Spreadsheet hell",
+  "about": "Flames rise round a spreadsheet.",
+  "words": [
+   "analyst",
+   "analytics",
+   "chaos",
+   "data",
+   "data-engineer",
+   "database",
+   "excel",
+   "fire",
+   "hell",
+   "manual",
+   "spreadsheet"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "spreadsheet-hell.webp",
+  "path": "market/entries/spreadsheet-hell.webp"
  },
  {
   "name": "spreadsheet",
@@ -62329,6 +64189,26 @@
   "license": "CC0-1.0",
   "file": "sprint-timer.webp",
   "path": "market/entries/sprint-timer.webp"
+ },
+ {
+  "name": "spyware",
+  "title": "Spyware",
+  "about": "A hat tips over two watching eyes.",
+  "words": [
+   "agent",
+   "cybersecurity",
+   "infosec",
+   "malware",
+   "protection",
+   "secret",
+   "security",
+   "spyware",
+   "watch"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "spyware.webp",
+  "path": "market/entries/spyware.webp"
  },
  {
   "name": "sql-injection",
@@ -62877,6 +64757,28 @@
   "path": "market/entries/star-repo.webp"
  },
  {
+  "name": "star-schema",
+  "title": "Star schema",
+  "about": "A star turns between its five tables.",
+  "words": [
+   "analyst",
+   "analytics",
+   "data",
+   "data-engineer",
+   "database",
+   "dimension",
+   "fact",
+   "model",
+   "schema",
+   "star",
+   "warehouse"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "star-schema.webp",
+  "path": "market/entries/star-schema.webp"
+ },
+ {
   "name": "starfish",
   "title": "Starfish",
   "about": "Starfish for wildlife watchers: it spins round.",
@@ -62966,6 +64868,27 @@
   "license": "CC0-1.0",
   "file": "status-all-green.webp",
   "path": "market/entries/status-all-green.webp"
+ },
+ {
+  "name": "status-page",
+  "title": "Status page",
+  "about": "Two green lights and a red one blink.",
+  "words": [
+   "cloud",
+   "developer",
+   "incident",
+   "infrastructure",
+   "page",
+   "platform",
+   "public",
+   "sre",
+   "status",
+   "uptime"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "status-page.webp",
+  "path": "market/entries/status-page.webp"
  },
  {
   "name": "statute-search",
@@ -63283,6 +65206,27 @@
   "license": "CC0-1.0",
   "file": "sticker-sheet.webp",
   "path": "market/entries/sticker-sheet.webp"
+ },
+ {
+  "name": "sticky-note-password",
+  "title": "Sticky note password",
+  "about": "The password is on a note on the screen.",
+  "words": [
+   "bad-habit",
+   "cybersecurity",
+   "infosec",
+   "monitor",
+   "note",
+   "password",
+   "protection",
+   "security",
+   "sticky",
+   "weak"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "sticky-note-password.webp",
+  "path": "market/entries/sticky-note-password.webp"
  },
  {
   "name": "sticky-notes",
@@ -64650,6 +66594,27 @@
   "license": "CC0-1.0",
   "file": "sunshine.webp",
   "path": "market/entries/sunshine.webp"
+ },
+ {
+  "name": "supply-chain-attack",
+  "title": "Supply chain attack",
+  "about": "One bad link spoils the chain.",
+  "words": [
+   "attack",
+   "chain",
+   "cybersecurity",
+   "dependency",
+   "infosec",
+   "protection",
+   "security",
+   "supply",
+   "vendor",
+   "weak-link"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "supply-chain-attack.webp",
+  "path": "market/entries/supply-chain-attack.webp"
  },
  {
   "name": "support-bot",
@@ -66826,6 +68791,27 @@
   "path": "market/entries/thread-spool.webp"
  },
  {
+  "name": "threat-hunt",
+  "title": "Threat hunt",
+  "about": "A magnifier finds the danger.",
+  "words": [
+   "analyst",
+   "cybersecurity",
+   "detect",
+   "hunt",
+   "infosec",
+   "protection",
+   "search",
+   "security",
+   "threat",
+   "warning"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "threat-hunt.webp",
+  "path": "market/entries/threat-hunt.webp"
+ },
+ {
   "name": "throw-pillow",
   "title": "Throw pillow",
   "about": "Throw pillow for living spaces: it pops.",
@@ -67149,6 +69135,28 @@
   "license": "CC0-1.0",
   "file": "time-off-beach.webp",
   "path": "market/entries/time-off-beach.webp"
+ },
+ {
+  "name": "time-series",
+  "title": "Time series",
+  "about": "A line moves on as the clock runs.",
+  "words": [
+   "analyst",
+   "analytics",
+   "chart",
+   "clock",
+   "data",
+   "data-engineer",
+   "database",
+   "series",
+   "temporal",
+   "time",
+   "trend"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "time-series.webp",
+  "path": "market/entries/time-series.webp"
  },
  {
   "name": "time-tracking",
@@ -68624,6 +70632,28 @@
   "path": "market/entries/traffic-post.webp"
  },
  {
+  "name": "traffic-spike",
+  "title": "Traffic spike",
+  "about": "The line shoots up when everyone comes at once.",
+  "words": [
+   "cloud",
+   "developer",
+   "infrastructure",
+   "load",
+   "peak",
+   "platform",
+   "spike",
+   "sre",
+   "surge",
+   "traffic",
+   "users"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "traffic-spike.webp",
+  "path": "market/entries/traffic-spike.webp"
+ },
+ {
   "name": "traffic-split",
   "title": "Traffic split",
   "about": "Traffic split for infrastructure teams: it rises.",
@@ -69191,6 +71221,27 @@
   "license": "CC0-1.0",
   "file": "trip-hazard.webp",
   "path": "market/entries/trip-hazard.webp"
+ },
+ {
+  "name": "trojan-horse",
+  "title": "Trojan horse",
+  "about": "A wooden horse rolls up to the gate.",
+  "words": [
+   "cybersecurity",
+   "disguise",
+   "gift",
+   "horse",
+   "infosec",
+   "malware",
+   "protection",
+   "security",
+   "trojan",
+   "wooden"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "trojan-horse.webp",
+  "path": "market/entries/trojan-horse.webp"
  },
  {
   "name": "trolley-repair",
@@ -69973,6 +72024,27 @@
   "path": "market/entries/usb-drive.webp"
  },
  {
+  "name": "usb-drop",
+  "title": "USB drop",
+  "about": "A lost USB stick waits to be picked up.",
+  "words": [
+   "bait",
+   "cybersecurity",
+   "drop",
+   "found",
+   "infosec",
+   "malware",
+   "protection",
+   "security",
+   "stick",
+   "usb"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "usb-drop.webp",
+  "path": "market/entries/usb-drop.webp"
+ },
+ {
   "name": "user-persona",
   "title": "User persona",
   "about": "A persona card with a face and notes nods.",
@@ -70229,6 +72301,28 @@
   "path": "market/entries/van-location.webp"
  },
  {
+  "name": "vanity-metric",
+  "title": "Vanity metric",
+  "about": "A star admires itself in the mirror.",
+  "words": [
+   "analyst",
+   "analytics",
+   "data",
+   "data-engineer",
+   "database",
+   "ego",
+   "likes",
+   "metric",
+   "mirror",
+   "useless",
+   "vanity"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "vanity-metric.webp",
+  "path": "market/entries/vanity-metric.webp"
+ },
+ {
   "name": "vase",
   "title": "Vase",
   "about": "Vase for living spaces: it nods.",
@@ -70461,6 +72555,28 @@
   "license": "CC0-1.0",
   "file": "vehicle-charge.webp",
   "path": "market/entries/vehicle-charge.webp"
+ },
+ {
+  "name": "vendor-lock-in",
+  "title": "Vendor lock-in",
+  "about": "A big padlock holds the cloud shut.",
+  "words": [
+   "cloud",
+   "contract",
+   "dependency",
+   "developer",
+   "in",
+   "infrastructure",
+   "lock",
+   "platform",
+   "provider",
+   "sre",
+   "vendor"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "vendor-lock-in.webp",
+  "path": "market/entries/vendor-lock-in.webp"
  },
  {
   "name": "ventilation-flow",

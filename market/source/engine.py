@@ -27,6 +27,8 @@ TITLES = {"env-variables": "Environment variables", "rest-request": "REST reques
           "chatgpt-sprout": "ChatGPT sprout", "deepseek-diver": "DeepSeek diver",
           "openai-octopus": "OpenAI octopus", "deepmind-turtle": "DeepMind turtle",
           "xai-cosmonaut": "xAI cosmonaut", "glm-firefly": "GLM firefly",
+          "ddos-attack": "DDoS attack", "mfa-fatigue": "MFA fatigue", "cve-ticket": "CVE ticket", "sbom-list": "SBOM list",
+          "usb-drop": "USB drop", "p-value": "P-value", "shadow-it": "Shadow IT", "vendor-lock-in": "Vendor lock-in",
           "lgtm": "LGTM", "sub-agent": "Sub-agent", "yolo-mode": "YOLO mode", "ssh-tunnel": "SSH tunnel", "z-index-war": "Z-index war", "off-by-one": "Off-by-one",
           "one-shot-prompt": "One-shot prompt", "end-to-end-test": "End-to-end test", "big-o-notation": "Big O notation",
           "n-plus-one-query": "N+1 query", "ten-x-engineer": "10x engineer", "duct-tape-fix": "Duct-tape fix",

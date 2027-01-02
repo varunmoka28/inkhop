@@ -2,7 +2,7 @@
 
 <a href="https://icons-that-hop.vercel.app/"><img width="100%" src="cover.webp" alt="InkHop. 24 illustrated tiles surround the InkHop name"></a>
 
-<div align="center"><p><strong><a href="https://icons-that-hop.vercel.app/">Browse the gallery</a></strong> · <a href="../market/catalogue.json">3,656 free moving icons in the catalogue</a> · <a href="https://github.com/varunmoka28/inkhop/blob/main/icons/LICENSE.md">CC0</a></p><p>Pick a pencil for design, a rocket for releases or a bug for triage.</p></div><p><b>Search</b> → Choose a format. Select <b>GitHub</b> to open the file, or <b>Copy link</b> to share its GitHub page.</p><p>Need another icon? Give your agent the <a href="https://github.com/varunmoka28/inkhop/blob/main/market/source/README.md#make-a-new-moving-icon">code and script</a>, then describe what should move.</p>
+<div align="center"><p><strong><a href="https://icons-that-hop.vercel.app/">Browse the gallery</a></strong> · <a href="../market/catalogue.json">3,756 free moving icons in the catalogue</a> · <a href="https://github.com/varunmoka28/inkhop/blob/main/icons/LICENSE.md">CC0</a></p><p>Pick a pencil for design, a rocket for releases or a bug for triage.</p></div><p><b>Search</b> → Choose a format. Select <b>GitHub</b> to open the file, or <b>Copy link</b> to share its GitHub page.</p><p>Need another icon? Give your agent the <a href="https://github.com/varunmoka28/inkhop/blob/main/market/source/README.md#make-a-new-moving-icon">code and script</a>, then describe what should move.</p>
 
 Inkhop turns a layered SVG drawing and a short motion recipe into an animated WebP, a GIF and a still PNG. It runs on your computer without an AI service.
 

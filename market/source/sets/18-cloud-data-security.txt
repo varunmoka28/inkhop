@@ -1,0 +1,103 @@
+@Cloud teams|cloud infrastructure platform sre developer
+failover-switch|lift|r 8 48 32 38 gr 4;r 60 48 32 38 dk 4;cross 24 67 10;tick 76 67 10;*s o 7 M24 38Q48 6 72 26;*p o M60 28L82 22L78 44Z|backup switch outage standby
+disaster-recovery|spin|*c 50 50 39 co;*c 50 50 22 w;*s w 9 M50 14L50 26M50 74L50 86M14 50L26 50M74 50L86 50;cloud 50 53 .42 b|backup rescue restore lifebuoy
+multi-cloud|pop|*cloud 36 32 .72 lb;*cloud 66 54 .72 y;*cloud 36 76 .72 pk|providers several strategy
+hybrid-cloud|hop|s k 5 M34 52L34 64M66 52L66 64;r 16 62 68 26 dk 5;s g 4 M26 75L46 75;c 72 75 3.5 y;*cloud 50 36 1.05 lb|on-premises private public mix
+vendor-lock-in|shake|cloud 50 36 1.2 lb;*lock 50 62 1.05 y|provider dependency contract
+lift-and-shift|lift|cloud 50 82 .75 lb;*s k 5 M50 4L50 16M50 16L28 34M50 16L72 34;*r 20 34 60 26 dk 5;*s g 4 M30 47L46 47;*c 70 47 3.5 y|migration move rehost crane
+spot-instance|ring|r 10 42 60 42 dk 6;s g 4 M20 56L38 56;s w 4 M20 70L56 70;*p y M46 12L74 8L92 26L70 52L42 38Z;*t 66 29 15 k $|cheap price compute discount
+object-storage|sink|*c 36 24 12 co;*r 52 10 20 22 y 3;e 50 40 35 8 lb;p b M15 40Q50 54 85 40L76 88L24 88Z|bucket files blob upload
+bastion-host|wig|p gr M18 88L18 34L30 34L30 44L44 44L44 34L56 34L56 44L70 44L70 34L82 34L82 88Z;p dk M40 88L40 68Q40 58 50 58Q60 58 60 68L60 88Z;*l M50 36L50 6;*p co M50 6L78 14L50 26Z|jump-server entrance ssh castle
+scale-to-zero|pulse|r 14 46 64 40 dk 7;s w 4 M26 64Q32 70 38 64M52 64Q58 70 64 64;c 45 76 2.5 w;*t 62 30 20 k Z;*t 84 15 13 k Z|serverless sleep idle saving
+immutable-server|shake|p lb M18 80L18 44Q18 10 50 10Q82 10 82 44L82 80Z;r 10 80 80 10 br 3;*r 30 40 40 16 dk 4;*r 30 59 40 16 dk 4;*c 62 48 3 g;*c 62 67 3 g|read-only replace glass
+hot-standby|pulse|r 8 34 38 50 dk 5;r 54 34 38 50 dk 5;c 27 74 4 g;s w 4 M17 48L37 48M17 60L37 60;*p o M73 22Q92 46 86 62Q73 78 60 62Q54 46 73 22Z;*p y M73 46Q81 58 73 66Q65 58 73 46Z|backup ready replica flame
+noisy-neighbor|shake|r 6 34 34 46 gr 5;s k 3.5 M14 52Q18 56 21 52M26 52Q30 56 33 52M18 66L29 66;*r 54 24 38 56 co 6;*c 73 41 9 dk;*c 73 64 7 dk;*s k 4 M49 34L43 29M48 50L41 50M49 66L43 71|shared tenant loud performance
+traffic-spike|rise|l M12 12L12 86L90 86;*s co 8 M20 76L36 70L50 18L62 72L84 66|load peak surge users
+split-brain|shake|p lb M54 18Q82 12 82 38Q94 56 78 72Q68 90 54 82Z;s k 4 M78 42Q66 44 68 56;*p pk M46 18Q18 12 18 38Q6 56 22 72Q32 90 46 82Z;*s k 4 M22 42Q34 44 32 56|cluster partition network consensus
+leader-election|hop|s k 4 M22 68L78 68;c 20 70 14 b;c 80 70 14 g;c 50 60 21 y;face 50 58;*p o M32 36L26 10L40 22L50 6L60 22L74 10L68 36Z|cluster consensus crown vote
+quorum-vote|sink|*r 32 8 36 48 w 3;*s g 7 M41 26L48 34L60 19;r 14 46 72 42 b 5;s w 5 M30 58L70 58|majority consensus ballot cluster
+expired-certificate|shake|r 10 14 80 54 w 5;s gr 4 M22 30L66 30M22 43L48 43;*c 66 62 20 rd;*s w 5 M66 49L66 62L75 67|ssl tls https warning
+it-was-dns|wig|*l M50 62L50 92;*r 8 20 84 44 y 8;*t 50 42 24 k DNS|outage joke name-server always
+alert-fatigue|nod|*p y M50 12Q76 14 76 46L84 68L16 68L24 46Q24 14 50 12Z;*s k 4 M33 44Q38 50 43 44M57 44Q62 50 67 44;*c 50 78 8 dk;*c 78 22 15 co;*t 78 22 11 w 99|notifications tired pager noise
+status-page|blink|win 8 12 84 76 w;s gr 6 M40 40L78 40M40 56L70 56M40 72L78 72;*c 24 40 7 g;*c 24 56 7 g;*c 24 72 7 co|uptime incident public
+five-nines|pop|*r 6 30 88 40 dk 9;*t 50 50 13 g 99.999|availability uptime sla reliability
+cloud-region|hop|c 48 56 34 b;p g M22 48Q34 34 44 46Q40 62 26 62Z;p g M52 76Q62 66 72 72Q62 86 54 84Z;*p co M64 62Q42 40 42 28Q42 8 64 8Q86 8 86 28Q86 40 64 62Z;*c 64 28 8 w|location data-center globe pin
+cold-storage|shake|*p lb M50 6L88 28L88 72L50 94L12 72L12 28Z;*db 30 30 40 44 b;*s w 5 M21 36L21 54|archive cheap backup ice
+data-egress|slide|cloud 42 36 1.05 lb;t 28 72 24 k $;*s co 8 M48 70L80 70M68 56L82 70L68 84|bandwidth cost outbound transfer
+cloud-migration|fly|r 6 56 36 32 dk 4;s g 4 M14 72L28 72;cloud 68 26 .75 lb;*r 36 40 26 24 br 3;*l M36 48L62 48|move transfer on-premises
+cloud-savings|sink|*cloud 46 18 .6 lb;e 46 60 34 24 pk;p pk M56 42L72 32L72 50Z;c 80 60 9 pk;c 64 54 3 k;s k 7 M30 80L30 90M60 80L60 90;s k 4 M36 41L54 41|finops budget cost piggy
+container-registry|hop|r 10 10 80 80 br 6;r 18 18 64 28 w 3;r 18 54 64 28 w 3;r 25 27 20 18 b 2;r 25 63 20 18 g 2;r 54 63 20 18 y 2;*r 53 24 22 21 co 2|images store shelf
+cloud-function|pulse|cloud 50 46 1.3 lb;*bolt 50 54 1.4 y|serverless lambda event trigger
+ghost-server|hop|*p w M20 86L20 44Q20 10 50 10Q80 10 80 44L80 86L65 74L50 86L35 74Z;*c 39 42 5 k;*c 61 42 5 k;*c 40 62 3 g;*s k 4 M50 62L62 62|orphaned unused resource forgotten
+@Data teams|data analytics database data-engineer analyst
+lakehouse|slide|p co M12 44L50 12L88 44Z;r 22 44 56 30 w 2;r 42 54 16 20 br 2;*s b 8 M8 84Q22 72 36 84Q50 96 64 84Q78 72 92 84|data-lake warehouse storage
+data-catalog|pop|r 14 10 72 80 b 5;l M27 10L27 90;*db 38 28 38 44 y|metadata index book find
+data-lineage|slide|db 6 12 28 32 b;db 6 56 28 32 g;s k 4 M34 30L48 44M34 70L48 56;c 54 50 11 y;*s k 5 M66 50L72 50;*r 70 34 24 32 co 4|origin trace flow source
+data-contract|tap|doc 18 8 64 82 w;s gr 4 M30 30L54 30M30 42L68 42M30 54L60 54;*s b 7 M30 76Q38 60 46 74Q54 88 70 66|agreement schema promise sign
+data-quality|spin|db 12 24 50 62 b;*star 68 34 23 y|trust check validation clean
+data-drift|sway|*l M48 58L48 12;*r 50 14 30 28 y 3;*s k 4 M55 36L62 26L68 32L75 20;*p br M16 58L84 58L74 78L26 78Z;s b 5 M8 86Q22 78 36 86Q50 94 64 86Q78 78 92 86|model change distribution shift
+star-schema|spin|s k 4 M50 50L50 16M50 50L84 42M50 50L72 82M50 50L28 82M50 50L16 42;c 50 16 9 b;c 84 42 9 g;c 72 82 9 v;c 28 82 9 o;c 16 42 9 pk;*star 50 50 24 y|warehouse fact dimension model
+data-outlier|hop|l M12 10L12 88L90 88;c 26 74 6 b;c 38 66 6 b;c 46 78 6 b;c 56 68 6 b;c 68 76 6 b;*c 72 28 14 co|anomaly scatter unusual point
+histogram|rise|l M8 88L92 88;r 11 68 15 20 b 2;r 27 48 15 40 b 2;r 59 46 15 42 b 2;r 75 70 15 18 b 2;*r 43 18 15 70 co 2|distribution frequency chart bins
+correlation|lift|l M10 10L10 88L90 88;s b 7 M20 78Q36 36 52 58Q68 78 84 34;*s co 7 M20 62Q36 20 52 42Q68 62 84 18|causation trend statistics relation
+missing-value|pulse|r 8 16 84 68 w 5;l M8 38L92 38M8 61L92 61M36 16L36 84M64 16L64 84;*r 36 38 28 23 co 1;*t 50 50 14 w ?|null empty gap table
+dirty-data|shake|*db 20 12 60 76 br;*s lg 8 M32 36Q38 50 32 62M64 34Q70 50 62 68;*c 48 74 6 lg;*c 50 46 4 dk|messy errors cleaning
+time-series|slide|r 8 16 84 60 dk 8;*s g 7 M18 60L32 42L44 54L58 30L70 42;c 74 72 18 w;s k 5 M74 61L74 72L82 77|trend clock temporal chart
+customer-churn|slide|r 8 10 42 78 b 4;c 42 50 3.5 y;*c 70 34 14 sk;*p co M48 82Q48 52 70 52Q92 52 92 82Z;*c 75 32 2.5 k;*s k 3 M70 42Q74 39 78 41|cancel leave retention subscription
+data-notebook|pop|r 20 8 64 84 o 5;s k 5 M12 22L28 22M12 40L28 40M12 58L28 58M12 76L28 76;*r 36 18 40 24 w 3;*s g 5 M43 30L60 30;*r 36 50 40 32 w 3;*s co 5 M42 74L52 62L60 69L70 57|jupyter cells analysis
+slow-query|sway|p y M8 84Q8 70 24 70L76 70Q76 46 86 46Q98 48 92 84Z;s k 4 M84 46L80 34M90 46L94 35;c 88 58 3 k;*db 26 22 46 52 b|performance snail wait sql
+full-table-scan|sink|r 12 10 76 80 w 5;s gr 5 M22 24L70 24M22 40L62 40M22 74L66 74;*r 6 48 88 15 y 4|slow sql index read
+late-data|slide|s gr 6 M4 48L16 48M6 64L16 64;*r 22 38 58 42 y 4;*l M22 42L51 62L80 42;c 76 32 18 w;s k 4.5 M76 21L76 32L85 36|delay streaming arrival event-time
+data-steward|nod|man 32 32 v;*db 50 38 40 48 y|owner governance responsible care
+golden-record|wig|*c 50 50 40 y;*c 50 50 29 o;*c 50 50 15 w;*c 50 50 4 k;*s w 5 M26 32Q32 24 42 20|master customer single truth
+data-masking|sway|db 20 20 60 68 lb;*p dk M12 38Q32 28 50 40Q68 28 88 38Q86 64 66 62Q54 60 50 52Q46 60 34 62Q14 64 12 38Z;*c 33 48 7 w;*c 67 48 7 w|privacy pii anonymize hide
+feature-store|spin|r 16 42 68 46 w 3;p co M12 16L88 16L94 42L6 42Z;s w 6 M30 18L27 40M50 18L50 40M70 18L73 40;*star 50 66 17 y|machine-learning shop reuse
+vanity-metric|nod|*r 44 72 12 22 br 3;*e 50 40 30 34 lb;*star 50 42 19 y;*s w 4 M29 32Q32 20 42 16|ego mirror likes useless
+data-swamp|sway|db 34 16 34 50 b;*s g 6 M18 66L16 34M84 66L86 30;*e 16 28 6 12 br;*e 86 24 6 12 br;p lg M6 60Q28 50 50 60Q72 70 94 60L86 86L14 86Z;c 32 74 3 g;c 62 78 4 g|messy data-lake unmanaged
+dusty-dashboard|lift|win 8 12 84 76 w;r 20 54 14 24 gr 2;r 38 42 14 36 gr 2;s gr 4 M92 26L60 26M92 26L92 58M92 26L68 50M76 26Q80 40 92 44;*l M66 26L66 46;*c 66 56 10 dk;*c 62 55 2 w;*c 70 55 2 w|unused forgotten report spider
+spreadsheet-hell|rise|*p o M8 90Q8 48 22 58Q26 22 40 40Q52 8 62 40Q76 22 78 56Q92 48 92 90Z;r 24 42 52 44 w 3;l M24 56L76 56M24 70L76 70M41 42L41 86M59 42L59 86|excel manual chaos fire
+query-plan|nod|*p y M10 24L36 12L64 24L90 12L90 76L64 88L36 76L10 88Z;*l M36 12L36 76M64 24L64 88;*s co 6 M20 68Q32 38 50 54Q66 68 80 32|sql optimizer explain route map
+materialized-view|pop|db 8 16 46 64 v;*r 38 38 54 42 w 5;*s k 5 M47 59Q65 41 83 59Q65 77 47 59;*c 65 59 6 b|database cached precomputed sql
+p-value|pulse|*r 8 24 84 52 w 9;*t 50 50 14 co P<.05|significance statistics hypothesis
+single-source-of-truth|pulse|s o 5 M8 52L18 52M82 52L92 52M12 78L21 72M88 78L79 72;e 50 16 22 6 w;*db 28 30 44 56 y|one reference trusted master
+@Security teams|security cybersecurity infosec protection
+spear-phishing|slide|p b M72 56L92 40L92 74Z;e 56 57 28 18 b;c 42 52 3.5 k;*s br 7 M8 12L34 38;*p gr M48 52L26 46L42 30Z|email targeted scam attack
+ransomware|shake|p y M8 28L34 28L43 38L92 38L92 86L8 86Z;*lock 50 60 1 co|malware extortion files encrypted
+trojan-horse|slide|*p br M18 40L34 20L42 12L48 28L74 38L88 36L82 70L70 70L66 58L44 58L42 70L30 70L32 46L22 50Z;*c 36 29 3 k;*r 16 70 72 9 dk 3;*c 30 85 7 y;*c 74 85 7 y|malware disguise gift wooden
+rootkit|sway|*s br 7 M50 48L50 90M50 58L26 82M50 58L74 82;c 50 32 24 w;c 41 30 5 k;c 59 30 5 k;s k 4 M43 45L43 52M50 46L50 53M57 45L57 52|malware hidden deep kernel
+keylogger|slide|r 6 50 88 36 gr 7;r 14 58 12 9 w 2;r 31 58 12 9 w 2;r 48 58 12 9 w 2;r 65 58 12 9 w 2;r 26 72 48 8 w 2;*mag 40 36 22 lb|spy typing malware keyboard
+spyware|nod|*p dk M26 34L34 8L66 8L74 34Z;*e 50 36 42 7 dk;p dk M16 92L34 72L50 82L66 72L84 92Z;c 34 57 13 w;c 66 57 13 w;s k 4 M47 56L53 56;c 34 57 5 k;c 66 57 5 k|malware watch secret agent
+botnet|pulse|s k 4 M50 54L18 22M50 54L82 22M50 54L18 84M50 54L82 84;bot 50 58 .8 co;*c 18 20 12 dk;*c 82 20 12 dk;*c 18 84 12 dk;*c 82 84 12 dk;*c 18 20 4 co;*c 82 20 4 co;*c 18 84 4 co;*c 82 84 4 co|zombie computers ddos control
+ddos-attack|pulse|*s co 6 M6 50L22 50M14 41L24 50L14 59M94 50L78 50M86 41L76 50L86 59M50 6L50 20M41 14L50 24L59 14M50 94L50 80M41 86L50 76L59 86;r 30 30 40 40 dk 5;s g 4 M38 43L52 43;s w 4 M38 56L62 56|flood traffic denial-of-service
+man-in-the-middle|hop|s k 5 M20 62L80 62;c 15 62 13 b;c 85 62 13 g;*p dk M28 88Q28 54 50 54Q72 54 72 88Z;*c 50 36 17 dk;*r 36 29 28 11 sk 4;*c 44 34 2.5 k;*c 56 34 2.5 k|intercept eavesdrop network attack
+brute-force-login|wig|lock 32 62 1.1 y;*s br 9 M90 78L62 28;*p gr M40 28L66 8L78 24L52 44Z|password guess hammer attack
+credential-stuffing|sink|*s k 6 M28 24L28 52M50 20L50 52M72 24L72 52;*c 28 20 10 y;*c 50 14 10 co;*c 72 20 10 g;p br M12 46L88 46L78 90L22 90Z;t 50 68 20 w ***|reused passwords leaked keys
+sticky-note-password|wig|r 6 12 88 60 dk 6;l M50 72L50 88M30 90L70 90;*p y M36 24L80 24L80 64L48 64L36 52Z;*t 59 42 8 k 1234|weak monitor bad-habit
+mfa-fatigue|shake|*r 26 6 48 88 dk 9;*r 32 17 36 62 w 3;*s k 4 M39 46Q43 51 47 46M53 46Q57 51 61 46M44 62L56 62;*c 72 20 16 co;*t 72 20 12 w 99|push prompt two-factor tired
+least-privilege|ring|s gr 7 M50 8Q78 8 78 32Q78 56 50 56Q22 56 22 32Q22 8 50 8;*s k 8 M50 62L50 92;*s k 7 M50 78L62 78M50 90L62 90;*c 50 54 12 y|permissions minimal access key
+privilege-escalation|hop|p gr M8 90L8 74L34 74L34 60L60 60L60 46L92 46L92 90Z;*c 76 32 13 co;*c 71 31 2.5 k;*c 81 31 2.5 k;*p y M64 20L60 4L70 11L76 2L82 11L92 4L88 20Z|admin root attack stairs
+backdoor|wig|r 12 10 76 80 dk 6;s g 5 M22 24L42 24;c 74 24 4 co;*p br M32 40L66 34L66 86L32 86Z;*c 58 62 4 y|hidden entrance malware access
+honeypot|orbit|r 24 26 46 13 br 4;p y M20 39L74 39L80 60Q80 90 62 90L32 90Q14 90 14 60Z;t 47 65 16 k </>;*e 72 10 8 6 w;*e 82 20 13 10 y;*s k 4 M79 12L79 28M86 12L86 28|trap decoy attacker bee
+threat-hunt|slide|*mag 42 42 32 lb;*p co M42 20L62 54L22 54Z;*s w 5 M42 32L42 42;*c 42 48 2.8 w|search detect analyst warning
+security-operations|pulse|r 4 10 42 32 dk 4;r 54 10 42 32 dk 4;*s g 5 M11 30L20 20L29 32L39 18;*c 75 26 10 co;man 50 54 b|soc analyst monitor watch
+evidence-bag|sway|*p lb M18 24L82 24L86 90L14 90Z;*r 14 10 72 15 co 3;*db 34 40 32 40 w|forensics incident investigation
+pen-test|tap|shield 64 54 1.1 b;*p y M6 18L20 6L44 32L52 52L32 44Z;*l M13 26L28 13|ethical hacker penetration assessment
+cve-ticket|pop|*r 6 26 88 48 co 8;*t 50 50 24 w CVE|vulnerability number known-issue
+supply-chain-attack|shake|e 22 50 20 15 gr;e 22 50 9 5 w;e 78 50 20 15 gr;e 78 50 9 5 w;*e 50 50 20 15 co;*e 50 50 9 5 w;*s k 4 M44 30L40 20M56 30L60 20|dependency vendor weak-link
+sbom-list|hop|doc 12 8 58 78 w;s gr 5 M22 28L48 28M22 41L56 41M22 54L40 54;*r 46 52 44 36 br 4;*l M46 63L90 63;*s y 6 M68 53L68 62|software components inventory
+code-signing|pop|doc 10 8 58 76 w;t 38 32 14 k </>;s gr 4 M20 50L46 50;*p co M54 74L48 94L64 86L80 94L74 74Z;*tick 64 64 20|certificate trust publisher seal
+key-pair|wig|c 74 26 16 b;c 74 26 6 w;s k 8 M74 42L74 88;s k 7 M74 72L62 72M74 85L62 85;*s k 8 M28 42L28 88;*s k 7 M28 72L40 72M28 85L40 85;*c 28 26 16 y;*c 28 26 6 w|public private cryptography
+air-gap|slide|r 4 26 30 50 dk 4;r 66 26 30 50 dk 4;c 19 64 4 g;c 81 64 4 g;*s b 6 M42 36Q50 28 58 36M42 52Q50 44 58 52M42 68Q50 60 58 68|offline isolated network
+shadow-it|sway|*p dk M50 88Q50 46 72 46Q94 46 94 88Z;*c 72 32 17 dk;*c 66 31 3 w;*c 78 31 3 w;man 32 44 y|unapproved tools employee hidden
+insider-threat|hop|c 18 58 14 b;c 82 58 14 b;s k 3 M13 58L13 58.1M23 58L23 58.1M77 58L77 58.1M87 58L87 58.1;*p co M36 42L30 18L50 32Z;*p co M64 42L70 18L50 32Z;*c 50 52 21 co;*c 42 49 3 k;*c 58 49 3 k;*s k 4 M40 59Q50 68 60 59|employee devil colleague risk
+usb-drop|hop|l M10 88L90 88;*r 37 8 26 22 gr 2;*r 30 28 40 52 dk 6;*t 50 54 20 w ?|found stick malware bait
+deepfake-face|pulse|c 50 50 38 sk;p gr M50 12Q88 12 88 50Q88 88 50 88Z;c 34 44 4.5 k;s k 4 M32 64Q50 78 68 64;*r 56 36 22 16 rd 3;*c 67 44 3.5 w|ai fake video identity
+data-breach|sink|db 20 6 60 62 b;s k 6 M58 8L44 28L60 40L46 66;*p y M34 64Q46 84 34 92Q22 84 34 64Z;*p y M62 66Q72 82 62 89Q52 82 62 66Z|leak stolen crack
+data-exfiltration|slide|*p dk M14 88Q14 54 36 54Q58 54 58 88Z;*c 36 36 18 dk;*r 21 29 30 11 sk 4;*c 30 34 2.5 k;*c 42 34 2.5 k;*db 56 40 36 44 y|steal theft copy thief
+script-injection|shake|win 8 12 84 76 w;*t 50 57 28 co <!>|xss web attack browser
+cookie-theft|slide|*c 50 52 38 br;*c 32 74 5 dk;*c 64 76 5 dk;*c 50 24 5 dk;*c 74 66 4 dk;*r 16 38 68 20 k 8;*c 36 48 5.5 w;*c 64 48 5.5 w|session hijack browser login
+buffer-overflow|rise|*p b M12 46Q12 26 32 30Q50 14 68 30Q88 26 88 46L88 58L78 54L78 44L22 44L22 54L12 58Z;p lb M24 42L76 42L70 90L30 90Z;t 50 66 18 k 01|memory exploit spill c
+leaked-secret|ring|doc 14 4 62 60 w;s gr 5 M25 22L50 22M25 36L62 36;*s k 8 M50 66L50 95;*s k 7 M50 80L62 80M50 92L62 92;*c 50 58 15 y;*c 50 58 5 w|key token repository commit
+captcha-check|pop|r 4 26 92 48 w 7;*r 13 37 26 26 lb 4;*s g 8 M18 49L25 57L40 36;t 68 50 9 k HUMAN|robot verify form
+security-champion|ring|*p co M28 4L42 36L58 36L72 4Z;*shield 50 62 1 y;*star 50 60 17 w|advocate award team medal
+malware-quarantine|shake|r 30 6 40 14 br 3;p lb M26 20L74 20L74 30Q86 36 86 50L86 82Q86 92 76 92L24 92Q14 92 14 82L14 50Q14 36 26 30Z;*s k 4 M34 54L26 48M33 66L24 66M35 76L27 82M66 54L74 48M67 66L76 66M65 76L73 82;*e 50 66 16 18 co;*c 50 47 8 dk|isolate virus jar safe

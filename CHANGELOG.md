@@ -4,7 +4,7 @@
 
 ### Added
 - 150 moving icons for software engineers and vibe coders in the icon market, such as race condition, rebase, context
-  rot and yak shaving. **Latest** in the gallery now shows these and the AI mascots.
+  rot and yak shaving, and 100 for cloud, data and security teams, such as split brain, slow query and honeypot. **Latest** in the gallery now shows these and the AI mascots.
 
 ## 0.7.0
 

@@ -724,3 +724,103 @@ flexbox-row|Three boxes slide in their row.
 z-index-war|The top card says 9999 and still moves up.
 infinite-scroll|Cards keep moving up a phone.
 toast-popup|A slice of toast pops up.
+failover-switch|Traffic jumps from the broken server to the good one.
+disaster-recovery|A life ring turns around a small cloud.
+multi-cloud|Three clouds pop, each from another provider.
+hybrid-cloud|A cloud hops on the server below it.
+vendor-lock-in|A big padlock holds the cloud shut.
+lift-and-shift|A crane lifts a whole server over a cloud.
+spot-instance|A price tag swings on a server.
+object-storage|Objects drop into a bucket.
+bastion-host|A castle with one guarded gate wiggles.
+scale-to-zero|A server sleeps until someone calls.
+immutable-server|A server under glass: look, do not touch.
+hot-standby|The spare server stays warm.
+noisy-neighbor|One loud server keeps the other awake.
+traffic-spike|The line shoots up when everyone comes at once.
+split-brain|The two halves of a brain disagree.
+leader-election|A crown lands on the new leader.
+quorum-vote|A yes drops into the ballot box.
+expired-certificate|The time on a certificate has run out.
+it-was-dns|The sign says it was DNS again.
+alert-fatigue|A tired bell nods off under 99 alerts.
+status-page|Two green lights and a red one blink.
+five-nines|A very high uptime number pops.
+cloud-region|A pin lands on the globe.
+cold-storage|A database rests in a block of ice.
+data-egress|Data leaves the cloud and costs money.
+cloud-migration|A box flies from the server up to the cloud.
+cloud-savings|A cloud drops into a piggy bank.
+container-registry|A red container hops on its shelf.
+cloud-function|A flash of work lights up in a cloud.
+ghost-server|A server nobody owns still haunts the bill.
+lakehouse|A house floats on a lake.
+data-catalog|A database pops out of a book.
+data-lineage|Two sources flow into one result.
+data-contract|Someone signs for the shape of the data.
+data-quality|A gold star turns on a database.
+data-drift|A chart sails away on a small boat.
+star-schema|A star turns between its five tables.
+data-outlier|One red point jumps far from the rest.
+histogram|The tallest bar grows in the middle.
+correlation|Two lines move in step.
+missing-value|A table pulses round its one empty cell.
+dirty-data|A muddy database shakes itself.
+time-series|A line moves on as the clock runs.
+customer-churn|A customer walks out of the door.
+data-notebook|Two cells pop up in a notebook.
+slow-query|A snail carries a database on its back.
+full-table-scan|A yellow bar reads every single row.
+late-data|A letter with data arrives too late.
+data-steward|Someone looks after this database.
+golden-record|A golden record wiggles.
+data-masking|A database wears a mask.
+feature-store|A star turns in the shop window.
+vanity-metric|A star admires itself in the mirror.
+data-swamp|Reeds sway round a sinking database.
+dusty-dashboard|A spider lives on a chart nobody opens.
+spreadsheet-hell|Flames rise round a spreadsheet.
+query-plan|A map shows the route of a query.
+materialized-view|A ready-made view pops out of a database.
+p-value|A significant result pulses.
+single-source-of-truth|One trusted database shines.
+spear-phishing|A spear aims at one chosen fish.
+ransomware|Your folder is locked and shakes.
+trojan-horse|A wooden horse rolls up to the gate.
+rootkit|A skull with deep roots sways.
+keylogger|A magnifier follows every key you press.
+spyware|A hat tips over two watching eyes.
+botnet|Four captured machines obey a red bot.
+ddos-attack|Traffic hits a server from every side.
+man-in-the-middle|A masked figure stands between two friends.
+brute-force-login|A hammer goes at the lock again and again.
+credential-stuffing|Stolen keys get stuffed into a login.
+sticky-note-password|The password is on a note on the screen.
+mfa-fatigue|A tired phone gets one login request too many.
+least-privilege|One key hangs on a big ring.
+privilege-escalation|Someone climbed the stairs and took the crown.
+backdoor|A secret door opens in a server.
+honeypot|A bee circles a jar that is really a trap.
+threat-hunt|A magnifier finds the danger.
+security-operations|An analyst watches two screens.
+evidence-bag|A sealed bag holds a database as proof.
+pen-test|A pen pokes at a shield.
+cve-ticket|A red ticket names a known hole.
+supply-chain-attack|One bad link spoils the chain.
+sbom-list|A package with the list of everything in it.
+code-signing|A seal says who wrote this code.
+key-pair|A public key and a private key belong together.
+air-gap|Only air passes between two computers.
+shadow-it|A shadow sways behind an employee.
+insider-threat|One of the team has horns.
+usb-drop|A lost USB stick waits to be picked up.
+deepfake-face|Half of this face is a machine.
+data-breach|Data drips from a cracked database.
+data-exfiltration|A thief slips away with a database.
+script-injection|A strange script shakes in the page.
+cookie-theft|A cookie sneaks off in a mask.
+buffer-overflow|Bits spill over the edge of a glass.
+leaked-secret|A key hangs out of a file.
+captcha-check|A tick says you are not a robot.
+security-champion|A shield medal swings on its ribbon.
+malware-quarantine|A bug rattles in a sealed jar.

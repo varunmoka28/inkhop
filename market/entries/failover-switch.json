@@ -1,0 +1,1 @@
+{"title": "Failover switch", "about": "Traffic jumps from the broken server to the good one.", "words": ["backup", "cloud", "developer", "failover", "infrastructure", "outage", "platform", "sre", "standby", "switch"], "author": "InkHop", "license": "CC0-1.0", "file": "failover-switch.webp"}
