@@ -1,0 +1,1 @@
+{"title": "Deadlock", "about": "Two locks hold each other and shake.", "words": ["bug", "code", "concurrency", "deadlock", "developer", "programming", "runtime", "stuck", "threads", "waiting"], "author": "InkHop", "license": "CC0-1.0", "file": "deadlock.webp"}

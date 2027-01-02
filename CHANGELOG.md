@@ -1,5 +1,11 @@
 # Change log
 
+## Unreleased
+
+### Added
+- 150 moving icons for software engineers and vibe coders in the icon market, such as race condition, rebase, context
+  rot and yak shaving. **Latest** in the gallery now shows these and the AI mascots.
+
 ## 0.7.0
 
 The Mac alerts were built on one Mac (macOS 15.8) and tried twice with made-up test cards, without sound, just before this

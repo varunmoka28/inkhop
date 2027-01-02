@@ -141,6 +141,29 @@
   "path": "market/entries/academic-progress.webp"
  },
  {
+  "name": "accept-all",
+  "title": "Accept all",
+  "about": "Three changes get their green ticks at once.",
+  "words": [
+   "accept",
+   "agent",
+   "ai",
+   "all",
+   "approve",
+   "changes",
+   "developer",
+   "diff",
+   "prompt",
+   "software",
+   "vibe-coding",
+   "yes"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "accept-all.webp",
+  "path": "market/entries/accept-all.webp"
+ },
+ {
   "name": "access-assistant",
   "title": "Access assistant",
   "about": "Access assistant for accessibility teams: it wiggles.",
@@ -1199,6 +1222,27 @@
   "path": "market/entries/agent-relay.webp"
  },
  {
+  "name": "agent-swarm",
+  "title": "Agent swarm",
+  "about": "Four small bots circle a big one.",
+  "words": [
+   "agent",
+   "ai",
+   "developer",
+   "many",
+   "parallel",
+   "prompt",
+   "software",
+   "swarm",
+   "team",
+   "vibe-coding"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "agent-swarm.webp",
+  "path": "market/entries/agent-swarm.webp"
+ },
+ {
   "name": "agent-switch",
   "title": "Agent switch",
   "about": "Agent switch for intelligent assistants: it slides side to side.",
@@ -1404,6 +1448,27 @@
   "license": "CC0-1.0",
   "file": "ai-safety.webp",
   "path": "market/entries/ai-safety.webp"
+ },
+ {
+  "name": "ai-slop",
+  "title": "AI slop",
+  "about": "Green slop wobbles in its bowl.",
+  "words": [
+   "agent",
+   "ai",
+   "content",
+   "developer",
+   "junk",
+   "low-quality",
+   "prompt",
+   "slop",
+   "software",
+   "vibe-coding"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "ai-slop.webp",
+  "path": "market/entries/ai-slop.webp"
  },
  {
   "name": "aid-distribution",
@@ -2258,6 +2323,26 @@
   "license": "CC0-1.0",
   "file": "api-endpoint.webp",
   "path": "market/entries/api-endpoint.webp"
+ },
+ {
+  "name": "api-gate",
+  "title": "API gate",
+  "about": "The stone gate to an API lifts.",
+  "words": [
+   "api",
+   "architecture",
+   "backend",
+   "developer",
+   "entrance",
+   "gate",
+   "gateway",
+   "system-design",
+   "traffic"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "api-gate.webp",
+  "path": "market/entries/api-gate.webp"
  },
  {
   "name": "api-key",
@@ -5630,6 +5715,49 @@
   "path": "market/entries/bicycle-courier.webp"
  },
  {
+  "name": "big-o-notation",
+  "title": "Big O notation",
+  "about": "One curve shoots up while the others stay low.",
+  "words": [
+   "algorithm",
+   "big",
+   "bug",
+   "code",
+   "complexity",
+   "developer",
+   "growth",
+   "notation",
+   "o",
+   "performance",
+   "programming",
+   "runtime"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "big-o-notation.webp",
+  "path": "market/entries/big-o-notation.webp"
+ },
+ {
+  "name": "bikeshedding",
+  "title": "Bikeshedding",
+  "about": "Everyone talks about the bike in the shed.",
+  "words": [
+   "bikeshedding",
+   "culture",
+   "debate",
+   "detail",
+   "developer",
+   "startup",
+   "team",
+   "tech-company",
+   "trivial"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "bikeshedding.webp",
+  "path": "market/entries/bikeshedding.webp"
+ },
+ {
   "name": "bill-reminder",
   "title": "Bill reminder",
   "about": "Bill reminder for finance teams: it swings.",
@@ -5926,6 +6054,27 @@
   "path": "market/entries/bit-change.webp"
  },
  {
+  "name": "bit-flip",
+  "title": "Bit flip",
+  "about": "One bit turns over from zero to one.",
+  "words": [
+   "binary",
+   "bit",
+   "boolean",
+   "bug",
+   "code",
+   "developer",
+   "flip",
+   "memory",
+   "programming",
+   "runtime"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "bit-flip.webp",
+  "path": "market/entries/bit-flip.webp"
+ },
+ {
   "name": "bite-scan",
   "title": "Bite scan",
   "about": "Bite scan for dental clinics: it rises.",
@@ -5942,6 +6091,46 @@
   "license": "CC0-1.0",
   "file": "bite-scan.webp",
   "path": "market/entries/bite-scan.webp"
+ },
+ {
+  "name": "blameless-postmortem",
+  "title": "Blameless postmortem",
+  "about": "A friendly report nods: nobody is blamed.",
+  "words": [
+   "blameless",
+   "devops",
+   "incident",
+   "learn",
+   "operations",
+   "postmortem",
+   "reliability",
+   "review",
+   "testing"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "blameless-postmortem.webp",
+  "path": "market/entries/blameless-postmortem.webp"
+ },
+ {
+  "name": "blast-radius",
+  "title": "Blast radius",
+  "about": "Rings spread out from one spark.",
+  "words": [
+   "blast",
+   "damage",
+   "devops",
+   "impact",
+   "incident",
+   "operations",
+   "radius",
+   "reliability",
+   "testing"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "blast-radius.webp",
+  "path": "market/entries/blast-radius.webp"
  },
  {
   "name": "blister-pack",
@@ -6036,6 +6225,28 @@
   "license": "CC0-1.0",
   "file": "blue-green-deploy.webp",
   "path": "market/entries/blue-green-deploy.webp"
+ },
+ {
+  "name": "blue-screen",
+  "title": "Blue screen",
+  "about": "A blue screen with a sad face pulses.",
+  "words": [
+   "blue",
+   "bug",
+   "code",
+   "crash",
+   "developer",
+   "error",
+   "os",
+   "programming",
+   "runtime",
+   "sad",
+   "screen"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "blue-screen.webp",
+  "path": "market/entries/blue-screen.webp"
  },
  {
   "name": "blueberries",
@@ -6211,6 +6422,27 @@
   "license": "CC0-1.0",
   "file": "body-scale.webp",
   "path": "market/entries/body-scale.webp"
+ },
+ {
+  "name": "boilerplate",
+  "title": "Boilerplate",
+  "about": "The lid lifts on a boiling pot of code.",
+  "words": [
+   "boilerplate",
+   "culture",
+   "developer",
+   "pot",
+   "scaffold",
+   "starter",
+   "startup",
+   "team",
+   "tech-company",
+   "template"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "boilerplate.webp",
+  "path": "market/entries/boilerplate.webp"
  },
  {
   "name": "bone-treat",
@@ -7217,6 +7449,27 @@
   "path": "market/entries/breakfast-hours.webp"
  },
  {
+  "name": "breaking-change",
+  "title": "Breaking change",
+  "about": "A plate shakes with a long crack.",
+  "words": [
+   "breaking",
+   "change",
+   "crack",
+   "deploy",
+   "developer",
+   "git",
+   "incompatible",
+   "major",
+   "release",
+   "version-control"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "breaking-change.webp",
+  "path": "market/entries/breaking-change.webp"
+ },
+ {
   "name": "breakpoint",
   "title": "Breakpoint",
   "about": "A page with a red breakpoint pulses.",
@@ -7588,6 +7841,27 @@
   "path": "market/entries/brushing-timer.webp"
  },
  {
+  "name": "bubble-sort",
+  "title": "Bubble sort",
+  "about": "The biggest bubble hops toward its place.",
+  "words": [
+   "algorithm",
+   "bubble",
+   "bug",
+   "code",
+   "developer",
+   "order",
+   "programming",
+   "runtime",
+   "sort",
+   "swap"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "bubble-sort.webp",
+  "path": "market/entries/bubble-sort.webp"
+ },
+ {
   "name": "bubble-tea",
   "title": "Bubble tea",
   "about": "Bubble tea for drinks: it shakes.",
@@ -7725,6 +7999,26 @@
   "license": "CC0-1.0",
   "file": "budget-surplus.webp",
   "path": "market/entries/budget-surplus.webp"
+ },
+ {
+  "name": "bug-bounty",
+  "title": "Bug bounty",
+  "about": "A wanted poster for a bug swings.",
+  "words": [
+   "appsec",
+   "bounty",
+   "bug",
+   "cybersecurity",
+   "developer",
+   "hunter",
+   "reward",
+   "security",
+   "wanted"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "bug-bounty.webp",
+  "path": "market/entries/bug-bounty.webp"
  },
  {
   "name": "bug-fixed",
@@ -10298,6 +10592,27 @@
   "path": "market/entries/cement-pail.webp"
  },
  {
+  "name": "center-a-div",
+  "title": "Center a div",
+  "about": "A red box circles round the middle.",
+  "words": [
+   "align",
+   "center",
+   "css",
+   "developer",
+   "div",
+   "frontend",
+   "layout",
+   "middle",
+   "ui",
+   "web"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "center-a-div.webp",
+  "path": "market/entries/center-a-div.webp"
+ },
+ {
   "name": "centrifuge",
   "title": "Centrifuge",
   "about": "Centrifuge for scientists and technicians: it spins round.",
@@ -10528,6 +10843,26 @@
   "license": "CC0-1.0",
   "file": "channel-mix.webp",
   "path": "market/entries/channel-mix.webp"
+ },
+ {
+  "name": "chaos-engineering",
+  "title": "Chaos engineering",
+  "about": "A spanner lands in the gears.",
+  "words": [
+   "break",
+   "chaos",
+   "devops",
+   "engineering",
+   "failure",
+   "operations",
+   "reliability",
+   "resilience",
+   "testing"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "chaos-engineering.webp",
+  "path": "market/entries/chaos-engineering.webp"
  },
  {
   "name": "charcoal-stick",
@@ -10931,6 +11266,27 @@
   "path": "market/entries/cherries.webp"
  },
  {
+  "name": "cherry-pick",
+  "title": "Cherry pick",
+  "about": "Two cherries sway on their stem.",
+  "words": [
+   "branch",
+   "cherry",
+   "commit",
+   "deploy",
+   "developer",
+   "git",
+   "pick",
+   "release",
+   "select",
+   "version-control"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "cherry-pick.webp",
+  "path": "market/entries/cherry-pick.webp"
+ },
+ {
   "name": "chess-knight",
   "title": "Chess knight",
   "about": "Chess knight for players: it hops.",
@@ -11241,6 +11597,27 @@
   "license": "CC0-1.0",
   "file": "circuit-board.webp",
   "path": "market/entries/circuit-board.webp"
+ },
+ {
+  "name": "circuit-breaker",
+  "title": "Circuit breaker",
+  "about": "The red switch flips down and up.",
+  "words": [
+   "architecture",
+   "backend",
+   "breaker",
+   "circuit",
+   "developer",
+   "fail-fast",
+   "fuse",
+   "resilience",
+   "switch",
+   "system-design"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "circuit-breaker.webp",
+  "path": "market/entries/circuit-breaker.webp"
  },
  {
   "name": "circuit-test",
@@ -11985,6 +12362,27 @@
   "path": "market/entries/clothing-drive.webp"
  },
  {
+  "name": "cloud-bill-shock",
+  "title": "Cloud bill shock",
+  "about": "A bill shakes out of the cloud.",
+  "words": [
+   "bill",
+   "cloud",
+   "cost",
+   "devops",
+   "expensive",
+   "invoice",
+   "operations",
+   "reliability",
+   "shock",
+   "testing"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "cloud-bill-shock.webp",
+  "path": "market/entries/cloud-bill-shock.webp"
+ },
+ {
   "name": "cloud-billing",
   "title": "Cloud billing",
   "about": "Cloud billing for infrastructure teams: it swings.",
@@ -12348,6 +12746,88 @@
   "path": "market/entries/code-formatter.webp"
  },
  {
+  "name": "code-freeze",
+  "title": "Code freeze",
+  "about": "Code shivers inside an ice cube.",
+  "words": [
+   "code",
+   "deploy",
+   "developer",
+   "freeze",
+   "git",
+   "ice",
+   "release",
+   "stop",
+   "version-control"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "code-freeze.webp",
+  "path": "market/entries/code-freeze.webp"
+ },
+ {
+  "name": "code-golf",
+  "title": "Code golf",
+  "about": "The flag waves on the last hole.",
+  "words": [
+   "bug",
+   "challenge",
+   "code",
+   "developer",
+   "golf",
+   "programming",
+   "runtime",
+   "short",
+   "tiny"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "code-golf.webp",
+  "path": "market/entries/code-golf.webp"
+ },
+ {
+  "name": "code-monkey",
+  "title": "Code monkey",
+  "about": "A monkey sways at its keyboard.",
+  "words": [
+   "code",
+   "culture",
+   "developer",
+   "keyboard",
+   "monkey",
+   "startup",
+   "team",
+   "tech-company",
+   "typing",
+   "work"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "code-monkey.webp",
+  "path": "market/entries/code-monkey.webp"
+ },
+ {
+  "name": "code-ninja",
+  "title": "Code ninja",
+  "about": "A ninja slides past.",
+  "words": [
+   "code",
+   "culture",
+   "developer",
+   "expert",
+   "fast",
+   "ninja",
+   "startup",
+   "stealth",
+   "team",
+   "tech-company"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "code-ninja.webp",
+  "path": "market/entries/code-ninja.webp"
+ },
+ {
   "name": "code-owner",
   "title": "Code owner",
   "about": "Code owner for software teams: it wiggles.",
@@ -12365,6 +12845,29 @@
   "license": "CC0-1.0",
   "file": "code-owner.webp",
   "path": "market/entries/code-owner.webp"
+ },
+ {
+  "name": "code-review-bot",
+  "title": "Code review bot",
+  "about": "A bot moves its magnifier over a page.",
+  "words": [
+   "agent",
+   "ai",
+   "automated",
+   "bot",
+   "check",
+   "code",
+   "developer",
+   "prompt",
+   "pull-request",
+   "review",
+   "software",
+   "vibe-coding"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "code-review-bot.webp",
+  "path": "market/entries/code-review-bot.webp"
  },
  {
   "name": "code-review",
@@ -12391,6 +12894,47 @@
   "license": "CC0-1.0",
   "file": "code-review.webp",
   "path": "market/entries/code-review.webp"
+ },
+ {
+  "name": "code-smell",
+  "title": "Code smell",
+  "about": "Green fumes rise from a file.",
+  "words": [
+   "architecture",
+   "backend",
+   "code",
+   "developer",
+   "quality",
+   "refactor",
+   "smell",
+   "stink",
+   "system-design"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "code-smell.webp",
+  "path": "market/entries/code-smell.webp"
+ },
+ {
+  "name": "code-wizard",
+  "title": "Code wizard",
+  "about": "A wizard with a white beard sways.",
+  "words": [
+   "code",
+   "culture",
+   "developer",
+   "expert",
+   "magic",
+   "senior",
+   "startup",
+   "team",
+   "tech-company",
+   "wizard"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "code-wizard.webp",
+  "path": "market/entries/code-wizard.webp"
  },
  {
   "name": "codex-terminal",
@@ -12670,6 +13214,28 @@
   "license": "CC0-1.0",
   "file": "cold-chain.webp",
   "path": "market/entries/cold-chain.webp"
+ },
+ {
+  "name": "cold-start",
+  "title": "Cold start",
+  "about": "A frozen box shivers under a snowflake.",
+  "words": [
+   "bug",
+   "code",
+   "cold",
+   "delay",
+   "developer",
+   "freeze",
+   "programming",
+   "runtime",
+   "serverless",
+   "slow",
+   "start"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "cold-start.webp",
+  "path": "market/entries/cold-start.webp"
  },
  {
   "name": "cold-store",
@@ -13853,6 +14419,26 @@
   "path": "market/entries/container-loading.webp"
  },
  {
+  "name": "container-pod",
+  "title": "Container pod",
+  "about": "Three peas hop in one pod.",
+  "words": [
+   "cluster",
+   "container",
+   "devops",
+   "operations",
+   "orchestration",
+   "peas",
+   "pod",
+   "reliability",
+   "testing"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "container-pod.webp",
+  "path": "market/entries/container-pod.webp"
+ },
+ {
   "name": "container-ship",
   "title": "Container ship",
   "about": "A loaded cargo ship sways on the waves.",
@@ -13966,6 +14552,72 @@
   "license": "CC0-1.0",
   "file": "context-cap.webp",
   "path": "market/entries/context-cap.webp"
+ },
+ {
+  "name": "context-dump",
+  "title": "Context dump",
+  "about": "Three pages drop onto a bot.",
+  "words": [
+   "agent",
+   "ai",
+   "context",
+   "developer",
+   "dump",
+   "files",
+   "input",
+   "paste",
+   "prompt",
+   "software",
+   "vibe-coding"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "context-dump.webp",
+  "path": "market/entries/context-dump.webp"
+ },
+ {
+  "name": "context-reset",
+  "title": "Context reset",
+  "about": "A round arrow clears the chat window.",
+  "words": [
+   "agent",
+   "ai",
+   "clear",
+   "context",
+   "developer",
+   "fresh",
+   "new-chat",
+   "prompt",
+   "reset",
+   "software",
+   "vibe-coding"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "context-reset.webp",
+  "path": "market/entries/context-reset.webp"
+ },
+ {
+  "name": "context-rot",
+  "title": "Context rot",
+  "about": "Green goo drips from a page that got too long.",
+  "words": [
+   "agent",
+   "ai",
+   "context",
+   "developer",
+   "forget",
+   "long-chat",
+   "prompt",
+   "quality",
+   "rot",
+   "software",
+   "vibe-coding"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "context-rot.webp",
+  "path": "market/entries/context-rot.webp"
  },
  {
   "name": "context-search",
@@ -14533,6 +15185,28 @@
   "license": "CC0-1.0",
   "file": "coping-skills.webp",
   "path": "market/entries/coping-skills.webp"
+ },
+ {
+  "name": "copy-paste-code",
+  "title": "Copy paste code",
+  "about": "A second copy slides over the first.",
+  "words": [
+   "clipboard",
+   "code",
+   "copy",
+   "culture",
+   "developer",
+   "duplicate",
+   "paste",
+   "snippet",
+   "startup",
+   "team",
+   "tech-company"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "copy-paste-code.webp",
+  "path": "market/entries/copy-paste-code.webp"
  },
  {
   "name": "cordless-drill",
@@ -16219,6 +16893,27 @@
   "path": "market/entries/cymbal.webp"
  },
  {
+  "name": "daemon",
+  "title": "Daemon",
+  "about": "A small red daemon hops on its server.",
+  "words": [
+   "background",
+   "bug",
+   "code",
+   "daemon",
+   "developer",
+   "process",
+   "programming",
+   "runtime",
+   "service",
+   "unix"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "daemon.webp",
+  "path": "market/entries/daemon.webp"
+ },
+ {
   "name": "daily-close",
   "title": "Daily close",
   "about": "Daily close for finance teams: it dips.",
@@ -16414,6 +17109,27 @@
   "license": "CC0-1.0",
   "file": "dandelion.webp",
   "path": "market/entries/dandelion.webp"
+ },
+ {
+  "name": "dark-launch",
+  "title": "Dark launch",
+  "about": "A grey rocket lifts off at night.",
+  "words": [
+   "dark",
+   "deploy",
+   "developer",
+   "feature",
+   "flag",
+   "git",
+   "hidden",
+   "launch",
+   "release",
+   "version-control"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "dark-launch.webp",
+  "path": "market/entries/dark-launch.webp"
  },
  {
   "name": "dark-mode",
@@ -16840,6 +17556,26 @@
   "path": "market/entries/database-repair.webp"
  },
  {
+  "name": "database-sharding",
+  "title": "Database sharding",
+  "about": "One of three database slices slides.",
+  "words": [
+   "architecture",
+   "backend",
+   "database",
+   "developer",
+   "partition",
+   "scale",
+   "sharding",
+   "split",
+   "system-design"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "database-sharding.webp",
+  "path": "market/entries/database-sharding.webp"
+ },
+ {
   "name": "database-sync",
   "title": "Database sync",
   "about": "Database sync for infrastructure teams: it spins round.",
@@ -17014,6 +17750,27 @@
   "path": "market/entries/daylight-check.webp"
  },
  {
+  "name": "dead-letter-queue",
+  "title": "Dead letter queue",
+  "about": "A letter sinks by its gravestone.",
+  "words": [
+   "architecture",
+   "backend",
+   "broker",
+   "dead",
+   "developer",
+   "failed",
+   "letter",
+   "messages",
+   "queue",
+   "system-design"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "dead-letter-queue.webp",
+  "path": "market/entries/dead-letter-queue.webp"
+ },
+ {
   "name": "deadline-clock",
   "title": "Deadline clock",
   "about": "An alarm clock shakes as time runs out.",
@@ -17039,6 +17796,27 @@
   "license": "CC0-1.0",
   "file": "deadline-clock.webp",
   "path": "market/entries/deadline-clock.webp"
+ },
+ {
+  "name": "deadlock",
+  "title": "Deadlock",
+  "about": "Two locks hold each other and shake.",
+  "words": [
+   "bug",
+   "code",
+   "concurrency",
+   "deadlock",
+   "developer",
+   "programming",
+   "runtime",
+   "stuck",
+   "threads",
+   "waiting"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "deadlock.webp",
+  "path": "market/entries/deadlock.webp"
  },
  {
   "name": "deal-closed",
@@ -17764,6 +18542,28 @@
   "path": "market/entries/department-change.webp"
  },
  {
+  "name": "dependency-hell",
+  "title": "Dependency hell",
+  "about": "Flames rise round a package.",
+  "words": [
+   "conflict",
+   "dependency",
+   "deploy",
+   "developer",
+   "fire",
+   "git",
+   "hell",
+   "packages",
+   "release",
+   "version-control",
+   "versions"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "dependency-hell.webp",
+  "path": "market/entries/dependency-hell.webp"
+ },
+ {
   "name": "dependency-report",
   "title": "Dependency report",
   "about": "Dependency report for software teams: it pops.",
@@ -18141,6 +18941,27 @@
   "license": "CC0-1.0",
   "file": "desk-rental.webp",
   "path": "market/entries/desk-rental.webp"
+ },
+ {
+  "name": "detached-head",
+  "title": "Detached head",
+  "about": "A worried head floats off its body.",
+  "words": [
+   "checkout",
+   "deploy",
+   "detached",
+   "developer",
+   "git",
+   "head",
+   "lost",
+   "release",
+   "state",
+   "version-control"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "detached-head.webp",
+  "path": "market/entries/detached-head.webp"
  },
  {
   "name": "detour-plan",
@@ -19405,6 +20226,27 @@
   "path": "market/entries/dog-walking.webp"
  },
  {
+  "name": "dogfooding",
+  "title": "Dogfooding",
+  "about": "A dog eats its own code.",
+  "words": [
+   "culture",
+   "developer",
+   "dog",
+   "dogfooding",
+   "internal",
+   "own-product",
+   "startup",
+   "team",
+   "tech-company",
+   "use"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "dogfooding.webp",
+  "path": "market/entries/dogfooding.webp"
+ },
+ {
   "name": "domino",
   "title": "Domino",
   "about": "Domino for players: it sways.",
@@ -20202,6 +21044,29 @@
   "license": "CC0-1.0",
   "file": "dubbing.webp",
   "path": "market/entries/dubbing.webp"
+ },
+ {
+  "name": "duct-tape-fix",
+  "title": "Duct-tape fix",
+  "about": "A roll of tape holds it all together.",
+  "words": [
+   "culture",
+   "developer",
+   "duct",
+   "fix",
+   "hack",
+   "patch",
+   "quick",
+   "startup",
+   "tape",
+   "team",
+   "tech-company",
+   "workaround"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "duct-tape-fix.webp",
+  "path": "market/entries/duct-tape-fix.webp"
  },
  {
   "name": "duffel",
@@ -21175,6 +22040,26 @@
   "path": "market/entries/end-of-term.webp"
  },
  {
+  "name": "end-to-end-test",
+  "title": "End-to-end test",
+  "about": "A tick runs the whole way from start to end.",
+  "words": [
+   "devops",
+   "e2e",
+   "end",
+   "journey",
+   "operations",
+   "reliability",
+   "test",
+   "testing",
+   "user"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "end-to-end-test.webp",
+  "path": "market/entries/end-to-end-test.webp"
+ },
+ {
   "name": "endpoint-repair",
   "title": "Endpoint repair",
   "about": "Endpoint repair for infrastructure teams: it wiggles.",
@@ -21503,6 +22388,26 @@
   "path": "market/entries/eraser.webp"
  },
  {
+  "name": "error-budget",
+  "title": "Error budget",
+  "about": "Coins sink in the jar of allowed errors.",
+  "words": [
+   "allowance",
+   "budget",
+   "devops",
+   "error",
+   "jar",
+   "operations",
+   "reliability",
+   "slo",
+   "testing"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "error-budget.webp",
+  "path": "market/entries/error-budget.webp"
+ },
+ {
   "name": "escalation",
   "title": "Escalation",
   "about": "Rising priority bars and their arrow lift.",
@@ -21618,6 +22523,26 @@
   "path": "market/entries/evening-lighting.webp"
  },
  {
+  "name": "event-bus",
+  "title": "Event bus",
+  "about": "The event bus drives by.",
+  "words": [
+   "architecture",
+   "backend",
+   "bus",
+   "developer",
+   "event",
+   "messages",
+   "publish",
+   "subscribe",
+   "system-design"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "event-bus.webp",
+  "path": "market/entries/event-bus.webp"
+ },
+ {
   "name": "event-invite",
   "title": "Event invite",
   "about": "Event invite for campaign teams: it lifts up.",
@@ -21636,6 +22561,26 @@
   "license": "CC0-1.0",
   "file": "event-invite.webp",
   "path": "market/entries/event-invite.webp"
+ },
+ {
+  "name": "event-loop",
+  "title": "Event loop",
+  "about": "Tasks travel round and round the loop.",
+  "words": [
+   "architecture",
+   "async",
+   "backend",
+   "callbacks",
+   "developer",
+   "event",
+   "loop",
+   "queue",
+   "system-design"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "event-loop.webp",
+  "path": "market/entries/event-loop.webp"
  },
  {
   "name": "event-promotion",
@@ -22054,6 +22999,26 @@
   "license": "CC0-1.0",
   "file": "expired-medicine.webp",
   "path": "market/entries/expired-medicine.webp"
+ },
+ {
+  "name": "exponential-backoff",
+  "title": "Exponential backoff",
+  "about": "Each wait is twice as tall.",
+  "words": [
+   "architecture",
+   "backend",
+   "backoff",
+   "delay",
+   "developer",
+   "exponential",
+   "retry",
+   "system-design",
+   "wait"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "exponential-backoff.webp",
+  "path": "market/entries/exponential-backoff.webp"
  },
  {
   "name": "export-cut",
@@ -23060,6 +24025,27 @@
   "path": "market/entries/fig.webp"
  },
  {
+  "name": "file-permissions",
+  "title": "File permissions",
+  "about": "A lock pops up under read, write and run.",
+  "words": [
+   "chmod",
+   "devops",
+   "execute",
+   "file",
+   "operations",
+   "permissions",
+   "read",
+   "reliability",
+   "testing",
+   "write"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "file-permissions.webp",
+  "path": "market/entries/file-permissions.webp"
+ },
+ {
   "name": "file-restoration",
   "title": "File restoration",
   "about": "File restoration for infrastructure teams: it wiggles.",
@@ -23797,6 +24783,27 @@
   "path": "market/entries/flea-inspection.webp"
  },
  {
+  "name": "flexbox-row",
+  "title": "Flexbox row",
+  "about": "Three boxes slide in their row.",
+  "words": [
+   "align",
+   "container",
+   "css",
+   "developer",
+   "flexbox",
+   "frontend",
+   "layout",
+   "row",
+   "ui",
+   "web"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "flexbox-row.webp",
+  "path": "market/entries/flexbox-row.webp"
+ },
+ {
   "name": "flexibility-coach",
   "title": "Flexibility coach",
   "about": "Flexibility coach for fitness coaches: it lifts up.",
@@ -24410,6 +25417,27 @@
   "path": "market/entries/foot-strike.webp"
  },
  {
+  "name": "force-push",
+  "title": "Force push",
+  "about": "A glove punches at the wall.",
+  "words": [
+   "danger",
+   "deploy",
+   "developer",
+   "force",
+   "git",
+   "overwrite",
+   "punch",
+   "push",
+   "release",
+   "version-control"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "force-push.webp",
+  "path": "market/entries/force-push.webp"
+ },
+ {
   "name": "forecast-sheet",
   "title": "Forecast sheet",
   "about": "Forecast sheet for finance teams: it pops.",
@@ -24474,6 +25502,26 @@
   "path": "market/entries/foreign-currency.webp"
  },
  {
+  "name": "foreign-key",
+  "title": "Foreign key",
+  "about": "A key with a globe on it swings.",
+  "words": [
+   "architecture",
+   "backend",
+   "database",
+   "developer",
+   "foreign",
+   "key",
+   "reference",
+   "relation",
+   "system-design"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "foreign-key.webp",
+  "path": "market/entries/foreign-key.webp"
+ },
+ {
   "name": "forest-growth",
   "title": "Forest growth",
   "about": "Forest growth for climate teams: it grows back.",
@@ -24514,6 +25562,27 @@
   "license": "CC0-1.0",
   "file": "forest-mapping.webp",
   "path": "market/entries/forest-mapping.webp"
+ },
+ {
+  "name": "fork-bomb",
+  "title": "Fork bomb",
+  "about": "A bomb with a fork on it shakes.",
+  "words": [
+   "bomb",
+   "bug",
+   "code",
+   "crash",
+   "developer",
+   "explode",
+   "fork",
+   "processes",
+   "programming",
+   "runtime"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "fork-bomb.webp",
+  "path": "market/entries/fork-bomb.webp"
  },
  {
   "name": "fork-repo",
@@ -25072,6 +26141,26 @@
   "license": "CC0-1.0",
   "file": "fresh-towels.webp",
   "path": "market/entries/fresh-towels.webp"
+ },
+ {
+  "name": "friday-deploy",
+  "title": "Friday deploy",
+  "about": "The calendar shakes. It is Friday.",
+  "words": [
+   "calendar",
+   "deploy",
+   "developer",
+   "friday",
+   "git",
+   "release",
+   "risk",
+   "version-control",
+   "weekend"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "friday-deploy.webp",
+  "path": "market/entries/friday-deploy.webp"
  },
  {
   "name": "fridge-service",
@@ -25709,6 +26798,27 @@
   "path": "market/entries/garage-service.webp"
  },
  {
+  "name": "garbage-collector",
+  "title": "Garbage collector",
+  "about": "The lid lifts on a bin of old objects.",
+  "words": [
+   "bug",
+   "cleanup",
+   "code",
+   "collector",
+   "developer",
+   "garbage",
+   "memory",
+   "programming",
+   "runtime",
+   "trash"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "garbage-collector.webp",
+  "path": "market/entries/garbage-collector.webp"
+ },
+ {
   "name": "garden-exposure",
   "title": "Garden exposure",
   "about": "Garden exposure for property managers: it pulses.",
@@ -26111,6 +27221,28 @@
   "path": "market/entries/geometry-lesson.webp"
  },
  {
+  "name": "ghost-text",
+  "title": "Ghost text",
+  "about": "Grey suggested lines appear behind the cursor.",
+  "words": [
+   "agent",
+   "ai",
+   "autocomplete",
+   "developer",
+   "ghost",
+   "inline",
+   "prompt",
+   "software",
+   "suggestion",
+   "text",
+   "vibe-coding"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "ghost-text.webp",
+  "path": "market/entries/ghost-text.webp"
+ },
+ {
   "name": "gift-order",
   "title": "Gift order",
   "about": "Gift order for customer service: it hops.",
@@ -26148,6 +27280,48 @@
   "license": "CC0-1.0",
   "file": "giraffe.webp",
   "path": "market/entries/giraffe.webp"
+ },
+ {
+  "name": "git-bisect",
+  "title": "Git bisect",
+  "about": "The bug sits between the good and bad half.",
+  "words": [
+   "bisect",
+   "bug",
+   "deploy",
+   "developer",
+   "find",
+   "git",
+   "half",
+   "release",
+   "search",
+   "version-control"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "git-bisect.webp",
+  "path": "market/entries/git-bisect.webp"
+ },
+ {
+  "name": "git-blame",
+  "title": "Git blame",
+  "about": "A finger points at someone.",
+  "words": [
+   "annotate",
+   "author",
+   "blame",
+   "deploy",
+   "developer",
+   "git",
+   "history",
+   "release",
+   "version-control",
+   "who"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "git-blame.webp",
+  "path": "market/entries/git-blame.webp"
  },
  {
   "name": "git-branch",
@@ -26226,6 +27400,27 @@
   "path": "market/entries/git-merge.webp"
  },
  {
+  "name": "git-rebase",
+  "title": "Git rebase",
+  "about": "A stack of commits moves up the line.",
+  "words": [
+   "branch",
+   "commits",
+   "deploy",
+   "developer",
+   "git",
+   "history",
+   "move",
+   "rebase",
+   "release",
+   "version-control"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "git-rebase.webp",
+  "path": "market/entries/git-rebase.webp"
+ },
+ {
   "name": "git-review",
   "title": "Git review",
   "about": "Git review for software teams: it blinks.",
@@ -26244,6 +27439,47 @@
   "license": "CC0-1.0",
   "file": "git-review.webp",
   "path": "market/entries/git-review.webp"
+ },
+ {
+  "name": "git-stash",
+  "title": "Git stash",
+  "about": "The lid of a treasure chest lifts.",
+  "words": [
+   "chest",
+   "deploy",
+   "developer",
+   "git",
+   "later",
+   "release",
+   "save",
+   "shelve",
+   "stash",
+   "version-control"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "git-stash.webp",
+  "path": "market/entries/git-stash.webp"
+ },
+ {
+  "name": "git-worktree",
+  "title": "Git worktree",
+  "about": "A tree with a commit in each crown sways.",
+  "words": [
+   "branches",
+   "checkout",
+   "deploy",
+   "developer",
+   "git",
+   "parallel",
+   "release",
+   "version-control",
+   "worktree"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "git-worktree.webp",
+  "path": "market/entries/git-worktree.webp"
  },
  {
   "name": "glacier-crystal",
@@ -27666,6 +28902,27 @@
   "path": "market/entries/gym-routine.webp"
  },
  {
+  "name": "hackathon",
+  "title": "Hackathon",
+  "about": "The clock says 48 hours.",
+  "words": [
+   "build",
+   "culture",
+   "developer",
+   "event",
+   "hackathon",
+   "sprint",
+   "startup",
+   "team",
+   "tech-company",
+   "weekend"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "hackathon.webp",
+  "path": "market/entries/hackathon.webp"
+ },
+ {
   "name": "hacker-hoodie",
   "title": "Hacker hoodie",
   "about": "A hooded figure with glowing eyes nods.",
@@ -27817,6 +29074,28 @@
   "license": "CC0-1.0",
   "file": "hammock.webp",
   "path": "market/entries/hammock.webp"
+ },
+ {
+  "name": "hamster-wheel-server",
+  "title": "Hamster wheel server",
+  "about": "A hamster keeps the server running.",
+  "words": [
+   "busy",
+   "devops",
+   "funny",
+   "hamster",
+   "operations",
+   "power",
+   "reliability",
+   "server",
+   "testing",
+   "uptime",
+   "wheel"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "hamster-wheel-server.webp",
+  "path": "market/entries/hamster-wheel-server.webp"
  },
  {
   "name": "hamster",
@@ -28376,6 +29655,27 @@
   "path": "market/entries/healing-process.webp"
  },
  {
+  "name": "health-check",
+  "title": "Health check",
+  "about": "A heart beats on the server.",
+  "words": [
+   "check",
+   "devops",
+   "health",
+   "heartbeat",
+   "operations",
+   "probe",
+   "reliability",
+   "server",
+   "status",
+   "testing"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "health-check.webp",
+  "path": "market/entries/health-check.webp"
+ },
+ {
   "name": "hearing-aid",
   "title": "Hearing aid",
   "about": "Hearing aid for accessibility teams: it wiggles.",
@@ -28659,6 +29959,27 @@
   "path": "market/entries/heatmap.webp"
  },
  {
+  "name": "heavy-dependencies",
+  "title": "Heavy dependencies",
+  "about": "A huge package cracks the floor.",
+  "words": [
+   "bloat",
+   "dependencies",
+   "deploy",
+   "developer",
+   "git",
+   "heavy",
+   "packages",
+   "release",
+   "size",
+   "version-control"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "heavy-dependencies.webp",
+  "path": "market/entries/heavy-dependencies.webp"
+ },
+ {
   "name": "height-safety",
   "title": "Height safety",
   "about": "Height safety for site supervisors: it pulses.",
@@ -28679,6 +30000,26 @@
   "path": "market/entries/height-safety.webp"
  },
  {
+  "name": "heisenbug",
+  "title": "Heisenbug",
+  "about": "A bug vanishes when you look at it.",
+  "words": [
+   "bug",
+   "code",
+   "developer",
+   "flaky",
+   "heisenbug",
+   "intermittent",
+   "programming",
+   "runtime",
+   "vanishing"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "heisenbug.webp",
+  "path": "market/entries/heisenbug.webp"
+ },
+ {
   "name": "helicopter",
   "title": "Helicopter",
   "about": "Helicopter for sea and air: it lifts up.",
@@ -28695,6 +30036,28 @@
   "license": "CC0-1.0",
   "file": "helicopter.webp",
   "path": "market/entries/helicopter.webp"
+ },
+ {
+  "name": "hello-world",
+  "title": "Hello world",
+  "about": "The globe says hi.",
+  "words": [
+   "beginner",
+   "deploy",
+   "developer",
+   "first",
+   "git",
+   "hello",
+   "program",
+   "release",
+   "start",
+   "version-control",
+   "world"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "hello-world.webp",
+  "path": "market/entries/hello-world.webp"
  },
  {
   "name": "help-article",
@@ -29519,6 +30882,27 @@
   "path": "market/entries/hot-patch.webp"
  },
  {
+  "name": "hot-reload",
+  "title": "Hot reload",
+  "about": "A reload arrow spins round a flame.",
+  "words": [
+   "bug",
+   "code",
+   "dev-server",
+   "developer",
+   "hot",
+   "live",
+   "programming",
+   "refresh",
+   "reload",
+   "runtime"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "hot-reload.webp",
+  "path": "market/entries/hot-reload.webp"
+ },
+ {
   "name": "hot-water",
   "title": "Hot water",
   "about": "Hot water for hotel staff: it sways.",
@@ -29918,6 +31302,30 @@
   "path": "market/entries/human-feedback.webp"
  },
  {
+  "name": "human-in-the-loop",
+  "title": "Human in the loop",
+  "about": "A loop turns around a person.",
+  "words": [
+   "agent",
+   "ai",
+   "approval",
+   "developer",
+   "human",
+   "in",
+   "loop",
+   "oversight",
+   "prompt",
+   "review",
+   "software",
+   "the",
+   "vibe-coding"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "human-in-the-loop.webp",
+  "path": "market/entries/human-in-the-loop.webp"
+ },
+ {
   "name": "hummingbird",
   "title": "Hummingbird",
   "about": "Hummingbird for wildlife watchers: it flies off and returns.",
@@ -30253,6 +31661,28 @@
   "path": "market/entries/icon-set.webp"
  },
  {
+  "name": "idea-to-prototype",
+  "title": "Idea to prototype",
+  "about": "A light bulb with code inside lifts up.",
+  "words": [
+   "agent",
+   "ai",
+   "concept",
+   "developer",
+   "idea",
+   "lightbulb",
+   "poc",
+   "prompt",
+   "prototype",
+   "software",
+   "vibe-coding"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "idea-to-prototype.webp",
+  "path": "market/entries/idea-to-prototype.webp"
+ },
+ {
   "name": "identity-match",
   "title": "Identity match",
   "about": "Identity match for security teams: it pops.",
@@ -30349,6 +31779,27 @@
   "license": "CC0-1.0",
   "file": "igloo.webp",
   "path": "market/entries/igloo.webp"
+ },
+ {
+  "name": "ignore-file",
+  "title": "Ignore file",
+  "about": "A crossed-out eye on a page pulses.",
+  "words": [
+   "deploy",
+   "developer",
+   "exclude",
+   "file",
+   "git",
+   "gitignore",
+   "hidden",
+   "ignore",
+   "release",
+   "version-control"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "ignore-file.webp",
+  "path": "market/entries/ignore-file.webp"
  },
  {
   "name": "illustration-bot",
@@ -30802,6 +32253,27 @@
   "license": "CC0-1.0",
   "file": "inference-speed.webp",
   "path": "market/entries/inference-speed.webp"
+ },
+ {
+  "name": "infinite-scroll",
+  "title": "Infinite scroll",
+  "about": "Cards keep moving up a phone.",
+  "words": [
+   "css",
+   "developer",
+   "endless",
+   "feed",
+   "frontend",
+   "infinite",
+   "mobile",
+   "scroll",
+   "ui",
+   "web"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "infinite-scroll.webp",
+  "path": "market/entries/infinite-scroll.webp"
  },
  {
   "name": "influencer-list",
@@ -31980,6 +33452,27 @@
   "path": "market/entries/jump-rope.webp"
  },
  {
+  "name": "junior-developer",
+  "title": "Junior developer",
+  "about": "A chick hops in its coded egg.",
+  "words": [
+   "beginner",
+   "chick",
+   "culture",
+   "developer",
+   "intern",
+   "junior",
+   "new",
+   "startup",
+   "team",
+   "tech-company"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "junior-developer.webp",
+  "path": "market/entries/junior-developer.webp"
+ },
+ {
   "name": "justice-scales",
   "title": "Justice scales",
   "about": "The scales of justice sway.",
@@ -33104,6 +34597,26 @@
   "license": "CC0-1.0",
   "file": "large-pointer.webp",
   "path": "market/entries/large-pointer.webp"
+ },
+ {
+  "name": "lasagna-code",
+  "title": "Lasagna code",
+  "about": "The top layer lifts off the lasagna.",
+  "words": [
+   "abstraction",
+   "architecture",
+   "backend",
+   "code",
+   "developer",
+   "lasagna",
+   "layers",
+   "system-design",
+   "too-many"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "lasagna-code.webp",
+  "path": "market/entries/lasagna-code.webp"
  },
  {
   "name": "late-shift",
@@ -34437,6 +35950,26 @@
   "path": "market/entries/level-inspection.webp"
  },
  {
+  "name": "lgtm",
+  "title": "LGTM",
+  "about": "A green comment says it looks good.",
+  "words": [
+   "approve",
+   "deploy",
+   "developer",
+   "git",
+   "lgtm",
+   "looks-good",
+   "release",
+   "review",
+   "version-control"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "lgtm.webp",
+  "path": "market/entries/lgtm.webp"
+ },
+ {
   "name": "librarian-chat",
   "title": "Librarian chat",
   "about": "Librarian chat for library teams: it lifts up.",
@@ -34715,6 +36248,27 @@
   "license": "CC0-1.0",
   "file": "lift-access.webp",
   "path": "market/entries/lift-access.webp"
+ },
+ {
+  "name": "light-mode",
+  "title": "Light mode",
+  "about": "The sun turns on a bright screen.",
+  "words": [
+   "bright",
+   "css",
+   "developer",
+   "frontend",
+   "light",
+   "mode",
+   "sun",
+   "theme",
+   "ui",
+   "web"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "light-mode.webp",
+  "path": "market/entries/light-mode.webp"
  },
  {
   "name": "lighthouse",
@@ -35380,6 +36934,26 @@
   "path": "market/entries/load-limit.webp"
  },
  {
+  "name": "load-test",
+  "title": "Load test",
+  "about": "A heavy weight presses on a server.",
+  "words": [
+   "devops",
+   "load",
+   "operations",
+   "performance",
+   "reliability",
+   "stress",
+   "test",
+   "testing",
+   "traffic"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "load-test.webp",
+  "path": "market/entries/load-test.webp"
+ },
+ {
   "name": "load-warning",
   "title": "Load warning",
   "about": "Load warning for site supervisors: it wiggles.",
@@ -35749,6 +37323,26 @@
   "license": "CC0-1.0",
   "file": "locker-security.webp",
   "path": "market/entries/locker-security.webp"
+ },
+ {
+  "name": "lockfile",
+  "title": "Lockfile",
+  "about": "A lock hops on a page of versions.",
+  "words": [
+   "dependencies",
+   "deploy",
+   "developer",
+   "git",
+   "lockfile",
+   "package",
+   "release",
+   "version-control",
+   "versions"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "lockfile.webp",
+  "path": "market/entries/lockfile.webp"
  },
  {
   "name": "log-archive",
@@ -37669,6 +39263,27 @@
   "path": "market/entries/memory-export.webp"
  },
  {
+  "name": "memory-leak",
+  "title": "Memory leak",
+  "about": "Drops leak out of a memory chip.",
+  "words": [
+   "bug",
+   "code",
+   "developer",
+   "drip",
+   "leak",
+   "memory",
+   "performance",
+   "programming",
+   "ram",
+   "runtime"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "memory-leak.webp",
+  "path": "market/entries/memory-leak.webp"
+ },
+ {
   "name": "memory-refresh",
   "title": "Memory refresh",
   "about": "Memory refresh for intelligent assistants: it spins round.",
@@ -37947,6 +39562,47 @@
   "path": "market/entries/merge-preview.webp"
  },
  {
+  "name": "merge-train",
+  "title": "Merge train",
+  "about": "Three changes ride on one train.",
+  "words": [
+   "ci",
+   "deploy",
+   "developer",
+   "git",
+   "merge",
+   "pull-request",
+   "queue",
+   "release",
+   "train",
+   "version-control"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "merge-train.webp",
+  "path": "market/entries/merge-train.webp"
+ },
+ {
+  "name": "message-queue",
+  "title": "Message queue",
+  "about": "Letters move along a belt.",
+  "words": [
+   "architecture",
+   "async",
+   "backend",
+   "broker",
+   "developer",
+   "message",
+   "queue",
+   "system-design",
+   "worker"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "message-queue.webp",
+  "path": "market/entries/message-queue.webp"
+ },
+ {
   "name": "metal-coil",
   "title": "Metal coil",
   "about": "Metal coil for plant operators: it spins round.",
@@ -38214,6 +39870,45 @@
   "license": "CC0-1.0",
   "file": "microscope.webp",
   "path": "market/entries/microscope.webp"
+ },
+ {
+  "name": "microservices",
+  "title": "Microservices",
+  "about": "Small linked services pop in their places.",
+  "words": [
+   "architecture",
+   "backend",
+   "developer",
+   "distributed",
+   "microservices",
+   "services",
+   "small",
+   "split",
+   "system-design"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "microservices.webp",
+  "path": "market/entries/microservices.webp"
+ },
+ {
+  "name": "middleware",
+  "title": "Middleware",
+  "about": "The filling of a sandwich wiggles.",
+  "words": [
+   "architecture",
+   "backend",
+   "developer",
+   "layer",
+   "middleware",
+   "request",
+   "sandwich",
+   "system-design"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "middleware.webp",
+  "path": "market/entries/middleware.webp"
  },
  {
   "name": "milestone-flag",
@@ -38520,6 +40215,27 @@
   "path": "market/entries/missing-item.webp"
  },
  {
+  "name": "missing-semicolon",
+  "title": "Missing semicolon",
+  "about": "The semicolon is there, then it is not.",
+  "words": [
+   "bug",
+   "code",
+   "developer",
+   "error",
+   "missing",
+   "programming",
+   "punctuation",
+   "runtime",
+   "semicolon",
+   "syntax"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "missing-semicolon.webp",
+  "path": "market/entries/missing-semicolon.webp"
+ },
+ {
   "name": "mission-orbit",
   "title": "Mission orbit",
   "about": "Mission orbit for flight teams: it circles.",
@@ -38744,6 +40460,27 @@
   "license": "CC0-1.0",
   "file": "mobility-wheel.webp",
   "path": "market/entries/mobility-wheel.webp"
+ },
+ {
+  "name": "mock-object",
+  "title": "Mock object",
+  "about": "A smiling mask nods.",
+  "words": [
+   "devops",
+   "fake",
+   "mask",
+   "mock",
+   "object",
+   "operations",
+   "reliability",
+   "stub",
+   "test",
+   "testing"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "mock-object.webp",
+  "path": "market/entries/mock-object.webp"
  },
  {
   "name": "mockup-hand-off",
@@ -39190,6 +40927,26 @@
   "path": "market/entries/monkey.webp"
  },
  {
+  "name": "monolith",
+  "title": "Monolith",
+  "about": "One huge block towers over its users.",
+  "words": [
+   "architecture",
+   "backend",
+   "big",
+   "block",
+   "developer",
+   "legacy",
+   "monolith",
+   "single",
+   "system-design"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "monolith.webp",
+  "path": "market/entries/monolith.webp"
+ },
+ {
   "name": "monorail",
   "title": "Monorail",
   "about": "Monorail for road and rail: it slides side to side.",
@@ -39206,6 +40963,26 @@
   "license": "CC0-1.0",
   "file": "monorail.webp",
   "path": "market/entries/monorail.webp"
+ },
+ {
+  "name": "monorepo",
+  "title": "Monorepo",
+  "about": "Three projects hop in one box.",
+  "words": [
+   "architecture",
+   "backend",
+   "developer",
+   "monorepo",
+   "one",
+   "packages",
+   "repository",
+   "system-design",
+   "workspace"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "monorepo.webp",
+  "path": "market/entries/monorepo.webp"
  },
  {
   "name": "monthly-rent",
@@ -40053,6 +41830,27 @@
   "path": "market/entries/muted.webp"
  },
  {
+  "name": "mutex-lock",
+  "title": "Mutex lock",
+  "about": "A lock for one opens and shuts.",
+  "words": [
+   "bug",
+   "code",
+   "concurrency",
+   "developer",
+   "exclusive",
+   "lock",
+   "mutex",
+   "programming",
+   "runtime",
+   "single"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "mutex-lock.webp",
+  "path": "market/entries/mutex-lock.webp"
+ },
+ {
   "name": "mutual-consent",
   "title": "Mutual consent",
   "about": "Mutual consent for legal teams: it nods.",
@@ -40098,6 +41896,28 @@
   "license": "CC0-1.0",
   "file": "mvp-blocks.webp",
   "path": "market/entries/mvp-blocks.webp"
+ },
+ {
+  "name": "n-plus-one-query",
+  "title": "N+1 query",
+  "about": "One query too many pops up.",
+  "words": [
+   "architecture",
+   "backend",
+   "database",
+   "developer",
+   "n",
+   "one",
+   "orm",
+   "plus",
+   "query",
+   "slow",
+   "system-design"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "n-plus-one-query.webp",
+  "path": "market/entries/n-plus-one-query.webp"
  },
  {
   "name": "nap-time",
@@ -40892,6 +42712,27 @@
   "path": "market/entries/nighttime-reflection.webp"
  },
  {
+  "name": "nitpick",
+  "title": "Nitpick",
+  "about": "Tweezers pick at one tiny dot.",
+  "words": [
+   "comment",
+   "deploy",
+   "detail",
+   "developer",
+   "git",
+   "nitpick",
+   "release",
+   "review",
+   "tiny",
+   "version-control"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "nitpick.webp",
+  "path": "market/entries/nitpick.webp"
+ },
+ {
   "name": "node-scaling",
   "title": "Node scaling",
   "about": "Node scaling for infrastructure teams: it pops.",
@@ -40970,6 +42811,27 @@
   "license": "CC0-1.0",
   "file": "notary-desk.webp",
   "path": "market/entries/notary-desk.webp"
+ },
+ {
+  "name": "null-pointer",
+  "title": "Null pointer",
+  "about": "An arrow points at an empty circle.",
+  "words": [
+   "bug",
+   "code",
+   "crash",
+   "developer",
+   "null",
+   "pointer",
+   "programming",
+   "reference",
+   "runtime",
+   "undefined"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "null-pointer.webp",
+  "path": "market/entries/null-pointer.webp"
  },
  {
   "name": "nurse-line",
@@ -41260,6 +43122,28 @@
   "license": "CC0-1.0",
   "file": "octopus.webp",
   "path": "market/entries/octopus.webp"
+ },
+ {
+  "name": "off-by-one",
+  "title": "Off-by-one",
+  "about": "One fence post too many pops up.",
+  "words": [
+   "bug",
+   "by",
+   "code",
+   "developer",
+   "fencepost",
+   "index",
+   "loop",
+   "off",
+   "one",
+   "programming",
+   "runtime"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "off-by-one.webp",
+  "path": "market/entries/off-by-one.webp"
  },
  {
   "name": "offboarding",
@@ -41616,6 +43500,28 @@
   "license": "CC0-1.0",
   "file": "onboarding-bot.webp",
   "path": "market/entries/onboarding-bot.webp"
+ },
+ {
+  "name": "one-shot-prompt",
+  "title": "One-shot prompt",
+  "about": "A dart leaves the bullseye and lands again.",
+  "words": [
+   "agent",
+   "ai",
+   "dart",
+   "developer",
+   "first-try",
+   "one",
+   "prompt",
+   "shot",
+   "software",
+   "target",
+   "vibe-coding"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "one-shot-prompt.webp",
+  "path": "market/entries/one-shot-prompt.webp"
  },
  {
   "name": "onigiri",
@@ -42686,6 +44592,28 @@
   "license": "CC0-1.0",
   "file": "package-box.webp",
   "path": "market/entries/package-box.webp"
+ },
+ {
+  "name": "packet-loss",
+  "title": "Packet loss",
+  "about": "One packet flies off the line.",
+  "words": [
+   "bug",
+   "code",
+   "developer",
+   "drop",
+   "latency",
+   "loss",
+   "network",
+   "packet",
+   "programming",
+   "runtime",
+   "udp"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "packet-loss.webp",
+  "path": "market/entries/packet-loss.webp"
  },
  {
   "name": "packing-supplies",
@@ -46524,6 +48452,29 @@
   "path": "market/entries/plan-dimensions.webp"
  },
  {
+  "name": "plan-mode",
+  "title": "Plan mode",
+  "about": "A pencil draws on a blueprint.",
+  "words": [
+   "agent",
+   "ai",
+   "blueprint",
+   "design",
+   "developer",
+   "first",
+   "mode",
+   "plan",
+   "prompt",
+   "software",
+   "think",
+   "vibe-coding"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "plan-mode.webp",
+  "path": "market/entries/plan-mode.webp"
+ },
+ {
   "name": "planet-rings",
   "title": "Planet rings",
   "about": "A smiling ringed planet sways.",
@@ -47662,6 +49613,28 @@
   "path": "market/entries/praise-note.webp"
  },
  {
+  "name": "pre-commit-hook",
+  "title": "Pre-commit hook",
+  "about": "A hook swings before the commit goes out.",
+  "words": [
+   "automation",
+   "check",
+   "commit",
+   "deploy",
+   "developer",
+   "fishing",
+   "git",
+   "hook",
+   "pre",
+   "release",
+   "version-control"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "pre-commit-hook.webp",
+  "path": "market/entries/pre-commit-hook.webp"
+ },
+ {
   "name": "precision-placement",
   "title": "Precision placement",
   "about": "Precision placement for plant operators: it pulses.",
@@ -47984,6 +49957,26 @@
   "path": "market/entries/pretzel.webp"
  },
  {
+  "name": "preview-deploy",
+  "title": "Preview deploy",
+  "about": "An eye blinks in a web page.",
+  "words": [
+   "branch",
+   "deploy",
+   "developer",
+   "git",
+   "link",
+   "preview",
+   "release",
+   "temporary",
+   "version-control"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "preview-deploy.webp",
+  "path": "market/entries/preview-deploy.webp"
+ },
+ {
   "name": "price-change",
   "title": "Price change",
   "about": "Price change for customer service: it slides side to side.",
@@ -48126,6 +50119,27 @@
   "path": "market/entries/pricing-plan.webp"
  },
  {
+  "name": "primary-key",
+  "title": "Primary key",
+  "about": "A golden key wiggles.",
+  "words": [
+   "architecture",
+   "backend",
+   "database",
+   "developer",
+   "id",
+   "key",
+   "primary",
+   "system-design",
+   "table",
+   "unique"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "primary-key.webp",
+  "path": "market/entries/primary-key.webp"
+ },
+ {
   "name": "print-label",
   "title": "Print label",
   "about": "Print label for dispatchers: it blinks.",
@@ -48230,6 +50244,26 @@
   "license": "CC0-1.0",
   "file": "priority-support.webp",
   "path": "market/entries/priority-support.webp"
+ },
+ {
+  "name": "priority-zero",
+  "title": "Priority zero",
+  "about": "A red P0 sign shakes.",
+  "words": [
+   "critical",
+   "devops",
+   "incident",
+   "operations",
+   "priority",
+   "reliability",
+   "testing",
+   "urgent",
+   "zero"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "priority-zero.webp",
+  "path": "market/entries/priority-zero.webp"
  },
  {
   "name": "prism-light",
@@ -48788,6 +50822,27 @@
   "path": "market/entries/prompt-box.webp"
  },
  {
+  "name": "prompt-chain",
+  "title": "Prompt chain",
+  "about": "Three prompts hand over from one to the next.",
+  "words": [
+   "agent",
+   "ai",
+   "chain",
+   "developer",
+   "linked",
+   "prompt",
+   "software",
+   "steps",
+   "vibe-coding",
+   "workflow"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "prompt-chain.webp",
+  "path": "market/entries/prompt-chain.webp"
+ },
+ {
   "name": "prompt-coach",
   "title": "Prompt coach",
   "about": "Prompt coach for intelligent assistants: it wiggles.",
@@ -48845,6 +50900,27 @@
   "license": "CC0-1.0",
   "file": "prompt-history.webp",
   "path": "market/entries/prompt-history.webp"
+ },
+ {
+  "name": "prompt-injection",
+  "title": "Prompt injection",
+  "about": "A syringe dips toward a bot.",
+  "words": [
+   "agent",
+   "ai",
+   "attack",
+   "developer",
+   "injection",
+   "jailbreak",
+   "prompt",
+   "security",
+   "software",
+   "vibe-coding"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "prompt-injection.webp",
+  "path": "market/entries/prompt-injection.webp"
  },
  {
   "name": "prompt-library",
@@ -49142,6 +51218,27 @@
   "license": "CC0-1.0",
   "file": "proxy-file.webp",
   "path": "market/entries/proxy-file.webp"
+ },
+ {
+  "name": "pub-sub",
+  "title": "Pub sub",
+  "about": "One sender pulses and three listen.",
+  "words": [
+   "architecture",
+   "backend",
+   "developer",
+   "events",
+   "messaging",
+   "pub",
+   "publish",
+   "sub",
+   "subscribe",
+   "system-design"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "pub-sub.webp",
+  "path": "market/entries/pub-sub.webp"
  },
  {
   "name": "public-feedback",
@@ -49938,6 +52035,27 @@
   "path": "market/entries/rabbit-food.webp"
  },
  {
+  "name": "rabbit-hole",
+  "title": "Rabbit hole",
+  "about": "A rabbit hops out of its hole.",
+  "words": [
+   "culture",
+   "deep",
+   "developer",
+   "distraction",
+   "hole",
+   "rabbit",
+   "research",
+   "startup",
+   "team",
+   "tech-company"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "rabbit-hole.webp",
+  "path": "market/entries/rabbit-hole.webp"
+ },
+ {
   "name": "raccoon",
   "title": "Raccoon",
   "about": "Raccoon for animal lovers: it slides side to side.",
@@ -49954,6 +52072,27 @@
   "license": "CC0-1.0",
   "file": "raccoon.webp",
   "path": "market/entries/raccoon.webp"
+ },
+ {
+  "name": "race-condition",
+  "title": "Race condition",
+  "about": "Two cars race for the same finish line.",
+  "words": [
+   "bug",
+   "code",
+   "concurrency",
+   "condition",
+   "developer",
+   "programming",
+   "race",
+   "runtime",
+   "threads",
+   "timing"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "race-condition.webp",
+  "path": "market/entries/race-condition.webp"
  },
  {
   "name": "rack-cooling",
@@ -50348,6 +52487,28 @@
   "license": "CC0-1.0",
   "file": "ram-stick.webp",
   "path": "market/entries/ram-stick.webp"
+ },
+ {
+  "name": "rapid-prototype",
+  "title": "Rapid prototype",
+  "about": "A version zero rolls past on wheels.",
+  "words": [
+   "agent",
+   "ai",
+   "developer",
+   "fast",
+   "mvp",
+   "prompt",
+   "prototype",
+   "rapid",
+   "skateboard",
+   "software",
+   "vibe-coding"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "rapid-prototype.webp",
+  "path": "market/entries/rapid-prototype.webp"
  },
  {
   "name": "rare-books",
@@ -51386,6 +53547,26 @@
   "path": "market/entries/region-target.webp"
  },
  {
+  "name": "regression-test",
+  "title": "Regression test",
+  "about": "An old bug comes back round.",
+  "words": [
+   "again",
+   "bug",
+   "devops",
+   "operations",
+   "regression",
+   "reliability",
+   "returns",
+   "test",
+   "testing"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "regression-test.webp",
+  "path": "market/entries/regression-test.webp"
+ },
+ {
   "name": "rehab-plan",
   "title": "Rehab plan",
   "about": "Rehab plan for hospital teams: it sways.",
@@ -51424,6 +53605,28 @@
   "license": "CC0-1.0",
   "file": "rehearsal-date.webp",
   "path": "market/entries/rehearsal-date.webp"
+ },
+ {
+  "name": "reinvent-the-wheel",
+  "title": "Reinvent the wheel",
+  "about": "A brand new wheel goes round.",
+  "words": [
+   "culture",
+   "developer",
+   "from-scratch",
+   "library",
+   "reinvent",
+   "rewrite",
+   "startup",
+   "team",
+   "tech-company",
+   "the",
+   "wheel"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "reinvent-the-wheel.webp",
+  "path": "market/entries/reinvent-the-wheel.webp"
  },
  {
   "name": "relaxation-audio",
@@ -52810,6 +55013,26 @@
   "path": "market/entries/revenue-trend.webp"
  },
  {
+  "name": "revert-commit",
+  "title": "Revert commit",
+  "about": "An arrow jumps back to the last good commit.",
+  "words": [
+   "commit",
+   "deploy",
+   "developer",
+   "git",
+   "release",
+   "revert",
+   "rollback",
+   "undo",
+   "version-control"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "revert-commit.webp",
+  "path": "market/entries/revert-commit.webp"
+ },
+ {
   "name": "reward-model",
   "title": "Reward model",
   "about": "A star medal spins on its ribbon.",
@@ -53533,6 +55756,27 @@
   "path": "market/entries/rooster.webp"
  },
  {
+  "name": "root-cause",
+  "title": "Root cause",
+  "about": "A magnifier searches the roots of a tree.",
+  "words": [
+   "analysis",
+   "cause",
+   "devops",
+   "incident",
+   "operations",
+   "reliability",
+   "root",
+   "testing",
+   "tree",
+   "why"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "root-cause.webp",
+  "path": "market/entries/root-cause.webp"
+ },
+ {
   "name": "root-exam",
   "title": "Root exam",
   "about": "Root exam for dental clinics: it taps twice.",
@@ -53817,6 +56061,28 @@
   "path": "market/entries/rubber-mallet.webp"
  },
  {
+  "name": "rubber-stamp-review",
+  "title": "Rubber stamp review",
+  "about": "A stamp approves without looking.",
+  "words": [
+   "approve",
+   "culture",
+   "developer",
+   "pull-request",
+   "quick",
+   "review",
+   "rubber",
+   "stamp",
+   "startup",
+   "team",
+   "tech-company"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "rubber-stamp-review.webp",
+  "path": "market/entries/rubber-stamp-review.webp"
+ },
+ {
   "name": "rug",
   "title": "Rug",
   "about": "Rug for living spaces: it slides side to side.",
@@ -53877,6 +56143,28 @@
   "license": "CC0-1.0",
   "file": "ruler-measure.webp",
   "path": "market/entries/ruler-measure.webp"
+ },
+ {
+  "name": "rules-file",
+  "title": "Rules file",
+  "about": "A page of rules nods with two ticks.",
+  "words": [
+   "agent",
+   "agents-md",
+   "ai",
+   "developer",
+   "file",
+   "guidelines",
+   "instructions",
+   "prompt",
+   "rules",
+   "software",
+   "vibe-coding"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "rules-file.webp",
+  "path": "market/entries/rules-file.webp"
  },
  {
   "name": "ruling-summary",
@@ -55815,6 +58103,27 @@
   "path": "market/entries/security-staff.webp"
  },
  {
+  "name": "seed-data",
+  "title": "Seed data",
+  "about": "A plant grows out of a pot of data.",
+  "words": [
+   "architecture",
+   "backend",
+   "data",
+   "database",
+   "developer",
+   "fixtures",
+   "plant",
+   "seed",
+   "start",
+   "system-design"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "seed-data.webp",
+  "path": "market/entries/seed-data.webp"
+ },
+ {
   "name": "seed-order",
   "title": "Seed order",
   "about": "Seed order for farm managers: it hops.",
@@ -55903,6 +58212,26 @@
   "path": "market/entries/seedling.webp"
  },
  {
+  "name": "segfault",
+  "title": "Segfault",
+  "about": "A warning sign shakes on a dark screen.",
+  "words": [
+   "bug",
+   "code",
+   "crash",
+   "developer",
+   "memory",
+   "programming",
+   "runtime",
+   "segfault",
+   "violation"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "segfault.webp",
+  "path": "market/entries/segfault.webp"
+ },
+ {
   "name": "semantic-search",
   "title": "Semantic search",
   "about": "A magnifier slides through scattered meaning dots.",
@@ -55928,6 +58257,26 @@
   "license": "CC0-1.0",
   "file": "semantic-search.webp",
   "path": "market/entries/semantic-search.webp"
+ },
+ {
+  "name": "semantic-version",
+  "title": "Semantic version",
+  "about": "A version number pops as it goes up.",
+  "words": [
+   "deploy",
+   "developer",
+   "git",
+   "number",
+   "release",
+   "semantic",
+   "semver",
+   "version",
+   "version-control"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "semantic-version.webp",
+  "path": "market/entries/semantic-version.webp"
  },
  {
   "name": "send-window",
@@ -56319,6 +58668,26 @@
   "license": "CC0-1.0",
   "file": "service-logs.webp",
   "path": "market/entries/service-logs.webp"
+ },
+ {
+  "name": "service-mesh",
+  "title": "Service mesh",
+  "about": "The middle of a service net pulses.",
+  "words": [
+   "architecture",
+   "backend",
+   "developer",
+   "mesh",
+   "microservices",
+   "network",
+   "service",
+   "system-design",
+   "traffic"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "service-mesh.webp",
+  "path": "market/entries/service-mesh.webp"
  },
  {
   "name": "service-permit",
@@ -57020,6 +59389,27 @@
   "path": "market/entries/shift-swap.webp"
  },
  {
+  "name": "ship-it",
+  "title": "Ship it",
+  "about": "A loaded ship rocks on the waves.",
+  "words": [
+   "boat",
+   "deliver",
+   "deploy",
+   "developer",
+   "git",
+   "it",
+   "launch",
+   "release",
+   "ship",
+   "version-control"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "ship-it.webp",
+  "path": "market/entries/ship-it.webp"
+ },
+ {
   "name": "ship-wheel",
   "title": "Ship wheel",
   "about": "Ship wheel for sea and air: it spins round.",
@@ -57456,6 +59846,47 @@
   "license": "CC0-1.0",
   "file": "shuttlecock.webp",
   "path": "market/entries/shuttlecock.webp"
+ },
+ {
+  "name": "side-project",
+  "title": "Side project",
+  "about": "Code glows in the garage.",
+  "words": [
+   "culture",
+   "developer",
+   "garage",
+   "indie",
+   "project",
+   "side",
+   "startup",
+   "team",
+   "tech-company",
+   "weekend"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "side-project.webp",
+  "path": "market/entries/side-project.webp"
+ },
+ {
+  "name": "sidecar-container",
+  "title": "Sidecar container",
+  "about": "A small helper rides beside the app.",
+  "words": [
+   "architecture",
+   "backend",
+   "container",
+   "developer",
+   "helper",
+   "pod",
+   "proxy",
+   "sidecar",
+   "system-design"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "sidecar-container.webp",
+  "path": "market/entries/sidecar-container.webp"
  },
  {
   "name": "sign-language",
@@ -58306,6 +60737,26 @@
   "license": "CC0-1.0",
   "file": "smoke-reduction.webp",
   "path": "market/entries/smoke-reduction.webp"
+ },
+ {
+  "name": "smoke-test",
+  "title": "Smoke test",
+  "about": "Smoke rises from a chip.",
+  "words": [
+   "build",
+   "check",
+   "devops",
+   "operations",
+   "quick",
+   "reliability",
+   "smoke",
+   "test",
+   "testing"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "smoke-test.webp",
+  "path": "market/entries/smoke-test.webp"
  },
  {
   "name": "smokestack",
@@ -59379,6 +61830,26 @@
   "path": "market/entries/space-rocket-moon.webp"
  },
  {
+  "name": "spaghetti-code",
+  "title": "Spaghetti code",
+  "about": "Code noodles wiggle in a bowl.",
+  "words": [
+   "architecture",
+   "backend",
+   "code",
+   "developer",
+   "legacy",
+   "messy",
+   "spaghetti",
+   "system-design",
+   "tangled"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "spaghetti-code.webp",
+  "path": "market/entries/spaghetti-code.webp"
+ },
+ {
   "name": "spam-blocker",
   "title": "Spam blocker",
   "about": "A block sign shakes over an envelope.",
@@ -59910,6 +62381,48 @@
   "path": "market/entries/sql-query.webp"
  },
  {
+  "name": "squash-commits",
+  "title": "Squash commits",
+  "about": "A press squashes three commits into one.",
+  "words": [
+   "combine",
+   "commits",
+   "deploy",
+   "developer",
+   "git",
+   "merge",
+   "press",
+   "release",
+   "squash",
+   "version-control"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "squash-commits.webp",
+  "path": "market/entries/squash-commits.webp"
+ },
+ {
+  "name": "ssh-tunnel",
+  "title": "SSH tunnel",
+  "about": "A tunnel with a prompt inside slides.",
+  "words": [
+   "connect",
+   "devops",
+   "operations",
+   "reliability",
+   "remote",
+   "secure",
+   "shell",
+   "ssh",
+   "testing",
+   "tunnel"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "ssh-tunnel.webp",
+  "path": "market/entries/ssh-tunnel.webp"
+ },
+ {
   "name": "ssl-certificate",
   "title": "SSL certificate",
   "about": "A lock certificate sways with its red seal.",
@@ -59970,6 +62483,28 @@
   "license": "CC0-1.0",
   "file": "stack-search.webp",
   "path": "market/entries/stack-search.webp"
+ },
+ {
+  "name": "stack-too-deep",
+  "title": "Stack too deep",
+  "about": "Blocks hop over the top of a full stack.",
+  "words": [
+   "bug",
+   "code",
+   "deep",
+   "developer",
+   "memory",
+   "overflow",
+   "programming",
+   "recursion",
+   "runtime",
+   "stack",
+   "too"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "stack-too-deep.webp",
+  "path": "market/entries/stack-too-deep.webp"
  },
  {
   "name": "stack-trace",
@@ -60100,6 +62635,27 @@
   "path": "market/entries/stage-spotlight.webp"
  },
  {
+  "name": "staging-environment",
+  "title": "Staging environment",
+  "about": "The curtain moves on the staging stage.",
+  "words": [
+   "deploy",
+   "developer",
+   "environment",
+   "git",
+   "pre-production",
+   "release",
+   "staging",
+   "test",
+   "theatre",
+   "version-control"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "staging-environment.webp",
+  "path": "market/entries/staging-environment.webp"
+ },
+ {
   "name": "stair-access",
   "title": "Stair access",
   "about": "Stair access for accessibility teams: it rises.",
@@ -60204,6 +62760,27 @@
   "license": "CC0-1.0",
   "file": "stakeholders.webp",
   "path": "market/entries/stakeholders.webp"
+ },
+ {
+  "name": "stale-branch",
+  "title": "Stale branch",
+  "about": "The last leaves hang on an old branch.",
+  "words": [
+   "autumn",
+   "branch",
+   "cleanup",
+   "deploy",
+   "developer",
+   "git",
+   "old",
+   "release",
+   "stale",
+   "version-control"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "stale-branch.webp",
+  "path": "market/entries/stale-branch.webp"
  },
  {
   "name": "stamp-press",
@@ -60316,6 +62893,26 @@
   "license": "CC0-1.0",
   "file": "starfish.webp",
   "path": "market/entries/starfish.webp"
+ },
+ {
+  "name": "state-machine",
+  "title": "State machine",
+  "about": "The next state lights up.",
+  "words": [
+   "architecture",
+   "automaton",
+   "backend",
+   "developer",
+   "flow",
+   "machine",
+   "state",
+   "system-design",
+   "transitions"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "state-machine.webp",
+  "path": "market/entries/state-machine.webp"
  },
  {
   "name": "statistics-bell-curve",
@@ -61114,6 +63711,28 @@
   "path": "market/entries/story-hour.webp"
  },
  {
+  "name": "story-points",
+  "title": "Story points",
+  "about": "A five comes up in planning poker.",
+  "words": [
+   "agile",
+   "culture",
+   "developer",
+   "estimate",
+   "planning",
+   "points",
+   "poker",
+   "startup",
+   "story",
+   "team",
+   "tech-company"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "story-points.webp",
+  "path": "market/entries/story-points.webp"
+ },
+ {
   "name": "storyboard",
   "title": "Storyboard",
   "about": "Storyboard for design teams: it nods.",
@@ -61658,6 +64277,27 @@
   "path": "market/entries/stuffed-toy-repair.webp"
  },
  {
+  "name": "sub-agent",
+  "title": "Sub-agent",
+  "about": "A small helper bot pops up under its boss.",
+  "words": [
+   "agent",
+   "ai",
+   "child",
+   "delegate",
+   "developer",
+   "helper",
+   "prompt",
+   "software",
+   "sub",
+   "vibe-coding"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "sub-agent.webp",
+  "path": "market/entries/sub-agent.webp"
+ },
+ {
   "name": "submarine",
   "title": "Submarine",
   "about": "Submarine for sea and air: it dips.",
@@ -61798,6 +64438,27 @@
   "license": "CC0-1.0",
   "file": "subtitle-timing.webp",
   "path": "market/entries/subtitle-timing.webp"
+ },
+ {
+  "name": "sudo-command",
+  "title": "Sudo command",
+  "about": "A crown hops on the terminal.",
+  "words": [
+   "admin",
+   "command",
+   "crown",
+   "devops",
+   "operations",
+   "permission",
+   "reliability",
+   "root",
+   "sudo",
+   "testing"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "sudo-command.webp",
+  "path": "market/entries/sudo-command.webp"
  },
  {
   "name": "suit-check",
@@ -62523,6 +65184,49 @@
   "path": "market/entries/system-prompt.webp"
  },
  {
+  "name": "tab-complete",
+  "title": "Tab complete",
+  "about": "A tab key slides along with its arrow.",
+  "words": [
+   "agent",
+   "ai",
+   "autocomplete",
+   "complete",
+   "developer",
+   "key",
+   "prompt",
+   "software",
+   "suggestion",
+   "tab",
+   "vibe-coding"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "tab-complete.webp",
+  "path": "market/entries/tab-complete.webp"
+ },
+ {
+  "name": "table-join",
+  "title": "Table join",
+  "about": "Two sets pulse around the part they share.",
+  "words": [
+   "architecture",
+   "backend",
+   "database",
+   "developer",
+   "inner",
+   "join",
+   "sql",
+   "system-design",
+   "table",
+   "venn"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "table-join.webp",
+  "path": "market/entries/table-join.webp"
+ },
+ {
   "name": "table-reservation",
   "title": "Table reservation",
   "about": "Table reservation for restaurant crews: it nods.",
@@ -62616,6 +65320,28 @@
   "license": "CC0-1.0",
   "file": "tablet-stylus.webp",
   "path": "market/entries/tablet-stylus.webp"
+ },
+ {
+  "name": "tabs-versus-spaces",
+  "title": "Tabs versus spaces",
+  "about": "Tabs and spaces fight it out.",
+  "words": [
+   "culture",
+   "debate",
+   "developer",
+   "formatting",
+   "indent",
+   "spaces",
+   "startup",
+   "tabs",
+   "team",
+   "tech-company",
+   "versus"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "tabs-versus-spaces.webp",
+  "path": "market/entries/tabs-versus-spaces.webp"
  },
  {
   "name": "taco",
@@ -63368,6 +66094,28 @@
   "path": "market/entries/teletherapy.webp"
  },
  {
+  "name": "ten-x-engineer",
+  "title": "10x engineer",
+  "about": "An engineer with a cape lifts off.",
+  "words": [
+   "cape",
+   "culture",
+   "developer",
+   "engineer",
+   "hero",
+   "productivity",
+   "startup",
+   "team",
+   "tech-company",
+   "ten",
+   "x"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "ten-x-engineer.webp",
+  "path": "market/entries/ten-x-engineer.webp"
+ },
+ {
   "name": "tenant-mail",
   "title": "Tenant mail",
   "about": "Tenant mail for property managers: it lifts up.",
@@ -63688,6 +66436,28 @@
   "path": "market/entries/test-fixture.webp"
  },
  {
+  "name": "test-in-production",
+  "title": "Test in production",
+  "about": "A bubbling flask stands on the live server.",
+  "words": [
+   "deploy",
+   "developer",
+   "flask",
+   "git",
+   "in",
+   "live",
+   "production",
+   "release",
+   "risky",
+   "test",
+   "version-control"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "test-in-production.webp",
+  "path": "market/entries/test-in-production.webp"
+ },
+ {
   "name": "test-plan",
   "title": "Test plan",
   "about": "Test plan for software teams: it sways.",
@@ -63705,6 +66475,26 @@
   "license": "CC0-1.0",
   "file": "test-plan.webp",
   "path": "market/entries/test-plan.webp"
+ },
+ {
+  "name": "test-pyramid",
+  "title": "Test pyramid",
+  "about": "The wide base of a pyramid pulses.",
+  "words": [
+   "devops",
+   "integration",
+   "operations",
+   "pyramid",
+   "reliability",
+   "strategy",
+   "test",
+   "testing",
+   "unit"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "test-pyramid.webp",
+  "path": "market/entries/test-pyramid.webp"
  },
  {
   "name": "test-recording",
@@ -63996,6 +66786,27 @@
   "path": "market/entries/thesis-draft.webp"
  },
  {
+  "name": "thread-pool",
+  "title": "Thread pool",
+  "about": "Two threads swim through a pool.",
+  "words": [
+   "bug",
+   "code",
+   "concurrency",
+   "developer",
+   "executor",
+   "pool",
+   "programming",
+   "runtime",
+   "thread",
+   "workers"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "thread-pool.webp",
+  "path": "market/entries/thread-pool.webp"
+ },
+ {
   "name": "thread-spool",
   "title": "Thread spool",
   "about": "Thread spool for artists: it spins round.",
@@ -64138,6 +66949,29 @@
   "license": "CC0-1.0",
   "file": "ticket-owner.webp",
   "path": "market/entries/ticket-owner.webp"
+ },
+ {
+  "name": "ticket-ping-pong",
+  "title": "Ticket ping-pong",
+  "about": "A ticket bounces between two paddles.",
+  "words": [
+   "bounce",
+   "culture",
+   "developer",
+   "handover",
+   "issue",
+   "ping",
+   "pong",
+   "startup",
+   "support",
+   "team",
+   "tech-company",
+   "ticket"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "ticket-ping-pong.webp",
+  "path": "market/entries/ticket-ping-pong.webp"
  },
  {
   "name": "ticket-reminder",
@@ -64427,6 +67261,27 @@
   "path": "market/entries/to-do-done.webp"
  },
  {
+  "name": "toast-popup",
+  "title": "Toast popup",
+  "about": "A slice of toast pops up.",
+  "words": [
+   "css",
+   "developer",
+   "frontend",
+   "message",
+   "notification",
+   "popup",
+   "snack",
+   "toast",
+   "ui",
+   "web"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "toast-popup.webp",
+  "path": "market/entries/toast-popup.webp"
+ },
+ {
   "name": "toast",
   "title": "Toast",
   "about": "Toast for lunch: it hops.",
@@ -64561,6 +67416,29 @@
   "license": "CC0-1.0",
   "file": "toiletry-restock.webp",
   "path": "market/entries/toiletry-restock.webp"
+ },
+ {
+  "name": "token-burn",
+  "title": "Token burn",
+  "about": "A token burns with a tall flame.",
+  "words": [
+   "agent",
+   "ai",
+   "burn",
+   "cost",
+   "developer",
+   "money",
+   "prompt",
+   "software",
+   "spend",
+   "token",
+   "usage",
+   "vibe-coding"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "token-burn.webp",
+  "path": "market/entries/token-burn.webp"
  },
  {
   "name": "token-counter",
@@ -66661,6 +69539,27 @@
   "path": "market/entries/type-color.webp"
  },
  {
+  "name": "type-mismatch",
+  "title": "Type mismatch",
+  "about": "A round peg tries a square hole.",
+  "words": [
+   "bug",
+   "code",
+   "developer",
+   "mismatch",
+   "programming",
+   "round-peg",
+   "runtime",
+   "square-hole",
+   "type",
+   "type-error"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "type-mismatch.webp",
+  "path": "market/entries/type-mismatch.webp"
+ },
+ {
   "name": "type-scale",
   "title": "Type scale",
   "about": "Type scale for design teams: it lifts up.",
@@ -67866,6 +70765,29 @@
   "path": "market/entries/vial-temperature.webp"
  },
  {
+  "name": "vibe-check",
+  "title": "Vibe check",
+  "about": "A cool face in sunglasses sways to the code.",
+  "words": [
+   "agent",
+   "ai",
+   "check",
+   "cool",
+   "developer",
+   "feel",
+   "mood",
+   "prompt",
+   "software",
+   "sunglasses",
+   "vibe",
+   "vibe-coding"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "vibe-check.webp",
+  "path": "market/entries/vibe-check.webp"
+ },
+ {
   "name": "vibe-coding",
   "title": "Vibe coding",
   "about": "Music notes and a code tag sway together.",
@@ -67890,6 +70812,29 @@
   "license": "CC0-1.0",
   "file": "vibe-coding.webp",
   "path": "market/entries/vibe-coding.webp"
+ },
+ {
+  "name": "vibe-session",
+  "title": "Vibe session",
+  "about": "Headphones around a code face nod to the beat.",
+  "words": [
+   "agent",
+   "ai",
+   "developer",
+   "flow",
+   "focus",
+   "headphones",
+   "music",
+   "prompt",
+   "session",
+   "software",
+   "vibe",
+   "vibe-coding"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "vibe-session.webp",
+  "path": "market/entries/vibe-session.webp"
  },
  {
   "name": "video-call",
@@ -68814,6 +71759,26 @@
   "path": "market/entries/wallet.webp"
  },
  {
+  "name": "war-room",
+  "title": "War room",
+  "about": "Three people stand round an urgent table.",
+  "words": [
+   "devops",
+   "incident",
+   "operations",
+   "outage",
+   "reliability",
+   "room",
+   "team",
+   "testing",
+   "war"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "war-room.webp",
+  "path": "market/entries/war-room.webp"
+ },
+ {
   "name": "ward-message",
   "title": "Ward message",
   "about": "Ward message for hospital teams: it nods.",
@@ -69591,6 +72556,27 @@
   "path": "market/entries/web-frontend.webp"
  },
  {
+  "name": "web-token",
+  "title": "Web token",
+  "about": "A login token flips like a coin.",
+  "words": [
+   "appsec",
+   "auth",
+   "coin",
+   "cybersecurity",
+   "developer",
+   "jwt",
+   "security",
+   "session",
+   "token",
+   "web"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "web-token.webp",
+  "path": "market/entries/web-token.webp"
+ },
+ {
   "name": "webhook",
   "title": "Webhook",
   "about": "Three linked nodes sway around a hook point.",
@@ -69614,6 +72600,25 @@
   "license": "CC0-1.0",
   "file": "webhook.webp",
   "path": "market/entries/webhook.webp"
+ },
+ {
+  "name": "websocket",
+  "title": "Websocket",
+  "about": "Two arrows talk both ways at once.",
+  "words": [
+   "architecture",
+   "backend",
+   "connection",
+   "developer",
+   "realtime",
+   "system-design",
+   "two-way",
+   "websocket"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "websocket.webp",
+  "path": "market/entries/websocket.webp"
  },
  {
   "name": "weed-control",
@@ -70002,6 +73007,27 @@
   "license": "CC0-1.0",
   "file": "whistle.webp",
   "path": "market/entries/whistle.webp"
+ },
+ {
+  "name": "whiteboard-interview",
+  "title": "Whiteboard interview",
+  "about": "A candidate stands at the whiteboard.",
+  "words": [
+   "algorithm",
+   "culture",
+   "developer",
+   "hiring",
+   "interview",
+   "job",
+   "startup",
+   "team",
+   "tech-company",
+   "whiteboard"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "whiteboard-interview.webp",
+  "path": "market/entries/whiteboard-interview.webp"
  },
  {
   "name": "whiteboard",
@@ -70853,6 +73879,29 @@
   "path": "market/entries/workout-timer.webp"
  },
  {
+  "name": "works-on-my-machine",
+  "title": "Works on my machine",
+  "about": "A happy laptop hops. Only this one.",
+  "words": [
+   "bug",
+   "code",
+   "developer",
+   "environment",
+   "excuse",
+   "laptop",
+   "machine",
+   "my",
+   "on",
+   "programming",
+   "runtime",
+   "works"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "works-on-my-machine.webp",
+  "path": "market/entries/works-on-my-machine.webp"
+ },
+ {
   "name": "workshop-facilitator",
   "title": "Workshop facilitator",
   "about": "Workshop facilitator for people teams: it pulses.",
@@ -71172,6 +74221,27 @@
   "path": "market/entries/yacht-sail.webp"
  },
  {
+  "name": "yak-shaving",
+  "title": "Yak shaving",
+  "about": "A woolly yak hops. It still needs a shave.",
+  "words": [
+   "culture",
+   "developer",
+   "distraction",
+   "shaving",
+   "side-quest",
+   "startup",
+   "task",
+   "team",
+   "tech-company",
+   "yak"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "yak-shaving.webp",
+  "path": "market/entries/yak-shaving.webp"
+ },
+ {
   "name": "yaml-file",
   "title": "YAML file",
   "about": "The indented lines of a YAML file nod.",
@@ -71270,6 +74340,70 @@
   "path": "market/entries/yoga-session.webp"
  },
  {
+  "name": "yolo-mode",
+  "title": "YOLO mode",
+  "about": "A big red button gets pressed twice.",
+  "words": [
+   "agent",
+   "ai",
+   "auto-approve",
+   "button",
+   "developer",
+   "mode",
+   "prompt",
+   "risk",
+   "software",
+   "vibe-coding",
+   "yolo"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "yolo-mode.webp",
+  "path": "market/entries/yolo-mode.webp"
+ },
+ {
+  "name": "z-index-war",
+  "title": "Z-index war",
+  "about": "The top card says 9999 and still moves up.",
+  "words": [
+   "css",
+   "developer",
+   "frontend",
+   "index",
+   "layer",
+   "overlap",
+   "stack",
+   "ui",
+   "war",
+   "web",
+   "z"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "z-index-war.webp",
+  "path": "market/entries/z-index-war.webp"
+ },
+ {
+  "name": "zero-day",
+  "title": "Zero day",
+  "about": "The calendar stands on day zero.",
+  "words": [
+   "appsec",
+   "cybersecurity",
+   "day",
+   "developer",
+   "exploit",
+   "security",
+   "unknown",
+   "vulnerability",
+   "zero"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "zero-day.webp",
+  "path": "market/entries/zero-day.webp"
+ },
+ {
   "name": "zero-trust",
   "title": "Zero trust",
   "about": "A red cross shakes beside an unverified visitor.",
@@ -71293,6 +74427,28 @@
   "license": "CC0-1.0",
   "file": "zero-trust.webp",
   "path": "market/entries/zero-trust.webp"
+ },
+ {
+  "name": "zombie-process",
+  "title": "Zombie process",
+  "about": "A green zombie sways on its process number.",
+  "words": [
+   "bug",
+   "code",
+   "defunct",
+   "developer",
+   "parent",
+   "process",
+   "programming",
+   "runtime",
+   "undead",
+   "unix",
+   "zombie"
+  ],
+  "author": "InkHop",
+  "license": "CC0-1.0",
+  "file": "zombie-process.webp",
+  "path": "market/entries/zombie-process.webp"
  },
  {
   "name": "zone-perimeter",

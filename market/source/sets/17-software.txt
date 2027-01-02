@@ -1,0 +1,158 @@
+@Vibe coders|vibe-coding ai agent prompt developer software
+vibe-check|sway|*c 50 52 32 y;*p k M22 42L78 42L74 57L56 57L50 47L44 57L26 57Z;*s k 4 M38 68Q50 78 62 68;+spark 84 24 8 co|mood cool sunglasses feel
+one-shot-prompt|fly|c 46 56 34 w;c 46 56 22 co;c 46 56 10 w;*s k 9 M46 56L74 28;*p co M66 36L66 16L82 6L82 20L94 20L84 36Z|target dart first-try
+context-rot|sink|doc 24 12 52 54 w;s gr 5 M32 30L58 30M32 42L66 42;*p lg M24 56L76 56L76 72Q70 90 64 74Q58 66 52 80Q46 92 40 76Q34 68 30 82Q24 86 24 72Z;*c 40 65 3 k;*c 58 65 3 k|forget long-chat quality
+token-burn|grow|c 50 74 17 y;t 50 74 14 k T;*p o M50 8Q62 26 70 34Q78 50 62 58Q50 62 38 58Q22 50 32 34Q38 38 42 40Q40 24 50 8Z;*p y M50 34Q60 46 54 54L46 54Q40 46 50 34Z|cost spend usage money
+agent-swarm|orbit|bot 50 54 .75 v;*c 22 28 11 y;*c 18 28 2 k;*c 26 28 2 k;*c 78 28 11 g;*c 74 28 2 k;*c 82 28 2 k;*c 22 80 11 co;*c 18 80 2 k;*c 26 80 2 k;*c 78 80 11 b;*c 74 80 2 k;*c 82 80 2 k|many team parallel
+sub-agent|pop|bot 50 38 .9 v;s k 4 M50 56L50 66;*c 50 78 14 y;*c 45 77 2.5 k;*c 55 77 2.5 k;*s k 3 M46 83Q50 86 54 83|helper delegate child
+plan-mode|slide|r 12 20 76 60 b 6;s w 3 M20 36L80 36M20 52L80 52M20 68L80 68M34 26L34 74M62 26L62 74;*p y M62 26L76 40L44 72L28 76L32 58Z;*l M55 33L69 47|blueprint think first design
+yolo-mode|tap|r 18 56 64 28 dk 8;*p co M28 56Q28 26 50 26Q72 26 72 56Z;t 50 71 12 y YOLO|risk auto-approve button
+accept-all|pop|r 14 16 72 19 w 6;r 14 40 72 19 w 6;r 14 64 72 19 w 6;s gr 4 M24 26L50 26M24 50L46 50M24 74L50 74;*tick 72 26 10;*tick 72 50 10;*tick 72 74 10|approve changes yes diff
+tab-complete|slide|r 12 28 76 44 w 10;t 36 50 12 k TAB;*s co 7 M62 50L78 50M71 41L80 50L71 59|autocomplete suggestion key
+ghost-text|blink|win 12 18 76 64 dk;s w 5 M22 44L42 44;*s gr 6 M50 44L78 44M22 57L70 57M22 70L54 70|autocomplete suggestion inline
+vibe-session|nod|*c 50 56 27 v;*s k 7 M20 56Q18 16 50 16Q82 16 80 56;*r 12 50 16 26 co 7;*r 72 50 16 26 co 7;*t 50 57 16 w </>|music headphones flow focus
+prompt-chain|wig|r 8 16 36 23 w 7;r 58 62 34 23 g 7;s k 4 M26 39L33 46M66 56L74 62;s gr 3 M15 24L36 24M15 31L28 31;s w 3 M65 70L84 70M65 77L78 77;*r 32 38 38 24 y 7;*s k 3 M40 46L62 46M40 54L54 54|steps workflow linked
+context-dump|sink|*doc 16 12 24 32 w;*doc 38 6 24 32 y;*doc 60 12 24 32 co;bot 50 74 .8 v|paste files input
+rules-file|nod|doc 22 12 56 76 w;*t 50 36 8.5 k RULES;*s g 5 M31 54L36 59L43 49M31 71L36 76L43 66;s gr 4 M51 55L68 55M51 72L64 72|instructions agents-md guidelines
+human-in-the-loop|spin|*s b 7 M50 10Q90 10 90 50Q90 90 50 90Q10 90 10 50Q10 26 28 16;*p b M22 6L40 11L28 26Z;man 50 40 y|approval oversight review
+prompt-injection|sink|bot 40 66 .85 v;*s k 5 M88 10L76 22;*p co M64 16L82 34L68 48L50 30Z;*s k 4 M59 39L48 50|attack jailbreak security
+ai-slop|wig|*p lg M18 56Q20 34 36 38Q44 18 58 34Q74 26 82 56Z;*c 42 46 3.5 k;*c 58 46 3.5 k;p b M14 54L86 54Q82 86 50 86Q18 86 14 54Z;t 50 69 12 w SLOP|low-quality junk content
+code-review-bot|slide|doc 46 20 40 62 w;s gr 4 M54 42L78 42M54 70L72 70;bot 26 56 .7 g;*mag 62 54 15 lb|pull-request check automated
+context-reset|spin|r 10 20 80 60 w 12;*s v 7 M50 32Q68 32 68 50Q68 68 50 68Q32 68 32 50;*p v M22 52L42 52L32 36Z|clear new-chat fresh
+idea-to-prototype|lift|*p y M50 10Q78 10 75 38Q72 50 62 58L62 68L38 68L38 58Q28 50 25 38Q22 10 50 10Z;*t 50 37 16 k </>;s k 5 M40 77L60 77M43 86L57 86|lightbulb concept poc
+rapid-prototype|slide|*p o M28 62L76 62L88 76L12 76Z;*r 34 32 34 30 w 4;*t 51 47 11 k V0;*c 28 82 6 dk;*c 72 82 6 dk;s k 4 M4 46L20 46M8 58L22 58|fast mvp skateboard
+@Software engineers|developer code bug runtime programming
+race-condition|slide|l M8 50L92 50;*p co M22 22L48 22L60 33L60 41L14 41L14 31Z;*c 24 42 6 dk;*c 48 42 6 dk;p b M36 62L62 62L74 73L74 81L28 81L28 71Z;c 38 82 6 dk;c 62 82 6 dk;s k 4 M84 16L84 84|concurrency threads timing bug
+deadlock|shake|*lock 31 52 .95 co;*lock 69 52 .95 b|concurrency stuck waiting threads
+memory-leak|sink|r 20 20 60 40 g 6;s k 4 M32 20L32 11M44 20L44 11M56 20L56 11M68 20L68 11;t 50 40 15 w RAM;*p b M58 62Q74 82 58 90Q42 82 58 62Z;*p b M32 62Q41 75 32 80Q23 75 32 62Z|ram drip performance
+null-pointer|wig|c 72 70 17 w;s gr 5 M60 82L84 58;t 32 78 9 k NULL;*s k 6 M18 20L46 46;*p co M58 58L34 54L54 34Z|undefined reference crash
+off-by-one|pop|r 10 38 13 46 y 4;r 29 38 13 46 y 4;r 48 38 13 46 y 4;s k 4 M10 54L61 54;*r 68 38 14 46 co 4;*t 75 24 14 k +1|index loop fencepost
+stack-too-deep|hop|l M18 42L18 88L82 88L82 42;r 26 73 48 12 b 3;r 26 59 48 12 g 3;r 26 45 48 12 y 3;*r 20 28 48 13 o 3;*r 34 11 48 13 co 3|overflow recursion memory
+segfault|shake|r 12 16 76 68 dk 10;*p y M50 22L74 62L26 62Z;*s k 6 M50 36L50 48;*c 50 55 3.5 k;t 50 73 8 w OOPS|crash memory violation
+heisenbug|blink|mag 42 44 29 lb;*e 42 48 11 14 co;*c 42 33 6 dk;*s k 3.5 M28 40L33 44M27 52L31 52M56 40L51 44M57 52L53 52|vanishing intermittent flaky
+works-on-my-machine|hop|*r 20 18 60 44 lb 6;*face 50 36;*p gr M8 74L20 62L80 62L92 74L88 82L12 82Z;+star 84 18 9 y|laptop excuse environment
+blue-screen|pulse|r 12 16 76 54 b 6;*c 36 34 4 w;*c 36 52 4 w;*s w 5 M58 28Q46 43 58 58;l M50 70L50 82M34 84L66 84|crash sad error os
+garbage-collector|lift|p gr M26 40L74 40L68 88L32 88Z;l M42 52L44 76M58 52L56 76;*r 20 28 60 11 dk 4;*r 41 17 18 11 dk 3;*c 32 20 6 co;*c 69 19 5 y|memory cleanup trash runtime
+thread-pool|slide|e 50 56 40 28 b;*s co 5 M20 48Q30 38 40 48Q50 58 60 48Q68 42 74 46;*s y 5 M28 64Q38 54 48 64Q58 74 68 64Q74 60 80 62|concurrency workers executor
+mutex-lock|lift|*s k 9 M36 54L36 32Q36 14 50 14Q64 14 64 32L64 54;r 26 48 48 38 y 8;t 50 67 20 k 1|concurrency exclusive single
+zombie-process|sway|*c 50 40 24 lg;*c 41 36 6 w;*c 60 36 4.5 w;*c 41 36 2.5 k;*c 60 36 2 k;*s k 3.5 M40 52L60 52M46 49L46 55M54 49L54 55;r 24 68 52 19 dk 5;t 50 78 10 g PID|defunct unix parent undead
+fork-bomb|shake|*c 46 58 28 dk;*s k 5 M64 36Q70 22 80 26;*spark 84 22 10 y;*s w 5 M46 76L46 62Q34 58 34 46M46 62Q58 58 58 46|explode processes crash
+daemon|hop|*p co M28 32L24 10L44 22Z;*p co M72 32L76 10L56 22Z;*c 50 42 25 co;*c 41 38 3 k;*c 59 38 3 k;*s k 3.5 M40 50Q50 60 60 50;r 22 72 56 16 dk 4;s g 4 M30 80L48 80|background service process unix
+hot-reload|spin|*s o 7 M50 14Q86 14 86 50Q86 86 50 86Q14 86 14 50Q14 34 26 24;*p o M16 14L40 16L28 36Z;p co M50 30Q64 44 64 55Q64 68 50 68Q36 68 36 55Q36 48 43 42Q45 48 48 48Q45 40 50 30Z|refresh live dev-server
+cold-start|shake|*r 20 42 60 40 lb 9;*face 50 58;*s b 5 M34 42L34 52M48 42L48 47M64 42L64 50;s b 5 M50 8L50 32M40 14L60 26M60 14L40 26|serverless slow delay freeze
+type-mismatch|sink|*c 50 30 20 co;r 12 54 76 32 b 5;r 36 54 28 20 dk 2|type-error round-peg square-hole
+missing-semicolon|blink|doc 20 12 60 76 w;s gr 5 M30 30L56 30M30 46L48 46;*c 56 50 10 co;*p co M46 64L66 64L66 76L52 88L46 84L54 76L46 76Z|syntax error punctuation
+bit-flip|flip|r 10 28 80 44 dk 8;t 30 50 24 g 0;*r 52 34 30 32 y 4;*t 67 50 20 k 1|binary memory boolean
+packet-loss|fly|l M10 74L90 74;r 12 52 20 20 b 3;r 36 52 20 20 b 3;*r 60 34 24 24 co 3;*t 72 46 13 w ?|network drop latency udp
+bubble-sort|hop|c 19 68 8 b;*c 41 44 17 co;c 66 66 11 g;c 86 64 8 y;s k 4 M14 84L88 84|algorithm order swap
+big-o-notation|rise|l M16 12L16 84L90 84;s g 5 M18 76L84 70;*s co 7 M20 80Q62 76 68 16;s y 5 M18 78L84 42|complexity algorithm performance growth
+code-golf|sway|e 46 80 36 11 g;c 26 76 6 w;*l M52 78L52 12;*p co M52 12L86 24L52 38Z;*t 64 25 8 w 18|short tiny challenge
+@Software architects|architecture system-design developer backend
+monolith|sway|*r 30 10 40 74 dk 3;*s gr 4 M39 22L39 72;l M12 85L88 85;c 20 78 5 y;c 80 78 5 co|single big legacy block
+microservices|pop|r 40 8 24 24 y 6;r 10 46 24 24 b 6;r 42 70 24 22 o 6;s k 4 M34 34L42 42M62 42L68 38M44 62L36 62M52 62L52 69;*r 14 16 24 24 co 6;*r 66 30 24 24 g 6;*r 41 40 22 22 v 6|distributed small services split
+monorepo|hop|*r 16 22 20 34 co 3;*r 40 14 20 42 y 3;*r 64 24 20 32 g 3;r 10 46 80 40 br 5;t 50 67 15 w REPO|one repository packages workspace
+spaghetti-code|wig|*s y 7 M20 54Q22 22 40 38Q56 54 46 26Q58 10 68 34Q72 50 82 54;*s o 6 M30 54Q34 32 54 46Q72 54 72 26;*c 50 38 9 co;p w M10 54L90 54Q86 86 50 86Q14 86 10 54Z;t 50 69 14 k </>|messy tangled legacy
+lasagna-code|lift|r 16 70 68 14 y 4;r 16 56 68 14 co 4;*r 16 42 68 12 y 4;*p w M16 26L84 26L84 40Q76 50 67 40Q58 50 50 40Q42 50 33 40Q24 50 16 40Z|layers abstraction too-many
+code-smell|rise|*s lg 7 M32 38Q22 26 32 10M50 38Q40 24 50 8M68 38Q58 26 68 10;doc 26 42 48 46 w;t 50 69 15 k </>|stink refactor quality
+state-machine|pulse|s k 4 M38 34L62 34M68 48L58 64M42 64L32 48M55 28L62 34L55 40;c 26 34 14 g;c 74 34 14 y;*c 50 74 16 co|automaton transitions flow
+event-loop|spin|s gr 8 M50 16Q84 16 84 50Q84 84 50 84Q16 84 16 50Q16 16 50 16;*c 50 16 10 co;*c 84 50 10 y;*c 50 84 10 g;*c 16 50 10 b;bolt 50 50 1 y|async callbacks queue
+event-bus|slide|*r 10 26 80 44 y 9;*r 18 34 18 16 lb 3;*r 41 34 18 16 lb 3;*r 64 34 18 16 lb 3;*s k 3 M18 60L66 60;*c 30 72 9 dk;*c 70 72 9 dk;l M6 84L94 84|messages publish subscribe
+message-queue|slide|*r 9 38 25 21 y 3;*l M9 40L21 50L34 40;*r 38 38 25 21 co 3;*l M38 40L50 50L63 40;*r 67 38 25 21 g 3;*l M67 40L79 50L92 40;l M8 68L92 68;c 24 75 5.5 gr;c 50 75 5.5 gr;c 76 75 5.5 gr|broker async worker
+dead-letter-queue|sink|p gr M20 88L20 40Q20 10 50 10Q80 10 80 40L80 88Z;t 50 28 10 k RIP;*r 30 44 40 28 w 3;*l M30 46L50 62L70 46|failed messages broker
+pub-sub|pulse|s k 4 M50 36L22 68M50 36L50 68M50 36L78 68;r 11 66 22 19 b 4;r 39 66 22 19 g 4;r 67 66 22 19 y 4;*c 50 28 15 co;*bolt 50 28 .5 w|publish subscribe messaging events
+circuit-breaker|tap|r 22 10 56 80 w 8;r 34 24 32 52 dk 6;*r 38 30 24 24 co 4;*s w 4 M44 42L56 42;c 50 83 3 g|resilience fuse switch fail-fast
+exponential-backoff|rise|l M12 12L12 84L90 84;r 19 74 12 10 g 2;r 36 64 12 20 y 2;r 53 46 12 38 o 2;*r 70 18 14 66 co 2|retry wait delay
+middleware|wig|p y M16 42Q16 16 50 16Q84 16 84 42Z;*r 12 43 76 11 g 4;*r 16 54 68 11 co 4;p y M16 66L84 66Q84 84 68 84L32 84Q16 84 16 66Z|sandwich layer request backend
+websocket|slide|c 20 50 15 b;c 80 50 15 g;*s co 6 M38 40L62 40M54 31L63 40L54 49;*s v 6 M62 60L38 60M46 51L37 60L46 69|realtime two-way connection
+service-mesh|pulse|s k 3 M22 26L78 26L78 74L22 74L22 26L78 74M78 26L22 74;c 22 26 10 b;c 78 26 10 y;c 22 74 10 g;c 78 74 10 co;*c 50 50 15 v|network microservices traffic
+sidecar-container|wig|r 8 28 46 48 b 7;t 31 52 15 w APP;s k 5 M54 60L60 60;*r 60 42 32 34 y 6;*face 76 56|helper pod proxy
+api-gate|lift|*s k 5 M38 42L38 86M50 38L50 86M62 42L62 86M34 56L66 56;p br M14 88L14 42Q14 10 50 10Q86 10 86 42L86 88L68 88L68 46Q68 32 50 32Q32 32 32 46L32 88Z;t 50 21 10 w API|gateway entrance traffic
+database-sharding|slide|db 9 20 25 60 v;db 66 20 25 60 g;*db 37 20 26 60 y|partition scale split
+primary-key|wig|*s k 10 M44 50L80 82;*s k 7 M62 66L72 56M72 76L82 66;*c 34 38 22 y;*c 34 38 8 w|database id unique table
+foreign-key|ring|*s k 10 M46 50L82 82;*s k 7 M64 66L74 56M74 76L84 66;*c 34 36 23 b;*s w 3 M12 36L56 36M34 14Q20 36 34 58M34 14Q48 36 34 58|database relation reference
+table-join|pulse|c 34 50 27 b;c 66 50 27 y;*p g M50 28Q64 50 50 72Q36 50 50 28Z|sql database venn inner
+n-plus-one-query|pop|r 8 30 84 42 w 10;t 36 51 20 k N+;*c 72 51 16 co;*t 72 51 20 w 1|database slow orm
+seed-data|rise|*s g 6 M50 64L50 34;*p g M50 46Q24 44 24 20Q48 20 50 46Z;*p lg M50 38Q54 14 78 14Q78 38 50 38Z;p br M24 62L76 62L70 88L30 88Z;t 50 75 11 w 101|database fixtures start plant
+@Release engineers|git release deploy version-control developer
+cherry-pick|sway|*s g 5 M30 60Q36 32 56 16Q62 36 68 54;*c 30 70 16 co;*c 68 66 16 co;*p lg M56 16Q72 6 86 20Q72 32 56 16Z|git commit branch select
+git-rebase|lift|s k 5 M28 12L28 88;c 28 24 9 b;c 28 76 9 b;*s co 5 M68 76L68 28;*c 68 78 10 co;*c 68 54 10 y;*c 68 30 10 g|history branch move commits
+squash-commits|sink|*s k 7 M50 6L50 16;*r 14 16 72 18 dk 6;c 30 56 11 co;c 50 56 11 y;c 70 56 11 g;r 14 70 72 14 v 6|git combine merge press
+git-stash|lift|p br M14 50L86 50L86 86L14 86Z;*p o M14 47Q14 16 50 16Q86 16 86 47Z;*s k 4 M32 22L32 46M68 22L68 46;r 42 44 16 18 y 3|save later chest shelve
+git-blame|tap|man 72 38 co;*p sk M6 44L44 42Q52 46 46 52L36 54L36 68L14 70L6 64Z|who annotate history author
+git-bisect|pop|r 8 26 36 48 g 5;r 56 26 36 48 co 5;s w 5 M18 50L24 57L35 42M66 42L82 58M82 42L66 58;*c 50 50 13 y;*c 46 48 2.5 k;*c 54 48 2.5 k|find bug half search
+force-push|slide|r 70 18 18 66 br 4;*r 6 40 28 20 b 4;*c 46 50 20 co;*s w 4 M40 42L54 42M40 50L54 50M40 58L54 58;+bolt 64 24 .6 y|git overwrite danger punch
+detached-head|lift|p b M24 88Q24 60 50 60Q76 60 76 88Z;*c 50 32 20 sk;*c 43 29 3 k;*c 57 29 3 k;*s k 3.5 M44 42Q50 38 56 42|git checkout lost state
+ignore-file|pulse|doc 20 10 60 80 w;*s k 5 M30 50Q50 28 70 50Q50 72 30 50;*c 50 50 8 b;s co 7 M28 76L72 26|gitignore hidden exclude
+git-worktree|sway|p br M43 56L57 56L60 88L40 88Z;*c 32 46 16 lg;*c 68 46 16 lg;*c 50 32 22 g;*c 50 30 4 co;*c 32 46 4 y;*c 68 46 4 y|parallel branches checkout
+pre-commit-hook|ring|*s k 7 M56 10L56 58Q56 84 36 80Q20 74 24 56;*p k M14 62L24 42L36 60Z;*c 56 14 7 y;tick 76 66 13|git check automation fishing
+code-freeze|shake|*p lb M50 10L86 30L86 70L50 90L14 70L14 30Z;*l M14 30L50 50L86 30M50 50L50 90;*t 50 30 10 k </>;*s w 4 M22 42L22 58|release stop ice
+ship-it|sway|*l M52 44L52 12;*p w M54 12L76 28L54 36Z;*r 30 42 18 17 co 2;*r 52 42 18 17 y 2;*p br M12 58L88 58L76 82L24 82Z;s b 5 M8 86Q22 78 36 86Q50 94 64 86Q78 78 92 86|release launch boat deliver
+lgtm|pop|*r 8 24 84 42 g 12;*p g M28 64L28 84L48 64Z;*t 50 45 19 w LGTM|approve review looks-good
+nitpick|tap|c 36 66 20 w;c 36 66 4 co;*s k 6 M40 62L84 22M40 62L68 10;*c 78 14 6 y|review tiny detail comment
+merge-train|slide|*r 8 38 25 26 co 4;*r 37 38 25 26 y 4;*p g M66 38L78 38L92 54L92 64L66 64Z;*c 21 69 6 dk;*c 50 69 6 dk;*c 79 69 6 dk;l M6 78L94 78|queue pull-request ci
+breaking-change|shake|*c 50 50 36 lb;*c 50 50 21 w;*s k 5 M50 14L43 32L57 46L45 62L53 86|incompatible major crack
+lockfile|hop|doc 18 10 64 80 w;s gr 4 M28 28L52 28;*lock 50 58 1.1 y|dependencies versions package
+semantic-version|pop|r 8 32 84 36 dk 9;t 28 50 16 w 2;c 40 58 2.5 w;*t 50 50 20 y 1;c 61 58 2.5 w;t 73 50 16 w 0|semver release number
+heavy-dependencies|sink|*r 20 30 60 46 br 4;*l M20 44L80 44M50 30L50 44;*t 50 60 13 w 9GB;s k 4 M10 86L38 86L44 92L52 84L60 90L64 86L90 86|packages bloat size
+dependency-hell|rise|*p o M10 88Q12 50 24 60Q26 26 42 48Q52 12 60 46Q74 26 77 58Q88 50 90 88Z;r 32 52 36 34 br 3;l M32 63L68 63;c 43 74 3 k;c 57 74 3 k|packages conflict versions fire
+dark-launch|lift|c 50 50 42 dk;*p gr M50 14Q66 30 62 56L38 56Q34 30 50 14Z;*c 50 36 6 y;*p o M41 58L50 80L59 58Z;spark 22 42 7 w;spark 78 36 7 w|hidden feature flag release
+preview-deploy|blink|win 10 16 80 66 w;*s k 5 M26 54Q50 30 74 54Q50 78 26 54;*c 50 54 9 b|branch link temporary
+staging-environment|pulse|r 14 18 72 58 y 4;t 50 62 11 k </>;*p co M14 16L47 16Q42 48 24 62L14 62Z;*p co M86 16L53 16Q58 48 76 62L86 62Z;r 8 74 84 12 br 3|theatre test pre-production
+test-in-production|wig|r 16 66 68 21 dk 5;s g 4 M26 77L44 77;c 72 77 3.5 co;*p lg M41 16L59 16L59 34L76 62L24 62L41 34Z;*s k 5 M36 14L64 14;*c 46 50 4 w;*c 56 54 3 w|risky live flask
+friday-deploy|shake|r 14 16 72 70 w 8;p co M14 36L14 24Q14 16 22 16L78 16Q86 16 86 24L86 36Z;*t 50 47 12 k FRI;*bolt 50 71 .55 y|weekend risk calendar
+hello-world|wig|c 42 62 28 b;p g M22 54Q30 38 44 46Q42 60 28 64Z;p g M46 70Q58 58 66 68Q60 82 48 82Z;*r 46 10 42 24 w 9;*p w M54 32L50 42L64 33Z;*t 67 22 13 k HI|first program start beginner
+stale-branch|sway|s br 8 M10 74Q40 64 58 42L82 30M42 58L36 36;*p o M36 36Q18 30 22 8Q44 14 36 36Z;*p y M82 30Q96 46 82 62Q68 46 82 30Z|old cleanup autumn git
+revert-commit|slide|s k 6 M10 72L90 72;c 24 72 10 g;c 76 72 10 co;*s v 6 M74 52Q72 24 48 24Q30 24 26 44;*p v M14 42L38 42L26 58Z|undo rollback git
+@Site reliability engineers|devops testing reliability operations
+smoke-test|rise|*s gr 8 M36 52Q24 38 36 26Q44 18 36 8M62 52Q50 38 62 26Q70 18 62 8;r 22 54 56 32 g 6;s k 4 M22 63L12 63M22 77L12 77M78 63L88 63M78 77L88 77;face 50 66|quick check build
+load-test|sink|r 16 60 68 26 dk 6;s g 4 M26 73L46 73;c 72 73 3.5 y;*s k 6 M40 20Q40 8 50 8Q60 8 60 20;*p gr M30 20L70 20L80 54L20 54Z;*t 50 38 12 k 99K|stress performance traffic
+chaos-engineering|tap|gear 42 58 30 b;*s k 10 M84 12L58 40;*s co 6 M82 14L60 38;*c 56 42 7 y|resilience failure break
+end-to-end-test|slide|s gr 7 M18 76Q28 30 50 50Q72 70 82 24;c 18 76 10 g;c 82 24 10 co;*c 50 50 14 y;*s k 4 M44 50L49 55L57 45|e2e user journey
+mock-object|nod|*p y M16 20Q50 8 84 20Q86 66 50 88Q14 66 16 20Z;*e 36 40 8 5 w;*e 64 40 8 5 w;*s k 5 M34 58Q50 74 66 58|stub fake test mask
+regression-test|nod|e 50 66 17 20 co;c 50 44 9 dk;s k 4 M34 58L26 54M33 68L24 68M66 58L74 54M67 68L76 68M50 50L50 84;*s b 7 M16 56Q10 12 50 12Q86 12 86 36;*p b M74 32L96 32L86 50Z|bug returns again
+test-pyramid|pulse|p co M50 8L63 32L37 32Z;p y M35 36L65 36L76 58L24 58Z;*p g M22 62L78 62L90 84L10 84Z|unit integration strategy
+root-cause|slide|p g M28 14Q50 0 72 14Q84 36 50 38Q16 36 28 14Z;s br 6 M50 38L50 56M50 54L26 76M50 54L48 84M50 54L74 74;*mag 62 64 15 lb|analysis incident why tree
+war-room|nod|man 20 36 co;man 80 36 g;man 50 24 y;*p br M8 62L92 62L82 84L18 84Z;*t 50 73 12 w SEV1|incident outage team
+blameless-postmortem|nod|doc 20 14 60 76 w;r 36 7 28 14 gr 4;*c 50 46 17 pk;*face 50 44;s gr 4 M30 72L70 72M30 81L56 81|incident review learn
+error-budget|sink|r 28 14 44 13 gr 4;p lb M24 28L76 28L80 80Q80 90 70 90L30 90Q20 90 20 80Z;*c 38 74 11 co;*c 62 74 11 co;*c 50 54 11 y|slo reliability allowance jar
+blast-radius|pulse|c 50 50 40 y;*c 50 50 28 o;*c 50 50 16 co;bolt 50 50 .5 w|impact incident damage
+health-check|pulse|r 12 18 76 28 dk 6;r 12 54 76 28 dk 6;s w 4 M22 32L42 32M22 68L42 68;*heart 66 50 1.1 co|heartbeat server status probe
+container-pod|hop|p g M6 52Q28 20 50 20Q72 20 94 52Q72 82 50 82Q28 82 6 52Z;*c 27 52 11 lg;*c 50 52 14 lg;*c 73 52 11 lg;*face 50 49|cluster orchestration peas
+hamster-wheel-server|spin|l M26 90L50 46L74 90;c 50 46 36 w;*s k 4 M50 12L50 80M16 46L84 46M26 22L74 70M74 22L26 70;e 48 66 16 11 br;c 62 59 8 br;c 64 57 2.5 k|power busy uptime funny
+cloud-bill-shock|shake|cloud 50 32 1.1 lb;*doc 30 40 40 50 w;*t 50 68 24 co $|cost expensive invoice
+ssh-tunnel|slide|p br M8 86L8 50Q8 14 50 14Q92 14 92 50L92 86Z;p dk M22 86L22 54Q22 30 50 30Q78 30 78 54L78 86Z;*t 50 62 20 g >_|secure shell remote connect
+sudo-command|hop|win 10 38 80 48 dk;t 50 68 15 g SUDO;*p y M28 35L22 8L39 20L50 4L61 20L78 8L72 35Z|root admin permission crown
+file-permissions|pop|doc 18 10 64 80 w;t 46 32 13 k RWX;*lock 52 64 .9 co|chmod read write execute
+priority-zero|shake|*p co M50 8L92 82L8 82Z;*t 50 60 17 w P0|urgent incident critical
+@Application security engineers|security cybersecurity appsec developer
+zero-day|pulse|r 14 16 72 70 w 8;p co M14 36L14 24Q14 16 22 16L78 16Q86 16 86 24L86 36Z;s k 5 M32 10L32 22M68 10L68 22;*t 50 61 32 co 0|vulnerability exploit unknown
+bug-bounty|ring|*r 20 10 60 80 y 3;*t 50 23 9 k WANTED;*e 50 51 13 15 co;*s k 3.5 M32 44L39 48M31 54L38 53M68 44L61 48M69 54L62 53;*t 50 78 11 k $$$|reward hunter wanted
+web-token|flip|*c 50 50 36 y;*c 50 50 27 o;*t 50 50 15 w JWT|jwt session auth coin
+@Engineering teams|team culture startup tech-company developer
+yak-shaving|hop|*s k 5 M26 70L26 84M40 76L40 88M60 76L60 88M74 70L74 84;*e 50 58 34 22 br;*s w 7 M36 28Q18 26 22 8M64 28Q82 26 78 8;*c 50 40 18 br;*face 50 38|distraction side-quest task
+bikeshedding|shake|p co M10 40L50 10L90 40L90 50L10 50Z;r 16 50 68 38 w 2;*c 36 74 11 lb;*c 64 74 11 lb;*s k 4 M36 74L45 58L58 58L64 74M45 58L51 74L58 58|debate trivial detail
+story-points|pop|r 10 30 32 46 b 5;t 24 52 16 w 3;r 60 30 32 46 g 5;t 78 52 16 w 8;*r 33 20 34 54 y 5;*t 50 47 22 k 5|estimate agile planning poker
+dogfooding|nod|*c 50 40 23 br;*e 29 38 8 17 dk;*e 71 38 8 17 dk;*c 42 36 3 k;*c 58 36 3 k;*e 50 46 6 4 k;p b M18 64L82 64L90 88L10 88Z;t 50 77 12 w </>|own-product use internal dog
+hackathon|pulse|c 50 52 38 dk;r 42 6 16 10 co 3;*t 50 52 19 y 48H|event build weekend sprint
+side-project|pop|p co M8 42L50 12L92 42Z;r 14 42 72 46 w 2;*r 24 52 52 34 dk 3;*t 50 69 16 g </>|garage indie weekend
+ten-x-engineer|lift|*p co M36 50L8 90L92 90L64 50Z;*man 50 34 b;*t 50 61 8.5 w 10X|hero productivity cape
+junior-developer|hop|*c 50 40 19 y;*c 43 37 3 k;*c 57 37 3 k;*p o M44 43L56 43L50 51Z;p w M20 52L32 44L41 56L50 46L59 56L68 44L80 52Q80 90 50 90Q20 90 20 52Z;t 50 73 12 k </>|beginner intern new chick
+code-wizard|sway|*c 50 56 19 sk;*c 43 55 2.5 k;*c 57 55 2.5 k;*p w M33 62Q50 70 67 62L50 94Z;*p v M50 4L76 46L24 46Z;*star 50 31 7 y|magic expert senior
+code-ninja|slide|*p co M74 30L94 18L92 40Z;*c 48 52 34 dk;*r 20 42 56 19 sk 8;*c 37 51 3.5 k;*c 59 51 3.5 k;*s co 7 M18 34L78 34|fast stealth expert
+tabs-versus-spaces|shake|r 6 28 38 44 b 6;r 56 28 38 44 co 6;t 23 50 8 w TAB;s w 5 M65 46L65 56L85 56L85 46;*bolt 50 50 1 y|indent debate formatting
+whiteboard-interview|nod|r 8 12 84 56 w 4;s b 4 M18 24L30 36L18 48M38 50L50 50;s k 4 M18 68L14 88;*man 66 50 g;t 46 27 11 co ?|hiring algorithm job
+code-monkey|sway|*c 22 42 11 br;*c 78 42 11 br;*c 50 42 28 br;*e 50 49 20 16 sk;*c 42 40 3.5 k;*c 58 40 3.5 k;*s k 3.5 M40 53Q50 62 60 53;r 18 74 64 14 gr 4;s k 3 M26 81L74 81|typing keyboard work
+copy-paste-code|slide|doc 12 10 46 60 w;s gr 4 M20 30L40 30M20 42L34 42;*doc 38 30 48 60 y;*t 61 64 14 k </>|duplicate snippet clipboard
+boilerplate|lift|*r 12 28 76 11 dk 4;*c 50 21 7 co;p gr M16 42L84 42L77 86L23 86Z;t 50 64 20 k {}|template starter scaffold pot
+reinvent-the-wheel|spin|*c 50 50 38 br;*c 50 50 26 w;*s k 5 M50 24L50 76M24 50L76 50M32 32L68 68M68 32L32 68;*c 50 50 8 y|library rewrite from-scratch
+rabbit-hole|hop|e 50 74 38 13 dk;*e 40 24 7 18 w;*e 60 24 7 18 w;*c 50 54 21 w;*c 43 51 3 k;*c 57 51 3 k;*e 50 58 4 3 pk;p g M10 76Q50 96 90 76L84 90L16 90Z|research distraction deep
+duct-tape-fix|wig|*p gr M40 62L88 62L82 68L88 74L82 80L88 86L46 86Z;*c 38 46 31 gr;*c 38 46 14 w|quick hack workaround patch
+ticket-ping-pong|orbit|s k 8 M22 62L16 84M78 62L84 84;c 24 50 18 co;c 76 50 18 b;*r 34 14 32 22 y 3;*s k 3 M41 22L59 22M41 29L52 29|handover bounce support issue
+rubber-stamp-review|sink|*p br M43 52L40 30Q40 12 50 12Q60 12 60 30L57 52Z;*r 26 50 48 16 co 3;doc 12 74 76 15 w|approve quick pull-request
+@Frontend engineers|frontend ui web css developer
+center-a-div|orbit|r 10 14 80 72 w 6;s gr 3 M50 18L50 82M14 50L86 50;*r 34 36 32 28 co 4|align layout middle
+light-mode|spin|r 8 14 84 72 w 12;c 50 50 13 y;*s o 6 M50 22L50 30M70 30L65 35M78 50L70 50M70 70L65 65M50 78L50 70M30 70L35 65M22 50L30 50M30 30L35 35|theme bright sun
+flexbox-row|slide|r 8 22 84 56 w 6;*r 16 32 18 36 co 3;*r 41 32 18 36 y 3;*r 66 32 18 36 g 3|layout align container
+z-index-war|lift|r 12 44 46 42 b 5;r 26 30 46 42 y 5;*r 40 12 48 42 co 5;*t 64 33 11 w 9999|layer stack overlap
+infinite-scroll|lift|r 26 6 48 88 dk 9;*r 32 20 36 17 co 3;*r 32 41 36 17 y 3;*r 32 62 36 17 g 3|feed endless mobile
+toast-popup|hop|r 12 12 76 46 w 6;s gr 4 M22 26L60 26M22 38L48 38;*p br M26 84L26 60Q20 44 38 44L62 44Q80 44 74 60L74 84Z;*face 50 64|notification message snack

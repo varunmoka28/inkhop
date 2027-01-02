@@ -2,7 +2,7 @@
 
 ## Make a new moving icon
 
-One icon is one line in a file in `sets/`, for example a new file `sets/17-mine.txt`:
+One icon is one line in a file in `sets/`, for example a new file `sets/18-mine.txt`:
 
 ```text
 @Developers|developer code software
@@ -32,7 +32,7 @@ How each market icon is drawn and moved, so anyone can change one and rebuild it
 
 | Icons | Drawing and motion code | Rebuild |
 |---|---|---|
-| 3,465 set icons | `engine.py`, `sets/*.txt`, `descriptions.txt` | `engine.py build [DIR]` |
+| 3,615 set icons | `engine.py`, `sets/*.txt`, `descriptions.txt` | `engine.py build [DIR]` |
 | 19 letter icons | `letters.py` (uses `icons/_kit.py`) | `letters.py [DIR]` |
 | server-care | `server_care.py`, `server-care.svg` | `server_care.py [DIR]` |
 | 20 other icons | `icons/NAME/` or `samples/NAME/` at the top of the repository | see there |

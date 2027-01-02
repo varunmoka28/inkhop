@@ -1,0 +1,1 @@
+{"title": "Event loop", "about": "Tasks travel round and round the loop.", "words": ["architecture", "async", "backend", "callbacks", "developer", "event", "loop", "queue", "system-design"], "author": "InkHop", "license": "CC0-1.0", "file": "event-loop.webp"}

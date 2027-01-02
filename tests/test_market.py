@@ -22,7 +22,7 @@ class IndustryTest(unittest.TestCase):
                 patch.object(build, 'ROOT', Path(folder)), patch.object(build, 'paper', return_value='#ffffff'):
             sets = Path(folder, 'source', 'sets')
             sets.mkdir(parents=True)
-            (sets / '13-care.txt').write_text('@Care|health\nexam|wig|*c 50 50 24 w\n')
+            (sets / '17-software.txt').write_text('@Care|health\nexam|wig|*c 50 50 24 w\n')
             (sets / '16-mascots.txt').write_text('@Assistants|ai\nfox|nod|*c 50 50 30 w\n')
             data = Path(folder, 'industries.json')
             data.write_text('{"exam":["dental","hospital"],"tooth":["dental"],"fox":["ai"]}')

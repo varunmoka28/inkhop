@@ -1,0 +1,1 @@
+{"title": "Exponential backoff", "about": "Each wait is twice as tall.", "words": ["architecture", "backend", "backoff", "delay", "developer", "exponential", "retry", "system-design", "wait"], "author": "InkHop", "license": "CC0-1.0", "file": "exponential-backoff.webp"}

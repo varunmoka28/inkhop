@@ -574,3 +574,153 @@ video-call|A four-way video call pulses.
 focus-timer|A 25-minute focus timer spins.
 filing-cabinet|A file drawer slides out.
 whiteboard|A sketched whiteboard slides.
+vibe-check|A cool face in sunglasses sways to the code.
+one-shot-prompt|A dart leaves the bullseye and lands again.
+context-rot|Green goo drips from a page that got too long.
+token-burn|A token burns with a tall flame.
+agent-swarm|Four small bots circle a big one.
+sub-agent|A small helper bot pops up under its boss.
+plan-mode|A pencil draws on a blueprint.
+yolo-mode|A big red button gets pressed twice.
+accept-all|Three changes get their green ticks at once.
+tab-complete|A tab key slides along with its arrow.
+ghost-text|Grey suggested lines appear behind the cursor.
+vibe-session|Headphones around a code face nod to the beat.
+prompt-chain|Three prompts hand over from one to the next.
+context-dump|Three pages drop onto a bot.
+rules-file|A page of rules nods with two ticks.
+human-in-the-loop|A loop turns around a person.
+prompt-injection|A syringe dips toward a bot.
+ai-slop|Green slop wobbles in its bowl.
+code-review-bot|A bot moves its magnifier over a page.
+context-reset|A round arrow clears the chat window.
+idea-to-prototype|A light bulb with code inside lifts up.
+rapid-prototype|A version zero rolls past on wheels.
+race-condition|Two cars race for the same finish line.
+deadlock|Two locks hold each other and shake.
+memory-leak|Drops leak out of a memory chip.
+null-pointer|An arrow points at an empty circle.
+off-by-one|One fence post too many pops up.
+stack-too-deep|Blocks hop over the top of a full stack.
+segfault|A warning sign shakes on a dark screen.
+heisenbug|A bug vanishes when you look at it.
+works-on-my-machine|A happy laptop hops. Only this one.
+blue-screen|A blue screen with a sad face pulses.
+garbage-collector|The lid lifts on a bin of old objects.
+thread-pool|Two threads swim through a pool.
+mutex-lock|A lock for one opens and shuts.
+zombie-process|A green zombie sways on its process number.
+fork-bomb|A bomb with a fork on it shakes.
+daemon|A small red daemon hops on its server.
+hot-reload|A reload arrow spins round a flame.
+cold-start|A frozen box shivers under a snowflake.
+type-mismatch|A round peg tries a square hole.
+missing-semicolon|The semicolon is there, then it is not.
+bit-flip|One bit turns over from zero to one.
+packet-loss|One packet flies off the line.
+bubble-sort|The biggest bubble hops toward its place.
+big-o-notation|One curve shoots up while the others stay low.
+code-golf|The flag waves on the last hole.
+monolith|One huge block towers over its users.
+microservices|Small linked services pop in their places.
+monorepo|Three projects hop in one box.
+spaghetti-code|Code noodles wiggle in a bowl.
+lasagna-code|The top layer lifts off the lasagna.
+code-smell|Green fumes rise from a file.
+state-machine|The next state lights up.
+event-loop|Tasks travel round and round the loop.
+event-bus|The event bus drives by.
+message-queue|Letters move along a belt.
+dead-letter-queue|A letter sinks by its gravestone.
+pub-sub|One sender pulses and three listen.
+circuit-breaker|The red switch flips down and up.
+exponential-backoff|Each wait is twice as tall.
+middleware|The filling of a sandwich wiggles.
+websocket|Two arrows talk both ways at once.
+service-mesh|The middle of a service net pulses.
+sidecar-container|A small helper rides beside the app.
+api-gate|The stone gate to an API lifts.
+database-sharding|One of three database slices slides.
+primary-key|A golden key wiggles.
+foreign-key|A key with a globe on it swings.
+table-join|Two sets pulse around the part they share.
+n-plus-one-query|One query too many pops up.
+seed-data|A plant grows out of a pot of data.
+cherry-pick|Two cherries sway on their stem.
+git-rebase|A stack of commits moves up the line.
+squash-commits|A press squashes three commits into one.
+git-stash|The lid of a treasure chest lifts.
+git-blame|A finger points at someone.
+git-bisect|The bug sits between the good and bad half.
+force-push|A glove punches at the wall.
+detached-head|A worried head floats off its body.
+ignore-file|A crossed-out eye on a page pulses.
+git-worktree|A tree with a commit in each crown sways.
+pre-commit-hook|A hook swings before the commit goes out.
+code-freeze|Code shivers inside an ice cube.
+ship-it|A loaded ship rocks on the waves.
+lgtm|A green comment says it looks good.
+nitpick|Tweezers pick at one tiny dot.
+merge-train|Three changes ride on one train.
+breaking-change|A plate shakes with a long crack.
+lockfile|A lock hops on a page of versions.
+semantic-version|A version number pops as it goes up.
+heavy-dependencies|A huge package cracks the floor.
+dependency-hell|Flames rise round a package.
+dark-launch|A grey rocket lifts off at night.
+preview-deploy|An eye blinks in a web page.
+staging-environment|The curtain moves on the staging stage.
+test-in-production|A bubbling flask stands on the live server.
+friday-deploy|The calendar shakes. It is Friday.
+hello-world|The globe says hi.
+stale-branch|The last leaves hang on an old branch.
+revert-commit|An arrow jumps back to the last good commit.
+smoke-test|Smoke rises from a chip.
+load-test|A heavy weight presses on a server.
+chaos-engineering|A spanner lands in the gears.
+end-to-end-test|A tick runs the whole way from start to end.
+mock-object|A smiling mask nods.
+regression-test|An old bug comes back round.
+test-pyramid|The wide base of a pyramid pulses.
+root-cause|A magnifier searches the roots of a tree.
+war-room|Three people stand round an urgent table.
+blameless-postmortem|A friendly report nods: nobody is blamed.
+error-budget|Coins sink in the jar of allowed errors.
+blast-radius|Rings spread out from one spark.
+health-check|A heart beats on the server.
+container-pod|Three peas hop in one pod.
+hamster-wheel-server|A hamster keeps the server running.
+cloud-bill-shock|A bill shakes out of the cloud.
+ssh-tunnel|A tunnel with a prompt inside slides.
+sudo-command|A crown hops on the terminal.
+file-permissions|A lock pops up under read, write and run.
+priority-zero|A red P0 sign shakes.
+zero-day|The calendar stands on day zero.
+bug-bounty|A wanted poster for a bug swings.
+web-token|A login token flips like a coin.
+yak-shaving|A woolly yak hops. It still needs a shave.
+bikeshedding|Everyone talks about the bike in the shed.
+story-points|A five comes up in planning poker.
+dogfooding|A dog eats its own code.
+hackathon|The clock says 48 hours.
+side-project|Code glows in the garage.
+ten-x-engineer|An engineer with a cape lifts off.
+junior-developer|A chick hops in its coded egg.
+code-wizard|A wizard with a white beard sways.
+code-ninja|A ninja slides past.
+tabs-versus-spaces|Tabs and spaces fight it out.
+whiteboard-interview|A candidate stands at the whiteboard.
+code-monkey|A monkey sways at its keyboard.
+copy-paste-code|A second copy slides over the first.
+boilerplate|The lid lifts on a boiling pot of code.
+reinvent-the-wheel|A brand new wheel goes round.
+rabbit-hole|A rabbit hops out of its hole.
+duct-tape-fix|A roll of tape holds it all together.
+ticket-ping-pong|A ticket bounces between two paddles.
+rubber-stamp-review|A stamp approves without looking.
+center-a-div|A red box circles round the middle.
+light-mode|The sun turns on a bright screen.
+flexbox-row|Three boxes slide in their row.
+z-index-war|The top card says 9999 and still moves up.
+infinite-scroll|Cards keep moving up a phone.
+toast-popup|A slice of toast pops up.

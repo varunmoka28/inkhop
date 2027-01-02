@@ -124,7 +124,7 @@ INDUSTRIES = {
     'Field operations': 'climate farming manufacturing construction logistics aerospace maritime property hospitality kitchen infrastructure',
 }
 MASCOTS = '16-mascots.txt'
-LATEST = {'13-care.txt', '14-studio.txt', '15-field.txt', MASCOTS}
+LATEST = {'17-software.txt', MASCOTS}
 TOPICS = ('design', 'nature', 'food', 'travel', 'ai', 'developer', 'music', 'sports', 'home', 'tools', 'fashion',
           'games', 'art', 'science',
           'cloud', 'data', 'security', 'marketing', 'sales', 'finance', 'healthcare')
