@@ -9,13 +9,13 @@ license: MIT
 Needs the `inkhop` command. Check with `inkhop --help`. If it is missing, ask the user, then install it with one of these (Python 3.10 or newer and Git):
 
 ```
-uv tool install git+https://github.com/varunmoka28/inkhop@v0.6.1
-pipx install git+https://github.com/varunmoka28/inkhop@v0.6.1
+uv tool install git+https://github.com/varunmoka28/inkhop@v0.7.0
+pipx install git+https://github.com/varunmoka28/inkhop@v0.7.0
 ```
 
 Tested on Linux only. More examples: https://github.com/varunmoka28/inkhop/tree/main/samples
 
-For spoken alerts in OpenBot, see the [optional Mac add-on](https://github.com/varunmoka28/inkhop/tree/v0.6.1/addons/openbot-mac). This preview has not been tested on macOS. Making an icon does not enable notifications. Leave alerts off unless the owner explicitly requests them.
+For spoken alerts in OpenBot, see the [optional Mac add-on](https://github.com/varunmoka28/inkhop/tree/v0.7.0/addons/openbot-mac). This preview was tried on one Mac with test cards only. Making an icon does not enable notifications. Leave alerts off unless the owner explicitly requests them.
 
 ## Channel pictures in OpenBot
 Only the main agent makes and installs the picture of a channel. It does this by default, without being asked, in the turn that opens the channel, and for any channel it finds without a picture.

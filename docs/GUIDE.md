@@ -24,8 +24,8 @@ Start from a [sample](../samples/) with its drawing, recipe and quieter sidebar 
 You need Python 3.10 or newer, Git, and [uv](https://docs.astral.sh/uv/) or [pipx](https://pipx.pypa.io/). Choose one installer.
 
 ```sh
-uv tool install git+https://github.com/varunmoka28/inkhop@v0.6.1
-pipx install git+https://github.com/varunmoka28/inkhop@v0.6.1
+uv tool install git+https://github.com/varunmoka28/inkhop@v0.7.0
+pipx install git+https://github.com/varunmoka28/inkhop@v0.7.0
 ```
 
 If your terminal then does not find `inkhop`, run `uv tool update-shell` or `pipx ensurepath` and open a new terminal.
@@ -33,7 +33,7 @@ If your terminal then does not find `inkhop`, run `uv tool update-shell` or `pip
 Try the pencil first.
 
 ```sh
-git clone --branch v0.6.1 https://github.com/varunmoka28/inkhop
+git clone --branch v0.7.0 https://github.com/varunmoka28/inkhop
 cd inkhop
 inkhop make samples/pencil/pencil.json --out motion-out/pencil
 ```
@@ -242,7 +242,7 @@ In [OpenBot](https://github.com/openbot-hub/openbot), the next step depends on w
 
 The optional [Mac add-on](../addons/openbot-mac/README.md) watches for new OpenBot question cards and requests marked `INKHOP ASK`. It chimes once, names the caller and reads the question. A silent card with a moving icon stays on screen. Click an agent card to open its chat. A channel card names the channel and thread for you to select in OpenBot. Dismissing a card never answers the question or grants approval.
 
-**Mac preview.** Only a partial, silent try has been done on a real Mac, and the keyboard repair has not been tried on a Mac. It runs from the source folder and stays off until you start it. Use the Mac voice, supply local Kokoro Heart files or choose silent mode. For ordinary messages, give agents the [ASK and DONE rule](../addons/openbot-mac/README.md#the-rule-for-your-agents). Command and file approval dialogs and sign-in prompts need a separate ASK message.
+**Mac preview.** Two silent tries with made-up test cards have been done on one real Mac. Clicks on channel cards and sound have not been tried there. It runs from the source folder and stays off until you start it. Use the Mac voice, supply local Kokoro Heart files or choose silent mode. For ordinary messages, give agents the [ASK and DONE rule](../addons/openbot-mac/README.md#the-rule-for-your-agents). Command and file approval dialogs and sign-in prompts need a separate ASK message.
 
 ## App compatibility
 
@@ -272,7 +272,7 @@ The links below point to the exact versions reviewed, which may be newer than th
 - No gradients and no blur. A drawing that uses them fails mark A8.
 - A drawing with hundreds of parts or many heavy effects can take minutes. There is no time limit, so do not run drawings from strangers on a server without one.
 - Very faint or very small movements can be judged wrongly. Look at the result yourself.
-- Tested on Linux with Python 3.12 only. macOS and Windows are not tested.
+- The `inkhop` command is tested on Linux with Python 3.12 only. macOS and Windows are not tested.
 - Drawings with scripts, outside links or very large contents are refused. This is a safety measure, not a guarantee.
 - Do not use characters or logos you have no right to.
 

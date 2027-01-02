@@ -1,6 +1,13 @@
 # Change log
 
-## Unreleased
+## 0.7.0
+
+The Mac alerts were built on one Mac (macOS 15.8) and tried twice with made-up test cards, without sound, just before this
+version. Only the line that `check` prints under an `INKHOP ASK` question came after those tries.
+Seen working there: a click opens the right chat, the card leaves also when OpenBot is on another Space, ↗ brings it back,
+the cards leave the keyboard alone, and mascot, agent and drawn pictures move. Skip and the rule for coloured statements
+passed there as functions, not on screen. Not seen on a Mac: an installed and signed copy of this version, clicks on channel and thread
+cards, a failed hand-over, and sound.
 
 ### Added
 - New Genshin agent icons in `genshin-agents/`: 26 characters with three moving variations each, drawn from their
@@ -26,21 +33,20 @@
     (`alive.json`, `cards.lock`, `checkedAt`), standalone package metadata (`addons/openbot-mac/pyproject.toml`,
     `inkhop-notifications` entry point), and `build-app` for `~/Applications/InkHop Cards.app`.
   - Mascot pictures work alongside all of the above (custom `drawing` -> mascot pack in `market/mascots/pack`
-    or `<state>/mascots` -> face/generated HTML -> sample GIF -> built-in drawing). Not compiled, signed, or
-    tried on a Mac.
+    or `<state>/mascots` -> face/generated HTML -> sample GIF -> built-in drawing).
 - `inkhop_alerts.py login on` and `login off` manage the Mac login item (`io.github.varunmoka28.inkhop.alerts`),
   refusing to replace or delete an item that starts another copy unless `--replace-login` is passed. Not tried on a Mac.
 - The Mac card window starts with the 5-argument heartbeat form (`alive.json`, `opened.json`) and uses the full
-  state tables (`opened`, `private`, `partners`, `quarantine`, `resolutions`, `outages`, `feed_v1`). Not compiled or tried on a Mac.
+  state tables (`opened`, `private`, `partners`, `quarantine`, `resolutions`, `outages`, `feed_v1`).
 - The Mac watcher can fetch the question list with your own `fetch` command from `settings.json`
   (`fetch`, `fetchEvery`). Not tried on a Mac or against a real server.
 - The Mac cards can show the mascot pictures: the sender from the agent's provider and model, the action from
   the kind of request. This needs the mascot pack from the `mascots-v1.0.0` release; without it, cards fall back
-  to local drawings/pictures or the five moving icons. Mascot and sample GIFs pause when macOS Reduce Motion is on. Not tried on a Mac.
+  to local drawings/pictures or the five moving icons. Mascot and sample GIFs pause when macOS Reduce Motion is on. The pause has not been tried on a Mac.
 
 ### Fixed
 - A coloured statement without a question mark makes no card.
-- Card clicks on the Mac. Not compiled or tried on a Mac in this version:
+- Card clicks on the Mac. What was seen on a Mac stands at the top of this version:
   - A chat card moves to the menu bar's ↗ list once macOS hands the link to OpenBot, also when OpenBot is on another
     Space. A channel card leaves only when the channel is seen to be open. An exact, unique thread that is already
     selected counts as open.
@@ -72,7 +78,7 @@
 - A moving path no longer glues two numbers together when a sign or dot separated them, as in `10-5`.
 - The Mac card window source declares the watcher process number so that it can be built.
 - The Mac cards should no longer take the keyboard when they start, and after a message window that does
-  not open OpenBot the keyboard should go back to the app before. This repair has not been tried on a Mac.
+  not open OpenBot the keyboard should go back to the app before. The start was tried on a Mac, the message window was not.
 
 ## 0.6.1
 

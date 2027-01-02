@@ -69,8 +69,8 @@ The BMAD team has its own folder. Manny, Paige and Indie each have a different b
 You need Python 3.10 or newer, Git and [uv](https://docs.astral.sh/uv/).
 
 ```sh
-uv tool install git+https://github.com/varunmoka28/inkhop@v0.6.1
-git clone --branch v0.6.1 https://github.com/varunmoka28/inkhop
+uv tool install git+https://github.com/varunmoka28/inkhop@v0.7.0
+git clone --branch v0.7.0 https://github.com/varunmoka28/inkhop
 cd inkhop
 inkhop make samples/pencil/pencil.json --out motion-out/pencil
 ```
@@ -108,7 +108,7 @@ A question hops on: “May I publish the draft?” Click the card to open the ch
 </tr>
 </table>
 
-> **Preview.** For OpenBot on Mac only. Only a partial, silent try has been done on a real Mac, the keyboard repair has not been tried on a Mac, and an OpenBot update can break it.
+> **Preview.** For OpenBot on Mac only. Two silent tries with made-up test cards have been done on one real Mac. Clicks on channel cards and sound have not been tried there, and an OpenBot update can break it.
 
 <details>
 <summary><b>Set up the cards</b></summary>
@@ -134,7 +134,7 @@ Then give your agents [the two-line rule](addons/openbot-mac/README.md#the-rule-
 Seven personality profiles (Venti, Zhongli, Raiden Shogun, Nahida, Furina, Mavuika, the Tsaritsa). A profile sets temperament, values and ways of working, and no technical skill: your agent gets only the skills you name. A region turns active once you have an agent from it.
 
 ```sh
-uv tool install git+https://github.com/varunmoka28/inkhop@v0.6.1
+uv tool install git+https://github.com/varunmoka28/inkhop@v0.7.0
 inkhop agency create zhongli --name Ledger --requirements "Keep our release checklist and say what is still open." --skill spreadsheets --out my-agents
 inkhop agency create zhongli --name Archivist --requirements "File our decisions so anyone can find them." --out my-agents
 inkhop agency list --out my-agents
